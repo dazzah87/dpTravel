@@ -277,6 +277,12 @@ Felder des Preisrechners und der Reisegruppe: Papiergrün als Grund, Faltlinie, 
 ### Bewegung
 Alle Übergänge nutzen `cubic-bezier(0.22,1,0.36,1)` und dauern zwischen 80ms und 500ms. Bei „Bewegung reduzieren“ entfallen alle Animationen und Übergänge.
 
+Die Karte hat als einzige eine längere, erzählende Bewegung, die Kamerafahrt (`engine.js`):
+- Von Tag zu Tag fährt die Kamera nach van Wijk und Nuij: bei weiten Wegen zieht sie erst auf und fährt dann wieder heran (1,4 bis 2,6 Sekunden).
+- Unterwegs bleibt sie näher an der Marke und gibt zur Ankunft den ganzen Tagesausschnitt frei. Der Endzustand eines Tages ist immer genau sein `view`.
+- Ein Ort wird erst „hier“ (Bernstein), wenn die Route ihn erreicht; beim Abspielen zeigt das ein einzelner Bernsteinring (500ms). Bei Flügen hebt die Marke leicht ab.
+- Die Zeitleiste lässt sich mit Maus oder Finger ziehen und fährt dann stufenlos durch die Reise. Bei „Bewegung reduzieren“ springt das Ziehen von Tag zu Tag, Ring und Kamerafahrt entfallen.
+
 ## Do's and Don'ts
 
 ### Do:
