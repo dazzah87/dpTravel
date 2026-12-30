@@ -8,7 +8,8 @@ Aufbau der Dateien: siehe `README.md`. Zweck, Zielgruppe und Grundsätze: siehe 
 
 ```sh
 npm install                # einmalig (topojson-client, world-atlas)
-npm run build              # alle Reisen und den Vergleich bauen
+npm run seiten             # alles bauen und nach export/ legen (npm run build macht dasselbe)
+npm run seiten -- bali vietnam   # nur diese Reisen, auch im Vergleich
 node build.js <reise>      # eine Reise: trips/<reise>.js -> out/<slug>/index.html
 node compare.js            # Vergleich aller Reisen -> out/vergleich/index.html
 ```
@@ -19,13 +20,13 @@ Tests und Linter gibt es nicht. Die Prüfung ist `build.js`: es validiert die Re
 
 1. Anbieterseite auslesen, `trips/bali.js` als Vorlage kopieren, `variant` (A, B, C ...) vergeben.
 2. `node build.js <reise>` laufen lassen, bis keine Fehler mehr gemeldet werden.
-3. Reise in `package.json` unter `scripts.build` ergänzen, sonst fehlt sie bei `npm run build`.
-4. Flüge in `flights.js` unter dem Slug eintragen (`season` ist der Index der passenden Zeile in `prices.rows`).
-5. `node compare.js`, dann die Seiten nach `export/` kopieren.
+3. Flüge in `flights.js` unter dem Slug eintragen (`season` ist der Index der passenden Zeile in `prices.rows`).
+4. `npm run seiten` baut alles und legt die Seiten nach `export/`; diese mit einchecken.
 
 ## Stolpersteine
 
-- `out/` ist nicht versioniert, `export/` schon, wird aber von keinem Skript befüllt. Nach dem Bauen `out/<slug>/index.html` von Hand nach `export/<Name>-Reiseverlauf.html` und `out/vergleich/index.html` nach `export/Reisevergleich.html` kopieren und mit einchecken.
+- `out/` ist nicht versioniert, `export/` schon. `seiten.js` befüllt `export/` (Dateiname aus `title`); `build.js` und `compare.js` allein schreiben nur nach `out/`. Nach Änderungen `npm run seiten` laufen lassen und `export/` mit einchecken.
+- `.github/workflows/seiten.yml` baut die Seiten auf GitHub und hängt sie als Download `dpTravel-Seiten` an den Lauf; es schreibt nichts ins Repository zurück.
 - `compare.js` schneidet sein CSS anhand fester Marken aus `template.html` (`.head{`, `.stage{`, `.settings{`, `@media print{`, `/* glance */` bis `/* end glance */`). Diese Marken und ihre Reihenfolge beim Umbau des CSS erhalten.
 - `compare.js` nimmt jede `.js`-Datei in `trips/` auf. Dort keine Entwürfe oder Sicherungskopien ablegen.
 - Fehlt eine Reise in `flights.js`, zeigt der Vergleich für alle Reisen keine Flug-Bestwerte und für die fehlende "nicht recherchiert".

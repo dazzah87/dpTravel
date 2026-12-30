@@ -12,17 +12,37 @@ Macht aus einem Reiseplan eine einzelne, animierte HTML-Seite und stellt mehrere
 | `metrics.js` | Kennzahlen und gemeinsame Bausteine für Einzelseite und Vergleich |
 | `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
 | `party.js` | Preislogik für eine frei wählbare Reisegruppe (Erwachsene, Kinder, Alter je Kind); läuft beim Bauen und im Browser |
+| `seiten.js` | Baut alles in einem Schritt und legt die Seiten nach `export/`: `npm run seiten` |
 | `build.js` | Baut eine Reise: `node build.js <reise>` schreibt `out/<slug>/index.html` |
 | `compare.js` | Baut den Vergleich aller Reisen: `out/vergleich/index.html` |
 | `data/rivers.geojson` | Flusslinien (Natural Earth) |
 | `export/` | Fertige Seiten mit sprechenden Dateinamen |
 
-## Bauen
+## Seiten selbst bauen
+
+Auf dem eigenen Rechner, einmalig vorbereiten:
+
+1. [Node.js](https://nodejs.org) installieren (Version 22 oder neuer).
+2. Das Repository herunterladen: auf GitHub über „Code“ und „Download ZIP“, oder mit `git clone https://github.com/dazzah87/dpTravel.git`.
+3. Im Ordner ein Terminal öffnen und `npm install` ausführen.
+
+Danach genügt jedes Mal ein Befehl:
 
 ```sh
-npm install
-npm run build
+npm run seiten
 ```
+
+Er baut alle Reisen aus `trips/` und den Vergleich und legt die fertigen Seiten nach `export/`. Zum Ansehen `export/Reisevergleich.html` im Browser öffnen. Jede Seite ist eine einzelne Datei und lässt sich so weitergeben.
+
+Nur bestimmte Reisen, auch im Vergleich:
+
+```sh
+npm run seiten -- bali vietnam
+```
+
+Ohne eigenen Rechner: GitHub baut die Seiten bei jeder Änderung auf `main` selbst. Unter „Actions“ den Lauf „Seiten bauen“ öffnen und unten bei „Artifacts“ `dpTravel-Seiten` herunterladen. Über „Run workflow“ lässt sich der Bau auch von Hand starten, auf Wunsch nur für einzelne Reisen.
+
+Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, Reisegruppe, Flüge) und `trips/<reise>.js` (Programm, Unterkünfte, Preise).
 
 ## Neue Reise anlegen
 

@@ -4,7 +4,8 @@
   "description": "Reisepläne als animierte, einzelne HTML-Seiten und als Vergleich",
   "main": "index.js",
   "scripts": {
-    "build": "node build.js laos-vietnam && node build.js bali && node build.js vietnam && node compare.js"
+    "seiten": "node seiten.js",
+    "build": "node seiten.js"
   },
   "keywords": [],
   "author": "",
