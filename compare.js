@@ -155,7 +155,7 @@ td.diy{border-bottom-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .ditems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.ditems b{font-weight:600}
 .dd{display:block;font-size:.875rem;color:var(--muted)}
 @container (max-width:620px){thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}td.diy.span{display:none}}
-@media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.box,.trip{break-inside:avoid}}
+@media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.settings{display:none}.box,.trip{break-inside:avoid}}
 </style>
 </head>
 <body>
