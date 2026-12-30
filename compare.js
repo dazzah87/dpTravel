@@ -86,7 +86,8 @@ if(trips.length>1){cmp('Weniger Zeit im Auto und Boot',K.map(k=>k.hours),true,M.
 const ageSel=(n,a)=>'<label>Alter Kind '+n+'<select data-age>'+Array.from({length:16},(_,i)=>i+2).map(y=>'<option value="'+y+'"'+(y===a?' selected':'')+'>'+y+' Jahre</option>').join('')+'</select></label>';
 const partyHtml='<fieldset class="who" id="who"><legend>Wer reist mit?</legend><label>Erwachsene<input type="number" id="whoAdults" min="1" max="6" step="1" inputmode="numeric" value="'+P0.adults+'"></label>'+
  '<label>Kinder<input type="number" id="whoKids" min="0" max="5" step="1" inputmode="numeric" value="'+P0.ages.length+'"></label><span id="whoAges">'+P0.ages.map((a,i)=>ageSel(i+1,a)).join('')+'</span>'+
- '<p class="small">Kinder von 2 bis 17 Jahren. Die Preise in der Tabelle rechnen mit; was nur geschätzt ist, steht dabei.</p></fieldset>';
+ '<button type="button" class="info" id="whoInfo" aria-expanded="false" aria-controls="whoHint" aria-label="Hinweis zur Reisegruppe"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="6.4" r="1.1" fill="currentColor"/><path d="M10 9.2v5.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>'+
+ '<p class="small hint" id="whoHint" role="status"><span>Kinder von 2 bis 17 Jahren. Die Preise in der Tabelle rechnen mit; was nur geschätzt ist, steht dabei.</span></p></fieldset>';
 const partyJs=`
 (function(){const Ps=${JSON.stringify(Ps).replace(/</g,'\\u003c')},DP=${JSON.stringify(D.party)},KEY='dptravel-party',$=id=>document.getElementById(id),who=$('who');if(!who)return;
  const clamp=(v,a,b,d)=>{v=Math.round(+v);return v!==v?d:Math.max(a,Math.min(b,v))};
@@ -104,6 +105,10 @@ const partyJs=`
  who.addEventListener('input',ev=>{if(ev.target.id==='whoKids')kids(clamp(ev.target.value,0,5,0));draw()});
  // Eingaben außerhalb der Grenzen beim Verlassen des Feldes sichtbar berichtigen
  who.addEventListener('change',ev=>{const t=ev.target;if(t.id==='whoAdults')t.value=clamp(t.value,1,6,2);if(t.id==='whoKids')t.value=clamp(t.value,0,5,0)});
+ // Hinweis fährt auf Knopfdruck aus und nach 5 Sekunden von selbst wieder ein
+ const ib=document.getElementById('whoInfo'),ih=document.getElementById('whoHint');let it=0;
+ const hint=o=>{clearTimeout(it);ih.classList.toggle('open',o);ib.setAttribute('aria-expanded',o);if(o)it=setTimeout(()=>hint(false),5000)};
+ ib.addEventListener('click',()=>hint(!ih.classList.contains('open')));
  addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=true}));draw()})();
 `;
 const cards=trips.map((t,i)=>'<article class="trip"><h2>'+names[i]+'</h2><p class="sub">'+esc(t.sub)+'</p><ul class="facts">'+t.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+
@@ -143,6 +148,9 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 .who input,.who select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:40px}
 .who input{width:4.6rem;font-variant-numeric:tabular-nums}
 .who .small{flex-basis:100%}
+.who .info{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);cursor:pointer}.who .info:hover,.who .info[aria-expanded="true"]{color:var(--ink);border-color:var(--muted)}
+.who .hint{display:grid;grid-template-rows:0fr;margin-top:-10px;transition:grid-template-rows .25s cubic-bezier(.16,1,.3,1),margin-top .25s cubic-bezier(.16,1,.3,1)}.who .hint>span{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .25s}.who .hint.open{grid-template-rows:1fr;margin-top:0}.who .hint.open>span{visibility:visible;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.who .hint,.who .hint>span{transition:none}}
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
 .small{font-size:.875rem;color:var(--muted);margin:0;max-width:80ch}.small a{color:inherit}
