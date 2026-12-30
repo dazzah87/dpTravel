@@ -82,7 +82,7 @@ const newStay=n=>STAYS.find(s=>s[1]===n&&s.place);
 const ICON=Object.assign({air:'✈️',rail:'🚆',road:'🚐',boat:'⛴️'},T.modeIcons),KIND={};
 [['air','✈️'],['rail','🚆🚄🚂'],['road','🚐🚌🚗🚕🛺'],['boat','🛶🚤🛥️⛴️🚢⛵']].forEach(([m,l])=>{for(const ch of l)if(ch!=='\ufe0f')KIND[ch]=m});
 const kindOf=ic=>KIND[[...(ic||'')][0]];
-let curIcon='';const setIcon=ic=>{if(ic!==curIcon){curIcon=ic;$('meIcon').textContent=ic}};
+let curIcon='',pNow=-1;const setIcon=ic=>{if(ic!==curIcon){curIcon=ic;$('meIcon').textContent=ic}};
 const iconAt=(d,L,r)=>{if(!d.modes||!d.modes.length)return d.icon;const own=kindOf(d.icon);if(!own&&(r<=0||r>=1))return d.icon;
  let m=d.modes[0].m;for(const q of d.modes)if(L>=q.l-.5)m=q.m;return own===m?d.icon:ICON[m]};
 // Durchfahrt: an welcher Stelle der Tagesstrecke ein Ort liegt. Er leuchtet auf, wenn die Route ihn erreicht.
@@ -142,14 +142,19 @@ let cam=flight(OVER,OVER);
 const aim=from=>{vbFrom=from.slice();cam=flight(vbFrom,DAYS[cur].vb)};
 const FOLLOW=.42,TIGHT=.16;
 
-let boxW=0,boxH=0;const measure=()=>{boxW=svg.clientWidth||960;boxH=svg.clientHeight||700};
+const miniBox=document.querySelector('.mini');let boxW=0,boxH=0,miniK=0;
+const measure=()=>{boxW=svg.clientWidth||960;boxH=svg.clientHeight||700;
+ // Maßstab der Übersichtskarte: Pixel je Karteneinheit. Ist sie ausgeblendet, bleibt der letzte Wert.
+ const k=miniBox.clientWidth/OVER[2];if(k&&k!==miniK){miniK=k;miniBox.style.setProperty('--mk',k+'px');putDot()}};
 // Die Marke liegt als eigenes Element über der Karte. So pulsiert sie, ohne dass der Browser die Karte neu zeichnet.
 let mePos=null;const mDot=$('mDot'),mView=$('mView');
+const px=v=>v.toFixed(2)+'px';
+function putDot(){if(mePos)mDot.style.transform='translate('+px((mePos[0]-OVER[0])*miniK)+','+px((mePos[1]-OVER[1])*miniK)+')'}
 function putMe(){if(!mePos)return;const v=vbNow,k=Math.max(boxW/v[2],boxH/v[3]);
  me.style.transform='translate('+((mePos[0]-v[0]-v[2]/2)*k+boxW/2).toFixed(2)+'px,'+((mePos[1]-v[1]-v[3]/2)*k+boxH/2).toFixed(2)+'px)'}
 function setVB(v){if(!boxW)measure();vbNow=v;svg.setAttribute('viewBox',v.join(' '));
  const s=Math.min(v[2]/boxW,v[3]/boxH);svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
- const r=mView;r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':'';putMe()}
+ const r=mView.style;r.display=v[2]>OVER[2]*.8?'none':'';r.width=px((v[2]+7)*miniK);r.height=px((v[3]+7)*miniK);r.transform='translate('+px((v[0]-OVER[0]-3.5)*miniK)+','+px((v[1]-OVER[1]-3.5)*miniK)+')';putMe()}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
@@ -164,7 +169,7 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  $('dMove').textContent=d.mv;$('dMeal').textContent=d.meal;
  $('live').textContent=d.fin?d.w+': '+d.t:'Tag '+n+': '+d.w;
 
- btns.forEach((b,j)=>{b.classList.toggle('past',j<i);b.style.removeProperty('--p');if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ pNow=-1;btns.forEach((b,j)=>{b.classList.toggle('past',j<i);b.style.removeProperty('--p');if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  STAYS.forEach((s,j)=>stayEls[j].classList.toggle('on',!d.fin&&n>=s[1]&&n<=s[2]));
  $('all').setAttribute('aria-pressed',d.fin?'true':'false');
  const seen=new Set([DAYS[0].at]);for(let j=0;j<=i;j++)DAYS[j].on.forEach(k=>seen.add(k));
@@ -188,8 +193,9 @@ function frame(i,t){const d=DAYS[i];
    if(d.fly){const end=d.modes[1]?d.modes[1].l:d.len;me.style.setProperty('--lift',(L<end?1+.28*Math.sin(Math.PI*L/end):1).toFixed(3))}
    setIcon(iconAt(d,L,r))}
   else{pos=PL[d.at].xy;setIcon(d.icon)}
-  mePos=pos;mDot.setAttribute('cx',pos[0]);mDot.setAttribute('cy',pos[1]);
-  btns[i].style.setProperty('--p',clamp(t/dur(d)))}
+  mePos=pos;putDot();
+  // Fortschritt im Tagesknopf in halben Prozentschritten: feiner als ein Pixel, aber nur ein Bruchteil der Stiländerungen
+  const p=Math.round(clamp(t/dur(d))*200)/200;if(p!==pNow){pNow=p;btns[i].style.setProperty('--p',p)}}
  // Die Kamera fährt mit: unterwegs näher an der Marke, zur Ankunft gibt sie den ganzen Tagesausschnitt frei
  if(d.path&&pos){const w=k*(1-ease(clamp((r-.55)/.45))),tv=d.vb;v[0]+=(pos[0]-tv[0]-tv[2]/2)*FOLLOW*w;v[1]+=(pos[1]-tv[1]-tv[3]/2)*FOLLOW*w;v[2]*=1-TIGHT*w}
  const nv=[v[0]-v[2]/2,v[1]-v[2]*ASP/2,v[2],v[2]*ASP];
@@ -262,7 +268,7 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
 // Drucken: Gesamtroute zeigen
 addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
-if(self.ResizeObserver){new ResizeObserver(()=>movePill(false)).observe(line);new ResizeObserver(()=>{measure();setVB(vbNow)}).observe(svg)}
+if(self.ResizeObserver){new ResizeObserver(()=>movePill(false)).observe(line);const ro=new ResizeObserver(()=>{measure();setVB(vbNow)});ro.observe(svg);ro.observe(miniBox)}
 
 setVB(OVER);go(0,true);run();
 })();

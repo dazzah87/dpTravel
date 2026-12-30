@@ -91,8 +91,12 @@ svg.zoomed .place.minor,.place.minor.now{opacity:1}
 .mini{position:absolute;right:10px;bottom:10px;width:clamp(88px,17%,140px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sea);box-shadow:0 2px 10px rgb(0 0 0/.12)}
 .mini svg{display:block;--s:1}
 .mini .mroute{fill:none;stroke:var(--route);stroke-width:9;stroke-linecap:round;opacity:.55}
-.mini rect{fill:none;stroke:var(--ink);stroke-width:7}
-.mini circle{fill:var(--accent);stroke:var(--card);stroke-width:5}
+/* Ausschnitt und Standort liegen als eigene Elemente über der Übersichtskarte. Sie bewegen sich, ohne dass der Browser die Übersichtskarte neu zeichnet.
+   --mk ist ein Kartenschritt der Übersicht in Pixeln; die Maße entsprechen Rahmen (7) und Punkt (Radius 16, Rand 5) in Karteneinheiten.
+   Schatten statt Rahmen, weil der Browser Rahmen unter einem Pixel aufrundet. */
+.mini .mview,.mini .mdot{position:absolute;left:0;top:0;will-change:transform}
+.mini .mview{box-shadow:inset 0 0 0 calc(7*var(--mk,.1px)) var(--ink)}
+.mini .mdot{width:calc(27*var(--mk,.1px));height:calc(27*var(--mk,.1px));margin:calc(-13.5*var(--mk,.1px));box-shadow:0 0 0 calc(5*var(--mk,.1px)) var(--card);border-radius:50%;background:var(--accent)}
 
 .day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
 #day{view-transition-name:daycard}
@@ -239,6 +243,8 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .overview .sub{display:block;font-size:.875rem;color:var(--muted)}
 @container (min-width:801px){.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
+/* Abschnitte unter der Karte: solange sie außerhalb des Bildschirms liegen, lässt der Browser sie beim Zeichnen aus. Das entlastet jedes Bild der Kartenfahrt. */
+.overview,.stats,.more{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
 .settings::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--accent) 30%,var(--card));transition:translate var(--tabs-dur) var(--ease-out)}
 .settings[aria-checked="true"]::before{translate:100% 0}
@@ -255,6 +261,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
  .player,.mini,.calc,.day,details summary,.settings{display:none!important}
  .stage{grid-template-columns:minmax(0,1fr)}
  .mapbox{max-height:120mm}
+ .overview,.stats,.more{content-visibility:visible}
  .glance,.overview,.box,.mapbox{break-inside:avoid;box-shadow:none}
  .overview tr{break-inside:avoid}
  .more{grid-template-columns:1fr 1fr}
@@ -283,7 +290,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
       <g id="places"></g>
     </svg>
     <div id="me" class="me" aria-hidden="true"><div class="sc"><span class="halo"></span><span class="badge" id="meIcon">🧳</span></div></div>
-    <div class="mini" aria-hidden="true"><svg id="mini" viewBox="0 0 960 700"><g id="mShapes"></g><g id="mRoutes"></g><rect id="mView"/><circle id="mDot" r="16"/></svg></div>
+    <div class="mini" aria-hidden="true"><svg id="mini" viewBox="0 0 960 700"><g id="mShapes"></g><g id="mRoutes"></g></svg><span class="mview" id="mView"></span><span class="mdot" id="mDot"></span></div>
   </div>
   <article class="day" id="day">
     <div class="top"><div class="daynum"><b id="dNum" class="t-subtle-number">1</b><span id="dOf">Tag von {{N}}</span></div><span class="land" id="dLand">{{D_LAND}}</span></div>
