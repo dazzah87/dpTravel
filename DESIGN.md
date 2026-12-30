@@ -198,7 +198,7 @@ Beide Schriften sind fest in jede Seite eingebettet (lateinischer Zeichensatz, D
 - **Lead** (1.125rem): Untertitel im Kopf, Titel des Tages, Unterüberschriften. In Figtree, je nach Stelle 400 bis 700.
 - **Body** (400, 1.0625rem, 1.55): Fließtext und Listen. Der Untertitel im Kopf ist auf 60 Zeichen Breite begrenzt.
 - **Small** (1rem): Tabellen, Angaben unter der Tageskarte, Listen in den Karten.
-- **Label** (600, 0.875rem): Chips, Tags, Beschriftungen, Legende, Hinweise. Kleiner wird nichts gesetzt.
+- **Label** (600, 0.875rem): Chips, Tags, Beschriftungen, Legende, Hinweise. Kleiner wird nichts gesetzt. Hinweise und Fußnoten (`.small`) sind auf 58ch begrenzt, das sind rund 75 Zeichen je Zeile.
 
 ### Named Rules
 **The Ziffern Rule.** Jede Zahl, die sich ändert oder verglichen wird, steht in Tabellenziffern (`font-variant-numeric: tabular-nums`).
@@ -206,6 +206,10 @@ Beide Schriften sind fest in jede Seite eingebettet (lateinischer Zeichensatz, D
 **The Untergrenze Rule.** 0.875rem ist die kleinste Schrift auf der Seite.
 
 **The Stufen Rule.** Es gibt genau diese Schriftgrößen: 0.875rem, 1rem, 1.0625rem, 1.125rem, 1.3rem, 1.5rem, 1.7rem und die beiden fließenden Größen für Display und Headline. Eine neue Stelle nimmt die nächstliegende Stufe.
+
+**The Zeilen Rule.** Fließtext und Kleingedrucktes laufen höchstens rund 75 Zeichen breit, auch in Karten über die volle Breite. Datenzeilen wie Flugverbindungen sind davon ausgenommen, dort steht jede Verbindung in einer Zeile.
+
+**The Einheiten Rule.** Zahl und Einheit trennt kein Zeilenumbruch: „3,5 Std.“, „ca. 20 Min.“, „4,6 von 5“, „2 Nächte“, „8.447 €“. Dafür sorgt `glue` in `metrics.js` (steckt in `esc`); Text, der an `esc` vorbei gebaut wird, ruft `M.glue` selbst auf.
 
 ## Layout
 

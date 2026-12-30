@@ -1,6 +1,8 @@
 // Kennzahlen einer Reise, gemeinsam für Einzelseite und Vergleich
 const num=s=>parseInt(String(s).replace(/\./g,''),10);
-const fmtH=h=>{const r=Math.round(h*2)/2;return String(r).replace('.',',')+' Std.'};
+const fmtH=h=>{const r=Math.round(h*2)/2;return String(r).replace('.',',')+'\u00a0Std.'};
+// Zahl und Einheit bleiben in einer Zeile: geschütztes Leerzeichen in „3,5 Std.“, „ca. 20 Min.“, „4,6 von 5“, „2 Nächte“
+const glue=s=>String(s).replace(/(\d) (?=Std\.|Min\.|km\b|Uhr\b|%|Nächte|Nacht\b|Tagen?\b|Jahren?\b|Stopps?\b|Sterne\b)/g,'$1\u00a0').replace(/(Std\.|ca\.) (?=\d)/g,'$1\u00a0').replace(/(\d) von (?=\d)/g,'$1\u00a0von\u00a0');
 const eur=n=>n.toLocaleString('de-DE')+'\u00a0€';
 function metrics(T){
   const days=T.days.filter(d=>!d.fin),N=days.length,hs=days.map(d=>d.h||0);
@@ -35,7 +37,7 @@ function flights(T){const f=F.trips[T.slug];if(!f)return null;
    return {raw:o.price+xp,price:seat(o.price+xp),total:trip+seat(o.price+xp),out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')].concat(xt)}};
   return {est,dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
-const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const esc=s=>glue(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Balken je Tag: Höhe = Transferstunden, Farbe = Tagestyp
 function bars(T,interactive){const days=T.days.filter(d=>!d.fin),max=Math.max(4,...days.map(d=>d.h||0));
   return days.map((d,i)=>{const label='Tag '+(i+1)+', '+KIND[d.kind]+': '+d.w+(d.h?', '+fmtH(d.h)+' unterwegs':'');
@@ -66,4 +68,4 @@ const themeJs=`
 // Woran build.js erkennt, ob die in data/osm/ abgelegte Strecke eines Tages noch zur Reisedatei passt
 const routeKey=(T,d)=>{const c=x=>{const p=typeof x==='string'?(T.places[x].real||T.places[x].c):x;return p.map(v=>v.toFixed(4)).join(',')};
  return d.route.map(c).join(';')+'|'+d.route.slice(1).map((_,i)=>(d.legs||[])[i]||'road').join(',')};
-module.exports={routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,KIND};
+module.exports={routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};

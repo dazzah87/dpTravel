@@ -28,9 +28,9 @@ const hasDiy=diy.some(Boolean);
 const dLines=fn=>diy.map((d,i)=>'<span class="dl"><span>'+shorts[i]+'</span><b>'+(d?fn(d,i):'nicht recherchiert')+'</b></span>').join('');
 const dCell=(inner,est,more)=>'<td class="diy" data-n="Selbst gebucht"><span class="dv">'+inner+(est?'<span class="est">geschätzt'+(more||'')+'</span>':'')+'</span><span class="dn" hidden>nur für '+esc(dParty)+' recherchiert</span></td>';
 // Hotelzeile: je Haus Link zum Google-Eintrag, Nächte, Sterne (Hotelkategorie) und Google-Bewertung; fehlt eine Angabe, steht das da
-const hMeta=(s,own,r)=>(s?s+' Sterne'+(own?' (eigene Angabe des Hauses)':''):'Sterne: keine Angabe')+', Google '+(r?String(r).replace('.',',')+' von 5':'keine Angabe');
+const hMeta=(s,own,r)=>M.glue((s?s+' Sterne'+(own?' (eigene Angabe des Hauses)':''):'Sterne: keine Angabe')+', Google '+(r?String(r).replace('.',',')+' von 5':'keine Angabe'));
 const hLink=(name,h)=>'<a href="'+esc(M.hotelUrl(name,h))+'" target="_blank" rel="noopener">'+esc(name)+'</a>';
-const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{},n=s[2]-s[1]+1;return '<li>'+hLink(s[3],h)+'<span class="legs">'+n+(n===1?' Nacht':' Nächte')+', '+hMeta(h.s,h.sOwn,h.r)+'</span></li>'}).join('')+'</ul>';
+const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{},n=s[2]-s[1]+1;return '<li>'+hLink(s[3],h)+'<span class="legs">'+n+(n===1?'\u00a0Nacht':'\u00a0Nächte')+', '+hMeta(h.s,h.sOwn,h.r)+'</span></li>'}).join('')+'</ul>';
 const dSwap=trips.map((t,i)=>{const w=(D.trips[t.slug]||{}).swap||[];return '<span class="legs">'+shorts[i]+': '+(w.length?'dieselben Häuser, nur in '+w.map(x=>esc(x.place)+' '+hLink(x.name)+' statt '+esc(x.for)+' ('+hMeta(x.s,0,x.r)+')').join('; '):'dieselben Häuser')+'</span>'}).join('');
 const dHotels=d=>{const g=d.groups.find(g=>/^Unterk/.test(g.label));return g?M.eur(g.sum):'keine Angabe'};
 const dDyn={hotels:dCell(dLines(dHotels)+'<span class="est">im Preis oben enthalten</span>'+dSwap),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
@@ -45,7 +45,7 @@ const rows=[
  ['Freie Tage',K.map(k=>String(k.free)),best(K.map(k=>k.free),false)],
  ['Programmtage',K.map(k=>String(k.program)),null],
  ['Reisetage',K.map(k=>String(k.travel)),best(K.map(k=>k.travel),true)],
- ['Google-Bewertung der Unterkünfte',K.map(k=>k.ratings.length?String(Math.min(...k.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...k.ratings).toFixed(1)).replace('.',',')+' von 5':'keine Angabe'),null],
+ ['Google-Bewertung der Unterkünfte',K.map(k=>k.ratings.length?String(Math.min(...k.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...k.ratings).toFixed(1)).replace('.',',')+'\u00a0von\u00a05':'keine Angabe'),null],
  ['Altersempfehlung',trips.map(t=>esc(t.facts[2])),null],
  ['Zeitverschiebung',trips.map(t=>esc(t.tz[0])+', '+esc(t.tz[1])),null],
  ['Flug ab Deutschland',trips.map(t=>esc(t.flight.out)+' '+esc(t.flight.back)),null],
@@ -71,7 +71,7 @@ const mkTable=(rs,withDiy,src)=>'<table><thead><tr><td></td>'+names.map((n,i)=>'
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,hasDiy,true);
 // Kasten mit allen Posten der eigenen Recherche
 const srcLink=k=>'<a href="'+esc(D.sources[k][1])+'" target="_blank" rel="noopener">'+esc(D.sources[k][0])+'</a>';
-const rate=r=>r?', Bewertung '+String(r.toFixed(1)).replace('.',',')+' von 5 bei Google':'';
+const rate=r=>r?', Bewertung '+String(r.toFixed(1)).replace('.',',')+'\u00a0von\u00a05 bei Google':'';
 const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Selbst gebucht</span>: woraus sich der Preis ergibt</h2>'+
  '<p class="sub">Dieselbe Route, alles einzeln gebucht, für '+esc(dParty)+', ohne Flüge ab Deutschland. Stand '+esc(D.asOf)+'.</p><div class="dtrips">'+
  diy.map((d,i)=>!d?'':'<article class="dtrip"><h3>'+names[i]+'</h3>'+
@@ -143,7 +143,7 @@ ${require('./fonts.js').html}
 ${settings}
 .box,.trip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .box h2,.trip h2{font-size:1.3rem}.trip h3{font-size:1.125rem}
-.sub{margin:0;color:var(--muted)}
+.sub{margin:0;color:var(--muted);max-width:58ch}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -168,8 +168,8 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 @media (prefers-reduced-motion:reduce){.who .small.hint{transition:none;transform:none}}
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
-.hl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:.9375rem}.hl .legs{margin-top:1px}.hl a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--muted)}
-.small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
+.hl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:1rem}.hl .legs{margin-top:1px}.hl a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--muted)}
+.small{font-size:.875rem;color:var(--muted);margin:0;max-width:58ch}.small a{color:inherit}
 .notes{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 .diy{background:color-mix(in srgb,var(--accent) 14%,var(--card));width:28%}
 thead th.diy{border-radius:10px 10px 0 0;border-bottom-color:var(--accent)}
@@ -188,7 +188,7 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 .dgroup{display:flex;flex-direction:column;gap:7px;padding-top:11px;border-top:1px solid var(--line)}
 .ditems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.ditems b{font-weight:600}
 .dd{display:block;font-size:.875rem;color:var(--muted)}
-@container (max-width:620px){.src{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}}
+@container (max-width:620px){.src{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}td{overflow-wrap:break-word}}
 @media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]),:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.settings{display:none}.who{display:none}.box,.trip{break-inside:avoid}}
 </style>
 </head>
