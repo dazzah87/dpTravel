@@ -47,15 +47,14 @@ const liHtml=(it,i)=>'<li class="t-stagger-line '+it.k+'" style="--i:'+i+'">'+es
 const hotelUrl=(name,h)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name)+(h&&h.pid?'&query_place_id='+encodeURIComponent(h.pid):'');
 const ratingText=h=>h&&h.r?String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google ('+h.n.toLocaleString('de-DE')+' Bewertungen)':'';
 // Umschalter Hell/Dunkel; die Wahl wird im Browser gespeichert
-const themeHtml='<div class="settings" role="group" aria-label="Darstellung">'+
- '<button type="button" data-scheme="light" aria-pressed="false">Hell</button>'+
- '<button type="button" data-scheme="dark" aria-pressed="false">Dunkel</button></div>';
+const themeHtml='<button type="button" class="settings" role="switch" aria-checked="false" aria-label="Dunkle Darstellung">'+
+ '<span>Hell</span><span>Dunkel</span></button>';
 // Ohne eigene Wahl gilt die Einstellung des Geräts; ein Klick legt Hell oder Dunkel fest
 const themeJs=`
-(function(){const meta=document.querySelector('meta[name="color-scheme"]'),box=document.querySelector('.settings');if(!meta||!box)return;
- const mq=matchMedia('(prefers-color-scheme:dark)'),btns=box.querySelectorAll('button[data-scheme]');
- const now=()=>meta.content==='dark'||(meta.content!=='light'&&mq.matches)?'dark':'light';
- const show=()=>{const n=now();btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.scheme===n))};
- btns.forEach(b=>b.addEventListener('click',()=>{meta.content=b.dataset.scheme;try{localStorage.setItem('color-scheme',b.dataset.scheme)}catch{}show()}));
+(function(){const meta=document.querySelector('meta[name="color-scheme"]'),sw=document.querySelector('.settings');if(!meta||!sw)return;
+ const mq=matchMedia('(prefers-color-scheme:dark)');
+ const dark=()=>meta.content==='dark'||(meta.content!=='light'&&mq.matches);
+ const show=()=>sw.setAttribute('aria-checked',dark());
+ sw.addEventListener('click',()=>{const v=dark()?'light':'dark';meta.content=v;try{localStorage.setItem('color-scheme',v)}catch{}show()});
  mq.addEventListener('change',show);show()})();`;
 module.exports={F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,KIND};
