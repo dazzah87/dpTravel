@@ -8,7 +8,7 @@ const closed=pts=>{const q=pts.map(p=>P(p[0],p[1])),n=q.length,m=(a,b)=>[(a[0]+b
 // Catmull-Rom: weiche Linie durch alle Punkte
 const through=q=>{let d='M'+q[0].join(' ');for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],e=q[Math.min(q.length-1,i+2)];d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
 
-// Kartengrund: echte Küsten und Grenzen (Natural Earth), dazu Flüsse und Ausschnitte
+// Kartengrund: echte Küsten, Grenzen und Flüsse (OpenStreetMap, ersatzweise Natural Earth), dazu Ausschnitte
 const svg=$('map'),geo=el('g',{id:'geo0'});svg.insertBefore(geo,svg.firstChild);
 T.geo.forEach(d=>{el('path',{class:'landshape',d},geo);el('path',{class:'landshape',d},$('mShapes'))});
 const sh=$('shapes');let mainRiver=null;
@@ -17,6 +17,7 @@ const sh=$('shapes');let mainRiver=null;
  else if(s.k==='islets')s.items.forEach(i=>{const [x,y]=P(i[0],i[1]);el('circle',{class:'landshape',cx:x,cy:y,r:i[2]},sh)});
  else if(s.k==='land')el('path',{class:'landshape',d:closed(s.pts)},sh);
 });
+(T.borders||[]).forEach(d=>el('path',{class:'border',d},sh));
 T.rivers.forEach(r=>{const p=el('path',{class:'river'+(r.main?'':' thin'),d:r.d},sh);if(r.main)mainRiver=p});
 (T.insets||[]).forEach(n=>{el('rect',{class:'sea',x:n.x,y:n.y,width:n.w,height:n.h},sh);n.paths.forEach(d=>el('path',{class:'landshape',d},sh));el('rect',{class:'frame',x:n.x,y:n.y,width:n.w,height:n.h},sh);
  const t=el('text',{class:'geo small inset',x:n.x,y:n.y+n.h},$('geo'));t.textContent=n.label;t.setAttribute('dy','1.4em')});
@@ -31,7 +32,7 @@ for(const k in PL){const p=PL[k];p.xy=P(p.c[0],p.c[1]);if(p.river&&mainRiver){co
  const s=el('g',{class:'sc'},g);el('circle',{r:5},s);
  el('text',{x:p.side*10,y:4.5,'text-anchor':p.side>0?'start':'end'},s).textContent=p.n;}
 const pt=x=>typeof x==='string'?PL[x].xy:P(x[0],x[1]);
-const alongRiver=(a,b)=>{const out=[];for(let i=0;i<=24;i++){const p=mainRiver.getPointAtLength(PL[a].l+(PL[b].l-PL[a].l)*i/24);out.push([p.x,p.y])}return out};
+const alongRiver=(a,b)=>{const out=[],n=Math.max(24,Math.ceil(Math.abs(PL[b].l-PL[a].l)));for(let i=0;i<=n;i++){const p=mainRiver.getPointAtLength(PL[a].l+(PL[b].l-PL[a].l)*i/n);out.push([Math.round(p.x*10)/10,Math.round(p.y*10)/10])}return out};
 const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;
 
 const DAYS=T.days,N=DAYS.length-1,FIN=N,STAYS=T.stays;
@@ -40,8 +41,8 @@ const stayOf=n=>STAYS.find(s=>n>=s[1]&&n<=s[2]);
 // Routen: Vorschau (gepunktet), animierte Linie, Kopie für die Übersicht
 DAYS.forEach(d=>{ let dd;
  if(d.riverTrip&&mainRiver){const out=alongRiver(d.riverTrip[0],d.riverTrip[1]);dd='M'+out.concat(out.slice(0,-1).reverse()).map(p=>p.join(' ')).join(' L')}
- else if(d.fly){dd=arc(pt(d.fly[0]),pt(d.fly[1]),d.bend||1);if(d.route)dd+=through(d.route.map(pt)).replace(/^M[^C]*/,' ')}
- else if(d.route)dd=through(d.route.map(pt));
+ else if(d.fly){dd=arc(pt(d.fly[0]),pt(d.fly[1]),d.bend||1);if(d.route)dd+=d.rd?d.rd.replace(/^M[^lLC]*/,' '):through(d.route.map(pt)).replace(/^M[^C]*/,' ')}
+ else if(d.route)dd=d.rd||through(d.route.map(pt));
  if(dd){el('path',{class:'ghost',d:dd},$('ghosts'));
   d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.len=d.path.getTotalLength();
   d.path.style.strokeDasharray='0 '+(d.len+10);

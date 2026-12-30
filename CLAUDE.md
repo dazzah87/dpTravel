@@ -10,6 +10,7 @@ Aufbau der Dateien: siehe `README.md`. Zweck, Zielgruppe und Grundsätze: siehe 
 npm install                # einmalig (topojson-client, world-atlas)
 npm run seiten             # alles bauen und nach export/ legen (npm run build macht dasselbe)
 npm run seiten -- bali laos-vietnam   # nur diese Reisen, auch im Vergleich
+node osm.js <reise>        # Kartendaten aus OpenStreetMap -> data/osm/<slug>.json (braucht Netz, --neu holt frisch)
 node build.js <reise>      # eine Reise: trips/<reise>.js -> out/<slug>/index.html
 node compare.js            # Vergleich aller Reisen -> out/vergleich/index.html
 ```
@@ -19,7 +20,7 @@ Tests und Linter gibt es nicht. Die Prüfung ist `build.js`: es validiert die Re
 ## Neue Reise aus einem Link
 
 1. Anbieterseite auslesen, `trips/bali.js` als Vorlage kopieren, `variant` (A, B, C ...) vergeben.
-2. `node build.js <reise>` laufen lassen, bis keine Fehler mehr gemeldet werden.
+2. `node osm.js <reise>` holt die Kartendaten, dann `node build.js <reise>` laufen lassen, bis keine Fehler mehr gemeldet werden.
 3. Flüge in `flights.js` unter dem Slug eintragen (`season` ist der Index der passenden Zeile in `prices.rows`).
 4. `npm run seiten` baut alles und legt die Seiten nach `export/`; diese mit einchecken.
 
@@ -32,6 +33,8 @@ Tests und Linter gibt es nicht. Die Prüfung ist `build.js`: es validiert die Re
 - Fehlt eine Reise in `flights.js`, zeigt der Vergleich für alle Reisen keine Flug-Bestwerte und für die fehlende "nicht recherchiert".
 - `diy.js` ist die eigene Recherche „selbst gebucht“ (Hotels, Transfers, Ausflüge einzeln). Sie gilt nur für die dort genannte Gruppe (`party`); für andere Gruppen zeigt der Vergleich keine Zahl. Die Spalte erscheint nur, wenn alle Reisen Flüge haben. Posten ohne festes Angebot mit `est:true` kennzeichnen. Hotels dort: dasselbe Haus wie im Programm, sonst gleiche Sterneklasse und gleiche Lage (Strand bleibt Strand).
 - Der letzte Eintrag in `days` ist immer die Gesamtansicht (`fin:1`), kein Reisetag.
+- Die Karte kommt aus `data/osm/<slug>.json` (OpenStreetMap, eingecheckt). `osm.js` vereinfacht passend zu `proj`, `insetSpecs` und den `view` der Tage; nach Änderungen an Ausschnitt, `route`, `legs` oder `riverNames` erneut `node osm.js <reise>` laufen lassen (`build.js` meldet veraltete Strecken und bricht bei geändertem Ausschnitt ab). Rohantworten liegen in `out/osm/`. overpass-api.de weist die Cloud-Umgebung ab und die Ausweich-Server sperren schnell: `node osm.js <reise> --befehle` gibt die Abrufe als curl-Befehle aus, die auf einem anderen Rechner laufen können; die Antworten gehören nach `out/osm/`. Fehlt die Datei, nutzt `build.js` Natural Earth.
+- `route` nennt nur Orte, keine Zwischenpunkte für Straßen. `legs` gibt je Abschnitt `road` (Standard), `rail` oder `boat` an. Flüsse brauchen in `riverNames` die Relation aus OpenStreetMap (`osm:[id]`).
 - `data/rivers.geojson` ist 7 MB groß und wird nur für Reisen mit `riverNames` gelesen. Anderer Pfad über die Umgebungsvariable `RIVERS`.
 - Jede fertige Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. Keine CDN-Links, Schriften oder Bilder von außen einbauen.
 - Die Schriften liegen als Dateien in `fonts/` und werden von `fonts.js` als data:-URL in jede Seite eingebettet (`{{FONTS}}` in `template.html`, in `compare.js` direkt). Das macht jede Seite rund 140 KB größer. Ein neuer Schnitt braucht eine Datei in `fonts/` und einen Eintrag in `fonts.js`.
