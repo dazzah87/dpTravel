@@ -28,7 +28,8 @@ GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht 
 | `seiten.js` | Baut alles in einem Schritt und legt die Seiten nach `export/`: `npm run seiten` |
 | `build.js` | Baut eine Reise: `node build.js <reise>` schreibt `out/<slug>/index.html` |
 | `compare.js` | Baut den Vergleich aller Reisen: `out/vergleich/index.html` |
-| `data/rivers.geojson` | Flusslinien (Natural Earth) |
+| `osm.js`, `data/osm/` | Kartendaten aus OpenStreetMap: `node osm.js <reise>` holt Küsten, Grenzen, Flüsse, gefahrene Straßen und Gleise und legt sie vereinfacht nach `data/osm/<reise>.json`. Die Seiten bauen daraus, ohne Netz |
+| `data/rivers.geojson` | Flusslinien (Natural Earth), nur Ersatz für Reisen ohne Daten in `data/osm/` |
 | `export/` | Fertige Seiten mit sprechenden Dateinamen |
 
 ## Seiten selbst bauen
@@ -60,16 +61,16 @@ Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, 
 ## Neue Reise anlegen
 
 1. `trips/bali.js` kopieren und anpassen. `build.js` prüft die Daten und meldet fehlende Felder.
-2. Je Tag: `kind` (`travel`, `program`, `free`), `h` (Transferstunden laut Programm), `tags`, Programmpunkte in `li` (Präfix `Optional: ` für Aufpreis), `at`/`on`/`route` für die Karte.
+2. Je Tag: `kind` (`travel`, `program`, `free`), `h` (Transferstunden laut Programm), `tags`, Programmpunkte in `li` (Präfix `Optional: ` für Aufpreis), `at`/`on`/`route` für die Karte. `route` nennt nur die Orte; den Straßenverlauf dazwischen holt `osm.js`. Fährt ein Abschnitt nicht auf der Straße, steht das in `legs`, je Abschnitt `road`, `rail` oder `boat` (Boot bleibt eine gezeichnete Linie, hier helfen Zwischenpunkte).
 3. Unterkünfte in `stays` (Kurzname, erster Tag, letzter Tag, voller Name) und Google-Eintrag in `hotels` (Place-ID, Bewertung, Anzahl).
-4. `variant` setzen, dann `node build.js <reise>` und `node compare.js`.
+4. `variant` setzen, `node osm.js <reise>` für die Kartendaten, dann `node build.js <reise>` und `node compare.js`.
 
 ## Quellen
 
 - Reisedaten: Seiten des Anbieters, Stand jeweils in der Reisedatei
 - Flüge: LetsFG, Stand in `flights.js` (`asOf`)
 - Selbst gebucht: LetsFG und die in `diy.js` genannten Seiten, Stand dort (`asOf`); vieles davon ist geschätzt
-- Karte: Natural Earth (Küsten, Grenzen, Flüsse)
+- Karte: © OpenStreetMap-Mitwirkende, [ODbL](https://www.openstreetmap.org/copyright) (Küsten, Grenzen, Flüsse, Gleise), Stand in `data/osm/<reise>.json` (`asOf`). Straßenverlauf: schnellste Strecke laut OSRM, die tatsächliche Fahrt kann abweichen. Ohne diese Daten ersatzweise Natural Earth
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`
 - Übergänge: Rezepte von transitions.dev
 - Schriften: Bricolage Grotesque und Figtree, Dateien von Fontsource, SIL Open Font License 1.1 (Lizenztexte in `fonts/`)

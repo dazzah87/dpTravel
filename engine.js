@@ -32,7 +32,7 @@ for(const k in PL){const p=PL[k];p.xy=P(p.c[0],p.c[1]);if(p.river&&mainRiver){co
  const s=el('g',{class:'sc'},g);el('circle',{r:5},s);
  el('text',{x:p.side*10,y:4.5,'text-anchor':p.side>0?'start':'end'},s).textContent=p.n;}
 const pt=x=>typeof x==='string'?PL[x].xy:P(x[0],x[1]);
-const alongRiver=(a,b)=>{const out=[];for(let i=0;i<=24;i++){const p=mainRiver.getPointAtLength(PL[a].l+(PL[b].l-PL[a].l)*i/24);out.push([p.x,p.y])}return out};
+const alongRiver=(a,b)=>{const out=[],n=Math.max(24,Math.ceil(Math.abs(PL[b].l-PL[a].l)));for(let i=0;i<=n;i++){const p=mainRiver.getPointAtLength(PL[a].l+(PL[b].l-PL[a].l)*i/n);out.push([Math.round(p.x*10)/10,Math.round(p.y*10)/10])}return out};
 const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;
 
 const DAYS=T.days,N=DAYS.length-1,FIN=N,STAYS=T.stays;

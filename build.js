@@ -54,7 +54,7 @@ if(OSM){
   const onRiver=xy=>{let best=xy,bd=1e9;for(let i=0;i<chain.length-1;i++){const a=chain[i],b=chain[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,t=L?cl(((xy[0]-a[0])*dx+(xy[1]-a[1])*dy)/L,0,1):0,p=[a[0]+t*dx,a[1]+t*dy],d=Math.hypot(p[0]-xy[0],p[1]-xy[1]);if(d<bd){bd=d;best=p}}return best};
   const pt=x=>{if(typeof x!=='string')return P(x[1],x[0]);const p=T.places[x],xy=P(p.c[1],p.c[0]);return p.river&&chain?onRiver(xy):xy};
   const through=q=>{let d='';for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],e=q[Math.min(q.length-1,i+2)];d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(r1).join(' ')}return d};
-  T.days.forEach((d,i)=>{if(!d.route)return;const R=OSM.routes[i];
+  T.days.forEach((d,i)=>{if(!d.route||(d.legs||[]).length&&d.legs.every(m=>m==='boat'))return;const R=OSM.routes[i];
     if(!R||R.key!==M.routeKey(T,d)){console.warn('Hinweis: Tag '+(i+1)+' hat keine passende Strecke aus OpenStreetMap und wird als freie Linie gezeichnet. `node osm.js '+name+'` holt sie.');return}
     const q=d.route.map(pt);let dd='M'+q[0].map(r1).join(' ');
     for(let k=0;k<q.length-1;){const leg=R.legs[k];

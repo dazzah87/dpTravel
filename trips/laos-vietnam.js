@@ -3,8 +3,8 @@ variant:'A',
 slug:'laos-vietnam',url:'https://www.familien-reisen.com/privatreisen/laos-vietnam-for-family-individuell/',stand:'30.12.2026',
 title:'Laos & Vietnam Reiseverlauf',h1:'Laos & Vietnam for family',sub:'Der Reiseverlauf Tag für Tag, von Luang Prabang bis zur Halong-Bucht',
 facts:['14 Tage','Individualreise','ab 2 Jahren','2 Länder'],
-mapLabel:'Schematische Karte von Laos und Nordvietnam mit der Reiseroute',
-search:'Animierte Präsentation des 14-tägigen Reiseverlaufs der Familienreise Laos und Nordvietnam. Eine schematische Karte zeichnet die Route Tag für Tag von Luang Prabang über Vientiane, Hanoi, Mai Chau und Ninh Binh bis zur Halong-Bucht, daneben stehen Ort, Programm, Unterkunft und Transfer des Tages. Am Ende zeigt die Karte die ganze Route. Abspielen, pausieren oder einzelne Tage anklicken; darunter Leistungen und Preise.',
+mapLabel:'Karte von Laos und Nordvietnam mit der Reiseroute',
+search:'Animierte Präsentation des 14-tägigen Reiseverlaufs der Familienreise Laos und Nordvietnam. Eine Karte zeichnet die Route Tag für Tag von Luang Prabang über Vientiane, Hanoi, Mai Chau und Ninh Binh bis zur Halong-Bucht, daneben stehen Ort, Programm, Unterkunft und Transfer des Tages. Am Ende zeigt die Karte die ganze Route. Abspielen, pausieren oder einzelne Tage anklicken; darunter Leistungen und Preise.',
 proj:{lon0:100.6,lat0:22.3,kx:131.6,ky:140},
 shapes:[
  {k:'hills',items:[[20.4,102.9,120,70],[19.2,103.2,110,60],[21.4,103.9,130,60],[20.75,104.55,70,45],[18.7,104.9,60,110],[21.9,105.6,110,40]]}
@@ -19,7 +19,7 @@ highlights:['Schatzsuche in Luang Prabang','Pak-Ou-Höhlen am Mekong','Kuang-Si-
 places:{
  lp:{n:'Luang Prabang',c:[19.89,102.13],side:1,river:1},
  pakou:{n:'Pak-Ou-Höhlen',c:[20.05,102.21],side:1,minor:1,river:1},
- kuangsi:{n:'Kuang-Si-Wasserfälle',c:[19.75,101.99],side:-1,minor:1},
+ kuangsi:{n:'Kuang-Si-Wasserfälle',c:[19.75,101.99],side:1,minor:1},
  vte:{n:'Vientiane',c:[17.97,102.63],side:-1,river:1},
  buddha:{n:'Buddha-Park',c:[17.91,102.77],side:1,minor:1,river:1},
  han:{n:'Hanoi',c:[21.03,105.85],side:-1},

@@ -53,17 +53,11 @@ const areaPx=(ring,proj)=>{let s=0;const q=ring.map(c=>proj(c[0],c[1]));for(let 
 function landRings(ways,box){
   const key=c=>c[0]+','+c[1],byStart=new Map();
   ways.forEach(w=>{const k=key(w[0]);if(!byStart.has(k))byStart.set(k,[]);byStart.get(k).push(w)});
-  const used=new Set(),chains=[];
-  for(const w of ways){if(used.has(w))continue;used.add(w);let ch=w.slice();
-    for(;;){if(key(ch[0])===key(ch[ch.length-1]))break;const nx=(byStart.get(key(ch[ch.length-1]))||[]).find(x=>!used.has(x));if(!nx)break;used.add(nx);ch=ch.concat(nx.slice(1))}
-    chains.push(ch)}
-  // Ketten, die mitten im Lauf begonnen wurden, vorne anschließen
-  const open=new Map(),rings=[];
-  for(const ch of chains){if(key(ch[0])===key(ch[ch.length-1]))rings.push(ch);else open.set(key(ch[0]),ch)}
-  const lines=[];
-  for(const [k,ch] of open){if(!open.has(k))continue;let c=ch;open.delete(k);
-    for(;;){const nx=open.get(key(c[c.length-1]));if(!nx||nx===c)break;open.delete(key(nx[0]));c=c.concat(nx.slice(1))}
-    if(key(c[0])===key(c[c.length-1]))rings.push(c);else lines.push(c)}
+  // offene Ketten beginnen bei einem Weg, an dessen Anfang kein anderer endet; was übrig bleibt, sind Ringe
+  const ends=new Set(ways.map(w=>key(w[w.length-1]))),used=new Set(),rings=[],lines=[];
+  const follow=w=>{used.add(w);let ch=w.slice();for(;;){if(key(ch[0])===key(ch[ch.length-1]))break;const nx=(byStart.get(key(ch[ch.length-1]))||[]).find(x=>!used.has(x));if(!nx)break;used.add(nx);ch=ch.concat(nx.slice(1))}return ch};
+  for(const w of ways)if(!used.has(w)&&!ends.has(key(w[0])))lines.push(follow(w));
+  for(const w of ways)if(!used.has(w)){const ch=follow(w);(key(ch[0])===key(ch[ch.length-1])?rings:lines).push(ch)}
   // offene Ketten auf den Ausschnitt zuschneiden
   const [W,S,E,N]=box,inside=c=>c[0]>=W&&c[0]<=E&&c[1]>=S&&c[1]<=N;
   const clip=(a,b)=>{let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1];
@@ -122,8 +116,12 @@ function graph(lines){const id=new Map(),pts=[],adj=[],node=c=>{const k=c[0].toF
     const pop=()=>{const t=heap[0],l=heap.pop();if(heap.length){heap[0]=l;let i=0;for(;;){let m=i;const a=2*i+1,b=a+1;if(a<heap.length&&heap[a][0]<heap[m][0])m=a;if(b<heap.length&&heap[b][0]<heap[m][0])m=b;if(m===i)break;[heap[m],heap[i]]=[heap[i],heap[m]];i=m}}return t};
     while(heap.length){const [d,u]=pop();if(d>dist[u])continue;for(const [v,w] of adj[u])if(d+w<dist[v]){dist[v]=d+w;prev[v]=u;push([d+w,v])}}
     return {dist,prev}}
+  // nächster Knoten zu zwei Orten im selben zusammenhängenden Teilnetz (Stichgleise und fremde Strecken fallen so weg)
+  const pair=(a,b)=>{const comp=new Int32Array(pts.length).fill(-1);let n=0;for(let i=0;i<pts.length;i++){if(comp[i]>=0)continue;const st=[i];comp[i]=n;while(st.length){const u=st.pop();for(const [v] of adj[u])if(comp[v]<0){comp[v]=n;st.push(v)}}n++}
+    const A=Array(n).fill(null),B=Array(n).fill(null);pts.forEach((p,i)=>{const c=comp[i],da=km(p,a),db=km(p,b);if(!A[c]||da<A[c][1])A[c]=[i,da];if(!B[c]||db<B[c][1])B[c]=[i,db]});
+    let best=-1;for(let c=0;c<n;c++)if(best<0||A[c][1]+B[c][1]<A[best][1]+B[best][1])best=c;return best<0?null:[A[best],B[best]]};
   const trace=(prev,t)=>{const out=[];for(let u=t;u>=0;u=prev[u])out.push(pts[u]);return out.reverse()};
-  return {pts,near,from,trace}}
+  return {pts,near,pair,from,trace}}
 
 // --- Flüsse: Wege der genannten Relationen; der Hauptfluss als ein durchgehender Faden von Rand zu Rand
 function rivers(){return (T.riverNames||[]).map((spec,n)=>{
@@ -154,8 +152,10 @@ function routes(){const out={};
         const box=[Math.min(a[1],b[1])-.4,Math.min(a[0],b[0])-.4,Math.max(a[1],b[1])+.4,Math.max(a[0],b[0])+.4];
         const g=graph(overpass(tag.replace('-tag','-bahn'),'way["railway"="rail"]'+bb(box)+';out skel geom qt;').map(line));
         if(plan)continue;
-        const [s,sd]=g.near([a[1],a[0]]),[t,td]=g.near([b[1],b[0]]),r=g.pts.length?g.from(s):{dist:[]};
-        if(!g.pts.length||!isFinite(r.dist[t])){console.warn('  Hinweis: Tag '+(di+1)+', Abschnitt '+(i+1)+': keine durchgehenden Gleise gefunden.');continue}
+        const pr=g.pair([a[1],a[0]],[b[1],b[0]]);
+        if(!pr){console.warn('  Hinweis: Tag '+(di+1)+', Abschnitt '+(i+1)+': keine Gleise gefunden.');continue}
+        const [[s,sd],[t,td]]=pr,r=g.from(s);
+        if(!isFinite(r.dist[t])){console.warn('  Hinweis: Tag '+(di+1)+', Abschnitt '+(i+1)+': keine durchgehenden Gleise gefunden.');continue}
         legs[i]={km:Math.round(r.dist[t]),pts:simplify(g.trace(r.prev,t),P)};
         console.log('  Tag '+(di+1)+' Bahn '+(i+1)+': '+legs[i].km+' km Gleis, Bahnhöfe '+sd.toFixed(1)+' km / '+td.toFixed(1)+' km vom Ort')}}
     if(legs.some(Boolean))out[di]={key:M.routeKey(T,d),legs}});
