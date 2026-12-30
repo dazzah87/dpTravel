@@ -27,8 +27,13 @@ const diy=trips.map((t,i)=>{const d=D.trips[t.slug];if(!d||!hasFl)return null;
 const hasDiy=diy.some(Boolean);
 const dLines=fn=>diy.map((d,i)=>'<span class="dl"><span>'+shorts[i]+'</span><b>'+(d?fn(d,i):'nicht recherchiert')+'</b></span>').join('');
 const dCell=(inner,est,more)=>'<td class="diy" data-n="Selbst gebucht"><span class="dv">'+inner+(est?'<span class="est">geschätzt'+(more||'')+'</span>':'')+'</span><span class="dn" hidden>nur für '+esc(dParty)+' recherchiert</span></td>';
+// Hotelzeile: je Haus Link zum Google-Eintrag, Nächte, Sterne (Hotelkategorie) und Google-Bewertung; fehlt eine Angabe, steht das da
+const hMeta=(s,own,r)=>(s?s+' Sterne'+(own?' (eigene Angabe des Hauses)':''):'Sterne: keine Angabe')+', Google '+(r?String(r).replace('.',',')+' von 5':'keine Angabe');
+const hLink=(name,h)=>'<a href="'+esc(M.hotelUrl(name,h))+'" target="_blank" rel="noopener">'+esc(name)+'</a>';
+const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{},n=s[2]-s[1]+1;return '<li>'+hLink(s[3],h)+'<span class="legs">'+n+(n===1?' Nacht':' Nächte')+', '+hMeta(h.s,h.sOwn,h.r)+'</span></li>'}).join('')+'</ul>';
+const dSwap=trips.map((t,i)=>{const w=(D.trips[t.slug]||{}).swap||[];return '<span class="legs">'+shorts[i]+': '+(w.length?'dieselben Häuser, nur in '+w.map(x=>esc(x.place)+' '+hLink(x.name)+' statt '+esc(x.for)+' ('+hMeta(x.s,0,x.r)+')').join('; '):'dieselben Häuser')+'</span>'}).join('');
 const dHotels=d=>{const g=d.groups.find(g=>/^Unterk/.test(g.label));return g?M.eur(g.sum):'keine Angabe'};
-const dDyn={hotels:dCell(dLines(dHotels)+'<span class="est">im Preis oben enthalten</span>'),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
+const dDyn={hotels:dCell(dLines(dHotels)+'<span class="est">im Preis oben enthalten</span>'+dSwap),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
  cheapTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].cheap.raw))),1),fastTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].fast.raw))),1)};
 const rows=[
  ['Dauer',K.map(k=>k.N+' Tage'),null],
@@ -55,7 +60,7 @@ const priceRows=[
  dyn('Endpreis<span class="who1">'+pl+'</span><span class="tag">Reise und günstigster Flug</span>','cheapTotal'),
  dyn('davon Reisepreis','trip'),
  // Hotels stecken beim Veranstalter im Reisepreis (kein Einzelpreis genannt); bei Selbst gebucht steht der Betrag aus diy.js
- ['Hotels',trips.map(t=>'im Reisepreis enthalten<span class="legs">'+esc(t.included[0])+'</span>'),null,'hotels'],
+ ['Hotels<span class="tag">Sterne laut Booking.com, Bewertung von Google, Stand '+esc(trips[0].ratingsAsOf)+'</span>',trips.map(t=>'im Reisepreis enthalten'+hList(t)),null,'hotels'],
  dyn('davon Flüge, günstigste','cheap'),
  dyn('Schnellste Flüge stattdessen','fast'),dyn('Endpreis mit schnellstem Flug','fastTotal')
 ].filter(r=>r[1]);
@@ -163,6 +168,7 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 @media (prefers-reduced-motion:reduce){.who .small.hint{transition:none;transform:none}}
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
+.hl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:.9375rem}.hl .legs{margin-top:1px}.hl a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--muted)}
 .small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
 .notes{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 .diy{background:color-mix(in srgb,var(--accent) 14%,var(--card));width:28%}

@@ -68,12 +68,13 @@ days:[
 ],
 stays:[['Parkroyal',1,2,'Parkroyal Collection Marina Bay'],['Munduk Moding',3,4,'Munduk Moding Plantation'],['Alaya Resort Ubud',5,7,'Alaya Resort Ubud'],['Indiana Kenanga',8,10,'Indiana Kenanga'],['Tandjung Sari',11,12,'Tandjung Sari']],
 ratingsAsOf:'30.12.2026',
+// s: Hotelkategorie in Sternen laut Booking.com (Stand ratingsAsOf), sOwn: Angabe des Hauses selbst; ohne s: keine Angabe gefunden
 hotels:{
- 'Parkroyal Collection Marina Bay':{pid:'ChIJi3Yo3omn2EcRlEZHa2dwQfQ',r:4.5,n:6978},
- 'Munduk Moding Plantation':{pid:'ChIJYzNOU-qF0S0Rg1Ffx-KJ4ws',r:4.9,n:2536},
- 'Alaya Resort Ubud':{pid:'ChIJx5WjNWw90i0RZ5aKdoXPUzE',r:4.7,n:4280},
+ 'Parkroyal Collection Marina Bay':{s:5,pid:'ChIJi3Yo3omn2EcRlEZHa2dwQfQ',r:4.5,n:6978},
+ 'Munduk Moding Plantation':{s:5,pid:'ChIJYzNOU-qF0S0Rg1Ffx-KJ4ws',r:4.9,n:2536},
+ 'Alaya Resort Ubud':{s:5,pid:'ChIJx5WjNWw90i0RZ5aKdoXPUzE',r:4.7,n:4280},
  'Indiana Kenanga':{pid:'ChIJOxNgZgtt0i0RAOajrmmedKs',r:4.5,n:1039},
- 'Tandjung Sari':{pid:'ChIJE1FtcMtB0i0RfMFyoRR-wOM',r:4.7,n:1088}
+ 'Tandjung Sari':{s:4,sOwn:1,pid:'ChIJE1FtcMtB0i0RfMFyoRR-wOM',r:4.7,n:1088}
 },
 lastNight:'Heimflug oder Verlängerung',finTonight:'12 Nächte in <b>5 Hotels</b>',finOf:'Tage, 5 Hotels',
 included:['12 Übernachtungen in ausgewählten Hotels','Frühstück täglich ab Tag 2, weitere Mahlzeiten laut Programm','Ausflüge und Besichtigungen laut Programm inklusive Eintritt','Foodie-Tour in Denpasar','Englischsprachige lokale Fahrer, bei Ausflügen teils Reiseleitung','Alle Transfers laut Programm'],
