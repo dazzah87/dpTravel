@@ -29,9 +29,11 @@ function flights(T){const f=F.trips[T.slug];if(!f)return null;
   const trip=F.party.adults*num(row[1])+F.party.ages.reduce((s,a)=>s+num(row[(a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col)+1]),0);
   const x=f.extra;if(x&&!F.sources[x.src])throw new Error('flights.js: src von extra fehlt oder unbekannt in '+T.slug);
   const xp=x?x.price:0,xt=x?['Dazu '+x.label+' '+eur(x.price)+': '+x.text+', Preis von '+F.sources[x.src][0]]:[];
+  // Weicht die Startgruppe von der Flugsuche ab, gilt der Preis je Sitz mal Zahl der Reisenden, wie in party.js (est = geschätzt); raw bleibt der Preis der Suche
+  const s=F.searched,est=!(F.party.adults===s.adults&&F.party.ages.length===s.children&&F.party.ages.every(a=>a<=11)),seat=p=>est?Math.round(p/(s.adults+s.children)*(F.party.adults+F.party.ages.length)):p;
   const opt=o=>{if(!F.sources[o.src])throw new Error('flights.js: src fehlt oder unbekannt in '+T.slug);
-   return {price:o.price+xp,total:trip+o.price+xp,out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')].concat(xt)}};
-  return {dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
+   return {raw:o.price+xp,price:seat(o.price+xp),total:trip+seat(o.price+xp),out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')].concat(xt)}};
+  return {est,dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Balken je Tag: Höhe = Transferstunden, Farbe = Tagestyp

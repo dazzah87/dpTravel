@@ -247,7 +247,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 @media (hover:hover) and (pointer:fine){.settings:hover{border-color:var(--muted)}}
 .foot{text-align:center}
 @media print{
- :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}
+ :root,:root[data-theme="dark"],:root:not([data-theme="light"]),:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:light}
  @page{margin:14mm}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff}

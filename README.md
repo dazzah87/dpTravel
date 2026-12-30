@@ -63,7 +63,7 @@ Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, 
 1. `trips/bali.js` kopieren und anpassen. `build.js` prüft die Daten und meldet fehlende Felder.
 2. Je Tag: `kind` (`travel`, `program`, `free`), `h` (Transferstunden laut Programm), `tags`, Programmpunkte in `li` (Präfix `Optional: ` für Aufpreis), `at`/`on`/`route` für die Karte. `route` nennt nur die Orte; den Straßenverlauf dazwischen holt `osm.js`. Fährt ein Abschnitt nicht auf der Straße, steht das in `legs`, je Abschnitt `road`, `rail` oder `boat` (Boot bleibt eine gezeichnete Linie, hier helfen Zwischenpunkte).
 3. Unterkünfte in `stays` (Kurzname, erster Tag, letzter Tag, voller Name) und Google-Eintrag in `hotels` (Place-ID, Bewertung, Anzahl).
-4. `variant` setzen, `node osm.js <reise>` für die Kartendaten, dann `node build.js <reise>` und `node compare.js`.
+4. `variant` setzen, `node osm.js <reise>` für die Kartendaten, dann `node build.js <reise>`, bis keine Fehler mehr gemeldet werden. Zum Schluss `npm run seiten`, das legt die Seiten nach `export/`.
 
 ## Quellen
 

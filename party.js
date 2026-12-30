@@ -17,6 +17,7 @@ function quote(P,adults,ages){
     kids++;const b=P.bands.find(b=>a>=b.lo&&a<=b.hi);if(b)return b.col;
     est=true;note('kein Preis für Kinder unter '+low.lo+' Jahren genannt, gerechnet mit dem Preis für '+low.label);return low.col});
   if(kids>1||(kids&&adults<2)){est=true;note('Kinderpreise gelten im Zimmer mit zwei Vollzahlern, für diese Gruppe beim Anbieter nachfragen')}
+  if(adults%2){est=true;note('Preis je Person im Doppelzimmer, Einzelzimmer oder drittes Bett beim Anbieter nachfragen')}
   const sum=r=>adults*r[0]+cols.reduce((s,c)=>s+r[c],0);
   const out={ok:true,est,min:Math.min(...P.rows.map(sum)),trip:sum(P.rows[P.season]),notes};
   if(P.fl){const s=P.searched,seats=adults+ages.length,per=k=>Math.round(P.fl[k]/(s.adults+s.children)*seats);
