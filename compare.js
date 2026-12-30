@@ -27,7 +27,8 @@ const diy=trips.map((t,i)=>{const d=D.trips[t.slug];if(!d||!hasFl)return null;
 const hasDiy=diy.some(Boolean);
 const dLines=fn=>diy.map((d,i)=>'<span class="dl"><span>'+shorts[i]+'</span><b>'+(d?fn(d,i):'nicht recherchiert')+'</b></span>').join('');
 const dCell=(inner,est,more)=>'<td class="diy" data-n="Selbst gebucht"><span class="dv">'+inner+(est?'<span class="est">geschätzt'+(more||'')+'</span>':'')+'</span><span class="dn" hidden>nur für '+esc(dParty)+' recherchiert</span></td>';
-const dDyn={dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
+const dHotels=d=>{const g=d.groups.find(g=>/^Unterk/.test(g.label));return g?M.eur(g.sum):'keine Angabe'};
+const dDyn={hotels:dCell(dLines(dHotels)+'<span class="est">im Preis oben enthalten</span>'),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
  cheapTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].cheap.raw))),1),fastTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].fast.raw))),1)};
 const rows=[
  ['Dauer',K.map(k=>k.N+' Tage'),null],
@@ -52,12 +53,15 @@ const notIn='<b>Nicht im Endpreis:</b> optionale Ausflüge, Visa, Versicherung, 
 const priceRows=[
  ['Termin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null,'dates'],
  dyn('Endpreis<span class="who1">'+pl+'</span><span class="tag">Reise und günstigster Flug</span>','cheapTotal'),
- dyn('davon Reisepreis','trip'),dyn('davon Flüge, günstigste','cheap'),
+ dyn('davon Reisepreis','trip'),
+ // Hotels stecken beim Veranstalter im Reisepreis (kein Einzelpreis genannt); bei Selbst gebucht steht der Betrag aus diy.js
+ ['Hotels',trips.map(t=>'im Reisepreis enthalten<span class="legs">'+esc(t.included[0])+'</span>'),null,'hotels'],
+ dyn('davon Flüge, günstigste','cheap'),
  dyn('Schnellste Flüge stattdessen','fast'),dyn('Endpreis mit schnellstem Flug','fastTotal')
 ].filter(r=>r[1]);
 const tripLink=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>';
 const mkTable=(rs,withDiy,src)=>'<table><thead><tr><td></td>'+names.map((n,i)=>'<th scope="col">'+n+(!src?'':'<span class="tag">'+tripLink(trips[i])+'</span>')+'</th>').join('')+(withDiy?'<th scope="col" class="diy">Selbst gebucht<span class="tag">eigene Recherche</span></th>':'')+'</tr></thead><tbody>'+
- rs.map(r=>'<tr'+(r[3]==='cheapTotal'?' class="end"':'')+(r[3]&&r[3]!=='dates'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
+ rs.map(r=>'<tr'+(r[3]==='cheapTotal'?' class="end"':'')+(r[3]&&r[3]!=='dates'&&r[3]!=='hotels'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
   (withDiy?dDyn[r[3]]:'')+'</tr>').join('')+'</tbody></table>';
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,hasDiy,true);
 // Kasten mit allen Posten der eigenen Recherche
