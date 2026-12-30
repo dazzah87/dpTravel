@@ -1,6 +1,7 @@
 // Selbst gebucht: eigene Recherche, was dieselbe Route kostet, wenn ihr alles einzeln bucht.
 // Erscheint im Vergleich als hervorgehobene Spalte und als Kasten mit allen Posten. Hier ändern, dann `npm run seiten`.
 // party: die Gruppe, für die recherchiert wurde. Für andere Gruppen zeigt der Vergleich keine Zahl, er rechnet nichts hoch.
+// Hotels: dasselbe Haus wie im Programm, sonst gleiche Sterneklasse und gleiche Lage (Strand bleibt Strand, Stadt bleibt Stadt).
 // Je Reise Gruppen von Posten. est:true heißt geschätzt (kein festes Angebot), src verweist auf sources.
 // buffer: Aufschlag auf die Summe für Buchungsgebühren, Kurse und Unvorhergesehenes.
 module.exports={
@@ -19,11 +20,11 @@ module.exports={
   'laos-vietnam':{
    groups:[
     {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
-     ['Luang Prabang, 4 Nächte','Vangsavath Hotel, Dreibettzimmer mit Poolblick',283,4.5],
-     ['Vientiane, 1 Nacht','Eastin Hotel Vientiane',52,4.7],
-     ['Hanoi, 2 Nächte','Ja Cosmo Premier Hotel, Dreibettzimmer',103,4.7],
-     ['Mai Chau, 3 Nächte','Mai Chau Lodge, Zimmer mit Bergblick',198,4.6],
-     ['Ninh Binh, 2 Nächte','Athena Premier Resort',178,4.6]]},
+     ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, dasselbe Haus wie im Programm, Familienbungalow mit Gartenblick',544,4.6],
+     ['Vientiane, 1 Nacht','Mintra Hotel, dasselbe Haus wie im Programm, Familienzimmer',117,4.5],
+     ['Hanoi, 2 Nächte','Soleil Boutique Hotel, dasselbe Haus wie im Programm, nicht stornierbar',263,4.8],
+     ['Mai Chau, 3 Nächte','Mai Chau Mountain View Resort, 4 Sterne, Ersatz für die nicht buchbare Mai Chau Ecolodge',332,4.4],
+     ['Ninh Binh, 2 Nächte','Le Clos du Fil, dasselbe Haus wie im Programm, nicht stornierbar',156,4.6]]},
     {label:'Schiff in der Halong-Bucht, 1 Nacht',est:true,src:'orchid',items:[
      ['Orchid Trendy, 2 Tage','195 US-Dollar je Erwachsenem, Kind 75 %, mit Mahlzeiten und Kajak; Preis ohne Datum, Kabine nicht genannt',496]]},
     {label:'Zug und Flug in Laos',items:[
@@ -38,16 +39,16 @@ module.exports={
      ['Mai Chau und Ninh Binh','Radtour, Bambuswanderung, Tanz, Mittagessen bei einer Familie, Bootsfahrt, Thung Nham, Cuc Phuong',250]]}],
    notes:[
     'Der Veranstalter stellt eine durchgehende deutschsprachige Reiseleitung. Selbst gebucht sind hier englischsprachige Führer an einzelnen Tagen gerechnet; das ist der größte Unterschied in der Leistung.',
-    'Die Mai Chau Ecolodge aus dem Programm war zum Termin nicht buchbar, gerechnet ist die Mai Chau Lodge. Auch die anderen Hotels sind vergleichbare, nicht dieselben.',
+    'Vier der fünf Hotels sind dieselben wie im Programm, jeweils mit Frühstück. Nur die Mai Chau Ecolodge war zum Termin nicht buchbar; gerechnet ist ein Resort mit 4 Sternen im selben Tal. Welche Sterneklasse der Veranstalter der Ecolodge gibt, steht im Programm nicht.',
     'Für Ausflüge und Führer gibt es keine einzelne Quelle: Die Beträge sind meine Schätzung aus üblichen Preisen vor Ort.']},
   'bali':{
    groups:[
     {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
-     ['Singapur, 2 Nächte','Parkroyal Collection Pickering, Schwesterhotel des Hauses im Programm',875,4.6],
+     ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, dasselbe Haus wie im Programm, nicht stornierbar',669,4.5],
      ['Munduk, 2 Nächte','Munduk Moding Plantation, dasselbe Hotel wie im Programm, nicht stornierbar',966,4.9],
-     ['Ubud, 3 Nächte','Element by Marriott Bali Ubud',318,4.6],
-     ['Nusa Lembongan, 3 Nächte','The Tamarind Resort, nicht stornierbar',955,4.8],
-     ['Sanur, 2 Nächte','Maya Sanur Resort & Spa, nicht stornierbar',567,4.8]]},
+     ['Ubud, 3 Nächte','Alaya Resort Ubud, dasselbe Haus wie im Programm',596,4.7],
+     ['Nusa Lembongan, 3 Nächte','Indiana Kenanga, dasselbe Haus wie im Programm, Villa mit Gartenblick direkt am Strand, nicht stornierbar',810,4.5],
+     ['Sanur, 2 Nächte','Maya Sanur Resort & Spa, 5 Sterne direkt am Strand, Ersatz für das nicht buchbare Tandjung Sari, nicht stornierbar',567,4.8]]},
     {label:'Transfers',est:true,src:'fahrer',items:[
      ['Bali mit Auto und Fahrer','Flughafen nach Munduk, Munduk nach Ubud mit drei Stopps, ein Tag um Ubud, Ubud zum Hafen, Sanur zum Flughafen; Tagespreise 60 bis 83 US-Dollar',305],
      ['Singapur','Taxi zwischen Flughafen und Hotel, hin und zurück',60],
@@ -59,7 +60,7 @@ module.exports={
      ['Eintritte','Ulun Danu, Jatiluwih, Taman Ayun, Tegallalang, Nusa Penida',45]]}],
    notes:[
     'Der Flug von Singapur nach Bali fehlt hier wie beim Veranstalter: Er ist auch dort nicht im Preis.',
-    'Die Hotels sind in der Klasse des Programms gewählt und deshalb teuer. Mit einfacheren, gut bewerteten Häusern (Google 4,5 bis 4,9) kämen die Unterkünfte auf rund 1.450 € statt 3.681 €.',
+    'Vier der fünf Hotels sind dieselben wie im Programm, jeweils mit Frühstück. Nur das Tandjung Sari in Sanur war zum Termin nicht buchbar; gerechnet ist ein Strandhotel mit 5 Sternen am selben Strand.',
     'Für Dorfspaziergang, Foodie-Tour und Eintritte gibt es keine einzelne Quelle: Die Beträge sind meine Schätzung aus üblichen Preisen vor Ort.']}
  }
 };
