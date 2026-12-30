@@ -32,7 +32,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm (Daryl, 30.12.2026). Ob die
 
 - Eine Reiseseite enthält Kennzahlen, Karte mit Tagesroute, Tageskarte, Zeitleiste, Tabelle aller Tage mit Hotels (Google-Maps-Link und Bewertung), Preisrechner, Leistungen und eine Hell/Dunkel-Einstellung.
 - Der Vergleich stellt alle Reisen aus `trips/` nebeneinander.
-- Flüge stehen in `flights.js`: je Reise ein günstigstes und ein schnellstes Angebot ab Frankfurt, mit Quelle und Stand. Sie fließen in Einzelseite und Vergleich.
+- Flüge stehen in `flights.js`: je Reise ein günstigstes und ein schnellstes Angebot ab Berlin (BER), mit Quelle und Stand. Sie fließen in Einzelseite und Vergleich.
 - Die Reisegruppe (Erwachsene, Kinder, Alter je Kind) ist im Vergleich und im Preisrechner einstellbar. `party.js` rechnet die Preise dafür und kennzeichnet Hochgerechnetes und Angenommenes als „geschätzt“.
 - Jede fertige Seite soll ohne externe Abhängigkeiten auskommen: keine CDN-Links, Schriften oder Bilder von außen (Regel aus `CLAUDE.md`). Stand 30.12.2026 laden `template.html` und `compare.js` die beiden Schriften noch von Google Fonts; ohne Netz greifen Systemschriften. Offen: Schriften einbetten oder die Regel anpassen.
 - Tests und Linter gibt es nicht. `build.js` prüft die Reisedaten und bricht bei Fehlern ab.
