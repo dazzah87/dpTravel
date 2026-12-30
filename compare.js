@@ -143,7 +143,7 @@ ${require('./fonts.js').html}
 ${settings}
 .box,.trip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .box h2,.trip h2{font-size:1.3rem}.trip h3{font-size:1.125rem}
-.sub{margin:0;color:var(--muted);max-width:58ch}
+.sub{margin:0;color:var(--muted)}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
@@ -169,7 +169,7 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
 .hl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:1rem}.hl .legs{margin-top:1px}.hl a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--muted)}
-.small{font-size:.875rem;color:var(--muted);margin:0;max-width:58ch}.small a{color:inherit}
+.small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
 .notes{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 .diy{background:color-mix(in srgb,var(--accent) 14%,var(--card));width:28%}
 thead th.diy{border-radius:10px 10px 0 0;border-bottom-color:var(--accent)}

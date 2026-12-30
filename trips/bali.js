@@ -73,7 +73,7 @@ hotels:{
  'Parkroyal Collection Marina Bay':{s:5,pid:'ChIJi3Yo3omn2EcRlEZHa2dwQfQ',r:4.5,n:6978},
  'Munduk Moding Plantation':{s:5,pid:'ChIJYzNOU-qF0S0Rg1Ffx-KJ4ws',r:4.9,n:2536},
  'Alaya Resort Ubud':{s:5,pid:'ChIJx5WjNWw90i0RZ5aKdoXPUzE',r:4.7,n:4280},
- 'Indiana Kenanga':{pid:'ChIJOxNgZgtt0i0RAOajrmmedKs',r:4.5,n:1039},
+ 'Indiana Kenanga':{s:4,pid:'ChIJOxNgZgtt0i0RAOajrmmedKs',r:4.5,n:1039},
  'Tandjung Sari':{s:4,sOwn:1,pid:'ChIJE1FtcMtB0i0RfMFyoRR-wOM',r:4.7,n:1088}
 },
 lastNight:'Heimflug oder Verlängerung',finTonight:'12 Nächte in <b>5 Hotels</b>',finOf:'Tage, 5 Hotels',
