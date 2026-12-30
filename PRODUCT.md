@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Stand 30.12.2026. Grundlage sind Daryls Projektbeschreibung und das Repository. Zweck und Zielgruppe hat Daryl am selben Tag geklärt. Mit `/impeccable init` am selben Tag aus dem Repository ergänzt: Flüge, einstellbare Reisegruppe, Barrierefreiheit und die offenen Punkte.
+Stand 30.12.2026. Grundlage sind Daryls Projektbeschreibung und das Repository. Zweck und Zielgruppe hat Daryl am selben Tag geklärt. Mit `/impeccable init` am selben Tag aus dem Repository ergänzt: Flüge, einstellbare Reisegruppe, Barrierefreiheit. Lesesituation, Entscheidungskriterien und Bedürfnisse beim Lesen hat Daryl danach beantwortet.
 
 ## Platform
 
@@ -14,13 +14,13 @@ Daryl und die Mitreisenden. dpTravel ist nur für die eigene Reiseentscheidung g
 
 Die Seiten starten mit der Reisegruppe aus `flights.js` (`party`): zwei Erwachsene und ein Kind. Die Gruppe ist auf den Seiten einstellbar.
 
-Offen: In welcher Situation die Seiten gelesen werden (Gerät, allein oder gemeinsam) ist nicht festgehalten.
+Gelesen wird am Rechner, allein und gemeinsam, und am Handy, dort allein (Daryl, 30.12.2026).
 
 ## Product Purpose
 
 dpTravel macht aus Reiseplan-Links einzelne, animierte HTML-Seiten und stellt mehrere Reisen in einem Vergleich nebeneinander. Es dient dazu, sich zwischen den Reisen zu entscheiden.
 
-Offen: Welche Kriterien für die Entscheidung den Ausschlag geben (zum Beispiel Preis, Fahrzeiten, Programm, Unterkünfte), ist nicht festgehalten. Der Vergleich gewichtet deshalb nichts.
+Den Ausschlag geben Preis, Unterkünfte und Programm (Daryl, 30.12.2026). Ob die Reihenfolge eine Rangfolge ist, ist offen.
 
 ## Operating Context
 
@@ -64,4 +64,4 @@ Offen: Welche Kriterien für die Entscheidung den Ausschlag geben (zum Beispiel 
 
 ## Accessibility & Inclusion
 
-Ein verbindlicher Standard ist nicht festgelegt (offen), besondere Bedürfnisse der Lesenden sind nicht bekannt. Im Code bereits vorhanden und zu erhalten: Seitensprache Deutsch, beschriftete Bereiche und Schaltflächen, Ansage des aktuellen Tages für Screenreader, Rücksicht auf „Bewegung reduzieren“, Hell/Dunkel und eine Druckansicht.
+Besondere Bedürfnisse beim Lesen, etwa große Schrift oder Farbsehschwäche, gibt es nicht (Daryl, 30.12.2026). Ein verbindlicher Standard ist nicht festgelegt. Im Code bereits vorhanden und zu erhalten: Seitensprache Deutsch, beschriftete Bereiche und Schaltflächen, Ansage des aktuellen Tages für Screenreader, Rücksicht auf „Bewegung reduzieren“, Hell/Dunkel und eine Druckansicht.
