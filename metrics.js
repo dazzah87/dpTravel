@@ -1,0 +1,45 @@
+// Kennzahlen einer Reise, gemeinsam für Einzelseite und Vergleich
+const num=s=>parseInt(String(s).replace(/\./g,''),10);
+const fmtH=h=>{const r=Math.round(h*2)/2;return String(r).replace('.',',')+' Std.'};
+const eur=n=>n.toLocaleString('de-DE')+' €';
+function metrics(T){
+  const days=T.days.filter(d=>!d.fin),N=days.length,hs=days.map(d=>d.h||0);
+  const longest=Math.max(...hs),longestDay=hs.indexOf(longest)+1;
+  const adult=T.prices.rows.map(r=>num(r[1]));
+  const family=T.prices.rows.map(r=>2*num(r[1])+num(r[2]));
+  return {N,hotels:T.stays.length,changes:T.stays.length-1,hours:hs.reduce((a,b)=>a+b,0),longest,longestDay,
+    free:days.filter(d=>d.kind==='free').length,travel:days.filter(d=>d.kind==='travel').length,program:days.filter(d=>d.kind==='program').length,
+    longDrives:hs.filter(h=>h>=3).length,ratings:T.stays.map(s=>(T.hotels||{})[s[3]]).filter(h=>h&&h.r).map(h=>h.r),adultMin:Math.min(...adult),adultMax:Math.max(...adult),familyMin:Math.min(...family),childCol:T.prices.head[2]};
+}
+const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+// Balken je Tag: Höhe = Transferstunden, Farbe = Tagestyp
+function bars(T,interactive){const days=T.days.filter(d=>!d.fin),max=Math.max(4,...days.map(d=>d.h||0));
+  return days.map((d,i)=>{const label='Tag '+(i+1)+', '+KIND[d.kind]+': '+d.w+(d.h?', '+fmtH(d.h)+' unterwegs':'');
+    const inner='<i style="--h:'+((d.h||0)/max).toFixed(3)+'"></i><b>'+(i+1)+'</b>';
+    return interactive?'<button type="button" class="bar k-'+d.kind+'" data-day="'+i+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+inner+'</button>'
+                      :'<span class="bar k-'+d.kind+'" title="'+esc(label)+'">'+inner+'</span>'}).join('')}
+const legend='<ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Transferzeit</li></ul>';
+// Programmpunkt einordnen: inklusive, optional oder ohne Kennzeichen (freie Tage)
+function item(text,kind){const m=/^Optional:\s*/.exec(text);
+  if(m)return {t:text.slice(m[0].length).replace(/^./,c=>c.toUpperCase()),k:'opt'};
+  if(/\(nicht inklusive\)/.test(text))return {t:text.replace(/\s*\(nicht inklusive\)/,''),k:'opt'};
+  return {t:text,k:kind==='free'?'none':'inc'}}
+const liHtml=(it,i)=>'<li class="t-stagger-line '+it.k+'" style="--i:'+i+'">'+esc(it.t)+(it.k==='opt'?' <span class="badge">optional</span>':'')+'</li>';
+// Unterkunft: Link zum Google-Maps-Eintrag und Bewertung
+const hotelUrl=(name,h)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name)+(h&&h.pid?'&query_place_id='+encodeURIComponent(h.pid):'');
+const ratingText=h=>h&&h.r?String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google ('+h.n.toLocaleString('de-DE')+' Bewertungen)':'';
+// Einstellung "Darstellung": System, Hell oder Dunkel; gespeichert im Browser
+const themeHtml='<details class="settings"><summary>Darstellung</summary><fieldset><legend>Hell oder dunkel</legend>'+
+ '<label><input type="radio" name="scheme" id="schemeAuto" value="light dark" checked> Wie das Gerät</label>'+
+ '<label><input type="radio" name="scheme" id="schemeLight" value="light"> Hell</label>'+
+ '<label><input type="radio" name="scheme" id="schemeDark" value="dark"> Dunkel</label></fieldset></details>';
+const themeJs=`
+(function(){const meta=document.querySelector('meta[name="color-scheme"]'),box=document.querySelector('.settings');if(!meta||!box)return;
+ box.querySelectorAll('input[name="scheme"]').forEach(r=>{r.checked=r.value===meta.content;
+  r.addEventListener('change',()=>{meta.content=r.value;try{if(r.value==='light dark')localStorage.removeItem('color-scheme');else localStorage.setItem('color-scheme',r.value)}catch{}})});
+ document.addEventListener('click',ev=>{if(box.open&&!box.contains(ev.target))box.open=false});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&box.open){box.open=false;box.querySelector('summary').focus()}});
+})();
+`;
+module.exports={themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,KIND};

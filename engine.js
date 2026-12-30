@@ -1,0 +1,165 @@
+(function(){
+const T=TRIP,PR=T.proj;
+const P=(lat,lon)=>[(lon-PR.lon0)*PR.kx,(PR.lat0-lat)*PR.ky];
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const $=id=>document.getElementById(id);
+const closed=pts=>{const q=pts.map(p=>P(p[0],p[1])),n=q.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let d='M'+m(q[n-1],q[0]).join(' ');for(let i=0;i<n;i++)d+=' Q'+q[i].join(' ')+' '+m(q[i],q[(i+1)%n]).join(' ');return d+'Z'};
+// Catmull-Rom: weiche Linie durch alle Punkte
+const through=q=>{let d='M'+q[0].join(' ');for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],e=q[Math.min(q.length-1,i+2)];d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
+
+// Kartengrund: echte Küsten und Grenzen (Natural Earth), dazu Flüsse und Ausschnitte
+const svg=$('map'),geo=el('g',{id:'geo0'});svg.insertBefore(geo,svg.firstChild);
+T.geo.forEach(d=>{el('path',{class:'landshape',d},geo);el('path',{class:'landshape',d},$('mShapes'))});
+const sh=$('shapes');let mainRiver=null;
+(T.shapes||[]).forEach(s=>{
+ if(s.k==='hills')s.items.forEach(h=>{const [x,y]=P(h[0],h[1]);el('ellipse',{class:'hill',cx:x,cy:y,rx:h[2],ry:h[3]},$('hills'))});
+ else if(s.k==='islets')s.items.forEach(i=>{const [x,y]=P(i[0],i[1]);el('circle',{class:'landshape',cx:x,cy:y,r:i[2]},sh)});
+ else if(s.k==='land')el('path',{class:'landshape',d:closed(s.pts)},sh);
+});
+T.rivers.forEach(r=>{const p=el('path',{class:'river'+(r.main?'':' thin'),d:r.d},sh);if(r.main)mainRiver=p});
+(T.insets||[]).forEach(n=>{el('rect',{class:'sea',x:n.x,y:n.y,width:n.w,height:n.h},sh);n.paths.forEach(d=>el('path',{class:'landshape',d},sh));el('rect',{class:'frame',x:n.x,y:n.y,width:n.w,height:n.h},sh);
+ const t=el('text',{class:'geo small',x:n.x+n.w/2,y:n.y+n.h},$('geo'));t.textContent=n.label;t.setAttribute('dy','1.4em')});
+(T.labels||[]).forEach(g=>{const [x,y]=P(g[1],g[2]);el('text',{class:'geo'+(g[3]?' small':''),x,y},$('geo')).textContent=g[0]});
+
+// Orte
+const PL=T.places;
+const mLen=mainRiver?mainRiver.getTotalLength():0;
+const snap=xy=>{let best=0,bd=1e9;const scan=(a,b,step)=>{for(let l=Math.max(0,a);l<=Math.min(mLen,b);l+=step){const p=mainRiver.getPointAtLength(l),d=(p.x-xy[0])**2+(p.y-xy[1])**2;if(d<bd){bd=d;best=l}}};scan(0,mLen,8);scan(best-8,best+8,.5);const p=mainRiver.getPointAtLength(best);return {l:best,xy:[p.x,p.y]}};
+for(const k in PL){const p=PL[k];p.xy=P(p.c[0],p.c[1]);if(p.river&&mainRiver){const s=snap(p.xy);p.xy=s.xy;p.l=s.l}
+ const g=el('g',{class:'place'+(p.minor?' minor':''),transform:`translate(${p.xy[0]} ${p.xy[1]})`,style:'--side:'+p.side},$('places'));p.g=g;
+ const s=el('g',{class:'sc'},g);el('circle',{r:5},s);
+ el('text',{x:p.side*10,y:4.5,'text-anchor':p.side>0?'start':'end'},s).textContent=p.n;}
+const pt=x=>typeof x==='string'?PL[x].xy:P(x[0],x[1]);
+const alongRiver=(a,b)=>{const out=[];for(let i=0;i<=24;i++){const p=mainRiver.getPointAtLength(PL[a].l+(PL[b].l-PL[a].l)*i/24);out.push([p.x,p.y])}return out};
+const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;
+
+const DAYS=T.days,N=DAYS.length-1,FIN=N,STAYS=T.stays;
+const stayOf=n=>STAYS.find(s=>n>=s[1]&&n<=s[2]);
+
+// Routen: Vorschau (gepunktet), animierte Linie, Kopie für die Übersicht
+DAYS.forEach(d=>{ let dd;
+ if(d.riverTrip&&mainRiver){const out=alongRiver(d.riverTrip[0],d.riverTrip[1]);dd='M'+out.concat(out.slice(0,-1).reverse()).map(p=>p.join(' ')).join(' L')}
+ else if(d.fly){dd=arc(pt(d.fly[0]),pt(d.fly[1]),d.bend||1);if(d.route)dd+=through(d.route.map(pt)).replace(/^M[^C]*/,' ')}
+ else if(d.route)dd=through(d.route.map(pt));
+ if(dd){el('path',{class:'ghost',d:dd},$('ghosts'));
+  d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.len=d.path.getTotalLength();
+  d.path.style.strokeDasharray='0 '+(d.len+10);
+  el('path',{class:'mroute',d:dd},$('mRoutes'));}
+ const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx,h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
+});
+const OVER=DAYS[FIN].vb;
+$('mini').setAttribute('viewBox',OVER.join(' '));
+
+// Google-Maps-Link je Tag (echte Koordinaten)
+const real=k=>(PL[k].real||PL[k].c).map(v=>v.toFixed(4)).join(',');
+const gmaps=(d)=>{const G='https://www.google.com/maps/',dir=s=>({route:true,url:G+'dir/?api=1&origin='+real(s[0])+'&destination='+real(s[s.length-1])+(s.length>2?'&waypoints='+s.slice(1,-1).map(real).join('%7C'):'')}),spot=k=>({route:false,url:G+'search/?api=1&query='+real(k)});
+ if(d.fin){const s=T.finStops&&T.finStops.length?T.finStops:[DAYS[0].at];return s.length<2?spot(s[0]):dir(s)}
+ const stops=(d.fly?d.on:[d.at,...d.on]).filter((k,i,a)=>a.indexOf(k)===i&&!PL[k].real);
+ if(d.fly&&!d.route||stops.length<2)return spot(d.on[d.on.length-1]||d.at);
+ const main=d.on.filter(k=>!PL[k].minor&&k!==stops[0]&&stops.includes(k)),end=main.length?main[main.length-1]:stops[0];
+ return dir([stops[0],...stops.slice(1).filter(k=>k!==end),end])};
+
+// Zeitleiste
+const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
+btns.forEach((b,i)=>b.classList.add('k-'+DAYS[i].kind));
+const stayEls=STAYS.map(s=>{const e=document.createElement('div');e.className='stay';e.textContent=s[0];e.title=s[3];e.style.gridColumn=s[1]+' / '+(s[2]+1);$('stays').appendChild(e);return e});
+
+const me=$('me');
+// --- transitions.dev-Rezepte: Zahl, Textwechsel, gleitende Markierung
+let dayNo=1,started=false;
+function setNumber(next){const num=$('dNum'),prev=String(dayNo),str=String(next),same=prev.length===str.length;
+ num.style.setProperty('--subtle-dir',next>=dayNo?'1':'-1');num.classList.remove('is-animating');num.replaceChildren();
+ [...str].forEach((ch,i)=>{if(same&&prev[i]===ch){num.append(ch);return}
+  const slot=document.createElement('span');slot.className='t-subtle-slot';
+  if(same){const old=document.createElement('span');old.className='t-subtle-old';old.setAttribute('aria-hidden','true');old.textContent=prev[i];slot.appendChild(old)}
+  const fresh=document.createElement('span');fresh.className='t-subtle-new';fresh.textContent=ch;slot.appendChild(fresh);num.appendChild(slot)});
+ dayNo=next;void num.offsetHeight;num.classList.add('is-animating')}
+const pill=line.querySelector('.t-tabs-pill');
+function movePill(animate){const b=cur<N?btns[cur]:null;pill.style.opacity=b?1:0;if(!b)return;
+ const set=()=>{pill.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px'};
+ if(animate)set();else{const p=pill.style.transition;pill.style.transition='none';set();void pill.offsetWidth;pill.style.transition=p}}
+document.addEventListener('touchstart',()=>{},{passive:true});
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,playing=!reduce,e=0,last=0,vbFrom=OVER.slice(),vbNow=OVER.slice();
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const clamp=t=>Math.max(0,Math.min(1,t));
+const dur=d=>d.fin?3200:d.path?7800:5400;
+
+function setVB(v){vbNow=v;svg.setAttribute('viewBox',v.join(' '));
+ const s=Math.min(v[2]/(svg.clientWidth||960),v[3]/(svg.clientHeight||700));svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
+ const r=$('mView');r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':''}
+function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
+ setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'Tag von '+N;
+ $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
+ const ul=$('dList');ul.classList.remove('is-shown');ul.innerHTML='';d.li.forEach((it,k)=>{const li=document.createElement('li');li.className='t-stagger-line '+it.k;li.style.setProperty('--i',k);li.textContent=it.t;
+  if(it.k==='opt'){const bd=document.createElement('span');bd.className='badge';bd.textContent='optional';li.append(' ',bd)}ul.appendChild(li)});void ul.offsetHeight;ul.classList.add('is-shown');
+ const tg=$('dTags');tg.innerHTML='';(d.tags||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;if(x==='lange Fahrt')li.className='warn';tg.appendChild(li)});
+ const nights=st?(st[2]>st[1]?'Nacht\u00a0'+(n-st[1]+1)+'\u00a0von\u00a0'+(st[2]-st[1]+1):'1\u00a0Nacht'):'';
+ const lastDay=n===N,noStay=lastDay?T.lastNight:'unterwegs';
+ const ds=$('dStay');ds.textContent='';
+ if(d.fin||!st)ds.textContent=d.fin?d.stay:noStay;
+ else{if(st[4]){const a=document.createElement('a');a.href=st[4];a.target='_blank';a.rel='noopener';a.textContent=st[3];ds.append(a)}else ds.append(st[3]);ds.append(', '+nights);if(st[5]){const g=document.createElement('span');g.className='g';g.textContent=st[5];ds.append(' ',g)}}
+ $('dMove').textContent=d.mv;$('dMeal').textContent=d.meal;
+ const gm=gmaps(d);$('gm').href=gm.url;$('gm').textContent=d.fin?(T.finGm||(gm.route?'Ganze Route in Google Maps öffnen':'Ort in Google Maps öffnen')):gm.route?'Tagesroute in Google Maps öffnen':'Ort in Google Maps öffnen';
+ $('live').textContent=d.fin?d.w+': '+d.t:'Tag '+n+': '+d.w;
+ $('meIcon').textContent=d.icon;
+ btns.forEach((b,j)=>{b.classList.toggle('past',j<i);b.style.removeProperty('--p');if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ STAYS.forEach((s,j)=>stayEls[j].classList.toggle('on',!d.fin&&n>=s[1]&&n<=s[2]));
+ $('all').setAttribute('aria-pressed',d.fin?'true':'false');
+ const seen=new Set([DAYS[0].at]);for(let j=0;j<=i;j++)DAYS[j].on.forEach(k=>seen.add(k));
+ for(const k in PL){PL[k].g.classList.toggle('seen',seen.has(k));PL[k].g.classList.toggle('now',!d.fin&&(d.on.includes(k)||k===d.at))}
+ DAYS.forEach((x,j)=>{if(!x.path)return;x.path.classList.toggle('done',j<i);x.path.style.strokeDasharray=j<i?(x.len+' 0'):('0 '+(x.len+10))});
+ svg.classList.toggle('final',!!d.fin);me.style.display=$('mDot').style.display=d.fin?'none':'';
+ document.querySelector('.mini').style.display=d.fin?'none':'';
+}
+function frame(i,t){const d=DAYS[i];
+ const lead=i===0?900:0,k=ease(clamp((t-lead)/1800));if(k<1)setVB(vbFrom.map((a,n)=>a+(d.vb[n]-a)*k));else if(vbNow!==d.vb)setVB(d.vb);
+ if(!d.fin){let pos;
+  if(d.path){const r=ease(clamp((t-1200)/4000));const L=d.len*r;d.path.style.strokeDasharray=L+' '+(d.len+10);const p=d.path.getPointAtLength(L);pos=[p.x,p.y]}
+  else pos=PL[d.at].xy;
+  me.setAttribute('transform',`translate(${pos[0]} ${pos[1]})`);
+  $('mDot').setAttribute('cx',pos[0]);$('mDot').setAttribute('cy',pos[1]);
+  btns[i].style.setProperty('--p',clamp(t/dur(d)))}
+}
+// Tageswechsel als View Transition: die Karte gleitet in Blätterrichtung, die Karte dahinter läuft live weiter
+function change(update,dir){
+ if(!started||reduce||!document.startViewTransition){update();return}
+ try{document.startViewTransition({update,types:[dir]})}catch{try{document.startViewTransition(update)}catch{update()}}}
+function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;cur=to;vbFrom=vbNow.slice();
+ if(jump&&!playing){e=dur(DAYS[cur]);vbFrom=DAYS[cur].vb}else e=0;
+ change(()=>{panel(cur);frame(cur,e)},cur>=from?'forward':'backward');
+ movePill(started);label();started=true}
+function label(){$('play').textContent=playing?'Pause':cur===FIN?'Nochmal von vorn':'Abspielen'}
+function setPlay(p){playing=p;label()}
+function tick(now){const dt=Math.min(100,now-last);last=now;
+ if(playing){e+=dt;const d=DAYS[cur];
+  if(e>=dur(d)){frame(cur,dur(d));if(cur<FIN)go(cur+1);else setPlay(false)}
+  else frame(cur,e)}
+ requestAnimationFrame(tick)}
+
+$('play').onclick=()=>{if(!playing&&cur===FIN){playing=true;go(0)}else{if(!playing&&e>=dur(DAYS[cur])){e=0;vbFrom=vbNow.slice()}setPlay(!playing)}};
+$('prev').onclick=()=>go(cur-1,true);
+$('next').onclick=()=>go(cur+1,true);
+$('all').onclick=()=>{setPlay(false);go(FIN,true)};
+addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
+ if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
+ else if(ev.key==='ArrowLeft'){go(cur-1,true);ev.preventDefault()}
+ else if(ev.key===' '){$('play').click();ev.preventDefault()}});
+addEventListener('resize',()=>{setVB(vbNow);movePill(false)});
+// Preisrechner
+const calc=$('calc');
+if(calc&&T.calc){const upd=()=>{const row=T.calc.prices[+$('calcSeason').value]||T.calc.prices[0];let sum=0,people=0,adults=0;
+  row.forEach((p,i)=>{const n=Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));sum+=n*p;people+=n;if(i===0)adults=n});
+  $('calcTotal').textContent=sum.toLocaleString('de-DE')+' €';
+  $('calcNote').textContent=people?(adults<2&&people>adults?'Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern. ':'')+'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge':'Bitte Personen eintragen'};
+ calc.addEventListener('input',upd);upd()}
+// Drucken: Gesamtroute zeigen
+addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);vbFrom=DAYS[FIN].vb;panel(FIN);frame(FIN,e);movePill(false);label()});
+if(self.ResizeObserver)new ResizeObserver(()=>movePill(false)).observe(line);
+
+setVB(OVER);go(0,true);
+requestAnimationFrame(t=>{last=t;requestAnimationFrame(tick)});
+})();

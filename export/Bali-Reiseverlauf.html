@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch{}</script>
+<title>Bali Reiseverlauf</title>
+<meta name="claude:search" content="Animierte Präsentation des 13-tägigen Reiseverlaufs der Familienreise Bali for family Deluxe. Eine Karte zeichnet die Route Tag für Tag von Singapur über Munduk, Ubud und Nusa Lembongan bis Sanur, daneben stehen Ort, Programm, Unterkunft und Transfer des Tages. Am Ende zeigt die Karte die ganze Route. Abspielen, pausieren oder einzelne Tage anklicken; darunter Leistungen und Preise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>/* Layout: Kopfzeile, Bühne aus Karte (links) und Tageskarte (rechts), darunter Zeitleiste mit Hotelnächten, dann Leistungen und Preise */
+:root{color-scheme:light dark;
+--bg:#eef2ec;--land:#dde7d6;--sea:#b6d6da;--river:#7fb6c4;--ink:#16302b;--muted:#4f635d;--accent:#e08a1e;--route:#c2410c;--card:#fbfcf9;--line:#c7d3c6;--hill:#c9d8c2;--leaf:#7fa487;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+/* Bewegungswerte aus den transitions.dev-Rezepten */
+--ease-out:cubic-bezier(0.22,1,0.36,1);--page-slide-dur:250ms;--page-slide-distance:8px;--page-blur:3px;
+--text-swap-dur:150ms;--text-swap-translate-y:4px;--text-swap-blur:2px;--text-swap-ease:ease-in-out;
+--stagger-dur:500ms;--stagger-distance:12px;--stagger-stagger:40ms;--stagger-blur:3px;
+--tabs-dur:250ms;--subtle-dur:455ms;--subtle-distance:0.14em;--subtle-blur:0.042em;
+--press-hover-in:120ms;--press-hover-out:200ms;--press-dur:80ms;--press-release:150ms;--press-scale:0.97}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a18;--land:#22362f;--sea:#11323a;--river:#2f6f80;--ink:#e6efe9;--muted:#a6b9b2;--accent:#f2a23a;--route:#ff8a4c;--card:#16231f;--line:#374b42;--hill:#223630;--leaf:#3f6b55}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a18;--land:#22362f;--sea:#11323a;--river:#2f6f80;--ink:#e6efe9;--muted:#a6b9b2;--accent:#f2a23a;--route:#ff8a4c;--card:#16231f;--line:#374b42;--hill:#223630;--leaf:#3f6b55}
+:root[data-theme="light"]{color-scheme:light}
+/* Eigene Wahl über die Einstellung "Darstellung": das Meta-Element steuert color-scheme */
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark;--bg:#0f1a18;--land:#22362f;--sea:#11323a;--river:#2f6f80;--ink:#e6efe9;--muted:#a6b9b2;--accent:#f2a23a;--route:#ff8a4c;--card:#16231f;--line:#374b42;--hill:#223630;--leaf:#3f6b55}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light;--bg:#eef2ec;--land:#dde7d6;--sea:#b6d6da;--river:#7fb6c4;--ink:#16302b;--muted:#4f635d;--accent:#e08a1e;--route:#c2410c;--card:#fbfcf9;--line:#c7d3c6;--hill:#c9d8c2;--leaf:#7fa487}
+/* Wo light-dark() verfügbar ist, steht jede Farbe nur einmal und folgt color-scheme */
+@supports (color:light-dark(#000,#fff)){:root,:root:not([data-theme="light"]),:root[data-theme="dark"],:root:has(> head > meta[name="color-scheme"][content="dark"]),:root:has(> head > meta[name="color-scheme"][content="light"]){--bg:light-dark(#eef2ec,#0f1a18);--land:light-dark(#dde7d6,#22362f);--sea:light-dark(#b6d6da,#11323a);--river:light-dark(#7fb6c4,#2f6f80);--ink:light-dark(#16302b,#e6efe9);--muted:light-dark(#4f635d,#a6b9b2);--accent:light-dark(#e08a1e,#f2a23a);--route:light-dark(#c2410c,#ff8a4c);--card:light-dark(#fbfcf9,#16231f);--line:light-dark(#c7d3c6,#374b42);--hill:light-dark(#c9d8c2,#223630);--leaf:light-dark(#7fa487,#3f6b55)}}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55}
+.wrap{container-type:inline-size;max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.head h1{font-size:clamp(1.6rem,3.6vw,2.5rem);font-weight:700}
+.head p{margin:6px 0 0;color:var(--muted);font-size:1.125rem;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.facts li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.875rem;font-weight:600;background:var(--card)}
+.stage{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.mapbox{position:relative;background:var(--sea);border:1px solid var(--line);border-radius:14px;overflow:hidden;aspect-ratio:960/700}
+.mapbox svg{display:block;width:100%;height:100%;--s:1}
+.sea{fill:var(--sea)}
+.landshape{fill:var(--land);stroke:var(--muted);stroke-opacity:.45;stroke-width:calc(.8px*var(--s));stroke-linejoin:round}
+.mini .landshape{stroke:none}
+.frame{fill:none;stroke:var(--muted);stroke-width:calc(1.2px*var(--s));stroke-dasharray:calc(4px*var(--s)) calc(4px*var(--s));opacity:.7}
+.hill{fill:var(--hill);opacity:.7}
+.river.thin{stroke-width:calc(2px*var(--s));opacity:.75}
+.ghost{fill:none;stroke:var(--route);opacity:.4;stroke-width:calc(2px*var(--s));stroke-linecap:round;stroke-dasharray:calc(1px*var(--s)) calc(7px*var(--s))}
+.river{fill:none;stroke:var(--river);stroke-width:calc(3.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
+.geo{font-family:var(--display);font-weight:700;letter-spacing:.22em;fill:var(--muted);opacity:.45;font-size:calc(17px*var(--s));text-anchor:middle}
+.geo.small{font-size:calc(11.5px*var(--s));letter-spacing:.1em;font-style:italic;opacity:.7}
+.seg{fill:none;stroke:var(--route);stroke-width:calc(4.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
+.seg.done{opacity:.6;stroke-width:calc(3px*var(--s))}
+svg.final .seg.done{opacity:1;stroke-width:calc(4px*var(--s))}
+svg.final .ghost{display:none}
+svg.final .place.seen circle{fill:var(--accent)}
+svg.final .place.seen text{font-weight:700;font-size:14.5px}
+.seg.air.done{stroke-dasharray:calc(2px*var(--s)) calc(9px*var(--s))!important}
+.sc{transform:scale(var(--s))}
+.place circle{fill:var(--card);stroke:var(--muted);stroke-width:2}
+.place text{font-family:var(--body);font-weight:600;font-size:14px;fill:var(--muted);paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.place.seen circle{stroke:var(--route)}
+.place.seen text{fill:var(--ink)}
+.place.now circle{fill:var(--accent);stroke:var(--route)}
+.place.now text{font-weight:700;font-size:17px;transform:translateX(calc(var(--side)*14px))}
+.place.minor{opacity:0}
+@media (prefers-reduced-motion:no-preference){.place.minor{transition:opacity .4s}}
+svg.zoomed .place.minor,.place.minor.now{opacity:1}
+.me .badge{fill:var(--card);stroke:var(--route);stroke-width:2.5}
+.me .halo{fill:var(--accent);opacity:.3;transform-origin:0 0}
+@media (prefers-reduced-motion:no-preference){.me .halo{animation:pulse 2s ease-in-out infinite}}
+@keyframes pulse{50%{transform:scale(1.35);opacity:.12}}
+.me text{font-size:17px;text-anchor:middle;dominant-baseline:central}
+.mini{position:absolute;right:10px;bottom:10px;width:clamp(88px,17%,140px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sea);box-shadow:0 2px 10px rgb(0 0 0/.12)}
+.mini svg{display:block;--s:1}
+.mini .mroute{fill:none;stroke:var(--route);stroke-width:9;stroke-linecap:round;opacity:.55}
+.mini rect{fill:none;stroke:var(--ink);stroke-width:7}
+.mini circle{fill:var(--accent);stroke:var(--card);stroke-width:5}
+
+.day{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px}
+#day{view-transition-name:daycard}
+::view-transition{pointer-events:none}
+::view-transition-old(root){display:none}
+::view-transition-new(root){animation:none}
+::view-transition-group(daycard){animation-duration:var(--page-slide-dur);animation-timing-function:var(--ease-out)}
+@keyframes card-out-left{to{opacity:0;transform:translateX(calc(var(--page-slide-distance)*-1));filter:blur(var(--page-blur))}}
+@keyframes card-in-right{from{opacity:0;transform:translateX(var(--page-slide-distance));filter:blur(var(--page-blur))}}
+@keyframes card-out-right{to{opacity:0;transform:translateX(var(--page-slide-distance));filter:blur(var(--page-blur))}}
+@keyframes card-in-left{from{opacity:0;transform:translateX(calc(var(--page-slide-distance)*-1));filter:blur(var(--page-blur))}}
+html:active-view-transition-type(forward)::view-transition-old(daycard){animation:var(--page-slide-dur) var(--ease-out) both card-out-left}
+html:active-view-transition-type(forward)::view-transition-new(daycard){animation:var(--page-slide-dur) var(--ease-out) both card-in-right}
+html:active-view-transition-type(backward)::view-transition-old(daycard){animation:var(--page-slide-dur) var(--ease-out) both card-out-right}
+html:active-view-transition-type(backward)::view-transition-new(daycard){animation:var(--page-slide-dur) var(--ease-out) both card-in-left}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+.t-stagger-line{opacity:0;transform:translateY(var(--stagger-distance));filter:blur(var(--stagger-blur));transition:opacity var(--stagger-dur) var(--ease-out),transform var(--stagger-dur) var(--ease-out),filter var(--stagger-dur) var(--ease-out);transition-delay:calc(var(--stagger-stagger)*var(--i,0))}
+.t-stagger.is-shown .t-stagger-line{opacity:1;transform:translateY(0);filter:blur(0)}
+@media (prefers-reduced-motion:reduce){.t-stagger-line{transition:none!important}}
+.t-subtle-number{display:inline-flex;align-items:baseline;font-variant-numeric:tabular-nums}
+.t-subtle-slot{position:relative;display:inline-block}
+.t-subtle-new{display:inline-block}
+.t-subtle-old{position:absolute;inset:0;text-align:center;pointer-events:none}
+.t-subtle-number.is-animating .t-subtle-new{animation:t-subtle-in var(--subtle-dur) var(--ease-out) both}
+.t-subtle-number.is-animating .t-subtle-old{animation:t-subtle-out var(--subtle-dur) var(--ease-out) both}
+@keyframes t-subtle-in{from{transform:translateY(calc(var(--subtle-distance)*var(--subtle-dir,1)));opacity:0;filter:blur(var(--subtle-blur))}}
+@keyframes t-subtle-out{to{transform:translateY(calc(var(--subtle-distance)*var(--subtle-dir,1)*-1));opacity:0;filter:blur(var(--subtle-blur))}}
+@media (prefers-reduced-motion:reduce){.t-subtle-number .t-subtle-new{animation:none!important}.t-subtle-number .t-subtle-old{display:none}}
+.t-text-swap{display:inline-block;transform:translateY(0);filter:blur(0);opacity:1;transition:transform var(--text-swap-dur) var(--text-swap-ease),filter var(--text-swap-dur) var(--text-swap-ease),opacity var(--text-swap-dur) var(--text-swap-ease)}
+.t-text-swap.is-exit{transform:translateY(calc(var(--text-swap-translate-y)*-1));filter:blur(var(--text-swap-blur));opacity:0}
+.t-text-swap.is-enter-start{transform:translateY(var(--text-swap-translate-y));filter:blur(var(--text-swap-blur));opacity:0;transition:none}
+@media (prefers-reduced-motion:reduce){.t-text-swap{transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.land{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:.875rem;font-weight:700;white-space:nowrap}
+.daynum{display:flex;align-items:baseline;gap:10px;font-family:var(--display);color:var(--route);font-weight:700}
+.daynum b{font-size:1.5rem;line-height:.9;font-variant-numeric:tabular-nums}
+.daynum>span{font-size:1rem;letter-spacing:.08em;text-transform:uppercase}
+.where{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
+.where span{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 55%,transparent) 58%);padding:0 .12em;margin:0 -.12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.day h2{font-family:var(--body);font-size:1.2rem;font-weight:600;color:var(--muted);margin-top:-8px}
+.day ul.t-stagger{list-style:disc;text-wrap:pretty;margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;font-size:1.05rem}
+.day .t-stagger li::marker{color:var(--accent)}
+.meta{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;border-top:1px solid var(--line);padding-top:14px;font-size:1rem}
+.meta dt{color:var(--muted);font-weight:600}
+.meta dd{margin:0}
+.gmaps{padding:8px 0;font-size:1rem;font-weight:600;color:var(--route);text-underline-offset:3px;align-self:flex-start}
+@container (max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}}
+.ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.ctrl button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600}
+.ctrl button.play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:150px}
+.line{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
+.line button{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 0;font-weight:700;font-variant-numeric:tabular-nums}
+.line button::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*100%);background:var(--accent);opacity:.45}
+.line button i{position:relative;font-style:normal}
+.line button.past{--p:1}
+.t-tabs-pill{position:absolute;top:0;left:0;width:0;height:0;opacity:0;border:2px solid var(--route);border-radius:8px;pointer-events:none;z-index:2;transform:translate(0,0);transition:transform var(--tabs-dur) var(--ease-out),width var(--tabs-dur) var(--ease-out),height var(--tabs-dur) var(--ease-out),opacity var(--tabs-dur) var(--ease-out)}
+@media (prefers-reduced-motion:reduce){.t-tabs-pill{transition:none!important}}
+.ctrl button,.line button{transition:scale var(--press-release) var(--ease-out),background-color var(--press-hover-out) ease,color var(--press-hover-out) ease}
+@media (hover:hover) and (pointer:fine){.ctrl button:not(.play):hover,.line button:hover{background-color:color-mix(in srgb,var(--accent) 16%,var(--card));transition-duration:var(--press-release),var(--press-hover-in),var(--press-hover-in)}}
+.ctrl button:active,.line button:active{scale:var(--press-scale);transition-duration:var(--press-dur),var(--press-hover-in),var(--press-hover-in)}
+@media (prefers-reduced-motion:reduce){.ctrl button:active,.line button:active{scale:none}}
+.stay{border-radius:6px;padding:3px 6px;font-size:.875rem;font-weight:600;color:var(--muted);border:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.stay.on{color:var(--ink);border-style:solid;border-color:var(--route)}
+.ctrl button[aria-pressed="true"]{border-color:var(--route);box-shadow:inset 0 0 0 1px var(--route)}
+@container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.ctrl .legend{margin-left:0}.legend .note{display:none}}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.box h3{font-size:1.3rem}
+.box ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}
+.tablewrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+@container (max-width:460px){table{font-size:.875rem}th,td{padding:6px 3px}.box{padding:16px}}
+.small{font-size:.875rem;color:var(--muted);margin:0}
+.small a{color:inherit}
+/* glance */
+.glance{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.glance h2{font-size:1.15rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.tiles li{border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.tiles b{font-family:var(--display);font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.tiles span{font-size:.875rem;color:var(--muted)}
+.tiles li.wide{grid-column:span 2}
+.tiles li.wide b{font-family:var(--body);font-size:.95rem;font-weight:600;line-height:1.35}
+.bars{display:flex;align-items:flex-end;gap:4px;height:92px}
+.bar{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;padding:0;border:0;background:none;color:inherit;font:inherit}
+.bar i{display:block;height:calc(6px + var(--h)*56px);border-radius:4px 4px 2px 2px;background:var(--k)}
+.bar b{font-size:.875rem;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;border-radius:4px}
+button.bar{cursor:pointer}
+button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
+.k-travel{--k:var(--route)}.k-program{--k:var(--accent)}.k-free{--k:var(--river)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:.875rem;color:var(--muted)}
+.legend li:not(.note)::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--k);margin-right:6px}
+@container (max-width:460px){.bars{gap:2px}}
+/* end glance */
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.tags:empty{display:none}
+.tags li{border-radius:999px;padding:2px 10px;font-size:.875rem;font-weight:600;background:color-mix(in srgb,var(--river) 28%,transparent)}
+.tags li.warn{background:color-mix(in srgb,var(--route) 22%,transparent)}
+.day li.inc{list-style-type:"✓  "}
+.day li.opt{list-style-type:"+  "}
+.day li.opt::marker{color:var(--muted)}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;color:var(--muted);white-space:nowrap;vertical-align:1px}
+.calc{display:flex;flex-direction:column;gap:10px}
+.calc h4{margin:0;font-family:var(--display);font-size:1rem}
+.calc .fields{display:flex;flex-wrap:wrap;gap:10px 14px}
+.calc label{display:flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:var(--muted)}
+.calc select,.calc input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:40px}
+.calc input{width:4.6rem;font-variant-numeric:tabular-nums}
+.calc output{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
+.calc .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.overview{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.overview h3{font-size:1.3rem}
+.overview td,.overview th{text-align:left;white-space:normal;vertical-align:top}
+.overview td:first-child{font-weight:700;white-space:nowrap}
+.overview a,.meta a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
+.g{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;color:var(--muted);white-space:nowrap}
+.overview .k{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--k);margin-right:6px}
+@container (max-width:620px){.overview thead{display:none}.overview tr{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}.overview td{border:0;padding:0}.overview td:first-child{grid-row:span 3}.overview td:nth-child(n+3){font-size:.88rem}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px 22px;margin:0;padding:16px 20px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.stats li{display:flex;flex-direction:column;gap:2px;min-width:0}
+.stats b{font-family:var(--display);font-size:1.4rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.stats span{font-size:.9375rem;color:var(--muted)}
+.stats li.wide{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+.stats li.wide span{font-size:1rem;color:var(--ink)}
+.stats li.wide b{font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}
+.player{display:flex;flex-direction:column;gap:10px}
+.ctrl .legend{margin-left:auto}
+.player .line button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;height:62px;padding:4px 5px 5px}
+.line button .bh{position:relative;display:block;height:calc(4px + var(--h)*28px);border-radius:3px;background:var(--k)}
+.player .line button i{text-align:center}
+.overview b.ort{display:block}
+.overview .sub{display:block;font-size:.9375rem;color:var(--muted)}
+.overview td.inn{border-left:1px solid var(--line)}
+@container (min-width:801px){.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
+details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:6px 0}
+.settings{position:relative;align-self:flex-start}
+.settings summary{list-style:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}
+.settings summary::-webkit-details-marker{display:none}
+.settings fieldset{position:absolute;right:0;top:calc(100% + 6px);z-index:5;margin:0;min-width:15rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgb(0 0 0/.18)}
+.settings legend{font-weight:700;padding:0 4px}
+.settings label{display:flex;align-items:center;gap:8px;min-height:32px}
+.settings input{accent-color:var(--route);width:1.1rem;height:1.1rem}
+@container (max-width:620px){.settings fieldset{right:auto;left:0}}
+.foot{text-align:center}
+@media print{
+ :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}
+ @page{margin:14mm}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body{background:#fff}
+ .wrap{max-width:none;padding:0;gap:12px}
+ .player,.mini,.calc,.day,details summary,.settings{display:none!important}
+ .stage{grid-template-columns:minmax(0,1fr)}
+ .mapbox{max-height:120mm}
+ .glance,.overview,.box,.mapbox{break-inside:avoid;box-shadow:none}
+ .overview tr{break-inside:avoid}
+ .more{grid-template-columns:1fr 1fr}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap" style="--n:13">
+<header class="head">
+  <div>
+    <h1>Bali for family Deluxe</h1>
+    <p>Der Reiseverlauf Tag für Tag, von Singapur über die Berge Balis bis an den Strand von Sanur</p>
+  </div>
+  <details class="settings"><summary>Darstellung</summary><fieldset><legend>Hell oder dunkel</legend><label><input type="radio" name="scheme" id="schemeAuto" value="light dark" checked> Wie das Gerät</label><label><input type="radio" name="scheme" id="schemeLight" value="light"> Hell</label><label><input type="radio" name="scheme" id="schemeDark" value="dark"> Dunkel</label></fieldset></details>
+</header>
+<ul class="stats" aria-label="Reise auf einen Blick"><li><b>13 Tage</b><span>Individualreise, empfohlen ab 4 Jahren</span></li><li><b>4 Hotelwechsel</b><span>5 Unterkünfte</span></li><li><b>10,5 Std. Transfer</b><span>längste Etappe 3,5 Std. an Tag 8</span></li><li><b>5 freie Tage</b><span>2 Programmtage, 6 Reisetage</span></li><li><b>+7 Std.</b><span>Zeitverschiebung, in der Sommerzeit +6</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Frankfurt oder München nach Singapur nonstop in rund 12 Std.; zurück ab Denpasar nur mit Umstieg, meist 16 bis 22 Std.</span></li></ul>
+<section class="stage" aria-label="Animierter Reiseverlauf">
+  <div class="mapbox">
+    <svg id="map" viewBox="0 0 960 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karte von Bali mit Ausschnitt für Singapur und der Reiseroute">
+      <defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter></defs>
+      <g id="hills" filter="url(#soft)"></g>
+      <g id="shapes"></g>
+      <g id="geo"></g>
+      <g id="ghosts"></g>
+      <g id="segs"></g>
+      <g id="places"></g>
+      <g id="me" class="me"><g class="sc"><circle class="halo" r="22"/><circle class="badge" r="15"/><text id="meIcon" y="1">🧳</text></g></g>
+    </svg>
+    <div class="mini" aria-hidden="true"><svg id="mini" viewBox="0 0 960 700"><g id="mShapes"></g><g id="mRoutes"></g><rect id="mView"/><circle id="mDot" r="16"/></svg></div>
+  </div>
+  <article class="day" id="day">
+    <div class="top"><div class="daynum"><b id="dNum" class="t-subtle-number">1</b><span id="dOf">Tag von 13</span></div><span class="land" id="dLand">Singapur</span></div>
+    <p class="where"><span id="dWhere">Singapur</span></p>
+    <h2 id="dTitle">Ankommen in der Gartenstadt</h2>
+    <ul class="tags" id="dTags"><li>Ankommen</li></ul>
+    <ul id="dList" class="t-stagger is-shown"><li class="t-stagger-line inc" style="--i:0">Abholung am Flughafen und Transfer ins Hotel</li><li class="t-stagger-line inc" style="--i:1">Rest des Tages zur freien Verfügung</li></ul>
+    <dl class="meta">
+      <dt>Unterkunft</dt><dd id="dStay"><a href="https://www.google.com/maps/search/?api=1&amp;query=Parkroyal%20Collection%20Marina%20Bay&amp;query_place_id=ChIJi3Yo3omn2EcRlEZHa2dwQfQ" target="_blank" rel="noopener">Parkroyal Collection Marina Bay</a>, Nacht&nbsp;1&nbsp;von&nbsp;2 <span class="g">4,5 bei Google</span></dd>
+      <dt>Unterwegs</dt><dd id="dMove">Transfer ca. 20 Min.</dd>
+      <dt>Verpflegung</dt><dd id="dMeal">nach eigener Wahl</dd>
+    </dl>
+    <a class="gmaps" id="gm" href="https://www.google.com/maps/search/?api=1&amp;query=1.2830,103.8600" target="_blank" rel="noopener">Ort in Google Maps öffnen</a>
+  </article>
+</section>
+<p class="sr" id="live" aria-live="polite"></p>
+<section class="player" aria-label="Steuerung und Zeitleiste">
+  <div class="ctrl">
+    <button class="play" id="play" type="button">Abspielen</button>
+    <button id="prev" type="button" aria-label="Vorheriger Tag">Zurück</button>
+    <button id="next" type="button" aria-label="Nächster Tag">Weiter</button>
+    <button id="all" type="button" aria-pressed="false">Ganze Route</button>
+    <ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Transferzeit</li></ul>
+  </div>
+  <div class="line" id="line"><span class="t-tabs-pill" aria-hidden="true"></span></div>
+  <div class="line" id="stays" aria-hidden="true"></div>
+</section>
+<section class="overview" aria-label="Alle Tage">
+  <h3>Alle Tage und Unterkünfte</h3>
+  <div class="tablewrap"><table>
+    <thead><tr><th scope="col">Tag</th><th scope="col">Ort und Programm</th><th scope="col">Unterkunft</th><th scope="col">Unterwegs</th></tr></thead>
+    <tbody><tr><td><span class="k k-travel"></span>1</td><td><b class="ort">Singapur</b><span class="sub">Ankommen in der Gartenstadt</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Parkroyal%20Collection%20Marina%20Bay&amp;query_place_id=ChIJi3Yo3omn2EcRlEZHa2dwQfQ" target="_blank" rel="noopener">Parkroyal Collection Marina Bay</a><span class="sub">2 Nächte, 4,5 bei Google</span></td><td>Transfer ca. 20 Min.</td></tr><tr><td><span class="k k-free"></span>2</td><td><b class="ort">Singapur</b><span class="sub">Ein freier Tag in der Stadt</span></td><td>auf eigene Faust</td></tr><tr><td><span class="k k-travel"></span>3</td><td><b class="ort">Singapur → Munduk</b><span class="sub">Flug nach Bali und hinauf in die Berge</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Munduk%20Moding%20Plantation&amp;query_place_id=ChIJYzNOU-qF0S0Rg1Ffx-KJ4ws" target="_blank" rel="noopener">Munduk Moding Plantation</a><span class="sub">2 Nächte, 4,9 bei Google</span></td><td>Flug, dann Transfer ca. 3 Std.</td></tr><tr><td><span class="k k-free"></span>4</td><td><b class="ort">Munduk</b><span class="sub">Ein freier Tag im Hochland</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>5</td><td><b class="ort">Munduk → Ubud</b><span class="sub">Reisterrassen und Tempel</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alaya%20Resort%20Ubud&amp;query_place_id=ChIJx5WjNWw90i0RZ5aKdoXPUzE" target="_blank" rel="noopener">Alaya Resort Ubud</a><span class="sub">3 Nächte, 4,7 bei Google</span></td><td>Transfer ca. 2 Std.</td></tr><tr><td><span class="k k-program"></span>6</td><td><b class="ort">Ubud</b><span class="sub">Natur und Dorfleben</span></td><td>kurze Transfers</td></tr><tr><td><span class="k k-free"></span>7</td><td><b class="ort">Ubud</b><span class="sub">Ein freier Tag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>8</td><td><b class="ort">Ubud → Nusa Lembongan</b><span class="sub">Mit dem Schnellboot auf die Insel</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Indiana%20Kenanga&amp;query_place_id=ChIJOxNgZgtt0i0RAOajrmmedKs" target="_blank" rel="noopener">Indiana Kenanga</a><span class="sub">3 Nächte, 4,5 bei Google</span></td><td>Transfer und Boot, zusammen ca. 3,5 Std.</td></tr><tr><td><span class="k k-program"></span>9</td><td><b class="ort">Nusa Lembongan</b><span class="sub">Ausflug nach Nusa Penida</span></td><td>Boot und Fahrzeug</td></tr><tr><td><span class="k k-free"></span>10</td><td><b class="ort">Nusa Lembongan</b><span class="sub">Ein freier Inseltag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>11</td><td><b class="ort">Nusa Lembongan → Sanur</b><span class="sub">Zurück nach Bali und Foodie-Tour</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tandjung%20Sari&amp;query_place_id=ChIJE1FtcMtB0i0RfMFyoRR-wOM" target="_blank" rel="noopener">Tandjung Sari</a><span class="sub">2 Nächte, 4,7 bei Google</span></td><td>Fähre, dann Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-free"></span>12</td><td><b class="ort">Sanur</b><span class="sub">Ein Strandtag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>13</td><td><b class="ort">Sanur → Flughafen Denpasar</b><span class="sub">Heimflug oder Verlängerung</span></td><td class="inn">Heimflug oder Verlängerung</td><td>Transfer ca. 30 Min. bis 1 Std.</td></tr></tbody>
+  </table></div>
+</section>
+<section class="more">
+  <div class="box">
+    <h3>Was kostet es für uns?</h3>
+    <div class="calc" id="calc" role="group" aria-label="Preisrechner">
+      <div class="fields"><label>Reisezeit<select id="calcSeason"><option value="0">15.12.26–10.01.27</option><option value="1">11.01.–31.01.27</option><option value="2">01.04.–30.06.27</option><option value="3">01.07.–31.08.27</option><option value="4">01.09.–31.10.27</option><option value="5">01.11.–14.12.27</option><option value="6">15.12.27–10.01.28</option></select></label><label>Erw.<input type="number" id="calcN0" min="0" max="9" step="1" inputmode="numeric" value="2"></label><label>Kind 4–11 J.<input type="number" id="calcN1" min="0" max="9" step="1" inputmode="numeric" value="1"></label></div>
+      <p class="sum"><output id="calcTotal" for="calcSeason">7.357 €</output><span class="small" id="calcNote">ohne Flüge und optionale Ausflüge</span></p>
+    </div>
+    <details id="priceTable">
+      <summary>Alle Preise pro Person in Euro</summary>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Reisezeit</th><th>Erw.</th><th>Kind 4–11 J.</th></tr></thead>
+          <tbody><tr><td>15.12.26–10.01.27</td><td>2.699</td><td>1.959</td></tr><tr><td>11.01.–31.01.27</td><td>2.349</td><td>2.049</td></tr><tr><td>01.04.–30.06.27</td><td>2.369</td><td>2.049</td></tr><tr><td>01.07.–31.08.27</td><td>3.199</td><td>2.049</td></tr><tr><td>01.09.–31.10.27</td><td>2.369</td><td>2.049</td></tr><tr><td>01.11.–14.12.27</td><td>2.999</td><td>2.199</td></tr><tr><td>15.12.27–10.01.28</td><td>2.599</td><td>2.049</td></tr></tbody>
+        </table>
+      </div>
+    </details>
+    <p class="small">Kinderpreis im Zimmer mit zwei Vollzahlern, saisonale Zuschläge möglich.</p>
+  </div>
+  <div class="box">
+    <h3>Im Preis enthalten</h3>
+    <ul><li>12 Übernachtungen in ausgewählten Hotels</li><li>Frühstück täglich ab Tag 2, weitere Mahlzeiten laut Programm</li><li>Ausflüge und Besichtigungen laut Programm inklusive Eintritt</li><li>Foodie-Tour in Denpasar</li><li>Englischsprachige lokale Fahrer, bei Ausflügen teils Reiseleitung</li><li>Alle Transfers laut Programm</li></ul>
+    <p class="small">Nicht enthalten: An- und Abreise, Flug Singapur – Denpasar, optionale Ausflüge, Einreise- und Visagebühr, Versicherung, Trinkgelder.</p>
+  </div>
+</section>
+<p class="small foot">Reisedaten: <a href="https://www.familien-reisen.com/privatreisen/bali-for-family-deluxe/" target="_blank" rel="noopener">familien-reisen.com</a>, Stand 30.12.2026. Hotelbewertungen: Google, Stand 30.12.2026. Karte: Natural Earth.</p>
+</div>
+
+<script>
+const TRIP={"variant":"B","slug":"bali","url":"https://www.familien-reisen.com/privatreisen/bali-for-family-deluxe/","stand":"30.12.2026","proj":{"lon0":114.2,"lat0":-7.5,"kx":495,"ky":500},"shapes":[{"k":"hills","items":[[-8.33,115.09,35,22],[-8.25,115.37,30,22],[-8.34,115.5,28,24]]},{"k":"land","pts":[[-8.664,115.44],[-8.668,115.466],[-8.69,115.466],[-8.7,115.446],[-8.686,115.43]]}],"finStops":["dps","munduk","ubud","sanur"],"labels":[["BALI",-8.42,114.82],["JAVA",-8.15,114.3],["Balisee",-8.02,115.55,1],["Indischer Ozean",-8.85,114.8,1]],"places":{"sin":{"n":"Singapur","c":[-7.827,114.98],"real":[1.283,103.86],"side":1},"dps":{"n":"Flughafen Denpasar","c":[-8.748,115.167],"side":-1},"munduk":{"n":"Munduk","c":[-8.265,115.07],"side":-1},"ulundanu":{"n":"Ulun-Danu-Tempel","c":[-8.275,115.167],"side":1,"minor":1},"jatiluwih":{"n":"Reisterrassen Jatiluwih","c":[-8.37,115.13],"side":-1,"minor":1},"tamanayun":{"n":"Taman Ayun","c":[-8.542,115.172],"side":-1,"minor":1},"ubud":{"n":"Ubud","c":[-8.507,115.263],"side":1},"tegal":{"n":"Tegallalang","c":[-8.432,115.279],"side":1,"minor":1},"denpasar":{"n":"Denpasar","c":[-8.655,115.217],"side":-1,"minor":1},"sanur":{"n":"Sanur","c":[-8.69,115.262],"side":-1},"lemb":{"n":"Nusa Lembongan","c":[-8.68,115.45],"side":1},"penida":{"n":"Nusa Penida","c":[-8.75,115.475],"side":1,"minor":1}},"days":[{"kind":"travel","h":0.33,"tags":["Ankommen"],"hl":"Freier Nachmittag in Singapur","scene":"city","t":"Ankommen in der Gartenstadt","w":"Singapur","land":"Singapur","at":"sin","on":["sin"],"icon":"🧳","mode":"Ankunft","view":[-7.78,114.95,0.8],"li":[{"t":"Abholung am Flughafen und Transfer ins Hotel","k":"inc"},{"t":"Rest des Tages zur freien Verfügung","k":"inc"}],"mv":"Transfer ca. 20 Min.","meal":"nach eigener Wahl"},{"kind":"free","h":0,"tags":["Stadt","Gärten","frei"],"hl":"Gardens by the Bay","scene":"city","t":"Ein freier Tag in der Stadt","w":"Singapur","land":"Singapur","at":"sin","on":["sin"],"icon":"🏙️","mode":"Freizeit","view":[-7.78,114.95,0.8],"li":[{"t":"Gardens by the Bay, Helix Bridge und Marina Bay","k":"none"},{"t":"Chinatown, Little India und Kampong Glam","k":"none"},{"t":"Merlion, Clarke Quay oder Bummel über die Orchard Road","k":"none"}],"mv":"auf eigene Faust","meal":"Frühstück"},{"kind":"travel","h":3,"tags":["Flug","lange Fahrt"],"hl":"Ankunft zwischen Kaffeeplantagen","scene":"plane","t":"Flug nach Bali und hinauf in die Berge","w":"Singapur → Munduk","land":"Singapur → Bali","at":"sin","on":["dps","munduk"],"icon":"✈️","mode":"Flug, dann Fahrt in die Berge","view":[-8.2,115,1.6],"fly":["sin","dps"],"route":["dps",[-8.54,115.12],[-8.3,115.16],"munduk"],"li":[{"t":"Transfer zum Flughafen und Flug nach Denpasar","k":"inc"},{"t":"Ein Fahrer bringt euch ins Hochland nach Munduk","k":"inc"},{"t":"Ankommen zwischen Kaffeeplantagen","k":"inc"}],"mv":"Flug, dann Transfer ca. 3 Std.","meal":"Frühstück"},{"kind":"free","h":0,"tags":["Wasserfall","frei"],"hl":"Spaziergang zum Wasserfall","scene":"waterfall","t":"Ein freier Tag im Hochland","w":"Munduk","land":"Bali","at":"munduk","on":["munduk"],"icon":"🥾","mode":"Freizeit","view":[-8.265,115.07,0.5],"li":[{"t":"Spaziergang zum Red-Coral-Wasserfall","k":"none"},{"t":"Reiten oder Trekking","k":"opt"},{"t":"Quad-Buggy-Tour (ab 12 J.)","k":"opt"}],"mv":"kein Transfer","meal":"Frühstück"},{"kind":"travel","h":2,"tags":["Tempel","Reisterrassen"],"hl":"Wassertempel am Bergsee","scene":"temple","t":"Reisterrassen und Tempel","w":"Munduk → Ubud","land":"Bali","at":"munduk","on":["ulundanu","jatiluwih","tamanayun","ubud"],"icon":"🚐","mode":"Fahrt mit Stopps","view":[-8.4,115.17,0.75],"route":["munduk","ulundanu","jatiluwih","tamanayun","ubud"],"li":[{"t":"Wassertempel Ulun Danu am Bergsee","k":"inc"},{"t":"Reisterrassen von Jatiluwih","k":"inc"},{"t":"Königstempel Taman Ayun, dann weiter nach Ubud","k":"inc"}],"mv":"Transfer ca. 2 Std.","meal":"Frühstück"},{"kind":"program","h":0,"tags":["Wandern","Basteln","Dorfbesuch"],"hl":"Opfergaben basteln im Dorf","scene":"rice","t":"Natur und Dorfleben","w":"Ubud","land":"Bali","at":"ubud","on":["ubud","tegal"],"icon":"🌾","mode":"Dorfbesuch und Wanderung","view":[-8.47,115.27,0.42],"route":["ubud",[-8.47,115.285],"tegal",[-8.47,115.262],"ubud"],"li":[{"t":"Dorfbesuch und Wanderung (ca. 2,5 Std.) zum Manuaba-Wasserfall","k":"inc"},{"t":"Canang-Sari-Opfergaben basteln, Mittagessen im Dorf","k":"inc"},{"t":"Reisterrassen von Tegallalang","k":"inc"}],"mv":"kurze Transfers","meal":"Frühstück, Mittagessen"},{"kind":"free","h":0,"tags":["Affen","frei"],"hl":"Besuch im Monkey Forest","scene":"jungle","t":"Ein freier Tag","w":"Ubud","land":"Bali","at":"ubud","on":["ubud"],"icon":"🐒","mode":"Freizeit","view":[-8.507,115.263,0.42],"li":[{"t":"Monkey Forest","k":"opt"},{"t":"Kochkurs oder Yoga","k":"opt"},{"t":"Rafting","k":"opt"}],"mv":"kein Transfer","meal":"Frühstück"},{"kind":"travel","h":3.5,"tags":["lange Fahrt","Schnellboot","Strand"],"hl":"Rund 30 Minuten im Schnellboot","scene":"beach","t":"Mit dem Schnellboot auf die Insel","w":"Ubud → Nusa Lembongan","land":"Bali","at":"ubud","on":["sanur","lemb"],"icon":"🚤","mode":"Fahrt, dann Schnellboot","view":[-8.6,115.36,0.7],"route":["ubud",[-8.6,115.27],"sanur",[-8.7,115.36],"lemb"],"li":[{"t":"Fahrt zum Hafen von Sanur","k":"inc"},{"t":"Rund 30 Minuten im Schnellboot nach Nusa Lembongan","k":"inc"},{"t":"Nachmittag am Strand","k":"inc"}],"mv":"Transfer und Boot, zusammen ca. 3,5 Std.","meal":"Frühstück"},{"kind":"program","h":0,"tags":["Boot","Klippen","Baden"],"hl":"Blick von den Kelingking-Klippen","scene":"bay","t":"Ausflug nach Nusa Penida","w":"Nusa Lembongan","land":"Bali","at":"lemb","on":["lemb","penida"],"icon":"🛥️","mode":"Inselausflug per Boot","view":[-8.72,115.5,0.45],"route":["lemb",[-8.69,115.475],"penida",[-8.69,115.475],"lemb"],"li":[{"t":"Broken Beach und Angel’s Billabong","k":"inc"},{"t":"Blick von den Kelingking-Klippen","k":"inc"},{"t":"Baden am Kristallstrand","k":"inc"}],"mv":"Boot und Fahrzeug","meal":"Frühstück"},{"kind":"free","h":0,"tags":["Strand","Schnorcheln","frei"],"hl":"Ein ganzer Tag am Strand","scene":"beach","t":"Ein freier Inseltag","w":"Nusa Lembongan","land":"Bali","at":"lemb","on":["lemb"],"icon":"🤿","mode":"Freizeit","view":[-8.68,115.45,0.38],"li":[{"t":"Strand und Pool","k":"none"},{"t":"Tauch- oder Schnorcheltour","k":"opt"},{"t":"Halbtagestour zu Gelber Brücke, Dream Beach und Mangrove Point","k":"opt"}],"mv":"kein Transfer","meal":"Frühstück"},{"kind":"travel","h":1,"tags":["Fähre","Essen"],"hl":"Foodie-Tour durch Denpasar","scene":"city","t":"Zurück nach Bali und Foodie-Tour","w":"Nusa Lembongan → Sanur","land":"Bali","at":"lemb","on":["sanur","denpasar"],"icon":"⛴️","mode":"Fähre, dann Foodie-Tour","view":[-8.67,115.34,0.6],"route":["lemb",[-8.7,115.36],"sanur","denpasar","sanur"],"li":[{"t":"Fähre zurück nach Sanur","k":"inc"},{"t":"Nachmittags Foodie-Tour durch Denpasar","k":"inc"},{"t":"Abend am Strand von Sanur","k":"inc"}],"mv":"Fähre, dann Transfer ca. 1 Std.","meal":"Frühstück, Foodie-Tour"},{"kind":"free","h":0,"tags":["Strand","frei"],"hl":"Strandtag in Sanur","scene":"beach","t":"Ein Strandtag","w":"Sanur","land":"Bali","at":"sanur","on":["sanur"],"icon":"🏖️","mode":"Freizeit","view":[-8.69,115.262,0.42],"li":[{"t":"Strand und Pool","k":"none"},{"t":"Wassersport oder Radtour","k":"opt"},{"t":"Yoga oder Strandmassage","k":"opt"}],"mv":"kein Transfer","meal":"Frühstück"},{"kind":"travel","h":0.75,"tags":["Heimflug"],"hl":"Letztes Frühstück am Meer","scene":"plane","t":"Heimflug oder Verlängerung","w":"Sanur → Flughafen Denpasar","land":"Bali","at":"sanur","on":["dps"],"icon":"🚐","mode":"Transfer zum Flughafen","view":[-8.72,115.21,0.42],"route":["sanur",[-8.72,115.2],"dps"],"li":[{"t":"Letztes Frühstück am Meer","k":"inc"},{"t":"Transfer zum Flughafen Denpasar","k":"inc"},{"t":"Heimflug oder Verlängerung auf Java oder Sumatra","k":"inc"}],"mv":"Transfer ca. 30 Min. bis 1 Std.","meal":"Frühstück"},{"fin":1,"t":"Von Singapur bis an den Strand von Sanur","w":"Die ganze Reise","land":"Singapur + Bali","on":[],"icon":"","mode":"Ganze Route","view":[-8.2,115.17,1.94],"li":[{"t":"Singapur: 2 Nächte","k":"none"},{"t":"Munduk: 2 Nächte","k":"none"},{"t":"Ubud: 3 Nächte","k":"none"},{"t":"Nusa Lembongan: 3 Nächte","k":"none"},{"t":"Sanur: 2 Nächte","k":"none"}],"stay":"12 Hotelnächte","mv":"Flug, Fahrer, Schnellboot und Fähre","meal":"Frühstück täglich ab Tag 2"}],"stays":[["Parkroyal",1,2,"Parkroyal Collection Marina Bay","https://www.google.com/maps/search/?api=1&query=Parkroyal%20Collection%20Marina%20Bay&query_place_id=ChIJi3Yo3omn2EcRlEZHa2dwQfQ","4,5 bei Google"],["Munduk Moding",3,4,"Munduk Moding Plantation","https://www.google.com/maps/search/?api=1&query=Munduk%20Moding%20Plantation&query_place_id=ChIJYzNOU-qF0S0Rg1Ffx-KJ4ws","4,9 bei Google"],["Alaya Resort Ubud",5,7,"Alaya Resort Ubud","https://www.google.com/maps/search/?api=1&query=Alaya%20Resort%20Ubud&query_place_id=ChIJx5WjNWw90i0RZ5aKdoXPUzE","4,7 bei Google"],["Indiana Kenanga",8,10,"Indiana Kenanga","https://www.google.com/maps/search/?api=1&query=Indiana%20Kenanga&query_place_id=ChIJOxNgZgtt0i0RAOajrmmedKs","4,5 bei Google"],["Tandjung Sari",11,12,"Tandjung Sari","https://www.google.com/maps/search/?api=1&query=Tandjung%20Sari&query_place_id=ChIJE1FtcMtB0i0RfMFyoRR-wOM","4,7 bei Google"]],"lastNight":"Heimflug oder Verlängerung","finTonight":"12 Nächte in \u003cb>5 Hotels\u003c/b>","finOf":"Tage, 5 Hotels","geo":["M-398.1 473.7L-392.8 476.2L-389.2 483.8L-389.2 490.6L-391 493.1L-398.1 494L-410.6 497.3L-449.8 497.3L-455.1 494L-456.9 486.4L-455.1 478.8L-448 473.7L-449.8 469.5L-451.6 466.1L-426.6 472L-398.1 473.7ZM-576 168.9L-576 172.3L-576 168.1L-576 161.3L-576 156.2L-576 141L-576 130.9L-576 136L-576 136.8L-576 132.6L-576 129.2L-576 127.5L-576 126.7L-576 124.2L-576 120.8L-576 115.7L-576 113.2L-576 111.5L-576 106.4L-576 98L-576 93.8L-576 100.5L-576 109.8L-576 115.7L-576 116.6L-576 103.9L-576 101.4L-576 100.5L-576 99.7L-576 98L-576 94.6L-576 89.5L-576 65.9L-576 54.9L-576 56.6L-576 59.2L-576 65.1L-576 69.3L-576 79.4L-576 81.9L-576 87L-576 96.3L-576 89.5L-576 87.9L-576 85.3L-576 82.8L-576 86.2L-576 91.2L-576 95.5L-576 104.7L-576 109.8L-576 110.7L-576 108.1L-576 96.3L-576 93.8L-576 92.9L-576 93.8L-576 96.3L-576 109.8L-576 131.8L-576 146.1L-576 159.6L-576 158.8L-576 143.6L-576 119.9L-576 119.1L-576 122.5L-576 114.9L-576 100.5L-576 92.9L-576 90.4L-576 86.2L-576 81.1L-576 70.1L-576 57.5L-576 49L-576 35.5L-576 31.3L-576 24.5L-576 19.5L-576 8.5L-576 6L-576 3.4L-576 4.3L-576 2.6L-576 -2.5L-576 1.7L-576 -1.6L-576 -5L-576 -7.5L-576 -11.8L-576 -16.8L-576 -21.9L-576 -31.2L-576 -32L-576 -41.3L-576 -44.7L-576 -62.4L-576 -66.6L-576 -69.2L-576 -62.4L-576 -60.7L-576 -70L-576 -82.7L-576 -94.5L-576 -116.5L-576 -126.6L-576 -135L-576 -146L-576 -156.1L-576 -160.4L-576 -162.1L-576 -167.1L-576 -177.2L-576 -185.7L-576 -210.2L-576 -222.8L-576 -241.4L-576 -258.3L-576 -268.4L-576 -266.7L-576 -272.7L-576 -268.4L-576 -254.1L-576 -253.2L-576 -249.9L-576 -249L-576 -249.9L-576 -251.5L-576 -254.1L-576 -255.8L-576 -256.6L-576 -258.3L-576 -265.1L-576 -266.7L-576 -267.6L-576 -270.1L-576 -273.5L-576 -276.9L-576 -279.4L-576 -292.9L-576 -292.1L-576 -302.2L-576 -331.8L-576 -339.4L-576 -341L-576 -339.4L-576 -337.7L-576 -335.1L-576 -328.4L-576 -325.8L-576 -332.6L-576 -330.9L-576 -330.1L-576 -327.5L-576 -325L-576 -327.5L-576 -330.9L-576 -331.8L-576 -325.8L-576 -322.5L-576 -314L-576 -319.9L-576 -316.6L-576 -323.3L-576 -327.5L-576 -328.4L-576 -326.7L-576 -323.3L-576 -321.6L-576 -323.3L-576 -326.7L-576 -330.9L-576 -334.3L-576 -335.1L-576 -343.6L-576 -344.4L-576 -342.7L-576 -333.4L-576 -329.2L-576 -326.7L-576 -325L-576 -329.2L-576 -337.7L-576 -356.2L-576 -360.5L-576 -363.8L-576 -368.1L-576 -368.9L-576 -366.4L-576 -368.9L-576 -375.7L-576 -390L-576 -398.5L-576 -407.7L-576 -414.5L-576 -417.9L-576 -415.3L-576 -409.4L-576 -402.7L-576 -396.8L-576 -390.9L-576 -385.8L-576 -380.7L-576 -360.5L-576 -352.9L-576 -345.3L-576 -341.9L-576 -345.3L-576 -354.5L-576 -378.2L-576 -388.3L-576 -420L-576 -415.3L-576 -368.9L-576 -366.4L-576 -352L-576 -343.6L-576 -344.4L-576 -356.2L-576 -351.2L-576 -348.6L-576 -347.8L-576 -345.3L-576 -342.7L-576 -338.5L-576 -332.6L-576 -327.5L-576 -325L-576 -325.8L-576 -329.2L-576 -336L-576 -347L-576 -355.4L-576 -352L-576 -349.5L-576 -334.3L-576 -330.9L-576 -321.6L-576 -312.3L-576 -319.9L-576 -349.5L-576 -332.6L-576 -318.2L-576 -291.2L-576 -288.7L-576 -298L-576 -301.4L-576 -306.4L-576 -309L-576 -319.9L-576 -321.6L-576 -319.9L-576 -314.9L-576 -309.8L-576 -304.7L-576 -299.7L-576 -289.5L-576 -284.5L-576 -269.3L-576 -263.4L-576 -262.5L-576 -265.9L-576 -271L-576 -273.5L-576 -274.3L-576 -276.9L-576 -281.1L-576 -302.2L-576 -331.8L-576 -406.1L-576 -420L-576 -406.9L-576 -404.4L-576 -403.5L-576 -404.4L-576 -393.4L-576 -394.2L-576 -399.3L-576 -400.1L-576 -405.2L-576 -420L-576 -417.9L-576 -412.8L-576 -391.7L-576 -383.3L-576 -372.3L-576 -364.7L-576 -358.8L-576 -350.3L-576 -347.8L-576 -346.1L-576 -345.3L-576 -349.5L-576 -357.9L-576 -360.5L-576 -357.9L-576 -341L-576 -303L-576 -297.1L-576 -294.6L-576 -298L-576 -303.9L-576 -304.7L-576 -306.4L-576 -313.2L-576 -314.9L-576 -311.5L-576 -309L-576 -310.6L-576 -313.2L-576 -314.9L-576 -312.3L-576 -306.4L-576 -299.7L-576 -294.6L-576 -291.2L-576 -296.3L-576 -306.4L-576 -313.2L-576 -316.6L-576 -317.4L-576 -314.9L-576 -312.3L-576 -307.3L-576 -302.2L-576 -298L-576 -287L-576 -267.6L-576 -254.9L-576 -249.9L-576 -233L-576 -229.6L-576 -227.1L-576 -230.4L-576 -231.3L-576 -222.8L-576 -217.8L-576 -214.4L-576 -210.2L-576 -204.3L-576 -195.8L-576 -188.2L-576 -184.8L-576 -181.5L-576 -173L-576 -162.9L-576 -153.6L-576 -150.2L-576 -153.6L-576 -142.6L-576 -135L-576 -122.4L-576 -130.8L-576 -140.1L-576 -147.7L-576 -150.2L-576 -146.9L-576 -140.9L-576 -132.5L-576 -119L-576 -111.4L-576 -103.8L-576 -85.2L-576 -76.8L-576 -56.5L-576 -46.4L-576 -33.7L-576 -25.3L-576 15.2L-576 46.5L-576 73.5L-576 76L-576 77.7L-565.6 81.1L-556.7 89.5L-538.9 106.4L-528.2 114L-512.2 118.3L-501.5 122.5L-494.3 124.2L-490.8 123.3L-480.1 120.8L-474.7 119.9L-464 125L-453.4 141L-446.2 144.4L-433.8 142.7L-424.8 138.5L-407 127.5L-389.2 118.3L-378.5 114.9L-367.8 113.2L-360.7 110.7L-344.7 102.2L-332.2 100.5L-268 109.8L-262.7 109L-252 104.7L-246.6 103.1L-235.9 103.9L-216.3 111.5L-205.7 113.2L-196.7 110.7L-189.6 105.6L-178.9 92.9L-170 88.7L-162.9 88.7L-155.8 91.2L-143.3 92.9L-132.6 92.1L-125.5 88.7L-91.6 59.2L-75.6 55.8L-61.3 65.1L-41.7 90.4L-29.2 100.5L-13.2 106.4L-2.5 107.3L18.9 101.4L29.6 100.5L36.7 103.1L54.5 119.9L61.6 125L67 126.7L72.3 127.5L84.8 126.7L90.2 126.7L93.7 129.2L102.6 136.8L122.2 147L129.4 154.6L132.9 165.5L131.1 176.5L129.4 197.6L127.6 201L120.5 210.3L118.7 216.2L118.7 222.1L120.5 226.3L122.2 229.7L122.2 233.1L122.2 256.7L100.9 329.3L83 429L81.3 443.3L77.7 454.3L77.7 459.3L79.5 465.3L84.8 476.2L86.6 499L86.6 510L93.7 514.2L99.1 508.3L100.9 495.6L102.6 473.7L109.8 482.1L113.3 498.2L111.5 531.1L115.1 541.2L122.2 551.4L129.4 559L138.3 562.3L147.2 562.3L154.3 564L166.8 572.5L191.7 581.8L197.1 587.7L198.9 594.4L206 600.3L211.3 607.9L209.6 620.6L197.1 637.5L175.7 639.2L132.9 624L122.2 622.3L93.7 624L83 620.6L84.8 613L95.5 600.3L91.9 582.6L74.1 566.6L51 555.6L31.4 555.6L10 568.3L-0.7 572.5L-6.1 567.4L-13.2 559.8L-25.7 561.5L-47.1 569.1L-52.4 569.1L-70.2 565.7L-73.8 563.2L-79.1 553.9L-82.7 552.2L-93.4 554.7L-102.3 559L-109.4 559.8L-114.8 552.2L-114.8 547.2L-113 539.6L-111.2 533.6L-116.6 531.1L-121.9 532L-132.6 537L-137.9 538.7L-145.1 537L-159.3 532.8L-171.8 527.7L-178.9 521L-182.5 523.5L-184.3 524.4L-184.3 525.2L-186.1 528.6L-187.8 521L-191.4 504.1L-195 500.7L-202.1 501.6L-211 504.1L-218.1 508.3L-219.9 512.5L-221.7 514.2L-227 514.2L-235.9 514.2L-237.7 512.5L-235.9 504.1L-237.7 500.7L-243.1 496.5L-248.4 496.5L-253.8 498.2L-260.9 497.3L-268 492.3L-276.9 479.6L-282.3 476.2L-298.3 473.7L-301.9 471.2L-307.2 464.4L-310.8 462.7L-326.8 465.3L-332.2 464.4L-351.8 454.3L-355.3 450.9L-357.1 447.5L-360.7 440.8L-362.5 439.1L-373.2 437.4L-382.1 441.6L-389.2 445L-398.1 440.8L-423.1 412.1L-433.8 404.5L-455.1 396L-474.7 390.1L-496.1 388.4L-558.5 396L-576 401.1L-576 412.1L-576 440.8L-576 451.7L-576 445.8L-576 446.7L-576 438.2L-576 440.8L-576 445L-576 448.4L-576 449.2L-576 447.5L-576 444.1L-576 443.3L-576 447.5L-576 454.3L-576 456.8L-576 458.5L-576 459.3L-576 461L-576 465.3L-576 473.7L-576 468.6L-576 458.5L-576 455.1L-576 445.8L-576 444.1L-576 439.9L-576 435.7L-576 430.6L-576 429L-576 421.4L-576 416.3L-576 414.6L-576 416.3L-576 421.4L-576 418.8L-576 417.1L-576 414.6L-576 412.1L-576 402.8L-576 398.6L-576 389.3L-576 397.7L-576 399.4L-576 401.1L-576 398.6L-576 386.7L-576 384.2L-576 385L-576 384.2L-576 382.5L-576 379.1L-576 378.3L-576 380.8L-576 391L-576 401.1L-576 408.7L-576 412.1L-576 408.7L-576 402.8L-576 396.9L-576 394.3L-576 396L-576 401.1L-576 412.1L-576 413.8L-576 418.8L-576 423L-576 427.3L-576 430.6L-576 434L-576 435.7L-576 434L-576 429L-576 421.4L-576 412.1L-576 418.8L-576 417.1L-576 408.7L-576 407.8L-576 412.9L-576 414.6L-576 406.2L-576 398.6L-576 392.6L-576 388.4L-576 384.2L-576 387.6L-576 386.7L-576 382.5L-576 380.8L-576 381.7L-576 380L-576 375.8L-576 374.1L-576 374.9L-576 376.6L-576 379.1L-576 391L-576 385.9L-576 380.8L-576 376.6L-576 374.9L-576 374.1L-576 370.7L-576 364.8L-576 358L-576 353.8L-576 358L-576 362.3L-576 366.5L-576 373.2L-576 376.6L-576 377.4L-576 374.9L-576 360.6L-576 350.4L-576 346.2L-576 345.4L-576 337.8L-576 336.1L-576 335.2L-576 331L-576 322.6L-576 325.9L-576 314.1L-576 309.9L-576 309.1L-576 305.7L-576 288L-576 287.1L-576 286.3L-576 282.9L-576 271.1L-576 269.4L-576 260.9L-576 259.2L-576 257.6L-576 192.5L-576 177.4L-576 168.9ZM667.5 583.5L680 586L687.1 597.8L692.5 609.6L701.4 619.8L705 634.1L696 643.4L687.1 653.5L672.9 649.3L646.2 630.7L637.2 620.6L630.1 618.1L628.3 615.5L630.1 612.2L646.2 589.4L651.5 585.1L660.4 586.8L667.5 583.5ZM1203.9 387.6L1221.7 394.3L1241.3 408.7L1255.6 426.4L1259.2 445.8L1255.6 454.3L1237.8 478.8L1234.2 483.8L1230.7 490.6L1228.9 528.6L1221.7 537L1202.1 557.3L1196.8 567.4L1187.9 583.5L1179 598.7L1166.5 622.3L1148.7 639.2L1138 651L1143.3 666.2L1141.6 673.8L1143.3 678.9L1148.7 679.7L1152.2 671.3L1159.4 667.9L1161.2 672.9L1168.3 674.6L1173.6 679.7L1182.5 681.4L1170.1 697.4L1150.5 700.8L1143.3 698.3L1127.3 710.1L1111.3 710.1L1105.9 705L1114.8 693.2L1118.4 682.2L1123.7 669.6L1116.6 667L1100.6 667.9L1088.1 678L1088.1 691.5L1089.9 708.4L1089.9 727L1084.5 724.5L1082.7 718.5L1082.7 711.8L1079.2 705.9L1073.8 705.9L1070.3 712.6L1064.9 713.5L1063.1 710.9L1061.4 705.9L1057.8 701.7L1052.5 699.1L1045.3 700.8L1025.7 708.4L1016.8 710.1L1015 708.4L1011.5 704.2L1007.9 702.5L1002.6 704.2L995.4 709.3L991.9 710.1L988.3 707.6L979.4 694.1L974 689L966.9 688.1L943.7 687.3L942 694.1L936.6 698.3L929.5 697.4L922.4 692.4L927.7 689.8L931.3 686.5L933.1 682.2L929.5 678.9L924.1 678L920.6 678.9L915.2 681.4L911.7 682.2L908.1 685.6L909.9 691.5L911.7 700.8L906.3 704.2L901 704.2L895.6 702.5L892.1 699.1L888.5 694.9L884.9 683.9L881.4 678.9L876 674.6L874.2 675.5L870.7 677.2L863.6 678.9L854.6 677.2L826.1 660.3L811.9 658.6L806.5 645.9L806.5 635L808.3 624.8L815.4 612.2L826.1 615.5L831.5 612.2L833.3 616.4L835 623.1L836.8 627.4L851.1 626.5L861.8 627.4L868.9 626.5L876 624L883.2 618.9L886.7 621.4L892.1 621.4L897.4 623.1L902.8 624L904.5 622.3L908.1 619.8L911.7 617.2L915.2 617.2L917 619.8L918.8 624.8L924.1 629.9L929.5 621.4L934.8 618.9L936.6 613.8L920.6 607.1L922.4 586.8L925.9 569.1L927.7 538.7L922.4 510.8L909.9 499.9L904.5 472.9L915.2 457.7L925.9 453.4L940.2 454.3L943.7 452.6L945.5 449.2L949.1 440.8L952.7 437.4L959.8 431.5L974 423.9L981.2 418.8L1023.9 374.1L1032.8 368.2L1077.4 351.3L1086.3 350.4L1100.6 358.9L1138 369L1157.6 371.5L1164.7 375.8L1175.4 381.7L1184.3 385L1203.9 387.6ZM1536 555.6L1536 556.4L1536 558.1L1536 559L1536 563.2L1536 565.7L1536 568.3L1536 572.5L1536 580.1L1536 586.8L1536 594.4L1536 600.3L1536 602L1536 603.7L1536 606.3L1536 610.5L1536 615.5L1536 621.4L1536 623.1L1536 617.2L1536 624L1536 626.5L1536 625.7L1536 622.3L1536 619.8L1536 620.6L1536 623.1L1536 627.4L1536 625.7L1536 615.5L1536 599.5L1536 596.1L1536 594.4L1536 597L1536 602L1536 607.1L1536 610.5L1536 605.4L1536 610.5L1536 605.4L1536 608.8L1536 616.4L1536 624L1536 627.4L1536 635L1536 637.5L1536 638.3L1536 645.1L1536 648.5L1536 652.7L1536 656.1L1536 662.8L1536 667L1536 670.4L1536 672.9L1536 675.5L1536 674.6L1536 672.9L1536 672.1L1536 668.7L1536 669.6L1536 672.1L1536 673.8L1536 675.5L1536 672.1L1536 656.1L1536 651L1536 650.2L1536 653.5L1536 682.2L1536 677.2L1536 647.6L1536 635L1536 624.8L1536 615.5L1536 602.9L1536 595.3L1536 587.7L1536 580.1L1536 572.5L1536 564.9L1536 558.1L1536 550.5L1536 541.2L1536 548L1536 559L1536 580.9L1536 587.7L1536 590.2L1536 592.7L1536 596.1L1536 613.8L1536 629L1536 632.4L1536 635L1536 635.8L1536 683.9L1536 686.5L1536 681.4L1536 675.5L1536 672.1L1536 672.9L1536 678.9L1536 678L1536 676.3L1536 675.5L1536 681.4L1536 683.9L1536 690.7L1536 718.5L1536 714.3L1536 715.2L1536 716.9L1536 714.3L1536 705L1536 702.5L1536 705.9L1536 709.3L1536 713.5L1536 715.2L1536 716L1536 716.9L1536 716L1536 713.5L1536 710.1L1536 705L1536 705.9L1536 708.4L1536 710.1L1536 718.5L1536 750.6L1536 759.1L1536 765L1536 776.8L1536 779.3L1535.4 773.4L1521.1 770L1498 761.6L1481.9 761.6L1471.2 765.8L1462.3 780.2L1455.2 788.6L1448.1 795.4L1421.3 801.3L1391 803.8L1382.1 792.8L1371.4 786.1L1360.7 780.2L1350 781.9L1339.4 781.9L1312.6 772.6L1300.2 771.7L1289.5 768.4L1273.4 756.5L1268.1 757.4L1266.3 752.3L1259.2 741.3L1252 731.2L1253.8 723.6L1260.9 711.8L1257.4 702.5L1255.6 691.5L1255.6 686.5L1266.3 674.6L1275.2 662.8L1294.8 659.4L1298.4 649.3L1298.4 643.4L1294.8 640L1291.2 637.5L1289.5 635.8L1287.7 632.4L1285.9 627.4L1282.3 622.3L1273.4 624L1269.9 618.9L1273.4 602.9L1273.4 590.2L1260.9 583.5L1282.3 542.1L1303.7 537L1307.3 527.7L1305.5 504.1L1316.2 511.7L1319.8 513.4L1326.9 514.2L1332.2 513.4L1378.6 498.2L1401.7 483.8L1430.2 462.7L1448.1 452.6L1444.5 441.6L1455.2 435.7L1471.2 432.3L1481.9 429L1492.6 442.5L1499.7 444.1L1515.8 445L1521.1 447.5L1528.2 452.6L1536 460.2L1536 473.7L1536 490.6L1536 483L1536 476.2L1536 471.2L1536 464.4L1536 455.1L1536 454.3L1536 456.8L1536 459.3L1536 456.8L1536 452.6L1536 461L1536 493.1L1536 507.5L1536 497.3L1536 472.9L1536 466.1L1536 469.5L1536 478.8L1536 512.5L1536 520.1L1536 526L1536 538.7L1536 537L1536 534.5L1536 532.8L1536 534.5L1536 537.9L1536 541.2L1536 542.9L1536 544.6L1536 548L1536 552.2L1536 553.9L1536 557.3L1536 560.7L1536 562.3L1536 564L1536 565.7L1536 569.1L1536 570.8L1536 572.5L1536 580.1L1536 597.8L1536 605.4L1536 609.6L1536 599.5L1536 600.3L1536 603.7L1536 607.9L1536 612.2L1536 613.8L1536 614.7L1536 618.1L1536 624L1536 616.4L1536 594.4L1536 589.4L1536 587.7L1536 584.3L1536 581.8L1536 580.9L1536 578.4L1536 576.7L1536 572.5L1536 573.3L1536 578.4L1536 579.2L1536 578.4L1536 575.9L1536 570.8L1536 562.3L1536 553.1L1536 543.8L1536 537L1536 534.5L1536 532L1536 527.7L1536 524.4L1536 526L1536 529.4L1536 532.8L1536 538.7L1536 524.4L1536 505.8L1536 493.1L1536 498.2L1536 494L1536 478.8L1536 475.4L1536 478.8L1536 487.2L1536 484.7L1536 480.5L1536 475.4L1536 466.1L1536 449.2L1536 427.3L1536 419.7L1536 402.8L1536 394.3L1536 384.2L1536 376.6L1536 372.4L1536 370.7L1536 364.8L1536 352.1L1536 337.8L1536 329.3L1536 324.3L1536 322.6L1536 313.3L1536 312.4L1536 310.7L1536 294.7L1536 293L1536 291.3L1536 294.7L1536 299.8L1536 304.8L1536 304L1536 300.6L1536 299.8L1536 302.3L1536 306.5L1536 317.5L1536 336.1L1536 356.3L1536 366.5L1536 370.7L1536 374.1L1536 394.3L1536 414.6L1536 420.5L1536 421.4L1536 420.5L1536 418.8L1536 434L1536 435.7L1536 434L1536 429L1536 422.2L1536 409.5L1536 404.5L1536 399.4L1536 397.7L1536 395.2L1536 391L1536 379.1L1536 374.9L1536 373.2L1536 374.1L1536 376.6L1536 383.4L1536 384.2L1536 385L1536 387.6L1536 389.3L1536 391L1536 393.5L1536 394.3L1536 402.8L1536 435.7L1536 444.1L1536 456L1536 478.8L1536 513.4L1536 521L1536 523.5L1536 516.8L1536 507.5L1536 502.4L1536 498.2L1536 485.5L1536 476.2L1536 471.2L1536 466.1L1536 459.3L1536 439.9L1536 424.7L1536 412.9L1536 404.5L1536 397.7L1536 394.3L1536 397.7L1536 401.1L1536 404.5L1536 410.4L1536 421.4L1536 435.7L1536 459.3L1536 485.5L1536 504.1L1536 523.5L1536 541.2L1536 553.9L1536 564.9L1536 572.5L1536 575.9L1536 574.2L1536 570.8L1536 566.6L1536 562.3L1536 557.3L1536 553.1L1536 549.7L1536 547.2L1536 543.8L1536 539.6L1536 532.8L1536 530.3L1536 536.2L1536 547.2L1536 555.6ZM703.2 394.3L719.2 409.5L738.8 422.2L749.5 437.4L742.4 459.3L737 464.4L722.8 477.9L712.1 483L701.4 496.5L696 500.7L660.4 503.2L655.1 505.8L651.5 516.8L642.6 524.4L576.7 548.8L555.3 561.5L539.2 579.2L528.5 599.5L521.4 607.1L510.7 610.5L501.8 613.8L496.5 623.1L498.2 635L505.4 644.2L508.9 640.9L507.2 639.2L501.8 630.7L510.7 627.4L514.3 635.8L512.5 660.3L508.9 665.4L501.8 669.6L492.9 673.8L485.8 675.5L473.3 676.3L462.6 675.5L451.9 672.9L443 667L443 659.4L453.7 651.8L475.1 640.9L480.4 634.1L485.8 623.1L487.6 611.3L484 602L482.2 598.7L473.3 580.9L469.7 579.2L464.4 577.5L460.8 575.9L446.6 564.9L441.2 557.3L437.7 550.5L434.1 542.9L425.2 535.3L407.4 524.4L373.5 492.3L359.2 483.8L295.1 452.6L275.5 449.2L216.7 449.2L200.6 443.3L184.6 431.5L172.1 417.1L132.9 358.9L122.2 310.7L125.8 297.2L140.1 294.7L150.7 295.6L157.9 299.8L161.4 306.5L168.6 314.1L175.7 316.7L182.8 315L197.1 305.7L204.2 310.7L214.9 313.3L234.5 315.8L243.4 317.5L325.4 346.2L343.2 340.3L387.8 340.3L407.4 336.1L427 321.7L462.6 286.3L482.2 277.8L491.1 277.8L501.8 279.5L512.5 283.7L521.4 289.6L528.5 294.7L562.4 302.3L644.4 336.1L660.4 347.1L676.4 360.6L703.2 394.3ZM678.2 -298L680 -284.5L671.1 -280.3L649.7 -280.3L644.4 -281.9L635.5 -286.2L626.5 -287.9L621.2 -291.2L619.4 -292.9L615.9 -294.6L614.1 -293.8L610.5 -291.2L606.9 -289.5L603.4 -287.9L599.8 -287.9L596.3 -289.5L594.5 -291.2L590.9 -293.8L585.6 -294.6L569.5 -286.2L566 -286.2L567.7 -279.4L573.1 -276.9L578.4 -276L583.8 -273.5L589.1 -269.3L592.7 -266.7L594.5 -263.4L583.8 -256.6L571.3 -259.1L553.5 -273.5L546.4 -266.7L544.6 -264.2L544.6 -260.8L544.6 -259.1L546.4 -260L546.4 -256.6L549.9 -252.4L549.9 -249.9L548.1 -248.2L544.6 -246.5L541 -246.5L539.2 -248.2L537.4 -248.2L526.8 -258.3L526.8 -261.7L532.1 -280.3L514.3 -278.6L505.4 -280.3L501.8 -286.2L503.6 -298L508.9 -303.9L516.1 -309.8L523.2 -318.2L516.1 -326.7L521.4 -330.9L532.1 -332.6L542.8 -332.6L583.8 -332.6L624.8 -328.4L635.5 -324.2L669.3 -305.6L678.2 -298ZM-75.6 -292.9L-66.7 -288.7L-52.4 -283.6L-45.3 -276.9L-36.4 -259.1L-50.6 -258.3L-73.8 -243.9L-107.6 -239.7L-120.1 -227.9L-130.8 -225.4L-143.3 -226.2L-152.2 -220.3L-162.9 -202.6L-155.8 -200L-150.4 -195L-150.4 -189.9L-161.1 -185.7L-182.5 -184L-209.2 -187.4L-244.9 -193.3L-253.8 -193.3L-264.5 -195L-275.2 -184.8L-291.2 -185.7L-300.1 -180.6L-305.4 -173L-309 -165.4L-310.8 -158.7L-314.4 -153.6L-317.9 -144.3L-321.5 -133.3L-330.4 -130L-339.3 -125.7L-342.9 -130L-348.2 -135L-360.7 -139.3L-385.6 -136.7L-460.5 -140.9L-469.4 -145.2L-478.3 -146L-501.5 -138.4L-512.2 -140.1L-515.7 -157L-517.5 -161.2L-521.1 -164.6L-521.1 -167.1L-515.7 -170.5L-515.7 -174.7L-521.1 -175.6L-533.5 -180.6L-537.1 -179.8L-538.9 -173.9L-538.9 -164.6L-542.5 -160.4L-537.1 -154.5L-526.4 -148.5L-521.1 -142.6L-522.9 -136.7L-530 -134.2L-576 -169.7L-576 -170.5L-576 -169.7L-576 -170.5L-576 -176.4L-576 -191.6L-576 -198.4L-576 -205.1L-576 -208.5L-576 -201.7L-576 -204.3L-576 -211.9L-576 -221.2L-576 -230.4L-576 -233L-576 -233.8L-576 -236.3L-576 -244.8L-576 -258.3L-576 -287.9L-576 -295.4L-576 -301.4L-576 -303.9L-576 -304.7L-560.3 -309.8L-521.1 -303L-458.7 -303.9L-373.2 -309L-334 -302.2L-260.9 -310.6L-202.1 -309L-136.2 -317.4L-114.8 -314.9L-104.1 -311.5L-93.4 -306.4L-84.5 -300.5L-75.6 -292.9ZM195.3 -184.8L200.6 -184.8L206 -184L209.6 -181.5L209.6 -176.4L209.6 -168L207.8 -166.3L165 -170.5L154.3 -170.5L149 -170.5L145.4 -173L147.2 -178.1L149 -181.5L150.7 -183.2L168.6 -190.8L173.9 -191.6L177.5 -190.8L188.2 -185.7L195.3 -184.8ZM83 -205.1L90.2 -193.3L97.3 -184L95.5 -171.3L95.5 -160.4L88.4 -161.2L77.7 -166.3L65.2 -170.5L61.6 -176.4L52.7 -175.6L45.6 -178.1L42 -186.5L36.7 -199.2L34.9 -209.3L47.4 -222.8L59.9 -225.4L70.6 -222L77.7 -215.2L83 -205.1ZM836.8 -196.7L838.6 -194.1L840.4 -187.4L838.6 -168L829.7 -157L810.1 -151.1L790.5 -155.3L770.9 -165.4L763.8 -174.7L769.1 -179.8L772.7 -180.6L774.5 -178.1L776.2 -178.9L781.6 -192.4L785.1 -191.6L786.9 -187.4L788.7 -181.5L792.3 -176.4L795.8 -174.7L803 -175.6L813.7 -171.3L826.1 -170.5L831.5 -170.5L833.3 -173L831.5 -173.9L829.7 -173L826.1 -176.4L824.4 -181.5L826.1 -185.7L829.7 -188.2L833.3 -188.2L835 -184.8L835 -186.5L836.8 -193.3L836.8 -196.7Z"],"rivers":[],"insets":[{"x":198,"y":35,"w":346.5,"h":210,"paths":["M198 35L198 86.2L198 111.6L198 125.9L198 149.6L198 168.1L198 180.8L198 186.7L198 189.2L198 196L198 205.3L198 214.6L198 245L198.6 245L228.9 245L252.1 245L261 245L266.3 245L269.9 245L275.2 245L280.6 245L284.1 245L289.5 245L302 245L312.7 245L321.6 245L328.7 245L335.8 245L357.2 245L360.8 245L362.6 245L357.2 245L351.9 245L346.5 245L334 245L293.1 245L289.5 245L285.9 245L278.8 245L275.2 245L271.7 245L268.1 245L262.8 245L257.4 245L253.9 245L250.3 245L246.7 245L241.4 245L239.6 245L241.4 245L244.9 245L248.5 245L250.3 245L248.5 245L246.7 245L250.3 245L244.9 245L236 245L228.9 245L211.1 245L205.7 245L202.2 245L200.4 245L198 245L202.2 245L209.3 245L205.7 245L198 245L198.6 245L204 245L209.3 245L212.9 245L218.2 245L223.6 245L234.3 245L252.1 245L257.4 245L253.9 245L244.9 245L230.7 245L216.4 245L198 245L200.4 245L211.1 245L221.8 245L227.1 245L234.3 245L239.6 245L241.4 245L248.5 245L250.3 245L252.1 245L253.9 245L257.4 245L259.2 245L264.5 245L275.2 245L277 245L278.8 245L282.4 245L302 245L309.1 245L319.8 245L326.9 245L337.6 245L346.5 245L353.6 245L359 245L366.1 245L371.5 245L375 245L383.9 245L394.6 245L405.3 245L426.7 245L433.8 245L465.9 245L474.8 245L483.7 245L508.7 245L517.6 245L544.5 245L542.5 245L526.5 245L517.6 245L510.5 245L474.8 245L451.7 245L449.9 245L455.2 245L457 245L451.7 245L442.7 245L437.4 245L426.7 245L416 245L407.1 245L403.5 245L405.3 245L410.7 245L412.5 245L410.7 245L401.8 245L373.2 245L360.8 245L351.9 245L343 245L330.5 245L325.1 245L319.8 245L325.1 245L323.4 245L319.8 245L316.2 245L309.1 245L303.8 245L298.4 245L293.1 245L284.1 245L271.7 245L266.3 245L253.9 245L250.3 245L237.8 245L234.3 245L232.5 245L228.9 245L225.3 245L216.4 245L212.9 245L207.5 245L202.2 245L198 245L198 166.4L198 154.6L198 149.6L198 144.5L198 138.6L198 131.8L198 126.8L198 105.7L198 98.1L198 79.5L198 67.7L198 58.4L198 55.8L198 52.5L198 50.8L198 49.9L198 47.4L198 43.2L198 35L198 37.3L198 35ZM528.3 224.7L530.1 234.8L530.1 245L521.2 245L515.8 245L508.7 245L506.9 245L508.7 245L510.5 245L506.9 245L505.1 245L503.3 245L501.6 245L499.8 245L492.6 245L490.9 245L480.2 245L471.3 245L453.4 245L449.9 245L439.2 245L433.8 245L430.3 245L414.2 245L408.9 245L407.1 245L412.5 245L417.8 245L424.9 245L430.3 245L433.8 245L432.1 245L428.5 242.4L426.7 239.9L428.5 237.4L433.8 234.8L439.2 234L449.9 238.2L453.4 238.2L460.6 232.3L464.1 215.4L471.3 211.2L476.6 214.6L490.9 232.3L498 238.2L501.6 232.3L501.6 225.5L498 219.6L494.4 214.6L499.8 211.2L506.9 210.3L512.2 211.2L519.4 214.6L522.9 218.8L526.5 222.2L528.3 224.7Z","M198 35L205.7 35L198.6 35L198 35L198.6 35L198 35L218.2 35L277 35L282.4 35L291.3 35L300.2 35L302 35L309.1 35L314.4 35L319.8 35L332.3 35L339.4 35L357.2 35L362.6 35L376.8 35L371.5 35L375 35L410.7 35L416 35L426.7 35L430.3 35L432.1 35L433.8 35L437.4 35L446.3 35L448.1 35L446.3 35L441 35L444.5 35L467.7 35L480.2 35L489.1 35L494.4 35L498 35L508.7 35L510.5 35L515.8 35L514 35L517.6 35L522.9 35L530.1 35L535.4 35L539 35L544.5 35L544.5 46.6L544.5 69.3L544.5 82L544.5 87.1L544.5 92.1L544.5 114.1L544.5 121.7L544.5 123.4L544.5 130.1L544.5 131.8L540.8 131L531.8 128.4L512.2 120.8L508.7 117.5L506.9 112.4L508.7 103.1L505.1 95.5L499.8 90.5L492.6 85.4L487.3 80.3L485.5 62.6L498 53.3L515.8 46.6L528.3 35L519.4 35L510.5 35L501.6 37.3L485.5 49.9L482 51.6L480.2 48.2L476.6 39.8L460.6 35L449.9 35L439.2 35L435.6 35L441 35L458.8 35L458.8 37.3L457 51.6L458.8 58.4L460.6 65.1L462.3 72.7L460.6 80.3L442.7 94.7L419.6 88.8L376.8 66.8L364.3 67.7L343 77.8L334 80.3L312.7 78.6L305.5 79.5L298.4 83.7L271.7 116.6L257.4 128.4L239.6 125.1L239.6 122.5L236 117.5L232.5 114.1L228.9 116.6L230.7 121.7L232.5 129.3L232.5 133.5L232.5 139.4L223.6 152.1L216.4 169.8L209.3 159.7L198 145.3L198 135.2L198 125.1L198 71L198 51.6L198 35.6L198 35Z","M435.6 109.9L448.1 112.4L455.2 114.9L457 118.3L451.7 127.6L442.7 137.7L432.1 146.2L421.4 149.6L408.9 150.4L400 154.6L382.2 166.4L380.4 169L378.6 170.7L375 171.5L369.7 173.2L357.2 172.3L351.9 170.7L348.3 168.1L344.7 161.4L334 156.3L321.6 153.8L310.9 152.1L289.5 152.9L280.6 150.4L277 143.6L278.8 136L294.8 114.9L296.6 105.7L298.4 99.7L303.8 94.7L310.9 90.5L316.2 89.6L326.9 91.3L337.6 89.6L351.9 82.9L359 80.3L371.5 81.2L383.9 85.4L421.4 104.8L435.6 109.9Z"],"label":"Singapur, rund 1.700 km nordwestlich"}],"calc":{"prices":[[2699,1959],[2349,2049],[2369,2049],[3199,2049],[2369,2049],[2999,2199],[2599,2049]]}};
+(function(){
+const T=TRIP,PR=T.proj;
+const P=(lat,lon)=>[(lon-PR.lon0)*PR.kx,(PR.lat0-lat)*PR.ky];
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const $=id=>document.getElementById(id);
+const closed=pts=>{const q=pts.map(p=>P(p[0],p[1])),n=q.length,m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let d='M'+m(q[n-1],q[0]).join(' ');for(let i=0;i<n;i++)d+=' Q'+q[i].join(' ')+' '+m(q[i],q[(i+1)%n]).join(' ');return d+'Z'};
+// Catmull-Rom: weiche Linie durch alle Punkte
+const through=q=>{let d='M'+q[0].join(' ');for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],e=q[Math.min(q.length-1,i+2)];d+=` C${b[0]+(c[0]-a[0])/6} ${b[1]+(c[1]-a[1])/6} ${c[0]-(e[0]-b[0])/6} ${c[1]-(e[1]-b[1])/6} ${c[0]} ${c[1]}`}return d};
+
+// Kartengrund: echte Küsten und Grenzen (Natural Earth), dazu Flüsse und Ausschnitte
+const svg=$('map'),geo=el('g',{id:'geo0'});svg.insertBefore(geo,svg.firstChild);
+T.geo.forEach(d=>{el('path',{class:'landshape',d},geo);el('path',{class:'landshape',d},$('mShapes'))});
+const sh=$('shapes');let mainRiver=null;
+(T.shapes||[]).forEach(s=>{
+ if(s.k==='hills')s.items.forEach(h=>{const [x,y]=P(h[0],h[1]);el('ellipse',{class:'hill',cx:x,cy:y,rx:h[2],ry:h[3]},$('hills'))});
+ else if(s.k==='islets')s.items.forEach(i=>{const [x,y]=P(i[0],i[1]);el('circle',{class:'landshape',cx:x,cy:y,r:i[2]},sh)});
+ else if(s.k==='land')el('path',{class:'landshape',d:closed(s.pts)},sh);
+});
+T.rivers.forEach(r=>{const p=el('path',{class:'river'+(r.main?'':' thin'),d:r.d},sh);if(r.main)mainRiver=p});
+(T.insets||[]).forEach(n=>{el('rect',{class:'sea',x:n.x,y:n.y,width:n.w,height:n.h},sh);n.paths.forEach(d=>el('path',{class:'landshape',d},sh));el('rect',{class:'frame',x:n.x,y:n.y,width:n.w,height:n.h},sh);
+ const t=el('text',{class:'geo small',x:n.x+n.w/2,y:n.y+n.h},$('geo'));t.textContent=n.label;t.setAttribute('dy','1.4em')});
+(T.labels||[]).forEach(g=>{const [x,y]=P(g[1],g[2]);el('text',{class:'geo'+(g[3]?' small':''),x,y},$('geo')).textContent=g[0]});
+
+// Orte
+const PL=T.places;
+const mLen=mainRiver?mainRiver.getTotalLength():0;
+const snap=xy=>{let best=0,bd=1e9;const scan=(a,b,step)=>{for(let l=Math.max(0,a);l<=Math.min(mLen,b);l+=step){const p=mainRiver.getPointAtLength(l),d=(p.x-xy[0])**2+(p.y-xy[1])**2;if(d<bd){bd=d;best=l}}};scan(0,mLen,8);scan(best-8,best+8,.5);const p=mainRiver.getPointAtLength(best);return {l:best,xy:[p.x,p.y]}};
+for(const k in PL){const p=PL[k];p.xy=P(p.c[0],p.c[1]);if(p.river&&mainRiver){const s=snap(p.xy);p.xy=s.xy;p.l=s.l}
+ const g=el('g',{class:'place'+(p.minor?' minor':''),transform:`translate(${p.xy[0]} ${p.xy[1]})`,style:'--side:'+p.side},$('places'));p.g=g;
+ const s=el('g',{class:'sc'},g);el('circle',{r:5},s);
+ el('text',{x:p.side*10,y:4.5,'text-anchor':p.side>0?'start':'end'},s).textContent=p.n;}
+const pt=x=>typeof x==='string'?PL[x].xy:P(x[0],x[1]);
+const alongRiver=(a,b)=>{const out=[];for(let i=0;i<=24;i++){const p=mainRiver.getPointAtLength(PL[a].l+(PL[b].l-PL[a].l)*i/24);out.push([p.x,p.y])}return out};
+const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;
+
+const DAYS=T.days,N=DAYS.length-1,FIN=N,STAYS=T.stays;
+const stayOf=n=>STAYS.find(s=>n>=s[1]&&n<=s[2]);
+
+// Routen: Vorschau (gepunktet), animierte Linie, Kopie für die Übersicht
+DAYS.forEach(d=>{ let dd;
+ if(d.riverTrip&&mainRiver){const out=alongRiver(d.riverTrip[0],d.riverTrip[1]);dd='M'+out.concat(out.slice(0,-1).reverse()).map(p=>p.join(' ')).join(' L')}
+ else if(d.fly){dd=arc(pt(d.fly[0]),pt(d.fly[1]),d.bend||1);if(d.route)dd+=through(d.route.map(pt)).replace(/^M[^C]*/,' ')}
+ else if(d.route)dd=through(d.route.map(pt));
+ if(dd){el('path',{class:'ghost',d:dd},$('ghosts'));
+  d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.len=d.path.getTotalLength();
+  d.path.style.strokeDasharray='0 '+(d.len+10);
+  el('path',{class:'mroute',d:dd},$('mRoutes'));}
+ const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx,h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
+});
+const OVER=DAYS[FIN].vb;
+$('mini').setAttribute('viewBox',OVER.join(' '));
+
+// Google-Maps-Link je Tag (echte Koordinaten)
+const real=k=>(PL[k].real||PL[k].c).map(v=>v.toFixed(4)).join(',');
+const gmaps=(d)=>{const G='https://www.google.com/maps/',dir=s=>({route:true,url:G+'dir/?api=1&origin='+real(s[0])+'&destination='+real(s[s.length-1])+(s.length>2?'&waypoints='+s.slice(1,-1).map(real).join('%7C'):'')}),spot=k=>({route:false,url:G+'search/?api=1&query='+real(k)});
+ if(d.fin){const s=T.finStops&&T.finStops.length?T.finStops:[DAYS[0].at];return s.length<2?spot(s[0]):dir(s)}
+ const stops=(d.fly?d.on:[d.at,...d.on]).filter((k,i,a)=>a.indexOf(k)===i&&!PL[k].real);
+ if(d.fly&&!d.route||stops.length<2)return spot(d.on[d.on.length-1]||d.at);
+ const main=d.on.filter(k=>!PL[k].minor&&k!==stops[0]&&stops.includes(k)),end=main.length?main[main.length-1]:stops[0];
+ return dir([stops[0],...stops.slice(1).filter(k=>k!==end),end])};
+
+// Zeitleiste
+const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
+btns.forEach((b,i)=>b.classList.add('k-'+DAYS[i].kind));
+const stayEls=STAYS.map(s=>{const e=document.createElement('div');e.className='stay';e.textContent=s[0];e.title=s[3];e.style.gridColumn=s[1]+' / '+(s[2]+1);$('stays').appendChild(e);return e});
+
+const me=$('me');
+// --- transitions.dev-Rezepte: Zahl, Textwechsel, gleitende Markierung
+let dayNo=1,started=false;
+function setNumber(next){const num=$('dNum'),prev=String(dayNo),str=String(next),same=prev.length===str.length;
+ num.style.setProperty('--subtle-dir',next>=dayNo?'1':'-1');num.classList.remove('is-animating');num.replaceChildren();
+ [...str].forEach((ch,i)=>{if(same&&prev[i]===ch){num.append(ch);return}
+  const slot=document.createElement('span');slot.className='t-subtle-slot';
+  if(same){const old=document.createElement('span');old.className='t-subtle-old';old.setAttribute('aria-hidden','true');old.textContent=prev[i];slot.appendChild(old)}
+  const fresh=document.createElement('span');fresh.className='t-subtle-new';fresh.textContent=ch;slot.appendChild(fresh);num.appendChild(slot)});
+ dayNo=next;void num.offsetHeight;num.classList.add('is-animating')}
+const pill=line.querySelector('.t-tabs-pill');
+function movePill(animate){const b=cur<N?btns[cur]:null;pill.style.opacity=b?1:0;if(!b)return;
+ const set=()=>{pill.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`;pill.style.width=b.offsetWidth+'px';pill.style.height=b.offsetHeight+'px'};
+ if(animate)set();else{const p=pill.style.transition;pill.style.transition='none';set();void pill.offsetWidth;pill.style.transition=p}}
+document.addEventListener('touchstart',()=>{},{passive:true});
+
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let cur=0,playing=!reduce,e=0,last=0,vbFrom=OVER.slice(),vbNow=OVER.slice();
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const clamp=t=>Math.max(0,Math.min(1,t));
+const dur=d=>d.fin?3200:d.path?7800:5400;
+
+function setVB(v){vbNow=v;svg.setAttribute('viewBox',v.join(' '));
+ const s=Math.min(v[2]/(svg.clientWidth||960),v[3]/(svg.clientHeight||700));svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
+ const r=$('mView');r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':''}
+function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
+ setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'Tag von '+N;
+ $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
+ const ul=$('dList');ul.classList.remove('is-shown');ul.innerHTML='';d.li.forEach((it,k)=>{const li=document.createElement('li');li.className='t-stagger-line '+it.k;li.style.setProperty('--i',k);li.textContent=it.t;
+  if(it.k==='opt'){const bd=document.createElement('span');bd.className='badge';bd.textContent='optional';li.append(' ',bd)}ul.appendChild(li)});void ul.offsetHeight;ul.classList.add('is-shown');
+ const tg=$('dTags');tg.innerHTML='';(d.tags||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;if(x==='lange Fahrt')li.className='warn';tg.appendChild(li)});
+ const nights=st?(st[2]>st[1]?'Nacht\u00a0'+(n-st[1]+1)+'\u00a0von\u00a0'+(st[2]-st[1]+1):'1\u00a0Nacht'):'';
+ const lastDay=n===N,noStay=lastDay?T.lastNight:'unterwegs';
+ const ds=$('dStay');ds.textContent='';
+ if(d.fin||!st)ds.textContent=d.fin?d.stay:noStay;
+ else{if(st[4]){const a=document.createElement('a');a.href=st[4];a.target='_blank';a.rel='noopener';a.textContent=st[3];ds.append(a)}else ds.append(st[3]);ds.append(', '+nights);if(st[5]){const g=document.createElement('span');g.className='g';g.textContent=st[5];ds.append(' ',g)}}
+ $('dMove').textContent=d.mv;$('dMeal').textContent=d.meal;
+ const gm=gmaps(d);$('gm').href=gm.url;$('gm').textContent=d.fin?(T.finGm||(gm.route?'Ganze Route in Google Maps öffnen':'Ort in Google Maps öffnen')):gm.route?'Tagesroute in Google Maps öffnen':'Ort in Google Maps öffnen';
+ $('live').textContent=d.fin?d.w+': '+d.t:'Tag '+n+': '+d.w;
+ $('meIcon').textContent=d.icon;
+ btns.forEach((b,j)=>{b.classList.toggle('past',j<i);b.style.removeProperty('--p');if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
+ STAYS.forEach((s,j)=>stayEls[j].classList.toggle('on',!d.fin&&n>=s[1]&&n<=s[2]));
+ $('all').setAttribute('aria-pressed',d.fin?'true':'false');
+ const seen=new Set([DAYS[0].at]);for(let j=0;j<=i;j++)DAYS[j].on.forEach(k=>seen.add(k));
+ for(const k in PL){PL[k].g.classList.toggle('seen',seen.has(k));PL[k].g.classList.toggle('now',!d.fin&&(d.on.includes(k)||k===d.at))}
+ DAYS.forEach((x,j)=>{if(!x.path)return;x.path.classList.toggle('done',j<i);x.path.style.strokeDasharray=j<i?(x.len+' 0'):('0 '+(x.len+10))});
+ svg.classList.toggle('final',!!d.fin);me.style.display=$('mDot').style.display=d.fin?'none':'';
+ document.querySelector('.mini').style.display=d.fin?'none':'';
+}
+function frame(i,t){const d=DAYS[i];
+ const lead=i===0?900:0,k=ease(clamp((t-lead)/1800));if(k<1)setVB(vbFrom.map((a,n)=>a+(d.vb[n]-a)*k));else if(vbNow!==d.vb)setVB(d.vb);
+ if(!d.fin){let pos;
+  if(d.path){const r=ease(clamp((t-1200)/4000));const L=d.len*r;d.path.style.strokeDasharray=L+' '+(d.len+10);const p=d.path.getPointAtLength(L);pos=[p.x,p.y]}
+  else pos=PL[d.at].xy;
+  me.setAttribute('transform',`translate(${pos[0]} ${pos[1]})`);
+  $('mDot').setAttribute('cx',pos[0]);$('mDot').setAttribute('cy',pos[1]);
+  btns[i].style.setProperty('--p',clamp(t/dur(d)))}
+}
+// Tageswechsel als View Transition: die Karte gleitet in Blätterrichtung, die Karte dahinter läuft live weiter
+function change(update,dir){
+ if(!started||reduce||!document.startViewTransition){update();return}
+ try{document.startViewTransition({update,types:[dir]})}catch{try{document.startViewTransition(update)}catch{update()}}}
+function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;cur=to;vbFrom=vbNow.slice();
+ if(jump&&!playing){e=dur(DAYS[cur]);vbFrom=DAYS[cur].vb}else e=0;
+ change(()=>{panel(cur);frame(cur,e)},cur>=from?'forward':'backward');
+ movePill(started);label();started=true}
+function label(){$('play').textContent=playing?'Pause':cur===FIN?'Nochmal von vorn':'Abspielen'}
+function setPlay(p){playing=p;label()}
+function tick(now){const dt=Math.min(100,now-last);last=now;
+ if(playing){e+=dt;const d=DAYS[cur];
+  if(e>=dur(d)){frame(cur,dur(d));if(cur<FIN)go(cur+1);else setPlay(false)}
+  else frame(cur,e)}
+ requestAnimationFrame(tick)}
+
+$('play').onclick=()=>{if(!playing&&cur===FIN){playing=true;go(0)}else{if(!playing&&e>=dur(DAYS[cur])){e=0;vbFrom=vbNow.slice()}setPlay(!playing)}};
+$('prev').onclick=()=>go(cur-1,true);
+$('next').onclick=()=>go(cur+1,true);
+$('all').onclick=()=>{setPlay(false);go(FIN,true)};
+addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
+ if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
+ else if(ev.key==='ArrowLeft'){go(cur-1,true);ev.preventDefault()}
+ else if(ev.key===' '){$('play').click();ev.preventDefault()}});
+addEventListener('resize',()=>{setVB(vbNow);movePill(false)});
+// Preisrechner
+const calc=$('calc');
+if(calc&&T.calc){const upd=()=>{const row=T.calc.prices[+$('calcSeason').value]||T.calc.prices[0];let sum=0,people=0,adults=0;
+  row.forEach((p,i)=>{const n=Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));sum+=n*p;people+=n;if(i===0)adults=n});
+  $('calcTotal').textContent=sum.toLocaleString('de-DE')+' €';
+  $('calcNote').textContent=people?(adults<2&&people>adults?'Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern. ':'')+'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge':'Bitte Personen eintragen'};
+ calc.addEventListener('input',upd);upd()}
+// Drucken: Gesamtroute zeigen
+addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);vbFrom=DAYS[FIN].vb;panel(FIN);frame(FIN,e);movePill(false);label()});
+if(self.ResizeObserver)new ResizeObserver(()=>movePill(false)).observe(line);
+
+setVB(OVER);go(0,true);
+requestAnimationFrame(t=>{last=t;requestAnimationFrame(tick)});
+})();
+
+(function(){const meta=document.querySelector('meta[name="color-scheme"]'),box=document.querySelector('.settings');if(!meta||!box)return;
+ box.querySelectorAll('input[name="scheme"]').forEach(r=>{r.checked=r.value===meta.content;
+  r.addEventListener('change',()=>{meta.content=r.value;try{if(r.value==='light dark')localStorage.removeItem('color-scheme');else localStorage.setItem('color-scheme',r.value)}catch{}})});
+ document.addEventListener('click',ev=>{if(box.open&&!box.contains(ev.target))box.open=false});
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&box.open){box.open=false;box.querySelector('summary').focus()}});
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
