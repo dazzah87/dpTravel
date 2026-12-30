@@ -9,8 +9,7 @@ Hier liegt immer der aktuelle Stand, ohne etwas ausführen zu müssen. Anklicken
 - [Reisevergleich](https://github.com/dazzah87/dpTravel/releases/download/seiten/Reisevergleich.html)
 - [A: Laos & Vietnam](https://github.com/dazzah87/dpTravel/releases/download/seiten/Laos-Vietnam-Reiseverlauf.html)
 - [B: Bali](https://github.com/dazzah87/dpTravel/releases/download/seiten/Bali-Reiseverlauf.html)
-- [C: Vietnam-Gruppenreise](https://github.com/dazzah87/dpTravel/releases/download/seiten/Vietnam-Reiseverlauf.html)
-- [Alle vier Seiten als Zip](https://github.com/dazzah87/dpTravel/releases/download/seiten/dpTravel-Seiten.zip)
+- [Alle drei Seiten als Zip](https://github.com/dazzah87/dpTravel/releases/download/seiten/dpTravel-Seiten.zip)
 
 GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht unter [Aktuelle Seiten](https://github.com/dazzah87/dpTravel/releases/tag/seiten).
 
