@@ -34,7 +34,7 @@ Offen: Welche Kriterien für die Entscheidung den Ausschlag geben (zum Beispiel 
 - Der Vergleich stellt alle Reisen aus `trips/` nebeneinander.
 - Flüge stehen in `flights.js`: je Reise ein günstigstes und ein schnellstes Angebot ab Frankfurt, mit Quelle und Stand. Sie fließen in Einzelseite und Vergleich.
 - Die Reisegruppe (Erwachsene, Kinder, Alter je Kind) ist im Vergleich und im Preisrechner einstellbar. `party.js` rechnet die Preise dafür und kennzeichnet Hochgerechnetes und Angenommenes als „geschätzt“.
-- Jede fertige Seite kommt ohne externe Abhängigkeiten aus: keine CDN-Links, Schriften oder Bilder von außen.
+- Jede fertige Seite soll ohne externe Abhängigkeiten auskommen: keine CDN-Links, Schriften oder Bilder von außen (Regel aus `CLAUDE.md`). Stand 30.12.2026 laden `template.html` und `compare.js` die beiden Schriften noch von Google Fonts; ohne Netz greifen Systemschriften. Offen: Schriften einbetten oder die Regel anpassen.
 - Tests und Linter gibt es nicht. `build.js` prüft die Reisedaten und bricht bei Fehlern ab.
 - Gebaut wird mit Node: `build.js` je Reise, `compare.js` für den Vergleich, `template.html` als Gerüst mit dem gesamten CSS, `engine.js` als Logik im Browser.
 - Jede neue Reise ist bisher Handarbeit, und nur ein Anbieter ist erprobt.
