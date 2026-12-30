@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T21:36:34Z",
+  "generatedAt": "2026-12-30T21:38:53Z",
   "title": "Design System: dpTravel",
   "extensions": {
     "colorMeta": {
@@ -572,6 +572,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "a20fc27da45d06df14250ffa2e8f19d18d8df46b7af3253dbd1eba15b697cbd9"
+    "digest": "182fb872c10d2d680e4bc80d3abd91cc34f61f17cf1b9f194ecc89c5208fe878"
   }
 }

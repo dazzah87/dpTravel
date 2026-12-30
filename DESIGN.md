@@ -246,7 +246,7 @@ Sachlich und ruhig, Kartenblatt mit Faltlinie.
 - **Hover** (nur mit Maus): Fläche mischt 16 % Bernstein ins Kartenblatt, in 120ms.
 - **Gedrückt:** schrumpft auf 97 % in 80ms, löst sich in 150ms.
 - **Eingeschaltet** („Ganze Route“): Rahmen in Routenrot, innen 1px verstärkt.
-- **Umschalter Hell/Dunkel:** zwei Schaltflächen in einem gemeinsamen Rahmen oben rechts im Kopf (10px Rundung außen, 8px innen, 3px Abstand). Die gewählte trägt den Rahmen in Routenrot wie „Ganze Route“. Ohne eigene Wahl gilt die Einstellung des Geräts.
+- **Umschalter Hell/Dunkel:** ein Schalter oben rechts im Kopf, voll gerundet, 40px hoch, mit den Wörtern „Hell“ und „Dunkel“ als Label. Unter dem gewählten Wort liegt eine Marke in Bernstein (30 % im Kartenblatt), die in 250ms hinübergleitet: Bernstein heißt „hier“. Das nicht gewählte Wort steht in Moosgrau. Ohne eigene Wahl gilt die Einstellung des Geräts.
 - **Fokus:** 3px Routenrot mit 2px Abstand, für alle Bedienelemente gleich.
 - **Auswahl und Rollbalken:** markierter Text liegt auf Bernstein (45 % deckend), Rollbalken in Faltlinie, Auswahlfelder in Routenrot.
 
