@@ -153,7 +153,7 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 @media (prefers-reduced-motion:reduce){.who .hint,.who .hint>span{transition:none}}
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
-.small{font-size:.875rem;color:var(--muted);margin:0;max-width:80ch}.small a{color:inherit}
+.small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
 .notes{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 .diy{background:color-mix(in srgb,var(--accent) 14%,var(--card));width:28%}
 thead th.diy{border-radius:10px 10px 0 0;border-bottom-color:var(--accent)}
