@@ -20,47 +20,47 @@ module.exports={
   'laos-vietnam':{
    groups:[
     {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
-     ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, dasselbe Haus wie im Programm, Familienbungalow mit Gartenblick',544,4.6],
-     ['Vientiane, 1 Nacht','Mintra Hotel, dasselbe Haus wie im Programm, Familienzimmer',117,4.5],
-     ['Hanoi, 2 Nächte','Soleil Boutique Hotel, dasselbe Haus wie im Programm, nicht stornierbar',263,4.8],
-     ['Mai Chau, 3 Nächte','Mai Chau Mountain View Resort, 4 Sterne, Ersatz für die nicht buchbare Mai Chau Ecolodge',332,4.4],
-     ['Ninh Binh, 2 Nächte','Le Clos du Fil, dasselbe Haus wie im Programm, nicht stornierbar',156,4.6]]},
+     ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, wie im Programm',544,4.6],
+     ['Vientiane, 1 Nacht','Mintra Hotel, wie im Programm',117,4.5],
+     ['Hanoi, 2 Nächte','Soleil Boutique Hotel, wie im Programm',263,4.8],
+     ['Mai Chau, 3 Nächte','Mai Chau Mountain View Resort, 4 Sterne, Ersatz für die Ecolodge',332,4.4],
+     ['Ninh Binh, 2 Nächte','Le Clos du Fil, wie im Programm',156,4.6]]},
     {label:'Schiff in der Halong-Bucht, 1 Nacht',est:true,src:'orchid',items:[
-     ['Orchid Trendy, 2 Tage','195 US-Dollar je Erwachsenem, Kind 75 %, mit Mahlzeiten und Kajak; Preis ohne Datum, Kabine nicht genannt',496]]},
+     ['Orchid Trendy, 2 Tage','195 US-Dollar je Erwachsenem, Kind 75 %; Preis ohne Datum',496]]},
     {label:'Zug und Flug in Laos',items:[
-     ['Zug Luang Prabang nach Vientiane','2. Klasse, 360.000 Kip je Platz; Kinderpreis nicht genannt, voll gerechnet',45,null,'zug'],
-     ['Flug Vientiane nach Hanoi','Vietnam Airlines am 16.07.2027, nonstop, mit Aufgabegepäck',462,null,'letsfg']]},
+     ['Zug Luang Prabang nach Vientiane','2. Klasse, Kind voll gerechnet',45,null,'zug'],
+     ['Flug Vientiane nach Hanoi','Vietnam Airlines, nonstop, mit Gepäck',462,null,'letsfg']]},
     {label:'Transfers mit Auto und Fahrer',est:true,src:'daytrip',items:[
-     ['Vietnam','Flughafen Hanoi, Hanoi nach Mai Chau, weiter nach Ninh Binh, zur Halong-Bucht und zurück zum Flughafen',360],
-     ['Laos','Flughafen, Bahnhöfe und Hotels in Luang Prabang und Vientiane',55]]},
+     ['Vietnam','alle Strecken ab und bis Flughafen Hanoi',360],
+     ['Laos','Flughäfen, Bahnhöfe, Hotels',55]]},
     {label:'Ausflüge, Eintritte und örtliche Führer',est:true,items:[
-     ['Luang Prabang und Vientiane','Bootsfahrt zu den Pak-Ou-Höhlen, Kuang Si mit Bärenstation, Buddha-Park und Stadtrundgang',280],
-     ['Hanoi','Stadtführung, Elektroauto, Wasserpuppentheater, Street-Food-Tour',170],
-     ['Mai Chau und Ninh Binh','Radtour, Bambuswanderung, Tanz, Mittagessen bei einer Familie, Bootsfahrt, Thung Nham, Cuc Phuong',250]]}],
+     ['Luang Prabang und Vientiane','Pak-Ou-Höhlen, Kuang Si, Buddha-Park, Stadtrundgang',280],
+     ['Hanoi','Stadtführung, Wasserpuppentheater, Street-Food-Tour',170],
+     ['Mai Chau und Ninh Binh','Radtour, Wanderung, Bootsfahrt, Thung Nham, Cuc Phuong',250]]}],
    notes:[
-    'Der Veranstalter stellt eine durchgehende deutschsprachige Reiseleitung. Selbst gebucht sind hier englischsprachige Führer an einzelnen Tagen gerechnet; das ist der größte Unterschied in der Leistung.',
-    'Vier der fünf Hotels sind dieselben wie im Programm, jeweils mit Frühstück. Nur die Mai Chau Ecolodge war zum Termin nicht buchbar; gerechnet ist ein Resort mit 4 Sternen im selben Tal. Welche Sterneklasse der Veranstalter der Ecolodge gibt, steht im Programm nicht.',
-    'Für Ausflüge und Führer gibt es keine einzelne Quelle: Die Beträge sind meine Schätzung aus üblichen Preisen vor Ort.']},
+    'Ohne die durchgehende deutschsprachige Reiseleitung des Veranstalters; gerechnet sind englischsprachige Führer an einzelnen Tagen.',
+    'Die Mai Chau Ecolodge war nicht buchbar. Ihre Sterneklasse nennt das Programm nicht.',
+    'Ausflüge und Führer sind meine Schätzung aus üblichen Preisen vor Ort. Einige Hotelpreise sind nicht stornierbar.']},
   'bali':{
    groups:[
     {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
-     ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, dasselbe Haus wie im Programm, nicht stornierbar',669,4.5],
-     ['Munduk, 2 Nächte','Munduk Moding Plantation, dasselbe Hotel wie im Programm, nicht stornierbar',966,4.9],
-     ['Ubud, 3 Nächte','Alaya Resort Ubud, dasselbe Haus wie im Programm',596,4.7],
-     ['Nusa Lembongan, 3 Nächte','Indiana Kenanga, dasselbe Haus wie im Programm, Villa mit Gartenblick direkt am Strand, nicht stornierbar',810,4.5],
-     ['Sanur, 2 Nächte','Maya Sanur Resort & Spa, 5 Sterne direkt am Strand, Ersatz für das nicht buchbare Tandjung Sari, nicht stornierbar',567,4.8]]},
+     ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, wie im Programm',669,4.5],
+     ['Munduk, 2 Nächte','Munduk Moding Plantation, wie im Programm',966,4.9],
+     ['Ubud, 3 Nächte','Alaya Resort Ubud, wie im Programm',596,4.7],
+     ['Nusa Lembongan, 3 Nächte','Indiana Kenanga, wie im Programm',810,4.5],
+     ['Sanur, 2 Nächte','Maya Sanur Resort & Spa, 5 Sterne am Strand, Ersatz für Tandjung Sari',567,4.8]]},
     {label:'Transfers',est:true,src:'fahrer',items:[
-     ['Bali mit Auto und Fahrer','Flughafen nach Munduk, Munduk nach Ubud mit drei Stopps, ein Tag um Ubud, Ubud zum Hafen, Sanur zum Flughafen; Tagespreise 60 bis 83 US-Dollar',305],
-     ['Singapur','Taxi zwischen Flughafen und Hotel, hin und zurück',60],
-     ['Schnellboot Sanur und Nusa Lembongan','hin und zurück für drei, rund 5 bis 7 US-Dollar je Fahrt',40,null,'boot']]},
+     ['Bali mit Auto und Fahrer','alle Strecken und ein Tag um Ubud',305],
+     ['Singapur','Taxi Flughafen und Hotel',60],
+     ['Schnellboot Sanur und Nusa Lembongan','hin und zurück',40,null,'boot']]},
     {label:'Ausflüge und Eintritte',est:true,items:[
-     ['Tagestour Nusa Penida','privat ab Lembongan mit Boot, Auto und Mittagessen',120,null,'penida'],
-     ['Dorfspaziergang bei Ubud','mit Führer, Canang Sari und Mittagessen',110],
-     ['Foodie-Tour in Denpasar','geführt, für drei',120],
-     ['Eintritte','Ulun Danu, Jatiluwih, Taman Ayun, Tegallalang, Nusa Penida',45]]}],
+     ['Tagestour Nusa Penida','privat, mit Boot und Auto',120,null,'penida'],
+     ['Dorfspaziergang bei Ubud','mit Führer und Mittagessen',110],
+     ['Foodie-Tour in Denpasar','geführt',120],
+     ['Eintritte','Tempel, Reisterrassen, Nusa Penida',45]]}],
    notes:[
-    'Der Flug von Singapur nach Bali fehlt hier wie beim Veranstalter: Er ist auch dort nicht im Preis.',
-    'Vier der fünf Hotels sind dieselben wie im Programm, jeweils mit Frühstück. Nur das Tandjung Sari in Sanur war zum Termin nicht buchbar; gerechnet ist ein Strandhotel mit 5 Sternen am selben Strand.',
-    'Für Dorfspaziergang, Foodie-Tour und Eintritte gibt es keine einzelne Quelle: Die Beträge sind meine Schätzung aus üblichen Preisen vor Ort.']}
+    'Der Flug von Singapur nach Bali fehlt hier wie beim Veranstalter.',
+    'Das Tandjung Sari war nicht buchbar.',
+    'Dorfspaziergang, Foodie-Tour und Eintritte sind meine Schätzung aus üblichen Preisen vor Ort. Einige Hotelpreise sind nicht stornierbar.']}
  }
 };

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T21:17:26Z",
+  "generatedAt": "2026-12-30T21:36:34Z",
   "title": "Design System: dpTravel",
   "extensions": {
     "colorMeta": {
@@ -378,6 +378,11 @@
         "name": "minimap",
         "value": "0 2px 10px rgb(0 0 0/.12)",
         "purpose": "Übersichtskarte in der Ecke der Karte."
+      },
+      {
+        "name": "popover",
+        "value": "0 8px 24px rgb(0 0 0/.18)",
+        "purpose": "Aufgeklapptes Einstellungsmenü."
       }
     ],
     "motion": [
@@ -567,6 +572,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "295cb309718c1fcfa291253667db873ffcb90645e0ca7ab3764a87e2b6ec6d6c"
+    "digest": "a20fc27da45d06df14250ffa2e8f19d18d8df46b7af3253dbd1eba15b697cbd9"
   }
 }
