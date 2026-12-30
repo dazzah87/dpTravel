@@ -1,7 +1,7 @@
 // Kennzahlen einer Reise, gemeinsam für Einzelseite und Vergleich
 const num=s=>parseInt(String(s).replace(/\./g,''),10);
 const fmtH=h=>{const r=Math.round(h*2)/2;return String(r).replace('.',',')+' Std.'};
-const eur=n=>n.toLocaleString('de-DE')+' €';
+const eur=n=>n.toLocaleString('de-DE')+'\u00a0€';
 function metrics(T){
   const days=T.days.filter(d=>!d.fin),N=days.length,hs=days.map(d=>d.h||0);
   const longest=Math.max(...hs),longestDay=hs.indexOf(longest)+1;

@@ -216,7 +216,7 @@ Die Bühne teilt sich in Karte und Tageskarte im Verhältnis 1.55 zu 1, mit 16px
 
 Umbrüche hängen an der Breite des Containers, nicht des Fensters (Container Queries auf `.wrap`):
 - bis 800px: Karte und Tageskarte untereinander.
-- bis 620px: Zeitleiste in Siebenerreihen, die Reihe der Unterkünfte entfällt, die Tagestabelle wird zur Liste, das Einstellungsmenü öffnet nach links.
+- bis 620px: Zeitleiste in Siebenerreihen, die Reihe der Unterkünfte entfällt, die Tagestabelle wird zur Liste, das Einstellungsmenü öffnet nach links, „Abspielen“ nimmt die ganze Breite und die drei anderen Schaltflächen teilen sich die Zeile darunter, die Übersichtskarte ist 72px breit.
 - bis 460px: Tabellen in 0.875rem mit engerem Innenabstand, Karten mit 16px Innenabstand.
 
 Raster ohne feste Spaltenzahl füllen sich selbst: Kennzahlen ab 150px, Kacheln ab 132px, Kartenpaare ab 300px Spaltenbreite. Der Abstand in Rastern ist 16px, zwischen Bedienelementen 10px, innerhalb der Zeitleiste 4px.
@@ -249,6 +249,7 @@ Sachlich und ruhig, Kartenblatt mit Faltlinie.
 - **Gedrückt:** schrumpft auf 97 % in 80ms, löst sich in 150ms.
 - **Eingeschaltet** („Ganze Route“): Rahmen in Routenrot, innen 1px verstärkt.
 - **Fokus:** 3px Routenrot mit 2px Abstand, für alle Bedienelemente gleich.
+- **Auswahl und Rollbalken:** markierter Text liegt auf Bernstein (45 % deckend), Rollbalken in Faltlinie, Auswahlfelder in Routenrot.
 
 ### Zeitleiste (Signature Component)
 Eine Schaltfläche je Reisetag, 62px hoch, 8px Rundung. Oben ein Balken in der Farbe der Tagesart, dessen Höhe die Fahrzeit zeigt, darunter die Tagesnummer. Vergangene Tage füllen sich mit Bernstein (45 % deckend), der laufende Tag füllt sich anteilig. Ein Rahmen in Routenrot gleitet in 250ms zum gewählten Tag. Darunter eine zweite Reihe mit den Unterkünften: gestrichelt, wenn nicht gewählt, durchgezogen in Routenrot für die aktuelle.
