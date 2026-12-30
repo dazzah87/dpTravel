@@ -73,8 +73,10 @@ svg.final .place.seen text{font-weight:700;font-size:14.5px}
 .place.now circle{fill:var(--accent);stroke:var(--route)}
 .place.now text{font-weight:700;font-size:17px;transform:translateX(calc(var(--side)*14px))}
 .place.minor{opacity:0}
-@media (prefers-reduced-motion:no-preference){.place.minor{transition:opacity .4s}}
+@media (prefers-reduced-motion:no-preference){.place.minor{transition:opacity .4s}.place text{transition:font-size .3s var(--ease-out),transform .3s var(--ease-out),fill .3s var(--ease-out)}.place circle{transition:fill .3s var(--ease-out),stroke .3s var(--ease-out)}}
+.ping{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
 svg.zoomed .place.minor,.place.minor.now{opacity:1}
+.me .sc{transform:scale(calc(var(--s)*var(--lift,1)))}
 .me .badge{fill:var(--card);stroke:var(--route);stroke-width:2.5}
 .me .halo{fill:var(--accent);opacity:.3;transform-origin:0 0}
 @media (prefers-reduced-motion:no-preference){.me .halo{animation:pulse 2s ease-in-out infinite}}
@@ -139,6 +141,8 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 .line button{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 0;font-weight:700;font-variant-numeric:tabular-nums}
 .line button::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*100%);background:var(--accent);opacity:.45}
 .line button i{position:relative;font-style:normal}
+#line{touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#line.scrubbing,#line.scrubbing button{cursor:grabbing}
 .line button.past{--p:1}
 .t-tabs-pill{position:absolute;top:0;left:0;width:0;height:0;opacity:0;border:2px solid var(--route);border-radius:8px;pointer-events:none;z-index:2;transform:translate(0,0);transition:transform var(--tabs-dur) var(--ease-out),width var(--tabs-dur) var(--ease-out),height var(--tabs-dur) var(--ease-out),opacity var(--tabs-dur) var(--ease-out)}
 @media (prefers-reduced-motion:reduce){.t-tabs-pill{transition:none!important}}
@@ -391,6 +395,12 @@ DAYS.forEach(d=>{ let dd;
  const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx,h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
 });
 const OVER=DAYS[FIN].vb;
+// Durchfahrt: an welcher Stelle der Tagesstrecke ein Ort liegt. Er leuchtet auf, wenn die Route ihn erreicht.
+{const seen=new Set([DAYS[0].at]);
+ DAYS.forEach(d=>{if(d.path&&!d.fin){const n=Math.max(60,Math.ceil(d.len/4)),pts=[];for(let i=0;i<=n;i++){const q=d.path.getPointAtLength(d.len*i/n);pts.push([q.x,q.y])}
+   d.pass=[...new Set([d.at,...d.on])].map(k=>{const xy=PL[k].xy;let l=0,bd=1e9;pts.forEach((q,i)=>{const dd=(q[0]-xy[0])**2+(q[1]-xy[1])**2;if(dd<bd-1e-6){bd=dd;l=d.len*i/n}});
+    return {g:PL[k].g,l:bd>30*30?0:l,old:seen.has(k),on:null}})}
+  d.on.forEach(k=>seen.add(k))})}
 $('mini').setAttribute('viewBox',OVER.join(' '));
 
 // Google-Maps-Link je Tag (echte Koordinaten)
@@ -429,9 +439,20 @@ let cur=0,playing=!reduce,e=0,last=0,vbFrom=OVER.slice(),vbNow=OVER.slice();
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const clamp=t=>Math.max(0,Math.min(1,t));
 const dur=d=>d.fin?3200:d.path?7800:5400;
+// Kamerafahrt nach van Wijk und Nuij: bei weiten Wegen erst aufziehen, dann wieder heranfahren
+const RHO=1.25,ASP=700/960;
+function flight(a,b){const x0=a[0]+a[2]/2,y0=a[1]+a[3]/2,w0=a[2],x1=b[0]+b[2]/2,y1=b[1]+b[3]/2,w1=b[2],dx=x1-x0,dy=y1-y0,d2=dx*dx+dy*dy,r2=RHO*RHO,r4=r2*r2;let f,S;
+ if(d2<1e-9){S=Math.abs(Math.log(w1/w0))/RHO;f=t=>[x0+t*dx,y0+t*dy,w0*Math.pow(w1/w0,t)]}
+ else{const d1=Math.sqrt(d2),b0=(w1*w1-w0*w0+r4*d2)/(2*w0*r2*d1),b1=(w1*w1-w0*w0-r4*d2)/(2*w1*r2*d1),q0=Math.log(Math.sqrt(b0*b0+1)-b0),q1=Math.log(Math.sqrt(b1*b1+1)-b1);S=(q1-q0)/RHO;
+  f=t=>{const s=t*S,c=Math.cosh(q0),u=w0/(r2*d1)*(c*Math.tanh(RHO*s+q0)-Math.sinh(q0));return [x0+u*dx,y0+u*dy,w0*c/Math.cosh(RHO*s+q0)]}}
+ f.ms=Math.max(1400,Math.min(2600,900+S*650));return f}
+let cam=flight(OVER,OVER);
+const aim=from=>{vbFrom=from.slice();cam=flight(vbFrom,DAYS[cur].vb)};
+const FOLLOW=.42,TIGHT=.16;
 
-function setVB(v){vbNow=v;svg.setAttribute('viewBox',v.join(' '));
- const s=Math.min(v[2]/(svg.clientWidth||960),v[3]/(svg.clientHeight||700));svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
+let boxW=0,boxH=0;const measure=()=>{boxW=svg.clientWidth||960;boxH=svg.clientHeight||700};
+function setVB(v){if(!boxW)measure();vbNow=v;svg.setAttribute('viewBox',v.join(' '));
+ const s=Math.min(v[2]/boxW,v[3]/boxH);svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
  const r=$('mView');r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':''}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
@@ -454,24 +475,34 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  const seen=new Set([DAYS[0].at]);for(let j=0;j<=i;j++)DAYS[j].on.forEach(k=>seen.add(k));
  for(const k in PL){PL[k].g.classList.toggle('seen',seen.has(k));PL[k].g.classList.toggle('now',!d.fin&&(d.on.includes(k)||k===d.at))}
  DAYS.forEach((x,j)=>{if(!x.path)return;x.path.classList.toggle('done',j<i);x.path.style.strokeDasharray=j<i?(x.len+' 0'):('0 '+(x.len+10))});
+ if(d.pass)d.pass.forEach(q=>{q.on=null});me.style.removeProperty('--lift');
  svg.classList.toggle('final',!!d.fin);me.style.display=$('mDot').style.display=d.fin?'none':'';
  document.querySelector('.mini').style.display=d.fin?'none':'';
 }
+function ping(g){const c=el('circle',{class:'ping',r:5},g.firstChild);
+ const a=c.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(4.6)',opacity:0}],{duration:500,easing:'cubic-bezier(0.22,1,0.36,1)'});a.onfinish=a.oncancel=()=>c.remove()}
 function frame(i,t){const d=DAYS[i];
- const lead=i===0?900:0,k=ease(clamp((t-lead)/1800));if(k<1)setVB(vbFrom.map((a,n)=>a+(d.vb[n]-a)*k));else if(vbNow!==d.vb)setVB(d.vb);
- if(!d.fin){let pos;
-  if(d.path){const r=ease(clamp((t-1200)/4000));const L=d.len*r;d.path.style.strokeDasharray=L+' '+(d.len+10);const p=d.path.getPointAtLength(L);pos=[p.x,p.y]}
+ const lead=i===0?900:0,k=ease(clamp((t-lead)/cam.ms)),v=cam(k);let pos=null,r=1;
+ if(!d.fin){
+  if(d.path){r=ease(clamp((t-1200)/4000));const L=d.len*r;d.path.style.strokeDasharray=L+' '+(d.len+10);const p=d.path.getPointAtLength(L);pos=[p.x,p.y];
+   d.pass.forEach(q=>{const on=L>=q.l-.5;if(on===q.on)return;if(q.on===false&&playing&&!reduce)ping(q.g);q.on=on;q.g.classList.toggle('now',on);if(!q.old)q.g.classList.toggle('seen',on)});
+   // Flug: die Marke hebt ab und setzt wieder auf
+   if(d.fly&&!d.route)me.style.setProperty('--lift',(1+.28*Math.sin(Math.PI*r)).toFixed(3))}
   else pos=PL[d.at].xy;
   me.setAttribute('transform',`translate(${pos[0]} ${pos[1]})`);
   $('mDot').setAttribute('cx',pos[0]);$('mDot').setAttribute('cy',pos[1]);
   btns[i].style.setProperty('--p',clamp(t/dur(d)))}
+ // Die Kamera fährt mit: unterwegs näher an der Marke, zur Ankunft gibt sie den ganzen Tagesausschnitt frei
+ if(d.path&&pos){const w=k*(1-ease(clamp((r-.55)/.45))),tv=d.vb;v[0]+=(pos[0]-tv[0]-tv[2]/2)*FOLLOW*w;v[1]+=(pos[1]-tv[1]-tv[3]/2)*FOLLOW*w;v[2]*=1-TIGHT*w}
+ const nv=[v[0]-v[2]/2,v[1]-v[2]*ASP/2,v[2],v[2]*ASP];
+ if(nv.some((a,n)=>Math.abs(a-vbNow[n])>1e-3))setVB(nv);
 }
 // Tageswechsel als View Transition: die Karte gleitet in Blätterrichtung, die Karte dahinter läuft live weiter
 function change(update,dir){
  if(!started||reduce||!document.startViewTransition){update();return}
  try{document.startViewTransition({update,types:[dir]})}catch{try{document.startViewTransition(update)}catch{update()}}}
-function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;if(jump&&started&&playing)setPlay(false);cur=to;vbFrom=vbNow.slice();
- if(jump&&!playing){e=dur(DAYS[cur]);vbFrom=DAYS[cur].vb}else e=0;
+function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;if(jump&&started&&playing)setPlay(false);cur=to;
+ if(jump&&!playing){e=dur(DAYS[cur]);aim(DAYS[cur].vb)}else{e=0;aim(vbNow)}
  change(()=>{panel(cur);frame(cur,e)},cur>=from?'forward':'backward');
  movePill(started);label();$('prev').disabled=cur===0;$('next').disabled=cur===FIN;started=true}
 function label(){$('play').textContent=playing?'Pause':cur===FIN?'Nochmal von vorn':'Abspielen'}
@@ -482,7 +513,7 @@ function tick(now){const dt=Math.min(100,now-last);last=now;
   else frame(cur,e)}
  requestAnimationFrame(tick)}
 
-$('play').onclick=()=>{if(!playing&&cur===FIN){playing=true;go(0)}else{if(!playing&&e>=dur(DAYS[cur])){e=0;vbFrom=vbNow.slice()}setPlay(!playing)}};
+$('play').onclick=()=>{if(!playing&&cur===FIN){playing=true;go(0)}else{if(!playing&&e>=dur(DAYS[cur])){e=0;aim(vbNow)}setPlay(!playing)}};
 $('prev').onclick=()=>go(cur-1,true);
 $('next').onclick=()=>go(cur+1,true);
 $('all').onclick=()=>{setPlay(false);go(FIN,true)};
@@ -491,7 +522,22 @@ addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target
  if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
  else if(ev.key==='ArrowLeft'){go(cur-1,true);ev.preventDefault()}
  else if(ev.key===' '&&!onCtl){$('play').click();ev.preventDefault()}});
-addEventListener('resize',()=>{setVB(vbNow);movePill(false)});
+addEventListener('resize',()=>{measure();setVB(vbNow);movePill(false)});
+// Zeitleiste ziehen: mit Maus oder Finger stufenlos durch die Reise fahren
+let scrub=null,scrubbed=false;
+function scrubTo(x,y){const R=scrub.R||(scrub.R=btns.map(b=>b.getBoundingClientRect()));
+ // nächster Knopf, die Zeile zählt vor der Spalte (am Handy bricht die Zeitleiste um)
+ let i=0,bd=1e9;R.forEach((q,j)=>{const dd=Math.max(q.top-y,0,y-q.bottom)*1e4+Math.max(q.left-x,0,x-q.right);if(dd<bd){bd=dd;i=j}});
+ const q=R[i],f=reduce?1:clamp((x-q.left)/q.width);
+ if(i!==cur||!scrub.aimed){cur=i;aim(i>0?DAYS[i-1].vb:OVER);scrub.aimed=true;panel(cur);movePill(false);$('prev').disabled=cur===0;$('next').disabled=false}
+ e=f*dur(DAYS[cur]);frame(cur,e)}
+line.addEventListener('pointerdown',ev=>{if(ev.button)return;scrub={x:ev.clientX,id:ev.pointerId,on:false,aimed:false}});
+line.addEventListener('pointermove',ev=>{if(!scrub||ev.pointerId!==scrub.id)return;
+ if(!scrub.on){if(Math.abs(ev.clientX-scrub.x)<8)return;scrub.on=true;try{line.setPointerCapture(ev.pointerId)}catch{}setPlay(false);line.classList.add('scrubbing')}
+ scrubTo(ev.clientX,ev.clientY)});
+const scrubEnd=ev=>{if(!scrub||ev.pointerId!==scrub.id)return;if(scrub.on){scrubbed=true;setTimeout(()=>{scrubbed=false},0);line.classList.remove('scrubbing');label()}scrub=null};
+line.addEventListener('pointerup',scrubEnd);line.addEventListener('pointercancel',scrubEnd);
+line.addEventListener('click',ev=>{if(scrubbed){ev.stopPropagation();ev.preventDefault()}},true);
 // Preisrechner
 const calc=$('calc');
 if(calc&&T.calc){const eur=n=>n.toLocaleString('de-DE')+'\u00a0€',F=T.calc.flight;
@@ -510,7 +556,7 @@ if(calc&&T.calc){const eur=n=>n.toLocaleString('de-DE')+'\u00a0€',F=T.calc.fli
  // Eingaben außerhalb von 0 bis 9 beim Verlassen des Feldes sichtbar berichtigen
  calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
 // Drucken: Gesamtroute zeigen
-addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);vbFrom=DAYS[FIN].vb;panel(FIN);frame(FIN,e);movePill(false);label()});
+addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
 if(self.ResizeObserver)new ResizeObserver(()=>movePill(false)).observe(line);
 
 setVB(OVER);go(0,true);
