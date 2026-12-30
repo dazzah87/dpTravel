@@ -54,3 +54,9 @@ jobs:
             gh release create seiten --title "Aktuelle Seiten" --notes "$NOTES"
           fi
           gh release upload seiten export/*.html dpTravel-Seiten.zip --clobber
+          # Dateien entfernter Reisen aus dem Release nehmen, damit dort nichts Veraltetes liegen bleibt
+          gh release view seiten --json assets --jq '.assets[].name' | while read -r NAME; do
+            if [ "$NAME" != "dpTravel-Seiten.zip" ] && [ ! -f "export/$NAME" ]; then
+              gh release delete-asset seiten "$NAME" --yes
+            fi
+          done
