@@ -1,6 +1,6 @@
 // node build.js <trip>   ->  out/<slug>/index.html
-const fs=require('fs'),path=require('path'),topo=require('topojson-client');
-const M=require('./metrics.js');
+const fs=require('fs'),path=require('path');
+const M=require('./metrics.js'),esc0=M.esc;
 const name=process.argv[2];
 if(!name||!fs.existsSync(path.join(__dirname,'trips',name+'.js'))){console.error('Aufruf: node build.js <reise>   (Datei trips/<reise>.js)\nVorhanden: '+fs.readdirSync(path.join(__dirname,'trips')).map(f=>f.replace(/\.js$/,'')).join(', '));process.exit(1)}
 const T=require('./trips/'+name+'.js');
@@ -18,59 +18,92 @@ const T=require('./trips/'+name+'.js');
    for(const k of [...(d.route||[]),...(d.fly||[])])if(!has(k))err.push(w+'unbekannter Ort in der Route: '+k);
    if(d.route&&d.route.length<2)err.push(w+'route braucht mindestens zwei Punkte');
    if(d.fly&&d.route&&d.route[0]!==d.fly[1])err.push(w+'route muss am Flugziel beginnen');
+   if(d.legs&&(!d.route||d.legs.length!==d.route.length-1||d.legs.some(m=>!['road','rail','boat'].includes(m))))err.push(w+'legs braucht je Abschnitt der Route road, rail oder boat');
    if(d.riverTrip){if(!(T.riverNames||[]).some(r=>r.main))err.push(w+'riverTrip braucht einen Hauptfluss (riverNames mit main:true)');for(const k of d.riverTrip)if(!P[k]||!P[k].river)err.push(w+'riverTrip-Ort ohne river:1: '+k)}});
   for(const s of T.stays)if(!(s.length===4&&s[1]>=1&&s[2]>=s[1]&&s[2]<=N))err.push('stays-Eintrag ungültig: '+JSON.stringify(s));
   for(const k of T.finStops||[])if(!(k in P))err.push('unbekannter Ort in finStops: '+k)}
  if(err.length){console.error('Fehler in trips/'+name+'.js:\n- '+err.join('\n- '));process.exit(1)}})();
-const world=require('world-atlas/countries-10m.json');
-const countries=topo.feature(world,world.objects.countries).features;
-const riverFile=process.env.RIVERS||path.join(__dirname,'data','rivers.geojson');
-const rivers=(T.riverNames||[]).length?JSON.parse(fs.readFileSync(riverFile,'utf8')).features:[];
 const PR=T.proj, r1=v=>Math.round(v*10)/10;
 const span=[960/PR.kx,700/PR.ky];
 const EB=[PR.lon0-span[0]*.6,PR.lat0-span[1]*1.6,PR.lon0+span[0]*1.6,PR.lat0+span[1]*.6]; // W S E N
 const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
-function ringPath(ring,box,proj,minD){
-  const xs=ring.map(c=>c[0]),ys=ring.map(c=>c[1]);
-  if(Math.max(...xs)<box[0]||Math.min(...xs)>box[2]||Math.max(...ys)<box[1]||Math.min(...ys)>box[3])return '';
-  const out=[];let lx,ly;
-  for(const c of ring){const [x,y]=proj(cl(c[0],box[0],box[2]),cl(c[1],box[1],box[3]));
-    if(lx===undefined||Math.hypot(x-lx,y-ly)>=minD){out.push(r1(x)+' '+r1(y));lx=x;ly=y}}
-  return out.length>2?'M'+out.join('L')+'Z':'';
-}
-function landPaths(box,proj,minD){const res=[];
-  for(const f of countries){const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;let d='';
-    for(const p of polys)for(const ring of p)d+=ringPath(ring,box,proj,minD);
-    if(d)res.push(d)}
-  return res}
 const P=(lon,lat)=>[(lon-PR.lon0)*PR.kx,(PR.lat0-lat)*PR.ky];
-T.geo=landPaths(EB,P,0.8);
-// Flüsse
-const inEB=c=>c[0]>=EB[0]&&c[0]<=EB[2]&&c[1]>=EB[1]&&c[1]<=EB[3];
-T.rivers=(T.riverNames||[]).map(spec=>{
-  const lines=[];for(const f of rivers){if(!f.geometry||!spec.names.includes(f.properties.name))continue;
-    const ls=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates;
-    for(const l of ls){const k=l.filter(inEB);if(k.length>1)lines.push(k)}}
-  if(!lines.length)return null;
-  const toD=l=>'M'+l.map(c=>P(c[0],c[1]).map(r1).join(' ')).join('L');
-  if(!spec.main)return {d:lines.map(toD).join('')};
-  // Hauptfluss zu einer durchgehenden Linie verketten (für Bootsfahrten)
-  lines.sort((a,b)=>Math.max(b[0][1],b[b.length-1][1])-Math.max(a[0][1],a[a.length-1][1]));
-  let chain=lines.shift();
-  const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
-  while(lines.length){const head=chain[0],tail=chain[chain.length-1];let bi=-1,bd=0.6,mode='';
-    lines.forEach((l,i)=>{const a=l[0],z=l[l.length-1];
-      for(const [d,m] of [[dist(tail,a),'tail'],[dist(tail,z),'tailRev'],[dist(head,z),'head'],[dist(head,a),'headRev']])if(d<bd){bd=d;bi=i;mode=m}});
-    if(bi<0)break;const l=lines.splice(bi,1)[0];
-    chain=mode==='tail'?chain.concat(l):mode==='tailRev'?chain.concat(l.reverse()):mode==='head'?l.concat(chain):l.reverse().concat(chain)}
-  if(lines.length)console.warn('Hinweis: '+lines.length+' Flussstück(e) von '+spec.names.join('/')+' ließen sich nicht anschließen und fehlen in der Hauptlinie.');
-  return {d:toD(chain),main:true};
-}).filter(Boolean);
-// Ausschnitte (z. B. weit entfernter Startort)
-T.insets=(T.insetSpecs||[]).map(n=>{const box=[n.at[1]-n.w/2,n.at[0]-n.h/2,n.at[1]+n.w/2,n.at[0]+n.h/2];
-  const proj=(lon,lat)=>P(lon-n.at[1]+n.to[1],lat-n.at[0]+n.to[0]);
-  const [x,y]=proj(box[0],box[3]);
-  return {x:r1(x),y:r1(y),w:r1(n.w*PR.kx),h:r1(n.h*PR.ky),paths:landPaths(box,proj,0.4),label:n.label}});
+const insetSpecs=(T.insetSpecs||[]).map(n=>({n,box:[n.at[1]-n.w/2,n.at[0]-n.h/2,n.at[1]+n.w/2,n.at[0]+n.h/2],proj:(lon,lat)=>P(lon-n.at[1]+n.to[1],lat-n.at[0]+n.to[0])}));
+const insetFrame=(s,paths)=>{const [x,y]=s.proj(s.box[0],s.box[3]);return {x:r1(x),y:r1(y),w:r1(s.n.w*PR.kx),h:r1(s.n.h*PR.ky),paths,label:s.n.label}};
+// Kartendaten aus OpenStreetMap (node osm.js <reise>), sonst als Ersatz Natural Earth
+const osmFile=path.join(__dirname,'data','osm',T.slug+'.json');
+const OSM=fs.existsSync(osmFile)?JSON.parse(fs.readFileSync(osmFile,'utf8')):null;
+if(OSM){
+  if(JSON.stringify(OSM.proj)!==JSON.stringify(PR)||JSON.stringify(OSM.insetSpecs)!==JSON.stringify(T.insetSpecs||[])){console.error('Der Kartenausschnitt in trips/'+name+'.js hat sich geändert. Bitte `node osm.js '+name+'` laufen lassen.');process.exit(1)}
+  const unpack=a=>{const o=[];let x=0,y=0;for(let i=0;i<a.length;i+=2){x+=a[i];y+=a[i+1];o.push([x/1e5,y/1e5])}return o};
+  // Pfad mit kurzen Schritten: erster Punkt absolut, danach Abstände auf eine Nachkommastelle
+  const num=v=>{const s=String(v);return s.startsWith('0.')?s.slice(1):s.startsWith('-0.')?'-'+s.slice(2):s};
+  const steps=(q,close)=>{let lx=Math.round(q[0][0]*10),ly=Math.round(q[0][1]*10),d='M'+lx/10+' '+ly/10,k=0,sep='l';
+    for(let i=1;i<q.length;i++){const x=Math.round(q[i][0]*10),y=Math.round(q[i][1]*10);if(x===lx&&y===ly)continue;const b=num((y-ly)/10);d+=sep+num((x-lx)/10)+(b[0]==='-'?'':' ')+b;sep=' ';lx=x;ly=y;k++}
+    return k<(close?2:1)?'':d+(close?'z':'')};
+  const ring=(a,box,proj)=>steps(unpack(a).map(c=>proj(cl(c[0],box[0],box[2]),cl(c[1],box[1],box[3]))),true);
+  const lineD=(a,proj)=>steps(unpack(a).map(c=>(proj||P)(c[0],c[1])));
+  // viele kleine Flächen in wenigen Pfaden bündeln
+  const bundle=ds=>{const out=[];let cur='';for(const d of ds.filter(Boolean)){if(d.length>4000){out.push(d);continue}cur+=d;if(cur.length>20000){out.push(cur);cur=''}}if(cur)out.push(cur);return out};
+  T.geo=bundle(OSM.land.map(a=>ring(a,EB,P)));
+  T.borders=bundle(OSM.borders.map(a=>lineD(a)));
+  T.insets=insetSpecs.map((s,i)=>insetFrame(s,bundle((OSM.insets[i]||[]).map(a=>ring(a,s.box,s.proj)))));
+  const main=OSM.rivers.find(r=>r.main),chain=main?unpack(main.lines[0]).map(c=>P(c[0],c[1])):null;
+  T.rivers=OSM.rivers.map(r=>({d:r.lines.map(a=>lineD(a)).join(''),main:r.main||undefined}));
+  // Strecken: Straße und Bahn folgen den abgelegten Linien, Boot bleibt eine weiche, gezeichnete Linie
+  const onRiver=xy=>{let best=xy,bd=1e9;for(let i=0;i<chain.length-1;i++){const a=chain[i],b=chain[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy,t=L?cl(((xy[0]-a[0])*dx+(xy[1]-a[1])*dy)/L,0,1):0,p=[a[0]+t*dx,a[1]+t*dy],d=Math.hypot(p[0]-xy[0],p[1]-xy[1]);if(d<bd){bd=d;best=p}}return best};
+  const pt=x=>{if(typeof x!=='string')return P(x[1],x[0]);const p=T.places[x],xy=P(p.c[1],p.c[0]);return p.river&&chain?onRiver(xy):xy};
+  const through=q=>{let d='';for(let i=0;i<q.length-1;i++){const a=q[Math.max(0,i-1)],b=q[i],c=q[i+1],e=q[Math.min(q.length-1,i+2)];d+='C'+[b[0]+(c[0]-a[0])/6,b[1]+(c[1]-a[1])/6,c[0]-(e[0]-b[0])/6,c[1]-(e[1]-b[1])/6,c[0],c[1]].map(r1).join(' ')}return d};
+  T.days.forEach((d,i)=>{if(!d.route||(d.legs||[]).length&&d.legs.every(m=>m==='boat'))return;const R=OSM.routes[i];
+    if(!R||R.key!==M.routeKey(T,d)){console.warn('Hinweis: Tag '+(i+1)+' hat keine passende Strecke aus OpenStreetMap und wird als freie Linie gezeichnet. `node osm.js '+name+'` holt sie.');return}
+    const q=d.route.map(pt);let dd='M'+q[0].map(r1).join(' ');
+    for(let k=0;k<q.length-1;){const leg=R.legs[k];
+      if(leg){dd+=steps([q[k],...unpack(leg.pts).map(c=>P(c[0],c[1])),q[k+1]]).replace(/^M[^l]*/,'')||'L'+q[k+1].map(r1).join(' ');k++}
+      else{let e=k+1;while(e<q.length-1&&!R.legs[e])e++;dd+=through(q.slice(k,e+1));k=e}}
+    d.rd=dd});
+}else{
+  console.warn('Hinweis: Für '+name+' liegen keine OpenStreetMap-Daten in data/osm/. Die Karte nutzt Natural Earth; `node osm.js '+name+'` holt die genaueren Daten.');
+  const topo=require('topojson-client'),world=require('world-atlas/countries-10m.json');
+  const countries=topo.feature(world,world.objects.countries).features;
+  const riverFile=process.env.RIVERS||path.join(__dirname,'data','rivers.geojson');
+  const rivers=(T.riverNames||[]).length?JSON.parse(fs.readFileSync(riverFile,'utf8')).features:[];
+  const ringPath=(ring,box,proj,minD)=>{
+    const xs=ring.map(c=>c[0]),ys=ring.map(c=>c[1]);
+    if(Math.max(...xs)<box[0]||Math.min(...xs)>box[2]||Math.max(...ys)<box[1]||Math.min(...ys)>box[3])return '';
+    const out=[];let lx,ly;
+    for(const c of ring){const [x,y]=proj(cl(c[0],box[0],box[2]),cl(c[1],box[1],box[3]));
+      if(lx===undefined||Math.hypot(x-lx,y-ly)>=minD){out.push(r1(x)+' '+r1(y));lx=x;ly=y}}
+    return out.length>2?'M'+out.join('L')+'Z':''};
+  const landPaths=(box,proj,minD)=>{const res=[];
+    for(const f of countries){const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;let d='';
+      for(const p of polys)for(const ring of p)d+=ringPath(ring,box,proj,minD);
+      if(d)res.push(d)}
+    return res};
+  T.geo=landPaths(EB,P,0.8);T.borders=[];
+  const inEB=c=>c[0]>=EB[0]&&c[0]<=EB[2]&&c[1]>=EB[1]&&c[1]<=EB[3];
+  T.rivers=(T.riverNames||[]).map(spec=>{
+    const lines=[];for(const f of rivers){if(!f.geometry||!spec.names.includes(f.properties.name))continue;
+      const ls=f.geometry.type==='LineString'?[f.geometry.coordinates]:f.geometry.coordinates;
+      for(const l of ls){const k=l.filter(inEB);if(k.length>1)lines.push(k)}}
+    if(!lines.length)return null;
+    const toD=l=>'M'+l.map(c=>P(c[0],c[1]).map(r1).join(' ')).join('L');
+    if(!spec.main)return {d:lines.map(toD).join('')};
+    // Hauptfluss zu einer durchgehenden Linie verketten (für Bootsfahrten)
+    lines.sort((a,b)=>Math.max(b[0][1],b[b.length-1][1])-Math.max(a[0][1],a[a.length-1][1]));
+    let chain=lines.shift();
+    const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+    while(lines.length){const head=chain[0],tail=chain[chain.length-1];let bi=-1,bd=0.6,mode='';
+      lines.forEach((l,i)=>{const a=l[0],z=l[l.length-1];
+        for(const [d,m] of [[dist(tail,a),'tail'],[dist(tail,z),'tailRev'],[dist(head,z),'head'],[dist(head,a),'headRev']])if(d<bd){bd=d;bi=i;mode=m}});
+      if(bi<0)break;const l=lines.splice(bi,1)[0];
+      chain=mode==='tail'?chain.concat(l):mode==='tailRev'?chain.concat(l.reverse()):mode==='head'?l.concat(chain):l.reverse().concat(chain)}
+    if(lines.length)console.warn('Hinweis: '+lines.length+' Flussstück(e) von '+spec.names.join('/')+' ließen sich nicht anschließen und fehlen in der Hauptlinie.');
+    return {d:toD(chain),main:true};
+  }).filter(Boolean);
+  // Ausschnitte (z. B. weit entfernter Startort)
+  T.insets=insetSpecs.map(s=>insetFrame(s,landPaths(s.box,s.proj,0.4)));
+}
+const MAPSOURCE=OSM?'Karte: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Stand '+esc0(OSM.asOf)+'. Straßen zeigen die schnellste Strecke laut OSRM, die tatsächliche Fahrt kann abweichen.':'Karte: Natural Earth.';
 
 const esc=M.esc;
 // Programmpunkte einordnen und Kennzahlen berechnen
@@ -107,7 +140,7 @@ const map={FONTS:require('./fonts.js').html,THEME:M.themeHtml,THEME_JS:M.themeJs
  D_LAND:esc(d0.land),D_WHERE:esc(d0.w),D_TITLE:esc(d0.t),D_LIST:liStatic(d0),D_TAGS:(d0.tags||[]).map(x=>'<li'+(x==='lange Fahrt'?' class="warn"':'')+'>'+esc(x)+'</li>').join(''),STATS,LEGEND:M.legend,DAYROWS,RATED:esc(T.ratingsAsOf||T.stand),CALC_FIELDS,CALC_TOTAL:M.eur(total0),CALC_NOTE:'ohne Flüge und optionale Ausflüge',D_STAY:stay0,GM_URL:'https://www.google.com/maps/search/?api=1&amp;query='+c0.map(v=>v.toFixed(4)).join(','),SOURCE:esc(new URL(T.url).hostname.replace(/^www\./,'')),D_MOVE:esc(d0.mv),D_MEAL:esc(d0.meal),
  INCLUDED:li(T.included),NOTINCLUDED:esc(T.notIncluded),
  P_HEAD:T.prices.head.map(h=>'<th>'+esc(h)+'</th>').join(''),P_ROWS:T.prices.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join(''),
- P_NOTE:esc(T.prices.note),STAND:esc(T.stand),URL:esc(T.url),
+ P_NOTE:esc(T.prices.note),STAND:esc(T.stand),URL:esc(T.url),MAPSOURCE,
  DATA:JSON.stringify(data).replace(/</g,'\\u003c'),ENGINE:fs.readFileSync(path.join(__dirname,'engine.js'),'utf8')};
 const html=fs.readFileSync(path.join(__dirname,'template.html'),'utf8').replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in map))throw new Error('missing '+k);return map[k]});
 const dir=path.join(__dirname,'out',T.slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
