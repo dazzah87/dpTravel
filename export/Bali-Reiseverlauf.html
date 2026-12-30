@@ -139,7 +139,6 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 .meta{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;border-top:1px solid var(--line);padding-top:14px;font-size:1rem}
 .meta dt{color:var(--muted);font-weight:600}
 .meta dd{margin:0}
-.gmaps{padding:8px 0;font-size:1rem;font-weight:600;color:var(--route);text-underline-offset:3px;align-self:flex-start}
 @container (max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}}
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .ctrl button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600}
@@ -298,7 +297,6 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
       <dt>Unterwegs</dt><dd id="dMove">Transfer ca. 20 Min.</dd>
       <dt>Verpflegung</dt><dd id="dMeal">nach eigener Wahl</dd>
     </dl>
-    <a class="gmaps" id="gm" href="https://www.google.com/maps/search/?api=1&amp;query=1.2830,103.8600" target="_blank" rel="noopener">Ort in Google Maps öffnen</a>
   </article>
 </section>
 <p class="sr" id="live" aria-live="polite"></p>
@@ -454,12 +452,6 @@ $('mini').setAttribute('viewBox',OVER.join(' '));
 
 // Google-Maps-Link je Tag (echte Koordinaten)
 const real=k=>(PL[k].real||PL[k].c).map(v=>v.toFixed(4)).join(',');
-const gmaps=(d)=>{const G='https://www.google.com/maps/',dir=s=>({route:true,url:G+'dir/?api=1&origin='+real(s[0])+'&destination='+real(s[s.length-1])+(s.length>2?'&waypoints='+s.slice(1,-1).map(real).join('%7C'):'')}),spot=k=>({route:false,url:G+'search/?api=1&query='+real(k)});
- if(d.fin){const s=T.finStops&&T.finStops.length?T.finStops:[DAYS[0].at];return s.length<2?spot(s[0]):dir(s)}
- const stops=(d.fly?d.on:[d.at,...d.on]).filter((k,i,a)=>a.indexOf(k)===i&&!PL[k].real);
- if(d.fly&&!d.route||stops.length<2)return spot(d.on[d.on.length-1]||d.at);
- const main=d.on.filter(k=>!PL[k].minor&&k!==stops[0]&&stops.includes(k)),end=main.length?main[main.length-1]:stops[0];
- return dir([stops[0],...stops.slice(1).filter(k=>k!==end),end])};
 
 // Zeitleiste
 const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
@@ -521,8 +513,6 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  if(d.fin||!st)ds.textContent=d.fin?d.stay:noStay;
  else{if(st[4]){const a=document.createElement('a');a.href=st[4];a.target='_blank';a.rel='noopener';a.textContent=st[3];ds.append(a)}else ds.append(st[3]);ds.append(', '+nights);if(st[5]){const g=document.createElement('span');g.className='g';g.textContent=st[5];ds.append(' ',g)}}
  $('dMove').textContent=d.mv;$('dMeal').textContent=d.meal;
- // In der Gesamtansicht gibt es keinen Kartenlink, nur an den einzelnen Tagen
- const gm=gmaps(d);$('gm').href=gm.url;$('gm').style.display=d.fin?'none':'';$('gm').textContent=gm.route?'Tagesroute in Google Maps öffnen':'Ort in Google Maps öffnen';
  $('live').textContent=d.fin?d.w+': '+d.t:'Tag '+n+': '+d.w;
 
  btns.forEach((b,j)=>{b.classList.toggle('past',j<i);b.style.removeProperty('--p');if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
