@@ -224,10 +224,12 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .overview td.inn{border-left:1px solid var(--line)}
 @container (min-width:801px){.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
-.settings{align-self:flex-start;display:flex;gap:2px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:10px}
-.settings button{min-height:40px;padding:4px 12px;border:1px solid transparent;border-radius:8px;background:none;font-size:1rem;font-weight:600;transition:background-color var(--press-hover-out) ease}
-.settings button[aria-pressed="true"]{border-color:var(--route);box-shadow:inset 0 0 0 1px var(--route)}
-@media (hover:hover) and (pointer:fine){.settings button:not([aria-pressed="true"]):hover{background-color:color-mix(in srgb,var(--accent) 16%,var(--card));transition-duration:var(--press-hover-in)}}
+.settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
+.settings::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--accent) 30%,var(--card));transition:translate var(--tabs-dur) var(--ease-out)}
+.settings[aria-checked="true"]::before{translate:100% 0}
+.settings span{position:relative;padding:0 14px;color:var(--muted);transition:color var(--tabs-dur) var(--ease-out)}
+.settings[aria-checked="false"] span:first-child,.settings[aria-checked="true"] span:last-child{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.settings:hover{border-color:var(--muted)}}
 .foot{text-align:center}
 @media print{
  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}
@@ -252,7 +254,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
     <h1>Bali for family Deluxe</h1>
     <p>Der Reiseverlauf Tag für Tag, von Singapur über die Berge Balis bis an den Strand von Sanur</p>
   </div>
-  <div class="settings" role="group" aria-label="Darstellung"><button type="button" data-scheme="light" aria-pressed="false">Hell</button><button type="button" data-scheme="dark" aria-pressed="false">Dunkel</button></div>
+  <button type="button" class="settings" role="switch" aria-checked="false" aria-label="Dunkle Darstellung"><span>Hell</span><span>Dunkel</span></button>
 </header>
 <section class="stage" aria-label="Animierter Reiseverlauf">
   <div class="mapbox">
@@ -505,11 +507,11 @@ setVB(OVER);go(0,true);
 requestAnimationFrame(t=>{last=t;requestAnimationFrame(tick)});
 })();
 
-(function(){const meta=document.querySelector('meta[name="color-scheme"]'),box=document.querySelector('.settings');if(!meta||!box)return;
- const mq=matchMedia('(prefers-color-scheme:dark)'),btns=box.querySelectorAll('button[data-scheme]');
- const now=()=>meta.content==='dark'||(meta.content!=='light'&&mq.matches)?'dark':'light';
- const show=()=>{const n=now();btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.scheme===n))};
- btns.forEach(b=>b.addEventListener('click',()=>{meta.content=b.dataset.scheme;try{localStorage.setItem('color-scheme',b.dataset.scheme)}catch{}show()}));
+(function(){const meta=document.querySelector('meta[name="color-scheme"]'),sw=document.querySelector('.settings');if(!meta||!sw)return;
+ const mq=matchMedia('(prefers-color-scheme:dark)');
+ const dark=()=>meta.content==='dark'||(meta.content!=='light'&&mq.matches);
+ const show=()=>sw.setAttribute('aria-checked',dark());
+ sw.addEventListener('click',()=>{const v=dark()?'light':'dark';meta.content=v;try{localStorage.setItem('color-scheme',v)}catch{}show()});
  mq.addEventListener('change',show);show()})();</script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
