@@ -22,6 +22,7 @@ GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht 
 | `engine.js` | Logik der Seite im Browser: Karte, Animation, Zeitleiste, Preisrechner |
 | `metrics.js` | Kennzahlen und gemeinsame Bausteine für Einzelseite und Vergleich |
 | `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
+| `diy.js` | Eigene Recherche „selbst gebucht“: was dieselbe Route einzeln gebucht kostet, mit Posten, Quellen, Annahmen und Stand; erscheint im Vergleich als hervorgehobene Spalte |
 | `fonts.js`, `fonts/` | Die beiden Schriften als Dateien und ihre feste Einbettung in jede Seite; die Seiten laden nichts von außen |
 | `party.js` | Preislogik für eine frei wählbare Reisegruppe (Erwachsene, Kinder, Alter je Kind); läuft beim Bauen und im Browser |
 | `seiten.js` | Baut alles in einem Schritt und legt die Seiten nach `export/`: `npm run seiten` |
@@ -67,6 +68,7 @@ Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, 
 
 - Reisedaten: Seiten des Anbieters, Stand jeweils in der Reisedatei
 - Flüge: LetsFG, Stand in `flights.js` (`asOf`)
+- Selbst gebucht: LetsFG und die in `diy.js` genannten Seiten, Stand dort (`asOf`); vieles davon ist geschätzt
 - Karte: Natural Earth (Küsten, Grenzen, Flüsse)
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`
 - Übergänge: Rezepte von transitions.dev

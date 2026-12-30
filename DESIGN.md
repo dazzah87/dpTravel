@@ -268,6 +268,9 @@ Karten: Kartenblatt, Faltlinie, 14px Rundung, 20px Innenabstand, 12px Abstand in
 ### Tabellen
 Volle Breite, Zeilen durch die Faltlinie getrennt, Innenabstand 11px 10px, Köpfe in Moosgrau. Preise rechtsbündig, Text linksbündig. Im Vergleich ist der Bestwert einer Zeile fett. Auf schmalen Breiten wird jede Zeile zu einem kleinen Raster, die Spaltenköpfe entfallen.
 
+### Recherche-Spalte
+Die Spalte „Selbst gebucht“ im Vergleich ist die einzige getönte Fläche einer Tabelle: 14 % Bernstein im Kartenblatt, oben 10px gerundet, die Trennlinien mit Bernstein gemischt. Sie zeigt eigene Recherche statt Angaben des Veranstalters und hebt sich deshalb ab, wie mit dem Textmarker auf der Karte angestrichen. Der Kasten mit den Posten darunter trägt dieselbe Markierung nur als Unterstreichung in der Überschrift. Schmal wird jede Zelle der Spalte zu einem getönten Block unter der Zeile. Geschätzte Beträge tragen immer das kursive „geschätzt“.
+
 ### Eingaben
 Felder des Preisrechners und der Reisegruppe: Papiergrün als Grund, Faltlinie, 8px Rundung, mindestens 40px hoch, Beschriftung darüber als Label. Die Auswahl im Einstellungsmenü nutzt Routenrot als Akzentfarbe.
 
