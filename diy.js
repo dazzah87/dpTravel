@@ -45,6 +45,8 @@ module.exports={
     'Ohne die durchgehende deutschsprachige Reiseleitung des Veranstalters; gerechnet sind englischsprachige Führer an einzelnen Tagen.',
     'Ausflüge und Führer sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']},
   'bali':{
+   // swap: anderes Haus als im Programm (for: Name in stays der Reise), s Sterne laut Booking.com, r Bewertung bei Google
+   swap:[{for:'Tandjung Sari',place:'Sanur',name:'Maya Sanur Resort & Spa',s:5,r:4.8}],
    groups:[
     {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
      ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, wie im Programm',669,4.5],
