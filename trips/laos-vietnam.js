@@ -81,5 +81,5 @@ hotels:{
 lastNight:'Heimflug ab Hanoi',finTonight:'13 Nächte: <b>12 im Hotel, 1 an Bord</b>',finOf:'Tage, 2 Länder',
 included:['12 Nächte in Boutique-Hotels, 1 Nacht auf dem Kreuzfahrtschiff','Deutschsprachige lokale Reiseleitung','Schnellzug Luang Prabang – Vientiane','Flug Vientiane – Hanoi (Economy)','Ausflüge und Eintritte laut Programm','Transfers im klimatisierten Fahrzeug','Frühstück täglich ab Tag 2, weitere Mahlzeiten laut Programm'],
 notIncluded:'An- und Abreise, optionale Ausflüge, Visagebühren, Versicherung, Trinkgelder.',
-prices:{head:['Reisezeit','Erw.','8–11','5–7','2–4 J.'],rows:[['Jan–Apr 2027','2.399','2.199','2.099','1.999'],['Mai–Sep 2027','2.299','2.099','1.959','1.859'],['Okt 27–Mär 28','2.399','2.199','2.099','1.999']],note:'Kinderpreise im Zimmer mit zwei Vollzahlern, saisonale Zuschläge möglich.'}
+prices:{head:['Reisezeit','Erwachsene','Kind 8–11 J.','Kind 5–7 J.','Kind 2–4 J.'],rows:[['Jan–Apr 2027','2.399','2.199','2.099','1.999'],['Mai–Sep 2027','2.299','2.099','1.959','1.859'],['Okt 27–Mär 28','2.399','2.199','2.099','1.999']],note:'Kinderpreise im Zimmer mit zwei Vollzahlern, saisonale Zuschläge möglich.'}
 };

@@ -77,7 +77,7 @@ if(trips.length>1){cmp('Weniger Zeit im Auto und Boot',K.map(k=>k.hours),true,M.
  cmp('Mehr Programmtage',K.map(k=>k.program),false,String);
  if(hasFl){cmp('Kürzeste Flugzeit hin und zurück',FL.map(f=>f.fast.hours),true,M.fmtH)}
  for(const k in V.verdict)verdict.push('<li data-verdict="'+k+'"'+(V.verdict[k]?'':' hidden')+'>'+V.verdict[k]+'</li>')}
-if(hasDiy)verdict.push('<li class="dv"><b>Selbst gebucht statt beim Veranstalter:</b> '+diy.map((d,i)=>d?names[i]+' rund '+M.eur(r10(d.agency-d.total))+' weniger':'').filter(Boolean).join(', ')+' (geschätzt, für '+esc(dParty)+', ohne durchgehende Reiseleitung)</li>');
+
 // Einstellung der Reisegruppe: Erwachsene, Kinder und Alter je Kind
 const ageSel=(n,a)=>'<label>Alter Kind '+n+'<select data-age>'+Array.from({length:16},(_,i)=>i+2).map(y=>'<option value="'+y+'"'+(y===a?' selected':'')+'>'+y+' Jahre</option>').join('')+'</select></label>';
 const partyHtml='<fieldset class="who" id="who"><legend>Wer reist mit?</legend><label>Erwachsene<input type="number" id="whoAdults" min="1" max="6" step="1" inputmode="numeric" value="'+P0.adults+'"></label>'+
@@ -85,7 +85,7 @@ const partyHtml='<fieldset class="who" id="who"><legend>Wer reist mit?</legend><
  '<p class="small">Kinder von 2 bis 17 Jahren. Die Preise in der Tabelle rechnen mit; was nur geschätzt ist, steht dabei.</p></fieldset>';
 const partyJs=`
 (function(){const Ps=${JSON.stringify(Ps).replace(/</g,'\\u003c')},DP=${JSON.stringify(D.party)},KEY='dptravel-party',$=id=>document.getElementById(id),who=$('who');if(!who)return;
- const clamp=(v,a,b,d)=>{v=Math.round(+v);return v>=a&&v<=b?v:d};
+ const clamp=(v,a,b,d)=>{v=Math.round(+v);return v!==v?d:Math.max(a,Math.min(b,v))};
  const ageSel=${ageSel.toString()};
  const read=()=>({adults:clamp($('whoAdults').value,1,6,2),ages:[...who.querySelectorAll('[data-age]')].map(s=>+s.value)});
  const draw=()=>{const st=read(),v=Party.view(Ps,st.adults,st.ages);
@@ -97,7 +97,10 @@ const partyJs=`
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
  const kids=n=>{const box=$('whoAges'),have=[...box.querySelectorAll('[data-age]')].map(s=>+s.value);while(have.length<n)have.push(9);have.length=n;box.innerHTML=have.map((a,i)=>ageSel(i+1,a)).join('')};
  try{const st=JSON.parse(localStorage.getItem(KEY));if(st&&Array.isArray(st.ages)){$('whoAdults').value=clamp(st.adults,1,6,2);const a=st.ages.slice(0,5).map(x=>clamp(x,2,17,9));$('whoKids').value=a.length;$('whoAges').innerHTML=a.map((x,i)=>ageSel(i+1,x)).join('')}}catch{}
- who.addEventListener('input',ev=>{if(ev.target.id==='whoKids')kids(clamp(ev.target.value,0,5,0));draw()});draw()})();
+ who.addEventListener('input',ev=>{if(ev.target.id==='whoKids')kids(clamp(ev.target.value,0,5,0));draw()});
+ // Eingaben außerhalb der Grenzen beim Verlassen des Feldes sichtbar berichtigen
+ who.addEventListener('change',ev=>{const t=ev.target;if(t.id==='whoAdults')t.value=clamp(t.value,1,6,2);if(t.id==='whoKids')t.value=clamp(t.value,0,5,0)});
+ addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=true}));draw()})();
 `;
 const cards=trips.map((t,i)=>'<article class="trip"><h2>'+names[i]+'</h2><p class="sub">'+esc(t.sub)+'</p><ul class="facts">'+t.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+
  '<div class="bars">'+M.bars(t,false)+'</div><h3>Höhepunkte</h3><ul class="hi">'+t.highlights.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>'+
@@ -137,7 +140,7 @@ td.win{font-weight:700}
 .who .small{flex-basis:100%}
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
-.small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
+.small{font-size:.875rem;color:var(--muted);margin:0;max-width:80ch}.small a{color:inherit}
 .notes{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 .diy{background:color-mix(in srgb,var(--accent) 14%,var(--card));width:28%}
 thead th.diy{border-radius:10px 10px 0 0;border-bottom-color:var(--accent)}
@@ -156,12 +159,12 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 .ditems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.ditems b{font-weight:600}
 .dd{display:block;font-size:.875rem;color:var(--muted)}
 @container (max-width:620px){thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}}
-@media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.settings{display:none}.box,.trip{break-inside:avoid}}
+@media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.settings{display:none}.who{display:none}.box,.trip{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header class="head"><div><h1>Reisevergleich</h1><p>${trips.length} Varianten nebeneinander: ${names.join(', ')}${hasDiy?', dazu dieselben Routen selbst gebucht':''}</p></div>${M.themeHtml}</header>
+<header class="head"><div><h1>Reisevergleich</h1><p>${trips.length===2?'Zwei':trips.length} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}</p></div>${M.themeHtml}</header>
 <section class="box"><h2>Was es kostet</h2>${partyHtml}<div class="tablewrap">${priceTable}</div>
 <p class="small">Reisepreise ohne An- und Abreise und ohne optionale Ausflüge.</p>
 ${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quelle: <a href="'+esc(M.F.sourceUrl)+'" target="_blank" rel="noopener">'+esc(M.F.source)+'</a>, Stand '+esc(M.F.asOf)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit.</p><ul class="small notes">'+trips.map((t,i)=>'<li><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}

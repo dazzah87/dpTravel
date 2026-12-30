@@ -82,13 +82,14 @@ const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><s
 const STATS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Transfer','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
  stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):'',
  T.flight?stat('Flug ab Deutschland, nicht im Preis',esc(T.flight.out)+' '+esc(T.flight.back),'wide'):'',
- FLT?stat('Flugpreis für '+esc(M.partyLabel)+' ab '+esc(M.F.from)+', '+esc(FLT.dates)+' ('+esc(M.F.source)+', Stand '+esc(M.F.asOf)+')',['cheap','fast'].map(k=>'<span class="fl"><strong>'+(k==='cheap'?'Günstigster Flug ':'Schnellster Flug ')+M.eur(FLT[k].price)+'</strong>, mit Reise '+M.eur(FLT[k].total)+'<span class="legs">'+FLT[k].text.map(esc).join('<br>')+'</span></span>').join(''),'wide'):''].join('');
+ FLT?stat('Flugpreis für '+esc(M.partyLabel)+' ab '+esc(M.F.from)+', '+esc(FLT.dates)+' ('+esc(M.F.source)+', Stand '+esc(M.F.asOf)+')',['cheap','fast'].map(k=>'<span class="fl"><strong>'+(k==='cheap'?'Günstigster Flug ':'Schnellster Flug ')+M.eur(FLT[k].price)+'</strong>, <b class="tot">mit Reise '+M.eur(FLT[k].total)+'</b><span class="legs">'+FLT[k].text.map(esc).join('<br>')+'</span></span>').join(''),'wide'):''].join('');
 const lastN=T.days.length-1;
 const DAYROWS=T.days.filter(d=>!d.fin).map((d,i)=>{const n=i+1,s=T.stays.find(x=>x[1]<=n&&x[2]>=n);let stay='';
   if(s&&s[1]===n){const k=s[2]-s[1]+1;stay='<td class="inn"'+(k>1?' rowspan="'+k+'"':'')+'>'+(s[4]?'<a href="'+esc(s[4])+'" target="_blank" rel="noopener">'+esc(s[3])+'</a>':esc(s[3]))+'<span class="sub">'+k+(k===1?' Nacht':' Nächte')+(s[5]?', '+esc(s[5]):'')+'</span></td>'}
   else if(!s)stay='<td class="inn">'+esc(n===lastN?T.lastNight:'unterwegs')+'</td>';
   return '<tr><td><span class="k k-'+d.kind+'"></span>'+n+'</td><td><b class="ort">'+esc(d.w)+'</b><span class="sub">'+esc(d.t)+'</span></td>'+stay+'<td>'+esc(d.mv)+'</td></tr>'}).join('');
-const PRC=T.prices,defaults=PRC.head.slice(1).map((h,i)=>i===0?2:i===1?1:0);
+const PRC=T.prices,defaults=PRC.head.slice(1).map(()=>0);
+{const B=M.bands(T),low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi));defaults[0]=M.F.party.adults;M.F.party.ages.forEach(a=>{defaults[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++})}
 const season0=FLT&&PRC.rows[FLT.seasonIndex]?FLT.seasonIndex:0;
 const CALC_FIELDS='<label>Reisezeit<select id="calcSeason">'+PRC.rows.map((r,i)=>'<option value="'+i+'"'+(i===season0?' selected':'')+'>'+esc(r[0])+'</option>').join('')+'</select></label>'+
  PRC.head.slice(1).map((h,i)=>'<label>'+esc(h)+'<input type="number" id="calcN'+i+'" min="0" max="9" step="1" inputmode="numeric" value="'+defaults[i]+'"></label>').join('');
