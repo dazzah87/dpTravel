@@ -2,7 +2,7 @@
 
 <!-- impeccable:product-schema 1 -->
 
-Stand 30.12.2026. Grundlage sind Daryls Projektbeschreibung und das Repository. Was noch nicht entschieden ist, steht ausdrücklich als offen da.
+Stand 30.12.2026. Grundlage sind Daryls Projektbeschreibung und das Repository. Zweck und Zielgruppe hat Daryl am selben Tag geklärt.
 
 ## Platform
 
@@ -10,13 +10,11 @@ web
 
 ## Users
 
-Offen. Für wen dpTravel gedacht ist, ist noch nicht geklärt. Belegt ist nur: Die Seiten sprechen die Lesenden auf Deutsch mit „ihr“ an, und alle drei bisherigen Reisen sind Familienreisen.
+Daryl und die Mitreisenden. dpTravel ist nur für die eigene Reiseentscheidung gedacht, nicht für andere (Daryl, 30.12.2026). Die Seiten sprechen die Lesenden auf Deutsch mit „ihr“ an.
 
 ## Product Purpose
 
-dpTravel macht aus Reiseplan-Links einzelne, animierte HTML-Seiten und stellt mehrere Reisen in einem Vergleich nebeneinander.
-
-Offen: Wofür genau dpTravel dienen soll und woran sich Erfolg bemisst.
+dpTravel macht aus Reiseplan-Links einzelne, animierte HTML-Seiten und stellt mehrere Reisen in einem Vergleich nebeneinander. Es dient dazu, sich zwischen den Reisen zu entscheiden.
 
 ## Operating Context
 
