@@ -7,7 +7,8 @@
 // buffer: Aufschlag auf die Summe für Buchungsgebühren, Kurse und Unvorhergesehenes.
 module.exports={
  asOf:'30.12.2026',party:{adults:2,ages:[6]},buffer:0.1,
- fx:'Umgerechnet mit 1 € = 1,082 US-Dollar = 19.899 Rupiah = 1,402 Singapur-Dollar (Banque de France, 11.12.2026), der Flug von Expedia mit 1 € = 1,0662 US-Dollar (EZB, 29.12.2026)',
+ // fx: nur zum Nachrechnen, die Seiten zeigen ausschließlich Euro
+ fx:'Umgerechnet mit 1 € = 1,082 US-Dollar = 19.899 Rupiah = 1,402 Singapur-Dollar (Banque de France, 11.12.2026)',
  sources:{
   letsfg:['LetsFG, Hotelsuche und Flugsuche','https://letsfg.co/de'],
   booking:['Booking.com, Hotelsuche','https://www.booking.com/'],
@@ -29,10 +30,10 @@ module.exports={
      ['Mai Chau, 3 Nächte','Mai Chau Ecolodge, wie im Programm, Preis von Booking.com',339,4.5,'booking'],
      ['Ninh Binh, 2 Nächte','Le Clos du Fil, wie im Programm',156,4.6]]},
     {label:'Schiff in der Halong-Bucht, 1 Nacht',est:true,src:'orchid',items:[
-     ['Orchid Trendy, 2 Tage','195 US-Dollar je Erwachsenem, Kind 75 %; Preis ohne Datum',496]]},
+     ['Orchid Trendy, 2 Tage','Kind zu 75 % des Erwachsenenpreises; Preis ohne Datum',496]]},
     {label:'Zug und Flug in Laos',items:[
      ['Zug Luang Prabang nach Vientiane','2. Klasse, Kind voll gerechnet',45,null,'zug'],
-     ['Flug Vientiane nach Hanoi','Vietnam Airlines, nonstop, mit Gepäck, Preis von Expedia',428,null,'expedia']]},
+     ['Flug Vientiane nach Hanoi','Vietnam Airlines, nonstop, mit Gepäck, Preis von Expedia, gerundet',430,null,'expedia']]},
     {label:'Transfers mit Auto und Fahrer',est:true,src:'daytrip',items:[
      ['Vietnam','alle Strecken ab und bis Flughafen Hanoi',360],
      ['Laos','Flughäfen, Bahnhöfe, Hotels',55]]},

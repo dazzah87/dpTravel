@@ -4,17 +4,17 @@
 // für andere Gruppen rechnen die Seiten den Preis je Sitz hoch und kennzeichnen ihn als geschätzt.
 // season: Index der Zeile in prices.rows der Reisedatei, deren Reisepreis zum Flugtermin gilt.
 // Je Reise zwei Angebote: cheap (günstigstes, das zum Programm passt) und fast (kürzeste Flugzeit).
-// src: Schlüssel in sources, von dort stammt der Preis des Angebots. fx: Umrechnung für Quellen, die in US-Dollar anbieten.
+// src: Schlüssel in sources, von dort stammt der Preis des Angebots. approx:true heißt: Preis aus einer anderen Währung umgerechnet und auf 10 € gerundet
+// (Expedia nannte US-Dollar, gerechnet mit dem EZB-Kurs vom 29.12.2026: 1 € = 1,0662 US-Dollar). Die Seiten zeigen nur Euro.
 module.exports={
  asOf:'30.12.2026',sources:{letsfg:['LetsFG','https://letsfg.co/de'],expedia:['Expedia','https://www.expedia.de/']},
- fx:'Expedia nennt US-Dollar, umgerechnet mit 1 € = 1,0662 US-Dollar (EZB, 29.12.2026)',
  from:'Berlin (BER)',party:{adults:2,ages:[6]},searched:{adults:2,children:1},
  // Sommerferien am Wohnort, für den Abgleich mit den Terminen
  holidays:{label:'Sommerferien in Berlin und Brandenburg',dates:'01.07.–14.08.2027'},
  trips:{
   'laos-vietnam':{season:1,dates:'10.07.–25.07.2027',
    note:'Hin- und Rückflug als zwei einzelne Tickets. Der Rückflug startet am Abend von Tag 14, weil die Reise an dem Tag erst aus der Halong-Bucht nach Hanoi zurückkommt. Ein Hinflug für 2.736 € (Qatar Airways) käme erst einen Tag später an und ist deshalb nicht gewählt. Die schnellsten Verbindungen ab Berlin sind sehr teuer.',
-   cheap:{price:5041,src:'expedia',
+   cheap:{price:5040,src:'expedia',approx:true,
     out:{date:'10.07.',route:'BER → LPQ',airline:'Thai Airways',dep:'10:45',arr:'12:05 (+1)',via:['Istanbul','Bangkok'],dur:'20:20'},
     back:{date:'24.07.',route:'HAN → BER',airline:'Thai Airways',dep:'20:45',arr:'08:55 (+1)',via:['Bangkok','Frankfurt'],dur:'17:10'}},
    fast:{price:13527,src:'letsfg',
@@ -22,7 +22,7 @@ module.exports={
     back:{date:'24.07.',route:'HAN → BER',airline:'Vietnam Airlines, Lufthansa',dep:'23:00',arr:'09:55 (+1)',via:['Frankfurt'],dur:'15:55'}}},
   'bali':{season:3,dates:'10.07.–24.07.2027',
    note:'Hin- und Rückflug als zwei einzelne Tickets. Ein durchgehendes Ticket für 3.420 € (Qatar Airways, British Airways) ist günstiger, startet aber schon um 00:35 in der Nacht auf Tag 13; die letzte Hotelnacht in Sanur fiele weg, deshalb ist es nicht gewählt.',
-   cheap:{price:3977,src:'expedia',
+   cheap:{price:3980,src:'expedia',approx:true,
     out:{date:'10.07.',route:'BER → SIN',airline:'Qatar Airways',dep:'09:40',arr:'08:50 (+1)',via:['Doha'],dur:'17:10'},
     back:{date:'23.07.',route:'DPS → BER',airline:'Emirates, Lufthansa',dep:'19:45',arr:'12:55 (+1)',via:['Dubai','Frankfurt'],dur:'23:10'}},
    fast:{price:6465,src:'letsfg',
