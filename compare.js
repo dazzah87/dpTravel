@@ -45,14 +45,17 @@ const rows=[
  dyn('Reisepreis zur günstigsten Reisezeit, '+pl,'family')
 ].filter(r=>r[1]);
 // Preise zum Flugtermin: hier steht die eigene Recherche in denselben Zeilen wie die Veranstalter
+const extraFl=trips.map((t,i)=>{const m=/Flug ([^,.]+)/.exec(t.notIncluded||'');return m?'Bei '+esc(t.variant||shorts[i])+' fehlt außerdem der Flug '+esc(m[1])+(hasDiy?', beim Veranstalter wie bei „Selbst gebucht“':'')+'.':''}).filter(Boolean).join(' ');
+const notIn='<b>Nicht im Endpreis:</b> optionale Ausflüge, Visa, Versicherung, Trinkgelder und Mahlzeiten außerhalb des Programms. '+extraFl;
 const priceRows=[
  ['Termin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null,'dates'],
- dyn('Reisepreis, '+pl,'trip'),dyn('Günstigster Flug, '+pl,'cheap'),dyn('Gesamt mit günstigstem Flug','cheapTotal'),
- dyn('Schnellster Flug, '+pl,'fast'),dyn('Gesamt mit schnellstem Flug','fastTotal')
+ dyn('Endpreis, '+pl+'<span class="tag">Reise und günstigster Flug</span>','cheapTotal'),
+ dyn('davon Reisepreis','trip'),dyn('davon günstigster Flug','cheap'),
+ dyn('Schnellster Flug stattdessen','fast'),dyn('Endpreis mit schnellstem Flug','fastTotal')
 ].filter(r=>r[1]);
 const tripLink=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>';
 const mkTable=(rs,withDiy,src)=>'<table><thead><tr><td></td>'+names.map((n,i)=>'<th scope="col">'+n+(!src?'':'<span class="tag">'+tripLink(trips[i])+'</span>')+'</th>').join('')+(withDiy?'<th scope="col" class="diy">Selbst gebucht<span class="tag">eigene Recherche</span></th>':'')+'</tr></thead><tbody>'+
- rs.map(r=>'<tr'+(r[3]&&r[3]!=='dates'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
+ rs.map(r=>'<tr'+(r[3]==='cheapTotal'?' class="end"':'')+(r[3]&&r[3]!=='dates'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
   (withDiy?dDyn[r[3]]:'')+'</tr>').join('')+'</tbody></table>';
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,hasDiy,true);
 // Kasten mit allen Posten der eigenen Recherche
@@ -129,6 +132,7 @@ th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vert
 thead th{font-family:var(--display);font-size:1.0625rem}
 tbody th{color:var(--muted);font-weight:600;width:22%}
 td.win{font-weight:700}
+tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:var(--ink)}tr.end .dl b{font-size:1.3rem;white-space:nowrap}tr.end>td:not(.diy),tr.end .dl b{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}tr.end>td:not(.diy){font-size:1.5rem}tr.end .est,tr.end .badge{font-family:var(--body);font-size:.875rem;font-weight:600}
 .badge{display:inline-block;border:1px solid var(--route);color:var(--route);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;white-space:nowrap}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .hi,.verdict{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px}
@@ -167,8 +171,8 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 <body>
 <div class="wrap">
 <header class="head"><div><h1>Reisevergleich</h1><p>${trips.length===2?'Zwei':trips.length} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}</p></div>${M.themeHtml}</header>
-<section class="box"><h2>Was es kostet</h2>${partyHtml}<p class="small src">Quelle: ${trips.map((t,i)=>'<span class="nb">'+shorts[i]+' '+tripLink(t)+'</span>').join(', ')}</p><div class="tablewrap">${priceTable}</div>
-<p class="small">Reisepreise ohne An- und Abreise und ohne optionale Ausflüge.</p>
+<section class="box"><h2>Was es kostet</h2>${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb">'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>
+<p class="small">${notIn}</p>
 ${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit.</p><ul class="small notes">'+trips.map((t,i)=>'<li><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
 </section>
