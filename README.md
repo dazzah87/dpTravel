@@ -10,6 +10,7 @@ Macht aus einem Reiseplan eine einzelne, animierte HTML-Seite und stellt mehrere
 | `template.html` | Seitengerüst und gesamtes CSS |
 | `engine.js` | Logik der Seite im Browser: Karte, Animation, Zeitleiste, Preisrechner |
 | `metrics.js` | Kennzahlen und gemeinsame Bausteine für Einzelseite und Vergleich |
+| `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
 | `build.js` | Baut eine Reise: `node build.js <reise>` schreibt `out/<slug>/index.html` |
 | `compare.js` | Baut den Vergleich aller Reisen: `out/vergleich/index.html` |
 | `data/rivers.geojson` | Flusslinien (Natural Earth) |
@@ -32,6 +33,7 @@ npm run build
 ## Quellen
 
 - Reisedaten: Seiten des Anbieters, Stand jeweils in der Reisedatei
+- Flüge: LetsFG, Stand in `flights.js` (`asOf`)
 - Karte: Natural Earth (Küsten, Grenzen, Flüsse)
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`
 - Übergänge: Rezepte von transitions.dev

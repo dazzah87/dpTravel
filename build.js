@@ -75,13 +75,14 @@ T.insets=(T.insetSpecs||[]).map(n=>{const box=[n.at[1]-n.w/2,n.at[0]-n.h/2,n.at[
 const esc=M.esc;
 // Programmpunkte einordnen und Kennzahlen berechnen
 T.days.forEach(d=>{d.li=d.li.map(x=>d.fin?{t:x,k:'none'}:M.item(x,d.kind))});
-const K=M.metrics(T);
+const K=M.metrics(T),FLT=M.flights(T);
 const H=T.hotels||{};
 for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?String(h.r.toFixed(1)).replace('.',',')+' bei Google':''}
 const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><span>'+small+'</span></li>';
 const STATS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Transfer','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
  stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):'',
- T.flight?stat('Flug ab Deutschland, nicht im Preis',esc(T.flight.out)+' '+esc(T.flight.back),'wide'):''].join('');
+ T.flight?stat('Flug ab Deutschland, nicht im Preis',esc(T.flight.out)+' '+esc(T.flight.back),'wide'):'',
+ FLT?stat('Flugpreis für '+esc(M.partyLabel)+' ab '+esc(M.F.from)+', '+esc(FLT.dates)+' ('+esc(M.F.source)+', Stand '+esc(M.F.asOf)+')',['cheap','fast'].map(k=>(k==='cheap'?'Günstigster Flug ':'Schnellster Flug ')+M.eur(FLT[k].price)+', mit Reise '+M.eur(FLT[k].total)+'. '+FLT[k].text.map(esc).join('. ')+'.').join('<br>'),'wide'):''].join('');
 const lastN=T.days.length-1;
 const DAYROWS=T.days.filter(d=>!d.fin).map((d,i)=>{const n=i+1,s=T.stays.find(x=>x[1]<=n&&x[2]>=n);let stay='';
   if(s&&s[1]===n){const k=s[2]-s[1]+1;stay='<td class="inn"'+(k>1?' rowspan="'+k+'"':'')+'>'+(s[4]?'<a href="'+esc(s[4])+'" target="_blank" rel="noopener">'+esc(s[3])+'</a>':esc(s[3]))+'<span class="sub">'+k+(k===1?' Nacht':' Nächte')+(s[5]?', '+esc(s[5]):'')+'</span></td>'}
