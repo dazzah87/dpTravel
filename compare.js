@@ -23,18 +23,13 @@ const diy=trips.map((t,i)=>{const d=D.trips[t.slug];if(!d||!hasFl)return null;
  const groups=d.groups.map(g=>({...g,sum:g.items.reduce((a,x)=>a+x[2],0)})),sub=groups.reduce((a,g)=>a+g.sum,0),buf=Math.round(sub*D.buffer),total=r10(sub+buf);
  return {groups,sub,buf,total,notes:d.notes,agency:M.Party.quote(Ps[i],D.party.adults,D.party.ages).trip}});
 const hasDiy=diy.some(Boolean);
-const dLines=fn=>diy.map((d,i)=>'<span class="dl"><b>'+tag(i)+'</b> '+(d?fn(d,i):'nicht recherchiert')+'</span>').join('');
-const dCell=(inner,est)=>'<td class="diy" data-n="Selbst gebucht"><span class="dv">'+inner+(est?'<span class="est">geschätzt, für '+esc(dParty)+'</span>':'')+'</span><span class="dn" hidden>nur für '+esc(dParty)+' recherchiert</span></td>';
-const dDyn={trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
+const dLines=fn=>diy.map((d,i)=>'<span class="dl"><span>'+shorts[i]+'</span><b>'+(d?fn(d,i):'nicht recherchiert')+'</b></span>').join('');
+const dCell=(inner,est,more)=>'<td class="diy" data-n="Selbst gebucht"><span class="dv">'+inner+(est?'<span class="est">geschätzt'+(more||'')+'</span>':'')+'</span><span class="dn" hidden>nur für '+esc(dParty)+' recherchiert</span></td>';
+const dDyn={dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
  cheapTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].cheap.price))),1),fastTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].fast.price))),1)};
-const dSum=()=>'<div class="dsum"><p><b>Gleiche Route, alles einzeln gebucht.</b> Hotels wie im Programm, ohne durchgehende Reiseleitung.</p>'+
- diy.map((d,i)=>d?'<p class="dh">'+shorts[i]+'</p><p class="dbig">rund '+M.eur(d.total)+'</p><p class="dless">rund '+M.eur(r10(d.agency-d.total))+' weniger als beim Veranstalter</p>':'').join('')+
- '<p class="small">Geschätzt, für '+esc(dParty)+', Stand '+esc(D.asOf)+'. <a href="#diy">So setzt sich der Preis zusammen</a></p></div>';
 const rows=[
  ['Dauer',K.map(k=>k.N+' Tage'),null],
  ['Reiseart',trips.map(t=>esc(t.facts[1])),null],
- ['Preis pro Erwachsenem',K.map(k=>k.adultMin===k.adultMax?M.eur(k.adultMin):M.eur(k.adultMin)+' bis '+M.eur(k.adultMax)),best(K.map(k=>k.adultMin),true)],
- dyn(pl+', günstigste Reisezeit','family'),
  ['Transferzeit laut Programm',K.map(k=>M.fmtH(k.hours)),best(K.map(k=>k.hours),true)],
  ['Längste Etappe',K.map(k=>M.fmtH(k.longest)+', Tag '+k.longestDay),best(K.map(k=>k.longest),true)],
  ['Etappen ab 3 Std.',K.map(k=>String(k.longDrives)),best(K.map(k=>k.longDrives),true)],
@@ -46,14 +41,19 @@ const rows=[
  ['Altersempfehlung',trips.map(t=>esc(t.facts[2])),null],
  ['Zeitverschiebung',trips.map(t=>esc(t.tz[0])+', '+esc(t.tz[1])),null],
  ['Flug ab Deutschland',trips.map(t=>esc(t.flight.out)+' '+esc(t.flight.back)),null],
- ['Flugtermin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null],
- dyn('Reisepreis zum Flugtermin, '+pl,'trip'),dyn('Günstigster Flug, '+pl,'cheap'),dyn('Gesamt mit günstigstem Flug','cheapTotal'),
+ ['Katalogpreis pro Erwachsenem',K.map(k=>k.adultMin===k.adultMax?M.eur(k.adultMin):M.eur(k.adultMin)+' bis '+M.eur(k.adultMax)),best(K.map(k=>k.adultMin),true)],
+ dyn('Reisepreis zur günstigsten Reisezeit, '+pl,'family')
+].filter(r=>r[1]);
+// Preise zum Flugtermin: hier steht die eigene Recherche in denselben Zeilen wie die Veranstalter
+const priceRows=[
+ ['Termin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null,'dates'],
+ dyn('Reisepreis, '+pl,'trip'),dyn('Günstigster Flug, '+pl,'cheap'),dyn('Gesamt mit günstigstem Flug','cheapTotal'),
  dyn('Schnellster Flug, '+pl,'fast'),dyn('Gesamt mit schnellstem Flug','fastTotal')
 ].filter(r=>r[1]);
-const firstDiy=rows.findIndex(r=>dDyn[r[3]]);
-const table='<table><thead><tr><td></td>'+names.map(n=>'<th scope="col">'+n+'</th>').join('')+(hasDiy?'<th scope="col" class="diy">Selbst gebucht<span class="tag">eigene Recherche</span></th>':'')+'</tr></thead><tbody>'+
- rows.map((r,n)=>'<tr'+(r[3]?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">weniger ist hier besser</span>'.replace('weniger ist hier besser',r[0]==='Freie Tage'?'mehr':'im Vorteil'):'')+'</td>').join('')+
-  (!hasDiy?'':n>=firstDiy?dDyn[r[3]]:n?'':'<td class="diy span" rowspan="'+firstDiy+'">'+dSum()+'</td>')+'</tr>').join('')+'</tbody></table>';
+const mkTable=(rs,withDiy)=>'<table><thead><tr><td></td>'+names.map(n=>'<th scope="col">'+n+'</th>').join('')+(withDiy?'<th scope="col" class="diy">Selbst gebucht<span class="tag">eigene Recherche</span></th>':'')+'</tr></thead><tbody>'+
+ rs.map(r=>'<tr'+(r[3]&&r[3]!=='dates'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
+  (withDiy?dDyn[r[3]]:'')+'</tr>').join('')+'</tbody></table>';
+const table=mkTable(rows,false),priceTable=mkTable(priceRows,hasDiy);
 // Kasten mit allen Posten der eigenen Recherche
 const srcLink=k=>'<a href="'+esc(D.sources[k][1])+'" target="_blank" rel="noopener">'+esc(D.sources[k][0])+'</a>';
 const rate=r=>r?', Google '+String(r.toFixed(1)).replace('.',','):'';
@@ -65,7 +65,7 @@ const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Se
   '<p class="dcmp">Beim Veranstalter '+M.eur(d.agency)+', also <b>rund '+M.eur(r10(d.agency-d.total))+' weniger</b>.</p>'+
   '<details class="dmore"><summary>Hotels und alle Posten</summary>'+
   d.groups.map(g=>{const ks=[...new Set([g.src,...g.items.map(x=>x[4])].filter(Boolean))];
-   return '<div class="dgroup"><p class="dgh"><b>'+esc(g.label)+'</b></p><ul class="ditems">'+
+   return '<div class="dgroup"><p class="dgh"><b>'+esc(g.label)+(g.est?' <span class="est">geschätzt</span>':'')+'</b></p><ul class="ditems">'+
    g.items.map(x=>'<li><span><b>'+esc(x[0])+'</b><span class="dd">'+esc(x[1])+rate(x[3])+'</span></span><span class="pr">'+M.eur(x[2])+'</span></li>').join('')+'</ul>'+
    (ks.length?'<p class="small">Quelle: '+ks.map(srcLink).join(', ')+'</p>':'')+'</div>'}).join('')+
   '<ul class="small notes">'+d.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details></article>').join('')+'</div>'+
@@ -143,7 +143,7 @@ td.win{font-weight:700}
 thead th.diy{border-radius:10px 10px 0 0;border-bottom-color:var(--accent)}
 td.diy{border-bottom-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .tag{display:block;font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}
-.dl{display:block}.dl b{display:inline-block;min-width:1.3em}.diy .est{display:block}
+.dl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.dl b{white-space:nowrap}.diy .est{display:block;margin-top:3px}.diy a{color:inherit}
 .dsum{display:flex;flex-direction:column;gap:10px}.dsum p,.dsum dl,.dsum dd{margin:0}.dsum .dh{font-family:var(--display);font-weight:700;margin-top:6px}
 dl.dsum,.dsum dl{display:flex;flex-direction:column;gap:5px}dl.dsum{margin:0}.dbig{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.dless{font-size:.875rem;color:var(--muted)}.dmore{display:flex;flex-direction:column;gap:12px}.dmore summary{font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px}.dmore summary::before{content:"+";display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:1px solid var(--line);border-radius:6px;font-weight:700}.dmore[open] summary::before{content:"\\2212"}.dmore summary::-webkit-details-marker{display:none}.dmore .dgroup{margin-top:10px}.dmore .notes{margin:12px 0 0}
 dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
@@ -155,17 +155,20 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 .dgroup{display:flex;flex-direction:column;gap:7px;padding-top:11px;border-top:1px solid var(--line)}
 .ditems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.ditems b{font-weight:600}
 .dd{display:block;font-size:.875rem;color:var(--muted)}
-@container (max-width:620px){thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}td.diy.span{display:none}}
+@container (max-width:620px){thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}}
 @media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.settings{display:none}.box,.trip{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="wrap">
 <header class="head"><div><h1>Reisevergleich</h1><p>${trips.length} Varianten nebeneinander: ${names.join(', ')}${hasDiy?', dazu dieselben Routen selbst gebucht':''}</p></div>${M.themeHtml}</header>
-<section class="box"><h2>Die Zahlen</h2>${partyHtml}<div class="tablewrap">${table.replace(/<td( class="win")?>/g,(m)=>m)}</div>
-<p class="small">Transferzeit: Summe der im Programm genannten Fahr- und Bootszeiten, ohne Flüge und Zug. Reisepreise ohne An- und Abreise und ohne optionale Ausflüge; die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
+<section class="box"><h2>Was es kostet</h2>${partyHtml}<div class="tablewrap">${priceTable}</div>
+<p class="small">Reisepreise ohne An- und Abreise und ohne optionale Ausflüge.</p>
 ${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quelle: <a href="'+esc(M.F.sourceUrl)+'" target="_blank" rel="noopener">'+esc(M.F.source)+'</a>, Stand '+esc(M.F.asOf)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit.</p><ul class="small notes">'+trips.map((t,i)=>'<li><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
+</section>
+<section class="box"><h2>Die Reise im Vergleich</h2><div class="tablewrap">${table}</div>
+<p class="small">Transferzeit: Summe der im Programm genannten Fahr- und Bootszeiten, ohne Flüge und Zug. Die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
 </section>
 ${verdict.length?'<section class="box"><h2>Was die Zahlen sagen</h2><ul class="verdict">'+verdict.join('')+'</ul></section>':''}
 ${diyBox}
