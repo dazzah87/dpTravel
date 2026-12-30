@@ -53,6 +53,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 - Karte: Natural Earth (Küsten, Grenzen, Flüsse in `data/rivers.geojson`).
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`.
 - Flüge: LetsFG, Stand in `flights.js` (`asOf`).
+- Selbst gebucht: eigene Recherche in `diy.js`, was dieselbe Route einzeln gebucht kostet. Daryl hat sie am 30.12.2026 als hervorgehobene Spalte im Vergleich gewünscht; die Hotels müssen nicht dieselben sein. Vieles ist geschätzt und so gekennzeichnet.
 - Nicht vorhanden und nicht zu erfinden: Fotos, Erfahrungsberichte, eigene Preise.
 
 ## Product Principles
