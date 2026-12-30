@@ -49,7 +49,7 @@ Er baut alle Reisen aus `trips/` und den Vergleich und legt die fertigen Seiten 
 Nur bestimmte Reisen, auch im Vergleich:
 
 ```sh
-npm run seiten -- bali vietnam
+npm run seiten -- bali laos-vietnam
 ```
 
 Ohne eigenen Rechner: GitHub baut die Seiten bei jeder Änderung auf `main` selbst, die Links stehen oben unter „Fertige Seiten herunterladen“. Über „Actions“, „Seiten bauen“ und „Run workflow“ lässt sich der Bau auch von Hand starten, auf Wunsch nur für einzelne Reisen.

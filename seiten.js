@@ -1,5 +1,5 @@
 // node seiten.js [reise ...]  ->  baut die Reisen und den Vergleich und legt die fertigen Seiten nach export/
-// Ohne Angabe: alle Reisen aus trips/. Mit Angabe, z. B. `node seiten.js bali vietnam`: nur diese, auch im Vergleich.
+// Ohne Angabe: alle Reisen aus trips/. Mit Angabe, z. B. `node seiten.js bali laos-vietnam`: nur diese, auch im Vergleich.
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const dir=f=>path.join(__dirname,f);
 const all=fs.readdirSync(dir('trips')).filter(f=>f.endsWith('.js')).map(f=>f.slice(0,-3)).sort();

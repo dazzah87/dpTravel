@@ -42,13 +42,29 @@ typography:
     lineHeight: 1.1
   number:
     fontFamily: "Bricolage Grotesque, Trebuchet MS, sans-serif"
-    fontSize: "1.4rem"
+    fontSize: "1.5rem"
     fontWeight: 700
     lineHeight: 1.15
     fontFeature: "tnum"
+  total:
+    fontFamily: "Bricolage Grotesque, Trebuchet MS, sans-serif"
+    fontSize: "1.7rem"
+    fontWeight: 700
+    lineHeight: 1.55
+    fontFeature: "tnum"
+  lead:
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.125rem"
+    fontWeight: 400
+    lineHeight: 1.55
   body:
     fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, sans-serif"
     fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  small:
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.55
   label:
@@ -120,7 +136,7 @@ components:
 
 # Design System: dpTravel
 
-Stand 30.12.2026, mit `/impeccable document` aus `template.html`, `compare.js` und `engine.js` ausgelesen. Die Werte stammen aus dem Code. Den Leitgedanken „Die Wanderkarte“ hat Daryl am 30.12.2026 bestätigt. Die Farbnamen sind ein Vorschlag.
+Stand 30.12.2026, mit `/impeccable document` aus `template.html`, `compare.js` und `engine.js` ausgelesen, nach `/impeccable polish` am selben Tag nachgezogen. Die Werte stammen aus dem Code. Den Leitgedanken „Die Wanderkarte“ hat Daryl am 30.12.2026 bestätigt. Die Farbnamen sind ein Vorschlag.
 
 ## Overview
 
@@ -177,15 +193,20 @@ Beide Schriften sind fest in jede Seite eingebettet (lateinischer Zeichensatz, D
 ### Hierarchy
 - **Display** (700, `clamp(1.6rem, 3.6vw, 2.5rem)`, Zeilenhöhe 1.1): der Reisetitel, einmal je Seite.
 - **Headline** (700, `clamp(1.7rem, 3vw, 2.3rem)`, 1.15): der Ort in der Tageskarte, mit Bernstein-Unterstreichung.
-- **Title** (700, 1.3rem, 1.1): Überschriften der Karten. Im Vergleich 1.35rem, Unterüberschriften 1.1rem.
-- **Number** (700, 1.4rem bis 1.7rem, Tabellenziffern): Kennzahlen, Kacheln, Gesamtpreis im Rechner.
+- **Title** (700, 1.3rem, 1.1): Überschriften der Karten, auf den Reiseseiten und im Vergleich gleich.
+- **Number** (700, 1.5rem, Tabellenziffern): Kennzahlen, Kacheln, Tagesnummer.
+- **Total** (700, 1.7rem, Tabellenziffern): der Gesamtpreis im Rechner, die größte Zahl der Seite.
+- **Lead** (1.125rem): Untertitel im Kopf, Titel des Tages, Unterüberschriften. In Figtree, je nach Stelle 400 bis 700.
 - **Body** (400, 1.0625rem, 1.55): Fließtext und Listen. Der Untertitel im Kopf ist auf 60 Zeichen Breite begrenzt.
+- **Small** (1rem): Tabellen, Angaben unter der Tageskarte, Listen in den Karten.
 - **Label** (600, 0.875rem): Chips, Tags, Beschriftungen, Legende, Hinweise. Kleiner wird nichts gesetzt.
 
 ### Named Rules
 **The Ziffern Rule.** Jede Zahl, die sich ändert oder verglichen wird, steht in Tabellenziffern (`font-variant-numeric: tabular-nums`).
 
 **The Untergrenze Rule.** 0.875rem ist die kleinste Schrift auf der Seite.
+
+**The Stufen Rule.** Es gibt genau diese Schriftgrößen: 0.875rem, 1rem, 1.0625rem, 1.125rem, 1.3rem, 1.5rem, 1.7rem und die beiden fließenden Größen für Display und Headline. Eine neue Stelle nimmt die nächstliegende Stufe.
 
 ## Layout
 
@@ -214,7 +235,7 @@ Flach. Tiefe entsteht durch zwei Ebenen, Kartenblatt auf Papiergrün, und durch 
 
 ## Shapes
 
-Weiche, aber nicht runde Ecken, gestuft nach Größe: Karten 14px, das Einstellungsmenü 12px, Schaltflächen und Kacheln 10px, Zeitleistentage und Eingabefelder 8px, Unterkunftsmarken 6px, Balken 4px, Farbkästchen 3px. Volle Rundung (999px) ist Chips, Tags und Marken vorbehalten.
+Weiche, aber nicht runde Ecken, gestuft nach Größe: Karten 14px, das Einstellungsmenü 12px, Schaltflächen und Kacheln 10px, Zeitleistentage und Eingabefelder 8px, Unterkunftsmarken 6px, Balken 4px rundum, Farbkästchen 3px. Volle Rundung (999px) ist Chips, Tags und Marken vorbehalten.
 
 Rahmen sind 1px in Faltlinie. Der gewählte Zustand wechselt die Rahmenfarbe zu Routenrot, statt die Fläche zu füllen. Eine gestrichelte Linie heißt „nicht aktiv“ oder „gedacht“: Unterkünfte außerhalb des gewählten Tages, die noch nicht gefahrene Route, Flugstrecken.
 

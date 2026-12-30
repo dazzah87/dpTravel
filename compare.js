@@ -12,6 +12,8 @@ const settings=style.slice(style.indexOf('.settings{'),style.indexOf('@media pri
 const K=trips.map(M.metrics),esc=M.esc,FL=trips.map(M.flights),hasFl=FL.every(Boolean);
 const best=(vals,low)=>{const b=low?Math.min(...vals):Math.max(...vals);return vals.filter(v=>v===b).length===1?vals.indexOf(b):-1};
 const names=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.h1));
+// Kurzname für die schmale Ansicht, in der jede Zelle ihre Reise nennt: Variante und Seitentitel ohne "Reiseverlauf"
+const shorts=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.title.replace(/\s*Reiseverlauf$/,'')));
 // Preise, die von der Reisegruppe abhängen, rechnet party.js: hier für die Startgruppe, im Browser für die gewählte
 const P0=M.F.party,Ps=trips.map((t,i)=>M.priceData(t,names[i])),V=M.Party.view(Ps,P0.adults,P0.ages);
 const pl='<span class="party">'+esc(V.party)+'</span>',dyn=(label,key)=>[label,V.rows[key],V.wins[key],key];
@@ -82,12 +84,12 @@ ${require('./fonts.js').html}
 <style>${base}${head}${glance}details summary{cursor:pointer}
 ${settings}
 .box,.trip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.box h2,.trip h2{font-size:1.35rem}.trip h3{font-size:1.1rem}
+.box h2,.trip h2{font-size:1.3rem}.trip h3{font-size:1.125rem}
 .sub{margin:0;color:var(--muted)}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-thead th{font-family:var(--display);font-size:1.05rem}
+thead th{font-family:var(--display);font-size:1.0625rem}
 tbody th{color:var(--muted);font-weight:600;width:22%}
 td.win{font-weight:700}
 .badge{display:inline-block;border:1px solid var(--route);color:var(--route);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;white-space:nowrap}
@@ -103,6 +105,7 @@ td.win{font-weight:700}
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
 .small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
+.notes{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 @container (max-width:620px){thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}}
 @media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.box,.trip{break-inside:avoid}}
 </style>
@@ -112,7 +115,7 @@ td.win{font-weight:700}
 <header class="head"><div><h1>Reisevergleich</h1><p>${trips.length} Varianten nebeneinander: ${names.join(', ')}</p></div>${M.themeHtml}</header>
 <section class="box"><h2>Die Zahlen</h2>${partyHtml}<div class="tablewrap">${table.replace(/<td( class="win")?>/g,(m)=>m)}</div>
 <p class="small">Transferzeit: Summe der im Programm genannten Fahr- und Bootszeiten, ohne Flüge und Zug. Reisepreise ohne An- und Abreise und ohne optionale Ausflüge; die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
-${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quelle: <a href="'+esc(M.F.sourceUrl)+'" target="_blank" rel="noopener">'+esc(M.F.source)+'</a>, Stand '+esc(M.F.asOf)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit. '+trips.map((t,i)=>names[i]+': '+esc(FL[i].note)).join(' ')+'</p>':''}
+${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quelle: <a href="'+esc(M.F.sourceUrl)+'" target="_blank" rel="noopener">'+esc(M.F.source)+'</a>, Stand '+esc(M.F.asOf)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit.</p><ul class="small notes">'+trips.map((t,i)=>'<li><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
 </section>
 ${verdict.length?'<section class="box"><h2>Was die Zahlen sagen</h2><ul class="verdict">'+verdict.join('')+'</ul></section>':''}
@@ -124,6 +127,6 @@ ${M.legend}
 </body>
 </html>`;
 // Spaltenname je Zelle für die schmale Ansicht
-let col=0;const out=html.replace(/<tr[^>]*><th scope="row">|<td( class="win")?>/g,m=>{if(m.startsWith('<tr')){col=0;return m}const n=names[col++];return m.replace('<td','<td data-n="'+n+'"')});
+let col=0;const out=html.replace(/<tr[^>]*><th scope="row">|<td( class="win")?>/g,m=>{if(m.startsWith('<tr')){col=0;return m}const n=shorts[col++];return m.replace('<td','<td data-n="'+n+'"')});
 const dir=path.join(__dirname,'out','vergleich');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),out);
 console.log('vergleich',(out.length/1024).toFixed(0)+' KB',names.join(' | '));
