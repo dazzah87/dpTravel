@@ -46,6 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sea{fill:var(--sea)}
 .landshape{fill:var(--land);stroke:var(--muted);stroke-opacity:.45;stroke-width:calc(.8px*var(--s));stroke-linejoin:round}
 .mini .landshape{stroke:none}
+.border{fill:none;stroke:var(--muted);stroke-opacity:.45;stroke-width:calc(.8px*var(--s));stroke-linejoin:round}
 .frame{fill:none;stroke:var(--muted);stroke-width:calc(1.2px*var(--s));stroke-dasharray:calc(4px*var(--s)) calc(4px*var(--s));opacity:.7}
 .hill{fill:var(--hill);opacity:.7}
 .river.thin{stroke-width:calc(2px*var(--s));opacity:.75}
@@ -327,7 +328,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:6px 0}
     <p class="small">Nicht enthalten: {{NOTINCLUDED}}</p>
   </div>
 </section>
-<p class="small foot">Reisedaten: <a href="{{URL}}" target="_blank" rel="noopener">{{SOURCE}}</a>, Stand {{STAND}}. Hotelbewertungen: Google, Stand {{RATED}}. Karte: Natural Earth.</p>
+<p class="small foot">Reisedaten: <a href="{{URL}}" target="_blank" rel="noopener">{{SOURCE}}</a>, Stand {{STAND}}. Hotelbewertungen: Google, Stand {{RATED}}. {{MAPSOURCE}}</p>
 </div>
 
 <script>
