@@ -84,7 +84,9 @@ function movePill(animate){const b=cur<N?btns[cur]:null;pill.style.opacity=b?1:0
 document.addEventListener('touchstart',()=>{},{passive:true});
 
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let cur=0,playing=!reduce,e=0,last=0,vbFrom=OVER.slice(),vbNow=OVER.slice();
+// Von selbst abspielen nur beim ersten Öffnen auf diesem Gerät, danach nur auf Knopfdruck
+let seen=false;try{const k='dptravel-gesehen-'+T.slug;seen=!!localStorage.getItem(k);localStorage.setItem(k,'1')}catch(err){}
+let cur=0,playing=!reduce&&!seen,e=0,last=0,vbFrom=OVER.slice(),vbNow=OVER.slice();
 const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
 const clamp=t=>Math.max(0,Math.min(1,t));
 const dur=d=>d.fin?3200:d.path?7800:5400;
