@@ -30,7 +30,7 @@
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.55;accent-color:var(--route);scrollbar-color:var(--line) transparent}
 ::selection{background:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink)}
-p,li,dd{text-wrap:pretty}
+p,li,dd,dt,td{text-wrap:pretty}
 .wrap{container-type:inline-size;max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
 button{font:inherit;color:inherit;cursor:pointer}
@@ -220,7 +220,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .g{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .overview .k{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--k);margin-right:6px}
 .overview td.inn{border-left:1px solid var(--line)}
-@container (max-width:620px){.overview thead{display:none}.overview tr{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}.overview td,.overview td.inn{border:0;padding:0}.overview td:first-child{grid-row:span 3}.overview td:nth-child(n+3){font-size:.875rem}}
+@container (max-width:620px){.overview thead{display:none}.overview tr{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}.overview td,.overview td.inn{border:0;padding:0}.overview td:first-child{grid-row:span 3}.overview td:nth-child(n+3){font-size:.875rem}.overview td{overflow-wrap:break-word}}
 .stats{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0;padding:16px 20px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .stats li{flex:1 1 150px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .stats b{font-family:var(--display);font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -251,7 +251,8 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .settings span{position:relative;padding:0 14px;color:var(--muted);transition:color var(--tabs-dur) var(--ease-out)}
 .settings[aria-checked="false"] span:first-child,.settings[aria-checked="true"] span:last-child{color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.settings:hover{border-color:var(--muted)}}
-.foot{text-align:center}
+/* Nur die zentrierte Fußzeile ist auf rund 75 Zeichen begrenzt; Hinweise in Karten nutzen die volle Breite */
+.foot{text-align:center;align-self:center;max-width:58ch;text-wrap:balance}
 @media print{
  :root,:root[data-theme="dark"],:root:not([data-theme="light"]),:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:light}
  @page{margin:14mm}

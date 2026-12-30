@@ -107,10 +107,12 @@ const MAPSOURCE=OSM?'Karte: <a href="https://www.openstreetmap.org/copyright" ta
 
 const esc=M.esc;
 // Programmpunkte einordnen und Kennzahlen berechnen
-T.days.forEach(d=>{d.li=d.li.map(x=>d.fin?{t:x,k:'none'}:M.item(x,d.kind))});
+T.days.forEach(d=>{d.li=d.li.map(x=>d.fin?{t:x,k:'none'}:M.item(x,d.kind));
+ // Diese Texte setzt engine.js im Browser ein, deshalb hier schon Zahl und Einheit verbinden
+ for(const k of ['t','mv','meal','stay'])if(typeof d[k]==='string')d[k]=M.glue(d[k]);d.li.forEach(x=>{x.t=M.glue(x.t)})});
 const K=M.metrics(T),FLT=M.flights(T);
 const H=T.hotels||{};
-for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?'Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google':''}
+for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?M.glue('Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google'):''}
 const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><span>'+small+'</span></li>';
 const STATS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Transfer','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
  stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):'',
@@ -118,7 +120,7 @@ const STATS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.cha
  FLT?stat('Flugpreis für '+esc(M.partyLabel)+' ab '+esc(M.F.from)+', '+esc(FLT.dates)+' (Stand '+esc(M.F.asOf)+')'+(FLT.est?', geschätzt: aus der Suche für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind je Sitz hochgerechnet':''),['cheap','fast'].map(k=>'<span class="fl"><strong>'+(k==='cheap'?'Günstigster Flug ':'Schnellster Flug ')+M.eur(FLT[k].price)+'</strong>, <b class="tot">mit Reise '+M.eur(FLT[k].total)+'</b><span class="legs">'+FLT[k].text.map(esc).join('<br>')+'</span></span>').join(''),'wide'):''].join('');
 const lastN=T.days.length-1;
 const DAYROWS=T.days.filter(d=>!d.fin).map((d,i)=>{const n=i+1,s=T.stays.find(x=>x[1]<=n&&x[2]>=n);let stay='';
-  if(s&&s[1]===n){const k=s[2]-s[1]+1;stay='<td class="inn"'+(k>1?' rowspan="'+k+'"':'')+'>'+(s[4]?'<a href="'+esc(s[4])+'" target="_blank" rel="noopener">'+esc(s[3])+'</a>':esc(s[3]))+'<span class="sub">'+k+(k===1?' Nacht':' Nächte')+(s[5]?', '+esc(s[5]):'')+'</span></td>'}
+  if(s&&s[1]===n){const k=s[2]-s[1]+1;stay='<td class="inn"'+(k>1?' rowspan="'+k+'"':'')+'>'+(s[4]?'<a href="'+esc(s[4])+'" target="_blank" rel="noopener">'+esc(s[3])+'</a>':esc(s[3]))+'<span class="sub">'+k+(k===1?'\u00a0Nacht':'\u00a0Nächte')+(s[5]?', '+esc(s[5]):'')+'</span></td>'}
   else if(!s)stay='<td class="inn">'+esc(n===lastN?T.lastNight:'unterwegs')+'</td>';
   return '<tr><td><span class="k k-'+d.kind+'"></span>'+n+'</td><td><b class="ort">'+esc(d.w)+'</b><span class="sub">'+esc(d.t)+'</span></td>'+stay+'<td>'+esc(d.mv)+'</td></tr>'}).join('');
 const PRC=T.prices,defaults=PRC.head.slice(1).map(()=>0);

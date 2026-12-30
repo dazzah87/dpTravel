@@ -151,6 +151,8 @@ Rules:
 - The Untergrenze Rule. 0.875rem ist die kleinste Schrift auf der Seite.
 - The Stufen Rule. Es gibt genau diese Schriftgrößen: 0.875rem, 1rem, 1.0625rem, 1.125rem, 1.3rem, 1.5rem, 1.7rem und die beiden fließenden Größen für Display und Headline.
 - The Schwebe Rule. Einen Schatten bekommt nur, was über anderem Inhalt liegt.
+- The Einheiten Rule. Zahl und Einheit trennt kein Zeilenumbruch („3,5 Std.“, „ca. 20 Min.“, „4,6 von 5“, „2 Nächte“, „8.447 €“). Dafür sorgt `glue` in `metrics.js` (steckt in `esc`); Text, der an `esc` vorbei gebaut wird, ruft `M.glue` selbst auf.
+- The Breiten Rule. Hinweise und Fußnoten in Karten nutzen die gesamte Breite der Karte, auch unter der Preistabelle im Vergleich, und der Untertitel im Kopf steht am Computer in einer Zeile (Daryl, 30.12.2026). Keine Zeilenlängen-Grenze an diesen Stellen einführen. Begrenzt auf 58ch ist nur die zentrierte Fußzeile der Reiseseiten.
 Don't:
 - Don't Karten, Schaltflächen oder Kacheln mit Schatten versehen.
 - Don't Flächen außerhalb der Karte in Routenrot füllen.
