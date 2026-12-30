@@ -378,11 +378,6 @@
         "name": "minimap",
         "value": "0 2px 10px rgb(0 0 0/.12)",
         "purpose": "Übersichtskarte in der Ecke der Karte."
-      },
-      {
-        "name": "popover",
-        "value": "0 8px 24px rgb(0 0 0/.18)",
-        "purpose": "Aufgeklapptes Einstellungsmenü."
       }
     ],
     "motion": [
@@ -560,7 +555,7 @@
       "**Do** die CSS-Marken erhalten, an denen `compare.js` schneidet (`.head{`, `.stage{`, `.settings{`, `@media print{`, `/* glance */` bis `/* end glance */`)."
     ],
     "donts": [
-      "**Don't** Karten, Schaltflächen oder Kacheln mit Schatten versehen. Schatten haben nur die Übersichtskarte und das Einstellungsmenü.",
+      "**Don't** Karten, Schaltflächen oder Kacheln mit Schatten versehen. Einen Schatten hat nur die Übersichtskarte.",
       "**Don't** Flächen außerhalb der Karte in Routenrot füllen.",
       "**Don't** Schrift kleiner als 0.875rem setzen.",
       "**Don't** eine dritte Schrift einführen oder Bricolage Grotesque für Fließtext nutzen.",

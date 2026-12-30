@@ -2,7 +2,7 @@
 // P je Reise: {name, rows (Preise je Reisezeit, Spalte 0 = Erwachsene), bands [{lo,hi,col,label}],
 //   minAge, hardMin, season, seasonLabel, fl {cheap,fast,legs}, searched {adults,children}}
 (function(root){
-const eur=n=>n.toLocaleString('de-DE')+' €';
+const eur=n=>n.toLocaleString('de-DE')+'\u00a0€';
 const list=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' und '+a[a.length-1];
 const label=(adults,ages)=>adults+(adults===1?' Erwachsener':' Erwachsene')+(ages.length?' + '+ages.length+(ages.length===1?' Kind':' Kinder')+' ('+list(ages.map(String))+' J.)':'');
 // Preis einer Reise: Reisepreis je Altersstufe, Flug je Sitz aus der Flugsuche hochgerechnet
