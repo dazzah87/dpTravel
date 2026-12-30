@@ -149,7 +149,7 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 .stay{border-radius:6px;padding:3px 6px;font-size:.875rem;font-weight:600;color:var(--muted);border:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .stay.on{color:var(--ink);border-style:solid;border-color:var(--route)}
 .ctrl button[aria-pressed="true"]{border-color:var(--route);box-shadow:inset 0 0 0 1px var(--route)}
-@container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px}.legend .note{display:none}}
+@container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px}}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .box h3{font-size:1.3rem}
@@ -194,7 +194,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .calc h4{margin:0;font-family:var(--display);font-size:1rem}
 .calc .fields{display:flex;flex-wrap:wrap;gap:10px 14px}
 .calc label{display:flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:var(--muted)}
-.calc select,.calc input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:40px}
+.calc select,.calc input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:8px;padding:7px 8px;min-height:40px}
 .calc input{width:4.6rem;font-variant-numeric:tabular-nums}
 .calc output{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
 .calc .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
@@ -205,6 +205,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .overview a,.meta a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
 .g{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .overview .k{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--k);margin-right:6px}
+.overview td.inn{border-left:1px solid var(--line)}
 @container (max-width:620px){.overview thead{display:none}.overview tr{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}.overview td,.overview td.inn{border:0;padding:0}.overview td:first-child{grid-row:span 3}.overview td:nth-child(n+3){font-size:.875rem}}
 .stats{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0;padding:16px 20px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .stats li{flex:1 1 150px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -221,8 +222,11 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .line button .bh{position:relative;display:block;height:calc(4px + var(--h)*28px);border-radius:3px;background:var(--k)}
 .player .line button i{text-align:center}
 .overview b.ort{display:block}
+.overview td.inn a{display:inline-block;padding:5px 0}
+.ctrl button:disabled{opacity:.45;cursor:default}
+.stats .fl b.tot{font-weight:700;color:var(--ink)}
+#calcFlight{font-size:1rem;color:var(--ink)}
 .overview .sub{display:block;font-size:.875rem;color:var(--muted)}
-.overview td.inn{border-left:1px solid var(--line)}
 @container (min-width:801px){.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
@@ -304,12 +308,12 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
     <tbody><tr><td><span class="k k-travel"></span>1</td><td><b class="ort">Singapur</b><span class="sub">Ankommen in der Gartenstadt</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Parkroyal%20Collection%20Marina%20Bay&amp;query_place_id=ChIJi3Yo3omn2EcRlEZHa2dwQfQ" target="_blank" rel="noopener">Parkroyal Collection Marina Bay</a><span class="sub">2 Nächte, 4,5 bei Google</span></td><td>Transfer ca. 20 Min.</td></tr><tr><td><span class="k k-free"></span>2</td><td><b class="ort">Singapur</b><span class="sub">Ein freier Tag in der Stadt</span></td><td>auf eigene Faust</td></tr><tr><td><span class="k k-travel"></span>3</td><td><b class="ort">Singapur → Munduk</b><span class="sub">Flug nach Bali und hinauf in die Berge</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Munduk%20Moding%20Plantation&amp;query_place_id=ChIJYzNOU-qF0S0Rg1Ffx-KJ4ws" target="_blank" rel="noopener">Munduk Moding Plantation</a><span class="sub">2 Nächte, 4,9 bei Google</span></td><td>Flug, dann Transfer ca. 3 Std.</td></tr><tr><td><span class="k k-free"></span>4</td><td><b class="ort">Munduk</b><span class="sub">Ein freier Tag im Hochland</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>5</td><td><b class="ort">Munduk → Ubud</b><span class="sub">Reisterrassen und Tempel</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alaya%20Resort%20Ubud&amp;query_place_id=ChIJx5WjNWw90i0RZ5aKdoXPUzE" target="_blank" rel="noopener">Alaya Resort Ubud</a><span class="sub">3 Nächte, 4,7 bei Google</span></td><td>Transfer ca. 2 Std.</td></tr><tr><td><span class="k k-program"></span>6</td><td><b class="ort">Ubud</b><span class="sub">Natur und Dorfleben</span></td><td>kurze Transfers</td></tr><tr><td><span class="k k-free"></span>7</td><td><b class="ort">Ubud</b><span class="sub">Ein freier Tag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>8</td><td><b class="ort">Ubud → Nusa Lembongan</b><span class="sub">Mit dem Schnellboot auf die Insel</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Indiana%20Kenanga&amp;query_place_id=ChIJOxNgZgtt0i0RAOajrmmedKs" target="_blank" rel="noopener">Indiana Kenanga</a><span class="sub">3 Nächte, 4,5 bei Google</span></td><td>Transfer und Boot, zusammen ca. 3,5 Std.</td></tr><tr><td><span class="k k-program"></span>9</td><td><b class="ort">Nusa Lembongan</b><span class="sub">Ausflug nach Nusa Penida</span></td><td>Boot und Fahrzeug</td></tr><tr><td><span class="k k-free"></span>10</td><td><b class="ort">Nusa Lembongan</b><span class="sub">Ein freier Inseltag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>11</td><td><b class="ort">Nusa Lembongan → Sanur</b><span class="sub">Zurück nach Bali und Foodie-Tour</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tandjung%20Sari&amp;query_place_id=ChIJE1FtcMtB0i0RfMFyoRR-wOM" target="_blank" rel="noopener">Tandjung Sari</a><span class="sub">2 Nächte, 4,7 bei Google</span></td><td>Fähre, dann Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-free"></span>12</td><td><b class="ort">Sanur</b><span class="sub">Ein Strandtag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>13</td><td><b class="ort">Sanur → Flughafen Denpasar</b><span class="sub">Heimflug oder Verlängerung</span></td><td class="inn">Heimflug oder Verlängerung</td><td>Transfer ca. 30 Min. bis 1 Std.</td></tr></tbody>
   </table></div>
 </section>
-<ul class="stats" aria-label="Reise auf einen Blick"><li><b>13 Tage</b><span>Individualreise, empfohlen ab 4 Jahren</span></li><li><b>4 Hotelwechsel</b><span>5 Unterkünfte</span></li><li><b>10,5 Std. Transfer</b><span>längste Etappe 3,5 Std. an Tag 8</span></li><li><b>5 freie Tage</b><span>2 Programmtage, 6 Reisetage</span></li><li><b>+7 Std.</b><span>Zeitverschiebung, in der Sommerzeit +6</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Ab Berlin nach Singapur mit einem Umstieg ab rund 15 Std.; zurück ab Denpasar mit Umstieg ab rund 17 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 10.07.–24.07.2027 (LetsFG, Stand 30.12.2026)</b><span><span class="fl"><strong>Günstigster Flug 4.032 €</strong>, mit Reise 12.479 €<span class="legs">Hin 10.07. BER → SIN, Qatar Airways, 09:40 bis 08:50 (+1), 1 Stopp (Doha), 17 Std. 10 Min.<br>Zurück 23.07. DPS → BER, EVA Air, Austrian, 16:30 bis 14:20 (+1), 2 Stopps (Taipeh, Wien), 27 Std. 50 Min.</span></span><span class="fl"><strong>Schnellster Flug 6.465 €</strong>, mit Reise 14.912 €<span class="legs">Hin 10.07. BER → SIN, Lufthansa, 19:50 bis 16:35 (+1), 1 Stopp (München), 14 Std. 45 Min.<br>Zurück 23.07. DPS → BER, Qatar Airways, 09:55 bis 20:35, 1 Stopp (Doha), 16 Std. 40 Min.</span></span></span></li></ul>
+<ul class="stats" aria-label="Reise auf einen Blick"><li><b>13 Tage</b><span>Individualreise, empfohlen ab 4 Jahren</span></li><li><b>4 Hotelwechsel</b><span>5 Unterkünfte</span></li><li><b>10,5 Std. Transfer</b><span>längste Etappe 3,5 Std. an Tag 8</span></li><li><b>5 freie Tage</b><span>2 Programmtage, 6 Reisetage</span></li><li><b>+7 Std.</b><span>Zeitverschiebung, in der Sommerzeit +6</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Ab Berlin nach Singapur mit einem Umstieg ab rund 15 Std.; zurück ab Denpasar mit Umstieg ab rund 17 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 10.07.–24.07.2027 (LetsFG, Stand 30.12.2026)</b><span><span class="fl"><strong>Günstigster Flug 4.032 €</strong>, <b class="tot">mit Reise 12.479 €</b><span class="legs">Hin 10.07. BER → SIN, Qatar Airways, 09:40 bis 08:50 (+1), 1 Stopp (Doha), 17 Std. 10 Min.<br>Zurück 23.07. DPS → BER, EVA Air, Austrian, 16:30 bis 14:20 (+1), 2 Stopps (Taipeh, Wien), 27 Std. 50 Min.</span></span><span class="fl"><strong>Schnellster Flug 6.465 €</strong>, <b class="tot">mit Reise 14.912 €</b><span class="legs">Hin 10.07. BER → SIN, Lufthansa, 19:50 bis 16:35 (+1), 1 Stopp (München), 14 Std. 45 Min.<br>Zurück 23.07. DPS → BER, Qatar Airways, 09:55 bis 20:35, 1 Stopp (Doha), 16 Std. 40 Min.</span></span></span></li></ul>
 <section class="more">
   <div class="box">
     <h3>Was kostet es für uns?</h3>
     <div class="calc" id="calc" role="group" aria-label="Preisrechner">
-      <div class="fields"><label>Reisezeit<select id="calcSeason"><option value="0">15.12.26–10.01.27</option><option value="1">11.01.–31.01.27</option><option value="2">01.04.–30.06.27</option><option value="3" selected>01.07.–31.08.27</option><option value="4">01.09.–31.10.27</option><option value="5">01.11.–14.12.27</option><option value="6">15.12.27–10.01.28</option></select></label><label>Erw.<input type="number" id="calcN0" min="0" max="9" step="1" inputmode="numeric" value="2"></label><label>Kind 4–11 J.<input type="number" id="calcN1" min="0" max="9" step="1" inputmode="numeric" value="1"></label></div>
+      <div class="fields"><label>Reisezeit<select id="calcSeason"><option value="0">15.12.26–10.01.27</option><option value="1">11.01.–31.01.27</option><option value="2">01.04.–30.06.27</option><option value="3" selected>01.07.–31.08.27</option><option value="4">01.09.–31.10.27</option><option value="5">01.11.–14.12.27</option><option value="6">15.12.27–10.01.28</option></select></label><label>Erwachsene<input type="number" id="calcN0" min="0" max="9" step="1" inputmode="numeric" value="2"></label><label>Kind 4–11 J.<input type="number" id="calcN1" min="0" max="9" step="1" inputmode="numeric" value="1"></label></div>
       <p class="sum"><output id="calcTotal" for="calcSeason">8.447 €</output><span class="small" id="calcNote">ohne Flüge und optionale Ausflüge</span></p>
       <p class="small" id="calcFlight" hidden></p>
     </div>
@@ -317,7 +321,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
       <summary>Alle Preise pro Person in Euro</summary>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Reisezeit</th><th>Erw.</th><th>Kind 4–11 J.</th></tr></thead>
+          <thead><tr><th>Reisezeit</th><th>Erwachsene</th><th>Kind 4–11 J.</th></tr></thead>
           <tbody><tr><td>15.12.26–10.01.27</td><td>2.699</td><td>1.959</td></tr><tr><td>11.01.–31.01.27</td><td>2.349</td><td>2.049</td></tr><tr><td>01.04.–30.06.27</td><td>2.369</td><td>2.049</td></tr><tr><td>01.07.–31.08.27</td><td>3.199</td><td>2.049</td></tr><tr><td>01.09.–31.10.27</td><td>2.369</td><td>2.049</td></tr><tr><td>01.11.–14.12.27</td><td>2.999</td><td>2.199</td></tr><tr><td>15.12.27–10.01.28</td><td>2.599</td><td>2.049</td></tr></tbody>
         </table>
       </div>
@@ -400,7 +404,7 @@ const gmaps=(d)=>{const G='https://www.google.com/maps/',dir=s=>({route:true,url
 
 // Zeitleiste
 const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
-for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.title=DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
 btns.forEach((b,i)=>b.classList.add('k-'+DAYS[i].kind));
 const stayEls=STAYS.map(s=>{const e=document.createElement('div');e.className='stay';e.textContent=s[0];e.title=s[3];e.style.gridColumn=s[1]+' / '+(s[2]+1);$('stays').appendChild(e);return e});
 
@@ -430,7 +434,7 @@ function setVB(v){vbNow=v;svg.setAttribute('viewBox',v.join(' '));
  const s=Math.min(v[2]/(svg.clientWidth||960),v[3]/(svg.clientHeight||700));svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
  const r=$('mView');r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':''}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
- setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'Tag von '+N;
+ setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
  const ul=$('dList');ul.classList.remove('is-shown');ul.innerHTML='';d.li.forEach((it,k)=>{const li=document.createElement('li');li.className='t-stagger-line '+it.k;li.style.setProperty('--i',k);li.textContent=it.t;
   if(it.k==='opt'){const bd=document.createElement('span');bd.className='badge';bd.textContent='optional';li.append(' ',bd)}ul.appendChild(li)});void ul.offsetHeight;ul.classList.add('is-shown');
@@ -466,10 +470,10 @@ function frame(i,t){const d=DAYS[i];
 function change(update,dir){
  if(!started||reduce||!document.startViewTransition){update();return}
  try{document.startViewTransition({update,types:[dir]})}catch{try{document.startViewTransition(update)}catch{update()}}}
-function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;cur=to;vbFrom=vbNow.slice();
+function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;if(jump&&started&&playing)setPlay(false);cur=to;vbFrom=vbNow.slice();
  if(jump&&!playing){e=dur(DAYS[cur]);vbFrom=DAYS[cur].vb}else e=0;
  change(()=>{panel(cur);frame(cur,e)},cur>=from?'forward':'backward');
- movePill(started);label();started=true}
+ movePill(started);label();$('prev').disabled=cur===0;$('next').disabled=cur===FIN;started=true}
 function label(){$('play').textContent=playing?'Pause':cur===FIN?'Nochmal von vorn':'Abspielen'}
 function setPlay(p){playing=p;label()}
 function tick(now){const dt=Math.min(100,now-last);last=now;
@@ -483,9 +487,10 @@ $('prev').onclick=()=>go(cur-1,true);
 $('next').onclick=()=>go(cur+1,true);
 $('all').onclick=()=>{setPlay(false);go(FIN,true)};
 addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
+ const onCtl=ev.target.closest&&ev.target.closest('button,summary,[role=switch]');
  if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
  else if(ev.key==='ArrowLeft'){go(cur-1,true);ev.preventDefault()}
- else if(ev.key===' '){$('play').click();ev.preventDefault()}});
+ else if(ev.key===' '&&!onCtl){$('play').click();ev.preventDefault()}});
 addEventListener('resize',()=>{setVB(vbNow);movePill(false)});
 // Preisrechner
 const calc=$('calc');
@@ -493,14 +498,17 @@ if(calc&&T.calc){const eur=n=>n.toLocaleString('de-DE')+'\u00a0€',F=T.calc.fli
  // Reisegruppe aus dem Vergleich übernehmen, falls dort eine gewählt wurde
  try{const st=JSON.parse(localStorage.getItem('dptravel-party'));if(st&&Array.isArray(st.ages)){const B=T.calc.bands,low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi)),n=T.calc.prices[0].map(()=>0);n[0]=+st.adults||0;
   st.ages.forEach(a=>{n[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++});n.forEach((v,i)=>{$('calcN'+i).value=v})}}catch{}
+ const cnt=i=>Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));
  const upd=()=>{const row=T.calc.prices[+$('calcSeason').value]||T.calc.prices[0];let sum=0,people=0,adults=0;
-  row.forEach((p,i)=>{const n=Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));sum+=n*p;people+=n;if(i===0)adults=n});
+  row.forEach((p,i)=>{const n=cnt(i);sum+=n*p;people+=n;if(i===0)adults=n});
   $('calcTotal').textContent=sum.toLocaleString('de-DE')+'\u00a0€';
-  $('calcNote').textContent=people?(adults<2&&people>adults?'Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern. ':'')+'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge':'Bitte Personen eintragen';
+  $('calcNote').textContent=people?'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge.'+(adults<2&&people>adults?' Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern, deshalb geschätzt.':''):'Bitte Personen eintragen';
   const fl=$('calcFlight');if(F&&fl){fl.hidden=!people;const per=p=>Math.round(p/(F.adults+F.children)*people),exact=adults===F.adults&&people===F.adults+F.children,si=+$('calcSeason').value;
-   fl.textContent='Mit Flug ab '+F.from+', '+F.dates+': '+(exact?'':'rund ')+eur(sum+per(F.cheap))+' mit dem günstigsten Flug ('+eur(per(F.cheap))+') oder '+eur(sum+per(F.fast))+' mit dem schnellsten ('+eur(per(F.fast))+').'+
+   fl.textContent='Mit Flug ab '+F.from+', '+F.dates+': '+(exact?'':'rund ')+eur(sum+per(F.cheap))+' mit dem günstigsten Flug ('+eur(per(F.cheap))+') oder '+(exact?'':'rund ')+eur(sum+per(F.fast))+' mit dem schnellsten ('+eur(per(F.fast))+').'+
     (exact?'':' Der Flugpreis ist aus der Suche für '+F.adults+' Erwachsene + '+F.children+' Kind je Sitz hochgerechnet, also geschätzt.')+(si!==F.season?' Der Flugtermin liegt in der Reisezeit '+T.calc.seasons[F.season]+'.':'')}};
- calc.addEventListener('input',upd);upd()}
+ calc.addEventListener('input',upd);
+ // Eingaben außerhalb von 0 bis 9 beim Verlassen des Feldes sichtbar berichtigen
+ calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
 // Drucken: Gesamtroute zeigen
 addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);vbFrom=DAYS[FIN].vb;panel(FIN);frame(FIN,e);movePill(false);label()});
 if(self.ResizeObserver)new ResizeObserver(()=>movePill(false)).observe(line);

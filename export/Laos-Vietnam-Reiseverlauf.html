@@ -149,7 +149,7 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 .stay{border-radius:6px;padding:3px 6px;font-size:.875rem;font-weight:600;color:var(--muted);border:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .stay.on{color:var(--ink);border-style:solid;border-color:var(--route)}
 .ctrl button[aria-pressed="true"]{border-color:var(--route);box-shadow:inset 0 0 0 1px var(--route)}
-@container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px}.legend .note{display:none}}
+@container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px}}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .box h3{font-size:1.3rem}
@@ -194,7 +194,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .calc h4{margin:0;font-family:var(--display);font-size:1rem}
 .calc .fields{display:flex;flex-wrap:wrap;gap:10px 14px}
 .calc label{display:flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:var(--muted)}
-.calc select,.calc input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:40px}
+.calc select,.calc input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:8px;padding:7px 8px;min-height:40px}
 .calc input{width:4.6rem;font-variant-numeric:tabular-nums}
 .calc output{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
 .calc .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
@@ -205,6 +205,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .overview a,.meta a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
 .g{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;color:var(--muted);white-space:nowrap}
 .overview .k{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--k);margin-right:6px}
+.overview td.inn{border-left:1px solid var(--line)}
 @container (max-width:620px){.overview thead{display:none}.overview tr{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}.overview td,.overview td.inn{border:0;padding:0}.overview td:first-child{grid-row:span 3}.overview td:nth-child(n+3){font-size:.875rem}}
 .stats{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0;padding:16px 20px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px}
 .stats li{flex:1 1 150px;display:flex;flex-direction:column;gap:2px;min-width:0}
@@ -221,8 +222,11 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .line button .bh{position:relative;display:block;height:calc(4px + var(--h)*28px);border-radius:3px;background:var(--k)}
 .player .line button i{text-align:center}
 .overview b.ort{display:block}
+.overview td.inn a{display:inline-block;padding:5px 0}
+.ctrl button:disabled{opacity:.45;cursor:default}
+.stats .fl b.tot{font-weight:700;color:var(--ink)}
+#calcFlight{font-size:1rem;color:var(--ink)}
 .overview .sub{display:block;font-size:.875rem;color:var(--muted)}
-.overview td.inn{border-left:1px solid var(--line)}
 @container (min-width:801px){.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
@@ -304,20 +308,20 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
     <tbody><tr><td><span class="k k-travel"></span>1</td><td><b class="ort">Luang Prabang</b><span class="sub">Ankommen und eintauchen</span></td><td class="inn" rowspan="4"><a href="https://www.google.com/maps/search/?api=1&amp;query=My%20Dream%20Boutique%20Resort&amp;query_place_id=ChIJ7QvzMj4qLzERa4TuU3dp4qg" target="_blank" rel="noopener">My Dream Boutique Resort</a><span class="sub">4 Nächte, 4,6 bei Google</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-program"></span>2</td><td><b class="ort">Luang Prabang</b><span class="sub">Schatzsuche und Mekong-Fahrt</span></td><td>Bootsfahrt ca. 2 Std.</td></tr><tr><td><span class="k k-program"></span>3</td><td><b class="ort">Luang Prabang</b><span class="sub">Wasserfälle und Bärenrettung</span></td><td>Transfer ca. 1,5 Std.</td></tr><tr><td><span class="k k-free"></span>4</td><td><b class="ort">Luang Prabang</b><span class="sub">Ein freier Tag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>5</td><td><b class="ort">Luang Prabang → Vientiane</b><span class="sub">Mit dem Schnellzug in die Hauptstadt</span></td><td class="inn"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mintra%20Hotel&amp;query_place_id=ChIJRev-RX9pJDERHQ4wy7d4_PI" target="_blank" rel="noopener">Mintra Hotel</a><span class="sub">1 Nacht, 4,5 bei Google</span></td><td>Zug, dazu Transfer ca. 1,5 Std.</td></tr><tr><td><span class="k k-travel"></span>6</td><td><b class="ort">Vientiane → Hanoi</b><span class="sub">Tempel, Triumphbogen und ein Flug</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Soleil%20Boutique%20Hotel&amp;query_place_id=ChIJA4AdhWWrNTERO7HYgoGwMrQ" target="_blank" rel="noopener">Soleil Boutique Hotel</a><span class="sub">2 Nächte, 4,8 bei Google</span></td><td>Inlandsflug Vientiane – Hanoi</td></tr><tr><td><span class="k k-program"></span>7</td><td><b class="ort">Hanoi</b><span class="sub">Mausoleum, Altstadt und Wasserpuppen</span></td><td>Transfers ca. 1 Std.</td></tr><tr><td><span class="k k-travel"></span>8</td><td><b class="ort">Hanoi → Mai Chau</b><span class="sub">In die Reisfelder</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mai%20Chau%20Ecolodge&amp;query_place_id=ChIJhwcfY1MINDERFnWr9OFoAr0" target="_blank" rel="noopener">Mai Chau Ecolodge</a><span class="sub">3 Nächte, 4,5 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-program"></span>9</td><td><b class="ort">Mai Chau</b><span class="sub">Wanderung im Bambuswald</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-free"></span>10</td><td><b class="ort">Mai Chau</b><span class="sub">Ein freier Tag im Tal</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>11</td><td><b class="ort">Mai Chau → Ninh Binh</b><span class="sub">Trockene Halong-Bucht</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Clos%20du%20Fil&amp;query_place_id=ChIJVVVVVaF7NjERxI7sNv1VRj8" target="_blank" rel="noopener">Le Clos du Fil</a><span class="sub">2 Nächte, 4,6 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-program"></span>12</td><td><b class="ort">Ninh Binh</b><span class="sub">Dschungel im Cuc-Phuong-Nationalpark</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-travel"></span>13</td><td><b class="ort">Ninh Binh → Halong-Bucht</b><span class="sub">Kreuzfahrt zwischen Kalksteininseln</span></td><td class="inn"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kreuzfahrtschiff%20Orchid%20Trendy&amp;query_place_id=ChIJMT1mzN1eSjERQRb-Sr1dZOs" target="_blank" rel="noopener">Kreuzfahrtschiff Orchid Trendy</a><span class="sub">1 Nacht, 4,9 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-travel"></span>14</td><td><b class="ort">Halong-Bucht → Hanoi</b><span class="sub">Sonnenaufgang und Heimreise</span></td><td class="inn">Heimflug ab Hanoi</td><td>Transfer ca. 2,5 Std.</td></tr></tbody>
   </table></div>
 </section>
-<ul class="stats" aria-label="Reise auf einen Blick"><li><b>14 Tage</b><span>Individualreise, ab 2 Jahren</span></li><li><b>5 Hotelwechsel</b><span>6 Unterkünfte</span></li><li><b>23,5 Std. Transfer</b><span>längste Etappe 4 Std. an Tag 8</span></li><li><b>2 freie Tage</b><span>5 Programmtage, 7 Reisetage</span></li><li><b>+6 Std.</b><span>Zeitverschiebung, in der Sommerzeit +5</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Nach Luang Prabang ab Berlin mit zwei Umstiegen, rund 19 bis 20 Std. Zurück ab Hanoi mit Umstieg ab rund 16 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 10.07.–25.07.2027 (LetsFG, Stand 30.12.2026)</b><span><span class="fl"><strong>Günstigster Flug 5.388 €</strong>, mit Reise 12.085 €<span class="legs">Hin 10.07. BER → LPQ, Thai Airways, 10:45 bis 12:05 (+1), 2 Stopps (Istanbul, Bangkok), 20 Std. 20 Min.<br>Zurück 24.07. HAN → BER, Thai Airways, 20:45 bis 08:55 (+1), 2 Stopps (Bangkok, Frankfurt), 17 Std. 10 Min.</span></span><span class="fl"><strong>Schnellster Flug 13.527 €</strong>, mit Reise 20.224 €<span class="legs">Hin 10.07. BER → LPQ, Lufthansa, Thai Airways, 11:45 bis 12:05 (+1), 2 Stopps (Frankfurt, Bangkok), 19 Std. 20 Min.<br>Zurück 24.07. HAN → BER, Vietnam Airlines, Lufthansa, 23:00 bis 09:55 (+1), 1 Stopp (Frankfurt), 15 Std. 55 Min.</span></span></span></li></ul>
+<ul class="stats" aria-label="Reise auf einen Blick"><li><b>14 Tage</b><span>Individualreise, ab 2 Jahren</span></li><li><b>5 Hotelwechsel</b><span>6 Unterkünfte</span></li><li><b>23,5 Std. Transfer</b><span>längste Etappe 4 Std. an Tag 8</span></li><li><b>2 freie Tage</b><span>5 Programmtage, 7 Reisetage</span></li><li><b>+6 Std.</b><span>Zeitverschiebung, in der Sommerzeit +5</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Nach Luang Prabang ab Berlin mit zwei Umstiegen, rund 19 bis 20 Std. Zurück ab Hanoi mit Umstieg ab rund 16 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 10.07.–25.07.2027 (LetsFG, Stand 30.12.2026)</b><span><span class="fl"><strong>Günstigster Flug 5.388 €</strong>, <b class="tot">mit Reise 11.945 €</b><span class="legs">Hin 10.07. BER → LPQ, Thai Airways, 10:45 bis 12:05 (+1), 2 Stopps (Istanbul, Bangkok), 20 Std. 20 Min.<br>Zurück 24.07. HAN → BER, Thai Airways, 20:45 bis 08:55 (+1), 2 Stopps (Bangkok, Frankfurt), 17 Std. 10 Min.</span></span><span class="fl"><strong>Schnellster Flug 13.527 €</strong>, <b class="tot">mit Reise 20.084 €</b><span class="legs">Hin 10.07. BER → LPQ, Lufthansa, Thai Airways, 11:45 bis 12:05 (+1), 2 Stopps (Frankfurt, Bangkok), 19 Std. 20 Min.<br>Zurück 24.07. HAN → BER, Vietnam Airlines, Lufthansa, 23:00 bis 09:55 (+1), 1 Stopp (Frankfurt), 15 Std. 55 Min.</span></span></span></li></ul>
 <section class="more">
   <div class="box">
     <h3>Was kostet es für uns?</h3>
     <div class="calc" id="calc" role="group" aria-label="Preisrechner">
-      <div class="fields"><label>Reisezeit<select id="calcSeason"><option value="0">Jan–Apr 2027</option><option value="1" selected>Mai–Sep 2027</option><option value="2">Okt 27–Mär 28</option></select></label><label>Erw.<input type="number" id="calcN0" min="0" max="9" step="1" inputmode="numeric" value="2"></label><label>8–11<input type="number" id="calcN1" min="0" max="9" step="1" inputmode="numeric" value="1"></label><label>5–7<input type="number" id="calcN2" min="0" max="9" step="1" inputmode="numeric" value="0"></label><label>2–4 J.<input type="number" id="calcN3" min="0" max="9" step="1" inputmode="numeric" value="0"></label></div>
-      <p class="sum"><output id="calcTotal" for="calcSeason">6.697 €</output><span class="small" id="calcNote">ohne Flüge und optionale Ausflüge</span></p>
+      <div class="fields"><label>Reisezeit<select id="calcSeason"><option value="0">Jan–Apr 2027</option><option value="1" selected>Mai–Sep 2027</option><option value="2">Okt 27–Mär 28</option></select></label><label>Erwachsene<input type="number" id="calcN0" min="0" max="9" step="1" inputmode="numeric" value="2"></label><label>Kind 8–11 J.<input type="number" id="calcN1" min="0" max="9" step="1" inputmode="numeric" value="0"></label><label>Kind 5–7 J.<input type="number" id="calcN2" min="0" max="9" step="1" inputmode="numeric" value="1"></label><label>Kind 2–4 J.<input type="number" id="calcN3" min="0" max="9" step="1" inputmode="numeric" value="0"></label></div>
+      <p class="sum"><output id="calcTotal" for="calcSeason">6.557 €</output><span class="small" id="calcNote">ohne Flüge und optionale Ausflüge</span></p>
       <p class="small" id="calcFlight" hidden></p>
     </div>
     <details id="priceTable">
       <summary>Alle Preise pro Person in Euro</summary>
       <div class="tablewrap">
         <table>
-          <thead><tr><th>Reisezeit</th><th>Erw.</th><th>8–11</th><th>5–7</th><th>2–4 J.</th></tr></thead>
+          <thead><tr><th>Reisezeit</th><th>Erwachsene</th><th>Kind 8–11 J.</th><th>Kind 5–7 J.</th><th>Kind 2–4 J.</th></tr></thead>
           <tbody><tr><td>Jan–Apr 2027</td><td>2.399</td><td>2.199</td><td>2.099</td><td>1.999</td></tr><tr><td>Mai–Sep 2027</td><td>2.299</td><td>2.099</td><td>1.959</td><td>1.859</td></tr><tr><td>Okt 27–Mär 28</td><td>2.399</td><td>2.199</td><td>2.099</td><td>1.999</td></tr></tbody>
         </table>
       </div>
@@ -400,7 +404,7 @@ const gmaps=(d)=>{const G='https://www.google.com/maps/',dir=s=>({route:true,url
 
 // Zeitleiste
 const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
-for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.title=DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
 btns.forEach((b,i)=>b.classList.add('k-'+DAYS[i].kind));
 const stayEls=STAYS.map(s=>{const e=document.createElement('div');e.className='stay';e.textContent=s[0];e.title=s[3];e.style.gridColumn=s[1]+' / '+(s[2]+1);$('stays').appendChild(e);return e});
 
@@ -430,7 +434,7 @@ function setVB(v){vbNow=v;svg.setAttribute('viewBox',v.join(' '));
  const s=Math.min(v[2]/(svg.clientWidth||960),v[3]/(svg.clientHeight||700));svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
  const r=$('mView');r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':''}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
- setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'Tag von '+N;
+ setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
  const ul=$('dList');ul.classList.remove('is-shown');ul.innerHTML='';d.li.forEach((it,k)=>{const li=document.createElement('li');li.className='t-stagger-line '+it.k;li.style.setProperty('--i',k);li.textContent=it.t;
   if(it.k==='opt'){const bd=document.createElement('span');bd.className='badge';bd.textContent='optional';li.append(' ',bd)}ul.appendChild(li)});void ul.offsetHeight;ul.classList.add('is-shown');
@@ -466,10 +470,10 @@ function frame(i,t){const d=DAYS[i];
 function change(update,dir){
  if(!started||reduce||!document.startViewTransition){update();return}
  try{document.startViewTransition({update,types:[dir]})}catch{try{document.startViewTransition(update)}catch{update()}}}
-function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;cur=to;vbFrom=vbNow.slice();
+function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;if(jump&&started&&playing)setPlay(false);cur=to;vbFrom=vbNow.slice();
  if(jump&&!playing){e=dur(DAYS[cur]);vbFrom=DAYS[cur].vb}else e=0;
  change(()=>{panel(cur);frame(cur,e)},cur>=from?'forward':'backward');
- movePill(started);label();started=true}
+ movePill(started);label();$('prev').disabled=cur===0;$('next').disabled=cur===FIN;started=true}
 function label(){$('play').textContent=playing?'Pause':cur===FIN?'Nochmal von vorn':'Abspielen'}
 function setPlay(p){playing=p;label()}
 function tick(now){const dt=Math.min(100,now-last);last=now;
@@ -483,9 +487,10 @@ $('prev').onclick=()=>go(cur-1,true);
 $('next').onclick=()=>go(cur+1,true);
 $('all').onclick=()=>{setPlay(false);go(FIN,true)};
 addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
+ const onCtl=ev.target.closest&&ev.target.closest('button,summary,[role=switch]');
  if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
  else if(ev.key==='ArrowLeft'){go(cur-1,true);ev.preventDefault()}
- else if(ev.key===' '){$('play').click();ev.preventDefault()}});
+ else if(ev.key===' '&&!onCtl){$('play').click();ev.preventDefault()}});
 addEventListener('resize',()=>{setVB(vbNow);movePill(false)});
 // Preisrechner
 const calc=$('calc');
@@ -493,14 +498,17 @@ if(calc&&T.calc){const eur=n=>n.toLocaleString('de-DE')+'\u00a0€',F=T.calc.fli
  // Reisegruppe aus dem Vergleich übernehmen, falls dort eine gewählt wurde
  try{const st=JSON.parse(localStorage.getItem('dptravel-party'));if(st&&Array.isArray(st.ages)){const B=T.calc.bands,low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi)),n=T.calc.prices[0].map(()=>0);n[0]=+st.adults||0;
   st.ages.forEach(a=>{n[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++});n.forEach((v,i)=>{$('calcN'+i).value=v})}}catch{}
+ const cnt=i=>Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));
  const upd=()=>{const row=T.calc.prices[+$('calcSeason').value]||T.calc.prices[0];let sum=0,people=0,adults=0;
-  row.forEach((p,i)=>{const n=Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));sum+=n*p;people+=n;if(i===0)adults=n});
+  row.forEach((p,i)=>{const n=cnt(i);sum+=n*p;people+=n;if(i===0)adults=n});
   $('calcTotal').textContent=sum.toLocaleString('de-DE')+'\u00a0€';
-  $('calcNote').textContent=people?(adults<2&&people>adults?'Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern. ':'')+'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge':'Bitte Personen eintragen';
+  $('calcNote').textContent=people?'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge.'+(adults<2&&people>adults?' Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern, deshalb geschätzt.':''):'Bitte Personen eintragen';
   const fl=$('calcFlight');if(F&&fl){fl.hidden=!people;const per=p=>Math.round(p/(F.adults+F.children)*people),exact=adults===F.adults&&people===F.adults+F.children,si=+$('calcSeason').value;
-   fl.textContent='Mit Flug ab '+F.from+', '+F.dates+': '+(exact?'':'rund ')+eur(sum+per(F.cheap))+' mit dem günstigsten Flug ('+eur(per(F.cheap))+') oder '+eur(sum+per(F.fast))+' mit dem schnellsten ('+eur(per(F.fast))+').'+
+   fl.textContent='Mit Flug ab '+F.from+', '+F.dates+': '+(exact?'':'rund ')+eur(sum+per(F.cheap))+' mit dem günstigsten Flug ('+eur(per(F.cheap))+') oder '+(exact?'':'rund ')+eur(sum+per(F.fast))+' mit dem schnellsten ('+eur(per(F.fast))+').'+
     (exact?'':' Der Flugpreis ist aus der Suche für '+F.adults+' Erwachsene + '+F.children+' Kind je Sitz hochgerechnet, also geschätzt.')+(si!==F.season?' Der Flugtermin liegt in der Reisezeit '+T.calc.seasons[F.season]+'.':'')}};
- calc.addEventListener('input',upd);upd()}
+ calc.addEventListener('input',upd);
+ // Eingaben außerhalb von 0 bis 9 beim Verlassen des Feldes sichtbar berichtigen
+ calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
 // Drucken: Gesamtroute zeigen
 addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);vbFrom=DAYS[FIN].vb;panel(FIN);frame(FIN,e);movePill(false);label()});
 if(self.ResizeObserver)new ResizeObserver(()=>movePill(false)).observe(line);
