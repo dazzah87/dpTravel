@@ -68,8 +68,8 @@ Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, 
 ## Quellen
 
 - Reisedaten: Seiten des Anbieters, Stand jeweils in der Reisedatei
-- Flüge: LetsFG, Stand in `flights.js` (`asOf`)
-- Selbst gebucht: LetsFG und die in `diy.js` genannten Seiten, Stand dort (`asOf`); vieles davon ist geschätzt
+- Flüge: LetsFG und Expedia, je Angebot die Quelle (`src`), Stand in `flights.js` (`asOf`)
+- Selbst gebucht: LetsFG, Booking.com, Expedia und die in `diy.js` genannten Seiten, Stand dort (`asOf`); vieles davon ist geschätzt
 - Karte: © OpenStreetMap-Mitwirkende, [ODbL](https://www.openstreetmap.org/copyright) (Küsten, Grenzen, Flüsse, Gleise), Stand in `data/osm/<reise>.json` (`asOf`). Straßenverlauf: schnellste Strecke laut OSRM, die tatsächliche Fahrt kann abweichen. Ohne diese Daten ersatzweise Natural Earth
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`
 - Übergänge: Rezepte von transitions.dev
