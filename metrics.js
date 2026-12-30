@@ -27,8 +27,10 @@ function flights(T){const f=F.trips[T.slug];if(!f)return null;
   const row=T.prices.rows[f.season];if(!row)throw new Error('flights.js: season '+f.season+' fehlt in '+T.slug);
   const B=bands(T),low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi));
   const trip=F.party.adults*num(row[1])+F.party.ages.reduce((s,a)=>s+num(row[(a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col)+1]),0);
+  const x=f.extra;if(x&&!F.sources[x.src])throw new Error('flights.js: src von extra fehlt oder unbekannt in '+T.slug);
+  const xp=x?x.price:0,xt=x?['Dazu '+x.label+' '+eur(x.price)+': '+x.text+', Preis von '+F.sources[x.src][0]]:[];
   const opt=o=>{if(!F.sources[o.src])throw new Error('flights.js: src fehlt oder unbekannt in '+T.slug);
-   return {price:o.price,total:trip+o.price,out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')]}};
+   return {price:o.price+xp,total:trip+o.price+xp,out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')].concat(xt)}};
   return {dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

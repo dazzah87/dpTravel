@@ -62,7 +62,6 @@ module.exports={
      ['Foodie-Tour in Denpasar','geführt',120],
      ['Eintritte','Tempel, Reisterrassen, Nusa Penida',45]]}],
    notes:[
-    'Der Flug von Singapur nach Bali fehlt hier wie beim Veranstalter.',
     'Das Tandjung Sari gibt es bei Booking.com: Der Bungalow für 657 € ist nur für zwei Personen ausgewiesen, der Familienbungalow kostet 1.284 €. Gerechnet ist deshalb weiter das Maya Sanur.',
     'Dorfspaziergang, Foodie-Tour und Eintritte sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']}
  }
