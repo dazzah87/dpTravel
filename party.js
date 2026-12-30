@@ -30,7 +30,7 @@ function view(Ps,adults,ages){
   const cell=(fn,e,extra)=>Q.map((q,i)=>!q.ok?q.why:eur(fn(q))+mark(e(q))+(extra?extra(i):''));
   const win=fn=>{const v=Q.map(q=>q.ok?fn(q):Infinity),b=Math.min(...v);return isFinite(b)&&v.filter(x=>x===b).length===1?v.indexOf(b):-1};
   const defs={family:[q=>q.min,q=>q.est]};
-  if(hasFl)Object.assign(defs,{trip:[q=>q.trip,q=>q.est,i=>' ('+Ps[i].seasonLabel+')'],
+  if(hasFl)Object.assign(defs,{trip:[q=>q.trip,q=>q.est,i=>'<span class="legs">Saison '+Ps[i].seasonLabel+'</span>'],
     cheap:[q=>q.cheap,q=>q.flEst,i=>'<span class="legs">'+Ps[i].fl.legs.cheap+'</span>'],cheapTotal:[q=>q.trip+q.cheap,q=>q.est||q.flEst],
     fast:[q=>q.fast,q=>q.flEst,i=>'<span class="legs">'+Ps[i].fl.legs.fast+'</span>'],fastTotal:[q=>q.trip+q.fast,q=>q.est||q.flEst]});
   const rows={},wins={},verdict={};

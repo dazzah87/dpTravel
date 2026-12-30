@@ -205,6 +205,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .calc .fields{display:flex;flex-wrap:wrap;gap:10px 14px}
 .calc label{display:flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:var(--muted)}
 .calc select,.calc input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:8px;padding:7px 8px;min-height:40px}
+.calc select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .calc input{width:4.6rem;font-variant-numeric:tabular-nums}
 .calc output{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
 .calc .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}

@@ -49,7 +49,7 @@ const extraFl=trips.map((t,i)=>{const m=!M.F.trips[t.slug].extra&&/Flug ([^,.]+)
 const notIn='<b>Nicht im Endpreis:</b> optionale Ausflüge, Visa, Versicherung, Trinkgelder und Mahlzeiten außerhalb des Programms. '+extraFl;
 const priceRows=[
  ['Termin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null,'dates'],
- dyn('Endpreis, '+pl+'<span class="tag">Reise und günstigster Flug</span>','cheapTotal'),
+ dyn('Endpreis<span class="who1">'+pl+'</span><span class="tag">Reise und günstigster Flug</span>','cheapTotal'),
  dyn('davon Reisepreis','trip'),dyn('davon Flüge, günstigste','cheap'),
  dyn('Schnellste Flüge stattdessen','fast'),dyn('Endpreis mit schnellstem Flug','fastTotal')
 ].filter(r=>r[1]);
@@ -137,6 +137,7 @@ th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vert
 thead th{font-family:var(--display);font-size:1.0625rem}
 tbody th{color:var(--muted);font-weight:600;width:22%}
 td.win{font-weight:700}
+tr.end .who1{display:block;white-space:nowrap;font-size:1rem}
 tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:var(--ink)}tr.end .dl b{font-size:1.3rem;white-space:nowrap}tr.end>td:not(.diy),tr.end .dl b{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums}tr.end>td:not(.diy){font-size:1.5rem}tr.end .est,tr.end .badge{font-family:var(--body);font-size:.875rem;font-weight:600}
 .badge{display:inline-block;border:1px solid var(--route);color:var(--route);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;white-space:nowrap}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
@@ -146,6 +147,7 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 .who label,#whoAges label{display:flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:var(--muted)}
 #whoAges{display:contents}
 .who input,.who select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:40px}
+.who select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .who input{width:4.6rem;font-variant-numeric:tabular-nums}
 .who .small{flex-basis:100%}
 .who .info{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);cursor:pointer}.who .info:hover,.who .info[aria-expanded="true"]{color:var(--ink);border-color:var(--muted)}
