@@ -1,5 +1,7 @@
 # Baut die Seiten bei jeder Änderung auf main und auf Knopfdruck.
 # Die fertigen HTML-Dateien hängen danach als Download "dpTravel-Seiten" am Lauf.
+# Bei Änderungen auf main landen sie außerdem im Release "Aktuelle Seiten" (Tag seiten),
+# auf das die Download-Links oben in der README zeigen.
 name: Seiten bauen
 
 on:
@@ -19,6 +21,8 @@ permissions:
 jobs:
   seiten:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -35,3 +39,18 @@ jobs:
           name: dpTravel-Seiten
           path: export/*.html
           if-no-files-found: error
+      - name: Seiten im Release "Aktuelle Seiten" ablegen
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.reisen == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          (cd export && zip -q ../dpTravel-Seiten.zip *.html)
+          git tag -f seiten
+          git push -f origin seiten
+          NOTES="Die fertigen Seiten, automatisch gebaut aus main (Commit ${GITHUB_SHA::7}) am $(TZ=Europe/Berlin date '+%d.%m.%Y um %H:%M Uhr'). Jede Datei ist eine einzelne HTML-Seite: herunterladen und im Browser öffnen."
+          if gh release view seiten >/dev/null 2>&1; then
+            gh release edit seiten --title "Aktuelle Seiten" --notes "$NOTES"
+          else
+            gh release create seiten --title "Aktuelle Seiten" --notes "$NOTES"
+          fi
+          gh release upload seiten export/*.html dpTravel-Seiten.zip --clobber

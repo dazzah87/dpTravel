@@ -2,6 +2,18 @@
 
 Macht aus einem Reiseplan eine einzelne, animierte HTML-Seite und stellt mehrere Reisen in einem Vergleich nebeneinander.
 
+## Fertige Seiten herunterladen
+
+Hier liegt immer der aktuelle Stand, ohne etwas ausführen zu müssen. Anklicken lädt die Datei herunter, danach im Browser öffnen. Dafür müsst ihr bei GitHub angemeldet sein, das Repository ist privat.
+
+- [Reisevergleich](https://github.com/dazzah87/dpTravel/releases/download/seiten/Reisevergleich.html)
+- [A: Laos & Vietnam](https://github.com/dazzah87/dpTravel/releases/download/seiten/Laos-Vietnam-Reiseverlauf.html)
+- [B: Bali](https://github.com/dazzah87/dpTravel/releases/download/seiten/Bali-Reiseverlauf.html)
+- [C: Vietnam-Gruppenreise](https://github.com/dazzah87/dpTravel/releases/download/seiten/Vietnam-Reiseverlauf.html)
+- [Alle vier Seiten als Zip](https://github.com/dazzah87/dpTravel/releases/download/seiten/dpTravel-Seiten.zip)
+
+GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht unter [Aktuelle Seiten](https://github.com/dazzah87/dpTravel/releases/tag/seiten).
+
 ## Aufbau
 
 | Datei | Zweck |
@@ -41,7 +53,7 @@ Nur bestimmte Reisen, auch im Vergleich:
 npm run seiten -- bali vietnam
 ```
 
-Ohne eigenen Rechner: GitHub baut die Seiten bei jeder Änderung auf `main` selbst. Unter „Actions“ den Lauf „Seiten bauen“ öffnen und unten bei „Artifacts“ `dpTravel-Seiten` herunterladen. Über „Run workflow“ lässt sich der Bau auch von Hand starten, auf Wunsch nur für einzelne Reisen.
+Ohne eigenen Rechner: GitHub baut die Seiten bei jeder Änderung auf `main` selbst, die Links stehen oben unter „Fertige Seiten herunterladen“. Über „Actions“, „Seiten bauen“ und „Run workflow“ lässt sich der Bau auch von Hand starten, auf Wunsch nur für einzelne Reisen.
 
 Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, Reisegruppe, Flüge) und `trips/<reise>.js` (Programm, Unterkünfte, Preise).
 
