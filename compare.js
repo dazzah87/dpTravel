@@ -7,7 +7,9 @@ const base=style.slice(0,style.indexOf('.head{'));
 const glance=style.slice(style.indexOf('/* glance */'),style.indexOf('/* end glance */'));
 const head=style.slice(style.indexOf('.head{'),style.indexOf('.stage{'));
 const settings=style.slice(style.indexOf('.settings{'),style.indexOf('@media print{'));
-const K=trips.map(M.metrics),esc=M.esc;
+const K=trips.map(M.metrics),esc=M.esc,FL=trips.map(M.flights),hasFl=FL.every(Boolean);
+const flCell=k=>f=>f?M.eur(f[k].price)+'<span class="legs">'+f[k].text.map(esc).join('<br>')+'</span>':'nicht recherchiert';
+const flVals=fn=>hasFl?best(FL.map(fn),true):null;
 const best=(vals,low)=>{const b=low?Math.min(...vals):Math.max(...vals);return vals.filter(v=>v===b).length===1?vals.indexOf(b):-1};
 const rows=[
  ['Dauer',K.map(k=>k.N+' Tage'),null],
@@ -24,7 +26,13 @@ const rows=[
  ['Google-Bewertung der Unterkünfte',K.map(k=>k.ratings.length?String(Math.min(...k.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...k.ratings).toFixed(1)).replace('.',',')+' von 5':'keine Angabe'),null],
  ['Altersempfehlung',trips.map(t=>esc(t.facts[2])),null],
  ['Zeitverschiebung',trips.map(t=>esc(t.tz[0])+', '+esc(t.tz[1])),null],
- ['Flug ab Deutschland',trips.map(t=>esc(t.flight.out)+' '+esc(t.flight.back)),null]
+ ['Flug ab Deutschland',trips.map(t=>esc(t.flight.out)+' '+esc(t.flight.back)),null],
+ ['Flugtermin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null],
+ ['Reisepreis zum Flugtermin, '+esc(M.partyLabel),FL.map(f=>f?M.eur(f.trip)+' ('+esc(f.season)+')':'nicht recherchiert'),flVals(f=>f.trip)],
+ ['Günstigster Flug, '+esc(M.partyLabel),FL.map(flCell('cheap')),flVals(f=>f.cheap.price)],
+ ['Gesamt mit günstigstem Flug',FL.map(f=>f?M.eur(f.cheap.total):'nicht recherchiert'),flVals(f=>f.cheap.total)],
+ ['Schnellster Flug, '+esc(M.partyLabel),FL.map(flCell('fast')),flVals(f=>f.fast.price)],
+ ['Gesamt mit schnellstem Flug',FL.map(f=>f?M.eur(f.fast.total):'nicht recherchiert'),flVals(f=>f.fast.total)]
 ];
 const names=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.h1));
 const table='<table><thead><tr><td></td>'+names.map(n=>'<th scope="col">'+n+'</th>').join('')+'</tr></thead><tbody>'+
@@ -33,7 +41,8 @@ const table='<table><thead><tr><td></td>'+names.map(n=>'<th scope="col">'+n+'</t
 const verdict=[];
 const cmp=(label,vals,low,fmt)=>{const i=best(vals,low);if(i<0)return;verdict.push('<li><b>'+label+':</b> '+names[i]+' ('+fmt(vals[i])+' gegenüber '+vals.filter((v,j)=>j!==i).map(fmt).join(' und ')+')</li>')};
 if(trips.length>1){cmp('Weniger Zeit im Auto und Boot',K.map(k=>k.hours),true,M.fmtH);cmp('Mehr freie Tage',K.map(k=>k.free),false,String);cmp('Weniger Hotelwechsel',K.map(k=>k.changes),true,String);
- cmp('Günstiger für 2 Erwachsene + 1 Kind',K.map(k=>k.familyMin),true,M.eur);cmp('Mehr Programmtage',K.map(k=>k.program),false,String)}
+ cmp('Günstiger für 2 Erwachsene + 1 Kind',K.map(k=>k.familyMin),true,M.eur);cmp('Mehr Programmtage',K.map(k=>k.program),false,String);
+ if(hasFl){cmp('Günstiger mit dem günstigsten Flug',FL.map(f=>f.cheap.total),true,M.eur);cmp('Günstiger mit dem schnellsten Flug',FL.map(f=>f.fast.total),true,M.eur);cmp('Kürzeste Flugzeit hin und zurück',FL.map(f=>f.fast.hours),true,M.fmtH)}}
 const cards=trips.map((t,i)=>'<article class="trip"><h2>'+names[i]+'</h2><p class="sub">'+esc(t.sub)+'</p><ul class="facts">'+t.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+
  '<div class="bars">'+M.bars(t,false)+'</div><h3>Höhepunkte</h3><ul class="hi">'+t.highlights.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>'+
  '<h3>Stationen</h3><ul class="hi">'+t.days[t.days.length-1].li.map(h=>'<li>'+esc(typeof h==='string'?h:h.t)+'</li>').join('')+'</ul>'+
@@ -47,7 +56,7 @@ const html=`<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch{}</script>
 <title>${esc(title)}</title>
-<meta name="claude:search" content="Vergleich zweier Familienreisen nebeneinander: Dauer, Preise, Transferzeit, Hotelwechsel, freie Tage, Zeitverschiebung und Flug ab Deutschland. Dazu je Reise ein Balkenbild der Tage, Höhepunkte und Stationen. Eine Vergleichstabelle mit kurzer Einordnung aus den Zahlen.">
+<meta name="claude:search" content="Vergleich zweier Familienreisen nebeneinander: Dauer, Preise, Transferzeit, Hotelwechsel, freie Tage, Zeitverschiebung, Flugpreise, Flugzeiten und Gesamtpreis mit Flug ab Frankfurt. Dazu je Reise ein Balkenbild der Tage, Höhepunkte und Stationen. Eine Vergleichstabelle mit kurzer Einordnung aus den Zahlen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>${base}${head}${glance}details summary{cursor:pointer}
@@ -64,6 +73,7 @@ td.win{font-weight:700}
 .badge{display:inline-block;border:1px solid var(--route);color:var(--route);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;white-space:nowrap}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .hi,.verdict{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px}
+.legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
 .small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
 @container (max-width:620px){thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}}
 @media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.box,.trip{break-inside:avoid}}
@@ -73,7 +83,8 @@ td.win{font-weight:700}
 <div class="wrap">
 <header class="head"><div><h1>Reisevergleich</h1><p>${trips.length} Varianten nebeneinander: ${names.join(', ')}</p></div>${M.themeHtml}</header>
 <section class="box"><h2>Die Zahlen</h2><div class="tablewrap">${table.replace(/<td( class="win")?>/g,(m)=>m)}</div>
-<p class="small">Transferzeit: Summe der im Programm genannten Fahr- und Bootszeiten, ohne Flüge und Zug. Preise ohne An- und Abreise und ohne optionale Ausflüge. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p></section>
+<p class="small">Transferzeit: Summe der im Programm genannten Fahr- und Bootszeiten, ohne Flüge und Zug. Reisepreise ohne An- und Abreise und ohne optionale Ausflüge; die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
+${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Preis für '+esc(M.partyLabel)+' ('+esc(M.F.childAge)+') zusammen, Hin- und Rückflug. Quelle: <a href="'+esc(M.F.sourceUrl)+'" target="_blank" rel="noopener">'+esc(M.F.source)+'</a>, Stand '+esc(M.F.asOf)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Abflugort, Termin und Alter des Kindes sind Annahmen. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit. '+trips.map((t,i)=>names[i]+': '+esc(FL[i].note)).join(' ')+'</p>':''}</section>
 ${verdict.length?'<section class="box"><h2>Was die Zahlen sagen</h2><ul class="verdict">'+verdict.join('')+'</ul></section>':''}
 <section class="pair">${cards}</section>
 ${M.legend}

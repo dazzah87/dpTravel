@@ -11,6 +11,17 @@ function metrics(T){
     free:days.filter(d=>d.kind==='free').length,travel:days.filter(d=>d.kind==='travel').length,program:days.filter(d=>d.kind==='program').length,
     longDrives:hs.filter(h=>h>=3).length,ratings:T.stays.map(s=>(T.hotels||{})[s[3]]).filter(h=>h&&h.r).map(h=>h.r),adultMin:Math.min(...adult),adultMax:Math.max(...adult),familyMin:Math.min(...family),childCol:T.prices.head[2]};
 }
+// Flüge aus flights.js: Reisepreis zum Flugtermin, Flugpreis und Gesamtpreis für die Reisegruppe
+const F=require('./flights.js');
+const partyLabel=(()=>{const a=F.party.adults,c=F.party.children;return a+' Erwachsene'+(c?' + '+c+(c===1?' Kind':' Kinder'):'')})();
+const fmtDur=d=>{const [h,m]=String(d).split(':').map(Number);return h+' Std.'+(m?' '+m+' Min.':'')};
+const durH=d=>{const [h,m]=String(d).split(':').map(Number);return h+m/60};
+const legText=(l,label)=>label+' '+l.date+' '+l.route+', '+l.airline+', '+l.dep+' bis '+l.arr+', '+(l.via.length?l.via.length+(l.via.length===1?' Stopp':' Stopps')+' ('+l.via.join(', ')+')':'nonstop')+', '+fmtDur(l.dur);
+function flights(T){const f=F.trips[T.slug];if(!f)return null;
+  const row=T.prices.rows[f.season];if(!row)throw new Error('flights.js: season '+f.season+' fehlt in '+T.slug);
+  const trip=F.party.adults*num(row[1])+F.party.children*num(row[2]);
+  const opt=o=>({price:o.price,total:trip+o.price,out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück')]});
+  return {dates:f.dates,season:row[0],trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Balken je Tag: Höhe = Transferstunden, Farbe = Tagestyp
@@ -42,4 +53,4 @@ const themeJs=`
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&box.open){box.open=false;box.querySelector('summary').focus()}});
 })();
 `;
-module.exports={themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,KIND};
+module.exports={F,partyLabel,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,KIND};
