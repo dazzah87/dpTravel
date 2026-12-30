@@ -1,0 +1,274 @@
+---
+name: dpTravel
+description: Reiseverläufe als ruhige, animierte Karte und ein Vergleich daneben.
+colors:
+  papiergruen: "#eef2ec"
+  kartenblatt: "#fbfcf9"
+  tannentinte: "#16302b"
+  moosgrau: "#4f635d"
+  faltlinie: "#c7d3c6"
+  bernstein: "#e08a1e"
+  routenrot: "#c2410c"
+  land: "#dde7d6"
+  meer: "#b6d6da"
+  fluss: "#7fb6c4"
+  huegel: "#c9d8c2"
+  papiergruen-dunkel: "#0f1a18"
+  kartenblatt-dunkel: "#16231f"
+  tannentinte-dunkel: "#e6efe9"
+  moosgrau-dunkel: "#a6b9b2"
+  faltlinie-dunkel: "#374b42"
+  bernstein-dunkel: "#f2a23a"
+  routenrot-dunkel: "#ff8a4c"
+  land-dunkel: "#22362f"
+  meer-dunkel: "#11323a"
+  fluss-dunkel: "#2f6f80"
+  huegel-dunkel: "#223630"
+typography:
+  display:
+    fontFamily: "Bricolage Grotesque, Trebuchet MS, sans-serif"
+    fontSize: "clamp(1.6rem, 3.6vw, 2.5rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+  headline:
+    fontFamily: "Bricolage Grotesque, Trebuchet MS, sans-serif"
+    fontSize: "clamp(1.7rem, 3vw, 2.3rem)"
+    fontWeight: 700
+    lineHeight: 1.15
+  title:
+    fontFamily: "Bricolage Grotesque, Trebuchet MS, sans-serif"
+    fontSize: "1.3rem"
+    fontWeight: 700
+    lineHeight: 1.1
+  number:
+    fontFamily: "Bricolage Grotesque, Trebuchet MS, sans-serif"
+    fontSize: "1.4rem"
+    fontWeight: 700
+    lineHeight: 1.15
+    fontFeature: "tnum"
+  body:
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "1.0625rem"
+    fontWeight: 400
+    lineHeight: 1.55
+  label:
+    fontFamily: "Figtree, system-ui, -apple-system, Segoe UI, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 600
+    lineHeight: 1.55
+rounded:
+  swatch: "3px"
+  bar: "4px"
+  stay: "6px"
+  chip: "8px"
+  control: "10px"
+  popover: "12px"
+  card: "14px"
+  pill: "999px"
+spacing:
+  gap-tight: "4px"
+  gap-control: "10px"
+  gap-grid: "16px"
+  gap-section: "18px"
+  pad-card: "20px"
+  pad-daycard: "22px"
+components:
+  card:
+    backgroundColor: "{colors.kartenblatt}"
+    textColor: "{colors.tannentinte}"
+    rounded: "{rounded.card}"
+    padding: "20px"
+  day-card:
+    backgroundColor: "{colors.kartenblatt}"
+    textColor: "{colors.tannentinte}"
+    rounded: "{rounded.card}"
+    padding: "22px"
+  button:
+    backgroundColor: "{colors.kartenblatt}"
+    textColor: "{colors.tannentinte}"
+    rounded: "{rounded.control}"
+    padding: "8px 14px"
+  button-play:
+    backgroundColor: "{colors.tannentinte}"
+    textColor: "{colors.papiergruen}"
+    rounded: "{rounded.control}"
+    padding: "8px 14px"
+    width: "150px"
+  timeline-day:
+    backgroundColor: "{colors.kartenblatt}"
+    textColor: "{colors.tannentinte}"
+    rounded: "{rounded.chip}"
+    height: "62px"
+    padding: "4px 5px 5px"
+  chip:
+    backgroundColor: "{colors.kartenblatt}"
+    textColor: "{colors.tannentinte}"
+    typography: "{typography.label}"
+    rounded: "{rounded.pill}"
+    padding: "4px 12px"
+  tile:
+    textColor: "{colors.tannentinte}"
+    rounded: "{rounded.control}"
+    padding: "10px 12px"
+  input:
+    backgroundColor: "{colors.papiergruen}"
+    textColor: "{colors.tannentinte}"
+    rounded: "{rounded.chip}"
+    padding: "7px 8px"
+    height: "40px"
+---
+
+# Design System: dpTravel
+
+Stand 30.12.2026, mit `/impeccable document` aus `template.html`, `compare.js` und `engine.js` ausgelesen. Die Werte stammen aus dem Code. Der Leitgedanke und die Farbnamen sind ein Vorschlag und noch nicht von Daryl bestätigt.
+
+## Overview
+
+**Creative North Star: "Die Wanderkarte"**
+
+Die Seiten sehen aus wie eine gut gedruckte Wanderkarte, die man auf den Tisch legt: gedämpftes Papiergrün, Land und Meer in ruhigen Flächen, und darauf eine einzige kräftige Linie, die Route. Alles andere ordnet sich dieser Linie unter. Wer die Seite öffnet, soll zuerst sehen, wo es langgeht, und erst danach lesen, was es kostet.
+
+Die Gestaltung ist flach und sachlich. Karten liegen als helle Blätter auf dem Grund, getrennt durch feine Linien statt durch Schatten. Bewegung erklärt den Reiseverlauf (die Route wächst, die Tageskarte gleitet weiter, Zahlen zählen um) und schmückt nichts. Hell und Dunkel sind gleichwertig: dieselben Rollen, andere Werte.
+
+Fotos, Verläufe als Dekoration und Werbesprache kommen nicht vor. Das ist eine Entscheidungshilfe für die eigene Reise, kein Reiseprospekt.
+
+**Key Characteristics:**
+- Die Karte ist die Bühne, die Route die einzige laute Farbe.
+- Flach: Linie statt Schatten, Fläche statt Verlauf.
+- Zwei Schriften mit klarer Arbeitsteilung: Bricolage Grotesque für Orte und Zahlen, Figtree für alles zum Lesen.
+- Zahlen stehen immer in Tabellenziffern und lassen sich spaltenweise vergleichen.
+- Unsicheres ist sichtbar leiser gesetzt („geschätzt“, kursiv, Moosgrau), nie versteckt.
+
+## Colors
+
+Eine Kartenpalette: grünliches Papier, dunkle Tannentinte, und zwei warme Töne für alles, was mit der Route zu tun hat.
+
+### Primary
+- **Routenrot** (`routenrot`, dunkel `routenrot-dunkel`): die Route auf der Karte, die Tagesnummer, der Fokusrahmen, der Rahmen des gewählten Tages, Links zu Google Maps, Reisetage in den Balken, die Warnmarke bei Tags. Wo Routenrot steht, geht es um den Weg.
+
+### Secondary
+- **Bernstein** (`bernstein`, dunkel `bernstein-dunkel`): der aktuelle Ort auf der Karte, die Unterstreichung des Ortsnamens in der Tageskarte, die Füllung vergangener Tage in der Zeitleiste, Listenpunkte, Programmtage in den Balken.
+
+### Tertiary
+- **Fluss** (`fluss`, dunkel `fluss-dunkel`): Flüsse auf der Karte, freie Tage in den Balken, der Grund ruhiger Tags (zu 28 % deckend).
+
+### Neutral
+- **Papiergrün** (`papiergruen`): Seitengrund und Grund der Eingabefelder.
+- **Kartenblatt** (`kartenblatt`): Fläche aller Karten, Schaltflächen und Chips.
+- **Tannentinte** (`tannentinte`): Text, und als Fläche nur für „Abspielen“ und den gewählten Balken.
+- **Moosgrau** (`moosgrau`): Nebentext, Beschriftungen, Tabellenköpfe, Kartenkonturen.
+- **Faltlinie** (`faltlinie`): alle Rahmen und Trennlinien.
+- **Land**, **Meer**, **Hügel** (`land`, `meer`, `huegel`): nur in der Karte.
+
+### Named Rules
+**The Routen Rule.** Routenrot gehört dem Weg. Es färbt nie eine Fläche außerhalb der Karte, nur Linien, Ziffern, Rahmen und Links.
+
+**The Rollen Rule.** Farben werden nur über die Variablen `--bg`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--route`, `--land`, `--sea`, `--river`, `--hill` gesetzt. Jede Variable hat einen hellen und einen dunklen Wert, feste Farbwerte im CSS brechen das dunkle Design.
+
+**The Balken Rule.** Die drei Tagesarten haben feste Farben: Reisetag Routenrot, Programm Bernstein, frei Fluss. Diese Zuordnung gilt in Zeitleiste, Balkenbild, Tabelle und Legende gleich.
+
+## Typography
+
+**Display Font:** Bricolage Grotesque (Ersatz Trebuchet MS), in den Schnitten 500 und 700. Eine Grotesk mit etwas Eigensinn, sie trägt Ortsnamen, Überschriften und große Zahlen.
+**Body Font:** Figtree (Ersatz Systemschrift), 400 bis 700. Ruhig und offen, für Fließtext, Tabellen und Beschriftungen.
+
+Beide Schriften kommen derzeit von Google Fonts. Das widerspricht der Regel in `CLAUDE.md`, nichts von außen zu laden. Ohne Netz greifen die Ersatzschriften.
+
+### Hierarchy
+- **Display** (700, `clamp(1.6rem, 3.6vw, 2.5rem)`, Zeilenhöhe 1.1): der Reisetitel, einmal je Seite.
+- **Headline** (700, `clamp(1.7rem, 3vw, 2.3rem)`, 1.15): der Ort in der Tageskarte, mit Bernstein-Unterstreichung.
+- **Title** (700, 1.3rem, 1.1): Überschriften der Karten. Im Vergleich 1.35rem, Unterüberschriften 1.1rem.
+- **Number** (700, 1.4rem bis 1.7rem, Tabellenziffern): Kennzahlen, Kacheln, Gesamtpreis im Rechner.
+- **Body** (400, 1.0625rem, 1.55): Fließtext und Listen. Der Untertitel im Kopf ist auf 60 Zeichen Breite begrenzt.
+- **Label** (600, 0.875rem): Chips, Tags, Beschriftungen, Legende, Hinweise. Kleiner wird nichts gesetzt.
+
+### Named Rules
+**The Ziffern Rule.** Jede Zahl, die sich ändert oder verglichen wird, steht in Tabellenziffern (`font-variant-numeric: tabular-nums`).
+
+**The Untergrenze Rule.** 0.875rem ist die kleinste Schrift auf der Seite.
+
+## Layout
+
+Eine Spalte mit höchstens 1180px Breite, mittig, 16px Rand seitlich. Die Abschnitte stehen mit 18px Abstand untereinander: Kopf, Kennzahlen, Bühne, Steuerung mit Zeitleiste, Tabelle aller Tage, Preise und Leistungen, Fußzeile.
+
+Die Bühne teilt sich in Karte und Tageskarte im Verhältnis 1.55 zu 1, mit 16px Abstand. Die Karte hat das Seitenverhältnis 960 zu 700, in der breiten Ansicht mindestens 440px Höhe.
+
+Umbrüche hängen an der Breite des Containers, nicht des Fensters (Container Queries auf `.wrap`):
+- bis 800px: Karte und Tageskarte untereinander.
+- bis 620px: Zeitleiste in Siebenerreihen, die Reihe der Unterkünfte entfällt, die Tagestabelle wird zur Liste, das Einstellungsmenü öffnet nach links.
+- bis 460px: Tabellen in 0.875rem mit engerem Innenabstand, Karten mit 16px Innenabstand.
+
+Raster ohne feste Spaltenzahl füllen sich selbst: Kennzahlen ab 150px, Kacheln ab 132px, Kartenpaare ab 300px Spaltenbreite. Der Abstand in Rastern ist 16px, zwischen Bedienelementen 10px, innerhalb der Zeitleiste 4px.
+
+Für den Druck gibt es eine eigene Ansicht: immer hell, ohne Steuerung, Rechner und Tageskarte, Karten brechen nicht um.
+
+## Elevation & Depth
+
+Flach. Tiefe entsteht durch zwei Ebenen, Kartenblatt auf Papiergrün, und durch die Faltlinie als Rahmen (1px). Schatten gibt es nur an zwei Stellen, wo etwas wirklich über anderem schwebt.
+
+**Shadow Vocabulary**
+- `0 2px 10px rgb(0 0 0/.12)`: die Übersichtskarte in der Ecke der Karte.
+- `0 8px 24px rgb(0 0 0/.18)`: das aufgeklappte Einstellungsmenü.
+
+**The Schwebe Rule.** Einen Schatten bekommt nur, was über anderem Inhalt liegt. Karten, Schaltflächen und Kacheln bleiben schattenlos.
+
+## Shapes
+
+Weiche, aber nicht runde Ecken, gestuft nach Größe: Karten 14px, das Einstellungsmenü 12px, Schaltflächen und Kacheln 10px, Zeitleistentage und Eingabefelder 8px, Unterkunftsmarken 6px, Balken 4px, Farbkästchen 3px. Volle Rundung (999px) ist Chips, Tags und Marken vorbehalten.
+
+Rahmen sind 1px in Faltlinie. Der gewählte Zustand wechselt die Rahmenfarbe zu Routenrot, statt die Fläche zu füllen. Eine gestrichelte Linie heißt „nicht aktiv“ oder „gedacht“: Unterkünfte außerhalb des gewählten Tages, die noch nicht gefahrene Route, Flugstrecken.
+
+## Components
+
+### Buttons
+Sachlich und ruhig, Kartenblatt mit Faltlinie.
+- **Form:** 10px Rundung, Innenabstand 8px 14px, Schrift 600.
+- **Abspielen:** die einzige gefüllte Schaltfläche, Tannentinte mit Papiergrün-Schrift, mindestens 150px breit.
+- **Hover** (nur mit Maus): Fläche mischt 16 % Bernstein ins Kartenblatt, in 120ms.
+- **Gedrückt:** schrumpft auf 97 % in 80ms, löst sich in 150ms.
+- **Eingeschaltet** („Ganze Route“): Rahmen in Routenrot, innen 1px verstärkt.
+- **Fokus:** 3px Routenrot mit 2px Abstand, für alle Bedienelemente gleich.
+
+### Zeitleiste (Signature Component)
+Eine Schaltfläche je Reisetag, 62px hoch, 8px Rundung. Oben ein Balken in der Farbe der Tagesart, dessen Höhe die Fahrzeit zeigt, darunter die Tagesnummer. Vergangene Tage füllen sich mit Bernstein (45 % deckend), der laufende Tag füllt sich anteilig. Ein Rahmen in Routenrot gleitet in 250ms zum gewählten Tag. Darunter eine zweite Reihe mit den Unterkünften: gestrichelt, wenn nicht gewählt, durchgezogen in Routenrot für die aktuelle.
+
+### Karte (Signature Component)
+Meer als Grund, Land als Fläche mit feiner Kontur, Hügel weichgezeichnet, Flüsse in Fluss. Die Route ist eine runde Linie in Routenrot: der aktuelle Abschnitt kräftig, Gefahrenes dünner und zu 60 % deckend, Kommendes gepunktet, Flüge gestrichelt. Orte sind kleine Kreise, besuchte mit Routenrot umrandet, der aktuelle in Bernstein gefüllt und größer beschriftet. Die Position trägt eine Marke mit pulsierendem Hof.
+
+### Tageskarte
+Kartenblatt, 14px Rundung, 22px Innenabstand. Von oben: Tagesnummer in Routenrot und Land als Chip, Ort als Headline, Titel in Moosgrau, Tags, Programmliste, unten durch eine Linie abgesetzt Unterkunft, Unterwegs und Verpflegung. Beim Tageswechsel gleitet die Karte 8px in Fahrtrichtung (250ms), die Programmpunkte folgen gestaffelt (40ms Versatz). Enthaltenes trägt „✓“, Optionales „+“ in Moosgrau.
+
+### Chips und Tags
+Voll gerundet, 0.875rem, 600. Chips haben Kartenblatt und Faltlinie, Tags eine getönte Fläche ohne Rahmen: Fluss für Neutrales, Routenrot (22 %) für Warnungen. Die Marke für den Bestwert im Vergleich hat Rahmen und Schrift in Routenrot.
+
+### Karten, Kennzahlen und Kacheln
+Karten: Kartenblatt, Faltlinie, 14px Rundung, 20px Innenabstand, 12px Abstand innen. Kennzahlen stehen als große Zahl über einer Beschriftung in Moosgrau. Kacheln haben einen eigenen Rahmen (10px Rundung) innerhalb der Karte.
+
+### Tabellen
+Volle Breite, Zeilen durch die Faltlinie getrennt, Innenabstand 11px 10px, Köpfe in Moosgrau. Preise rechtsbündig, Text linksbündig. Im Vergleich ist der Bestwert einer Zeile fett. Auf schmalen Breiten wird jede Zeile zu einem kleinen Raster, die Spaltenköpfe entfallen.
+
+### Eingaben
+Felder des Preisrechners und der Reisegruppe: Papiergrün als Grund, Faltlinie, 8px Rundung, mindestens 40px hoch, Beschriftung darüber als Label. Die Auswahl im Einstellungsmenü nutzt Routenrot als Akzentfarbe.
+
+### Bewegung
+Alle Übergänge nutzen `cubic-bezier(0.22,1,0.36,1)` und dauern zwischen 80ms und 500ms. Bei „Bewegung reduzieren“ entfallen alle Animationen und Übergänge.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** jede Farbe über ihre Variable setzen und den hellen und dunklen Wert gemeinsam pflegen.
+- **Do** Routenrot für den Weg und für Gewähltes als Linie verwenden, Bernstein für „hier“ und „schon vorbei“.
+- **Do** neue Karten mit Kartenblatt, 1px Faltlinie, 14px Rundung und 20px Innenabstand bauen.
+- **Do** Zahlen in Tabellenziffern setzen und Geschätztes mit der leisen Marke „geschätzt“ kennzeichnen.
+- **Do** Umbrüche als Container Query auf `.wrap` schreiben und die Stufen 800px, 620px und 460px wiederverwenden.
+- **Do** jede neue Bewegung mit einer Regel für „Bewegung reduzieren“ versehen.
+- **Do** die CSS-Marken erhalten, an denen `compare.js` schneidet (`.head{`, `.stage{`, `.settings{`, `@media print{`, `/* glance */` bis `/* end glance */`).
+
+### Don't:
+- **Don't** Karten, Schaltflächen oder Kacheln mit Schatten versehen. Schatten haben nur die Übersichtskarte und das Einstellungsmenü.
+- **Don't** Flächen außerhalb der Karte in Routenrot füllen.
+- **Don't** Schrift kleiner als 0.875rem setzen.
+- **Don't** eine dritte Schrift einführen oder Bricolage Grotesque für Fließtext nutzen.
+- **Don't** Fotos, Zierverläufe oder Symbolbilder einbauen. Der einzige Verlauf ist die Unterstreichung des Ortsnamens.
+- **Don't** die Farben der drei Tagesarten für anderes verwenden oder vertauschen.
+- **Don't** weitere Dateien von außen laden. Die Google-Fonts-Einbindung ist eine bekannte Abweichung und kein Vorbild.

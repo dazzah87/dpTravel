@@ -1,0 +1,560 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T20:43:25Z",
+  "title": "Design System: dpTravel",
+  "extensions": {
+    "colorMeta": {
+      "papiergruen": {
+        "role": "neutral",
+        "displayName": "Papiergrün",
+        "canonical": "#eef2ec",
+        "tonalRamp": [
+          "#252b22",
+          "#3f4c38",
+          "#5b734f",
+          "#789768",
+          "#98b08c",
+          "#b9c9b0",
+          "#dae1d6",
+          "#f2f4f1"
+        ]
+      },
+      "kartenblatt": {
+        "role": "neutral",
+        "displayName": "Kartenblatt",
+        "canonical": "#fbfcf9",
+        "tonalRamp": [
+          "#292e1f",
+          "#485431",
+          "#6c8141",
+          "#8eaa55",
+          "#a9be7e",
+          "#c4d3a7",
+          "#dee5d2",
+          "#f3f5f0"
+        ]
+      },
+      "tannentinte": {
+        "role": "neutral",
+        "displayName": "Tannentinte",
+        "canonical": "#16302b",
+        "tonalRamp": [
+          "#1e2f2b",
+          "#2f564e",
+          "#3d8577",
+          "#50af9d",
+          "#7ac2b4",
+          "#a4d5cc",
+          "#d1e6e2",
+          "#eff5f4"
+        ]
+      },
+      "moosgrau": {
+        "role": "neutral",
+        "displayName": "Moosgrau",
+        "canonical": "#4f635d",
+        "tonalRamp": [
+          "#242927",
+          "#3c4845",
+          "#566c65",
+          "#718e85",
+          "#93a9a2",
+          "#b5c4c0",
+          "#d8dfdd",
+          "#f1f3f3"
+        ]
+      },
+      "faltlinie": {
+        "role": "neutral",
+        "displayName": "Faltlinie",
+        "canonical": "#c7d3c6",
+        "tonalRamp": [
+          "#242923",
+          "#3d493b",
+          "#566d54",
+          "#72906f",
+          "#94ab92",
+          "#b5c5b4",
+          "#d8dfd8",
+          "#f1f3f1"
+        ]
+      },
+      "bernstein": {
+        "role": "secondary",
+        "displayName": "Bernstein",
+        "canonical": "#e08a1e",
+        "tonalRamp": [
+          "#382815",
+          "#6b471a",
+          "#ab6917",
+          "#e18b1e",
+          "#e8a654",
+          "#efc28a",
+          "#f1dec5",
+          "#f8f3ec"
+        ]
+      },
+      "routenrot": {
+        "role": "primary",
+        "displayName": "Routenrot",
+        "canonical": "#c2410c",
+        "tonalRamp": [
+          "#3b1e12",
+          "#712f13",
+          "#b73d0b",
+          "#f0500f",
+          "#f47a48",
+          "#f7a482",
+          "#f5d1c2",
+          "#f9efeb"
+        ]
+      },
+      "land": {
+        "role": "neutral",
+        "displayName": "Land",
+        "canonical": "#dde7d6",
+        "tonalRamp": [
+          "#252c20",
+          "#405034",
+          "#5c7a48",
+          "#7aa15e",
+          "#9ab785",
+          "#baceab",
+          "#dae3d4",
+          "#f2f4f0"
+        ]
+      },
+      "meer": {
+        "role": "neutral",
+        "displayName": "Meer",
+        "canonical": "#b6d6da",
+        "tonalRamp": [
+          "#1f2c2e",
+          "#315054",
+          "#417a81",
+          "#56a0a9",
+          "#7eb7be",
+          "#a7ced2",
+          "#d2e3e5",
+          "#f0f4f5"
+        ]
+      },
+      "fluss": {
+        "role": "tertiary",
+        "displayName": "Fluss",
+        "canonical": "#7fb6c4",
+        "tonalRamp": [
+          "#1e2b2f",
+          "#2f4e56",
+          "#3d7685",
+          "#509baf",
+          "#7ab3c2",
+          "#a4cbd5",
+          "#d1e2e6",
+          "#eff4f5"
+        ]
+      },
+      "huegel": {
+        "role": "neutral",
+        "displayName": "Hügel",
+        "canonical": "#c9d8c2",
+        "tonalRamp": [
+          "#242b21",
+          "#3e4e37",
+          "#59764c",
+          "#759c63",
+          "#96b389",
+          "#b7cbae",
+          "#d9e2d5",
+          "#f2f4f1"
+        ]
+      },
+      "papiergruen-dunkel": {
+        "role": "neutral",
+        "displayName": "Papiergrün (dunkel)",
+        "canonical": "#0f1a18",
+        "tonalRamp": [
+          "#202c2a",
+          "#34514b",
+          "#477b71",
+          "#5da295",
+          "#84b8af",
+          "#abcec8",
+          "#d4e3e0",
+          "#f0f4f4"
+        ]
+      },
+      "kartenblatt-dunkel": {
+        "role": "neutral",
+        "displayName": "Kartenblatt (dunkel)",
+        "canonical": "#16231f",
+        "tonalRamp": [
+          "#212b28",
+          "#364e47",
+          "#4b7769",
+          "#629d8b",
+          "#88b4a7",
+          "#aeccc3",
+          "#d5e2de",
+          "#f1f4f3"
+        ]
+      },
+      "tannentinte-dunkel": {
+        "role": "neutral",
+        "displayName": "Tannentinte (dunkel)",
+        "canonical": "#e6efe9",
+        "tonalRamp": [
+          "#212b25",
+          "#374e3e",
+          "#4c765a",
+          "#649b76",
+          "#89b397",
+          "#aecbb8",
+          "#d5e2d9",
+          "#f1f4f2"
+        ]
+      },
+      "moosgrau-dunkel": {
+        "role": "neutral",
+        "displayName": "Moosgrau (dunkel)",
+        "canonical": "#a6b9b2",
+        "tonalRamp": [
+          "#242927",
+          "#3c4944",
+          "#556c64",
+          "#708f84",
+          "#93aaa1",
+          "#b5c5bf",
+          "#d8dfdc",
+          "#f1f3f2"
+        ]
+      },
+      "faltlinie-dunkel": {
+        "role": "neutral",
+        "displayName": "Faltlinie (dunkel)",
+        "canonical": "#374b42",
+        "tonalRamp": [
+          "#232a27",
+          "#3a4a43",
+          "#527062",
+          "#6c9381",
+          "#8fada0",
+          "#b2c7be",
+          "#d7e0dc",
+          "#f1f3f2"
+        ]
+      },
+      "bernstein-dunkel": {
+        "role": "secondary",
+        "displayName": "Bernstein (dunkel)",
+        "canonical": "#f2a23a",
+        "tonalRamp": [
+          "#3a2912",
+          "#714814",
+          "#b66c0c",
+          "#ef8e10",
+          "#f3a949",
+          "#f7c483",
+          "#f4dfc2",
+          "#f9f3ec"
+        ]
+      },
+      "routenrot-dunkel": {
+        "role": "primary",
+        "displayName": "Routenrot (dunkel)",
+        "canonical": "#ff8a4c",
+        "tonalRamp": [
+          "#3d1f0f",
+          "#77320d",
+          "#c24300",
+          "#ff5800",
+          "#ff803d",
+          "#ffa87a",
+          "#f8d3bf",
+          "#faf0eb"
+        ]
+      },
+      "land-dunkel": {
+        "role": "neutral",
+        "displayName": "Land (dunkel)",
+        "canonical": "#22362f",
+        "tonalRamp": [
+          "#212b28",
+          "#364e46",
+          "#4b7768",
+          "#639c88",
+          "#88b4a5",
+          "#aeccc1",
+          "#d5e2dd",
+          "#f1f4f3"
+        ]
+      },
+      "meer-dunkel": {
+        "role": "neutral",
+        "displayName": "Meer (dunkel)",
+        "canonical": "#11323a",
+        "tonalRamp": [
+          "#1a2e33",
+          "#25545f",
+          "#2c8196",
+          "#3aaac5",
+          "#69bed3",
+          "#98d3e1",
+          "#cce5eb",
+          "#eef5f6"
+        ]
+      },
+      "fluss-dunkel": {
+        "role": "tertiary",
+        "displayName": "Fluss (dunkel)",
+        "canonical": "#2f6f80",
+        "tonalRamp": [
+          "#1c2c31",
+          "#2a515b",
+          "#347b8e",
+          "#44a2bb",
+          "#71b8cb",
+          "#9ecfdb",
+          "#cee3e9",
+          "#eff4f6"
+        ]
+      },
+      "huegel-dunkel": {
+        "role": "neutral",
+        "displayName": "Hügel (dunkel)",
+        "canonical": "#223630",
+        "tonalRamp": [
+          "#212b28",
+          "#364e47",
+          "#4b776a",
+          "#639c8b",
+          "#88b4a7",
+          "#aeccc3",
+          "#d5e2de",
+          "#f1f4f3"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Reisetitel, einmal je Seite."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Ort in der Tageskarte."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Überschriften der Karten."
+      },
+      "number": {
+        "displayName": "Number",
+        "purpose": "Kennzahlen, Kacheln, Gesamtpreis."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Fließtext, Listen, Tabellen."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Chips, Tags, Beschriftungen, Hinweise."
+      }
+    },
+    "shadows": [
+      {
+        "name": "minimap",
+        "value": "0 2px 10px rgb(0 0 0/.12)",
+        "purpose": "Übersichtskarte in der Ecke der Karte."
+      },
+      {
+        "name": "popover",
+        "value": "0 8px 24px rgb(0 0 0/.18)",
+        "purpose": "Aufgeklapptes Einstellungsmenü."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22,1,0.36,1)",
+        "purpose": "Alle Übergänge."
+      },
+      {
+        "name": "page-slide-dur",
+        "value": "250ms",
+        "purpose": "Tageskarte gleitet 8px in Fahrtrichtung."
+      },
+      {
+        "name": "text-swap-dur",
+        "value": "150ms",
+        "purpose": "Textwechsel."
+      },
+      {
+        "name": "stagger-dur",
+        "value": "500ms",
+        "purpose": "Programmpunkte gestaffelt, 40ms Versatz."
+      },
+      {
+        "name": "tabs-dur",
+        "value": "250ms",
+        "purpose": "Rahmen des gewählten Tages in der Zeitleiste."
+      },
+      {
+        "name": "subtle-dur",
+        "value": "455ms",
+        "purpose": "Zahlen zählen um."
+      },
+      {
+        "name": "press-dur",
+        "value": "80ms",
+        "purpose": "Gedrückt, Skalierung 0.97; Lösen 150ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stage-stack",
+        "value": "800px"
+      },
+      {
+        "name": "compact",
+        "value": "620px"
+      },
+      {
+        "name": "narrow",
+        "value": "460px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Schaltfläche",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Standard für Zurück, Weiter, Ganze Route.",
+      "html": "<button class=\"ds-btn\">Weiter</button>",
+      "css": ".ds-btn{font-family:Figtree,system-ui,sans-serif;font-size:1.0625rem;font-weight:600;color:#16302b;background:#fbfcf9;border:1px solid #c7d3c6;border-radius:10px;padding:8px 14px;cursor:pointer;transition:scale 150ms cubic-bezier(0.22,1,0.36,1),background-color 200ms ease}.ds-btn:hover{background:color-mix(in srgb,#e08a1e 16%,#fbfcf9)}.ds-btn:active{scale:.97}.ds-btn:focus-visible{outline:3px solid #c2410c;outline-offset:2px}"
+    },
+    {
+      "name": "Abspielen",
+      "kind": "button",
+      "refersTo": "button-play",
+      "description": "Die einzige gefüllte Schaltfläche.",
+      "html": "<button class=\"ds-btn-play\">Abspielen</button>",
+      "css": ".ds-btn-play{font-family:Figtree,system-ui,sans-serif;font-size:1.0625rem;font-weight:600;color:#eef2ec;background:#16302b;border:1px solid #16302b;border-radius:10px;padding:8px 14px;min-width:150px;cursor:pointer;transition:scale 150ms cubic-bezier(0.22,1,0.36,1)}.ds-btn-play:hover{background:#16302b}.ds-btn-play:active{scale:.97}.ds-btn-play:focus-visible{outline:3px solid #c2410c;outline-offset:2px}"
+    },
+    {
+      "name": "Zeitleiste",
+      "kind": "nav",
+      "refersTo": "timeline-day",
+      "description": "Ein Tag je Schaltfläche, Balkenhöhe zeigt die Fahrzeit, Farbe die Tagesart.",
+      "html": "<div class=\"ds-line\"><button class=\"ds-day ds-past\"><span class=\"ds-bh\" style=\"height:24px;background:#c2410c\"></span><i>1</i></button><button class=\"ds-day ds-now\"><span class=\"ds-bh\" style=\"height:10px;background:#e08a1e\"></span><i>2</i></button><button class=\"ds-day\"><span class=\"ds-bh\" style=\"height:6px;background:#7fb6c4\"></span><i>3</i></button></div>",
+      "css": ".ds-line{display:grid;grid-template-columns:repeat(3,56px);gap:4px}.ds-day{font-family:Figtree,system-ui,sans-serif;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;height:62px;padding:4px 5px 5px;background:#fbfcf9;color:#16302b;border:1px solid #c7d3c6;border-radius:8px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}.ds-day i{position:relative;font-style:normal;text-align:center}.ds-bh{position:relative;display:block;border-radius:3px}.ds-past::before{content:'';position:absolute;inset:0;background:#e08a1e;opacity:.45}.ds-now{border:2px solid #c2410c}.ds-day:hover{background:color-mix(in srgb,#e08a1e 16%,#fbfcf9)}.ds-day:active{scale:.97}.ds-day:focus-visible{outline:3px solid #c2410c;outline-offset:2px}"
+    },
+    {
+      "name": "Tageskarte",
+      "kind": "card",
+      "refersTo": "day-card",
+      "description": "Ein Reisetag: Nummer, Ort, Titel, Programm.",
+      "html": "<article class=\"ds-daycard\"><div class=\"ds-top\"><div class=\"ds-daynum\"><b>3</b><span>Tag von 15</span></div><span class=\"ds-land\">Vietnam</span></div><p class=\"ds-where\"><span>Hanoi</span></p><h2 class=\"ds-dtitle\">Altstadt und Wasserpuppen</h2><ul class=\"ds-list\"><li>Stadtrundgang</li><li>Wasserpuppentheater</li></ul></article>",
+      "css": ".ds-daycard{font-family:Figtree,system-ui,sans-serif;background:#fbfcf9;color:#16302b;border:1px solid #c7d3c6;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;max-width:360px;line-height:1.55}.ds-top{display:flex;justify-content:space-between;align-items:flex-start}.ds-daynum{display:flex;align-items:baseline;gap:10px;font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;color:#c2410c;font-weight:700}.ds-daynum b{font-size:1.5rem;line-height:.9}.ds-daynum span{letter-spacing:.08em;text-transform:uppercase}.ds-land{border:1px solid #c7d3c6;border-radius:999px;padding:3px 12px;font-size:.875rem;font-weight:700}.ds-where{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-weight:700;font-size:2rem;line-height:1.15;margin:0}.ds-where span{background:linear-gradient(transparent 58%,color-mix(in srgb,#e08a1e 55%,transparent) 58%);padding:0 .12em}.ds-dtitle{font-size:1.2rem;font-weight:600;color:#4f635d;margin:-8px 0 0}.ds-list{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}.ds-list li::marker{color:#e08a1e}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Kurze Fakten und Länder.",
+      "html": "<span class=\"ds-chip\">15 Tage</span>",
+      "css": ".ds-chip{font-family:Figtree,system-ui,sans-serif;display:inline-block;border:1px solid #c7d3c6;border-radius:999px;padding:4px 12px;font-size:.875rem;font-weight:600;background:#fbfcf9;color:#16302b}"
+    },
+    {
+      "name": "Tags",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Getönte Marken an einem Tag, ruhig oder als Warnung.",
+      "html": "<span class=\"ds-tag\">Bootsfahrt</span> <span class=\"ds-tag ds-warn\">Lange Fahrt</span>",
+      "css": ".ds-tag{font-family:Figtree,system-ui,sans-serif;display:inline-block;border-radius:999px;padding:2px 10px;font-size:.875rem;font-weight:600;color:#16302b;background:color-mix(in srgb,#7fb6c4 28%,transparent)}.ds-warn{background:color-mix(in srgb,#c2410c 22%,transparent)}"
+    },
+    {
+      "name": "Kennzahl-Kachel",
+      "kind": "custom",
+      "refersTo": "tile",
+      "description": "Große Zahl über einer Beschriftung.",
+      "html": "<div class=\"ds-tile\"><b>14</b><span>Nächte</span></div>",
+      "css": ".ds-tile{font-family:Figtree,system-ui,sans-serif;border:1px solid #c7d3c6;border-radius:10px;padding:10px 12px;display:inline-flex;flex-direction:column;gap:2px;min-width:132px;color:#16302b;background:#fbfcf9}.ds-tile b{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.ds-tile span{font-size:.875rem;color:#4f635d}"
+    },
+    {
+      "name": "Eingabefeld",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Felder im Preisrechner und für die Reisegruppe.",
+      "html": "<label class=\"ds-field\">Erwachsene<input class=\"ds-input\" type=\"number\" value=\"2\"></label>",
+      "css": ".ds-field{font-family:Figtree,system-ui,sans-serif;display:inline-flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:#4f635d}.ds-input{font:inherit;font-size:1.0625rem;color:#16302b;background:#eef2ec;border:1px solid #c7d3c6;border-radius:8px;padding:7px 8px;min-height:40px;width:4.6rem;font-variant-numeric:tabular-nums}.ds-input:hover{border-color:#4f635d}.ds-input:focus-visible{outline:3px solid #c2410c;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Die Wanderkarte",
+    "overview": "Die Seiten sehen aus wie eine gut gedruckte Wanderkarte, die man auf den Tisch legt: gedämpftes Papiergrün, Land und Meer in ruhigen Flächen, und darauf eine einzige kräftige Linie, die Route. Alles andere ordnet sich dieser Linie unter. Wer die Seite öffnet, soll zuerst sehen, wo es langgeht, und erst danach lesen, was es kostet.\n\nDie Gestaltung ist flach und sachlich. Karten liegen als helle Blätter auf dem Grund, getrennt durch feine Linien statt durch Schatten. Bewegung erklärt den Reiseverlauf (die Route wächst, die Tageskarte gleitet weiter, Zahlen zählen um) und schmückt nichts. Hell und Dunkel sind gleichwertig: dieselben Rollen, andere Werte.\n\nFotos, Verläufe als Dekoration und Werbesprache kommen nicht vor. Das ist eine Entscheidungshilfe für die eigene Reise, kein Reiseprospekt.",
+    "keyCharacteristics": [
+      "Die Karte ist die Bühne, die Route die einzige laute Farbe.",
+      "Flach: Linie statt Schatten, Fläche statt Verlauf.",
+      "Zwei Schriften mit klarer Arbeitsteilung: Bricolage Grotesque für Orte und Zahlen, Figtree für alles zum Lesen.",
+      "Zahlen stehen immer in Tabellenziffern und lassen sich spaltenweise vergleichen.",
+      "Unsicheres ist sichtbar leiser gesetzt („geschätzt“, kursiv, Moosgrau), nie versteckt."
+    ],
+    "rules": [
+      {
+        "name": "The Routen Rule",
+        "body": "Routenrot gehört dem Weg. Es färbt nie eine Fläche außerhalb der Karte, nur Linien, Ziffern, Rahmen und Links.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rollen Rule",
+        "body": "Farben werden nur über die Variablen `--bg`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--route`, `--land`, `--sea`, `--river`, `--hill` gesetzt. Jede Variable hat einen hellen und einen dunklen Wert, feste Farbwerte im CSS brechen das dunkle Design.",
+        "section": "colors"
+      },
+      {
+        "name": "The Balken Rule",
+        "body": "Die drei Tagesarten haben feste Farben: Reisetag Routenrot, Programm Bernstein, frei Fluss. Diese Zuordnung gilt in Zeitleiste, Balkenbild, Tabelle und Legende gleich.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ziffern Rule",
+        "body": "Jede Zahl, die sich ändert oder verglichen wird, steht in Tabellenziffern (`font-variant-numeric: tabular-nums`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Untergrenze Rule",
+        "body": "0.875rem ist die kleinste Schrift auf der Seite.",
+        "section": "typography"
+      },
+      {
+        "name": "The Schwebe Rule",
+        "body": "Einen Schatten bekommt nur, was über anderem Inhalt liegt. Karten, Schaltflächen und Kacheln bleiben schattenlos.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** jede Farbe über ihre Variable setzen und den hellen und dunklen Wert gemeinsam pflegen.",
+      "**Do** Routenrot für den Weg und für Gewähltes als Linie verwenden, Bernstein für „hier“ und „schon vorbei“.",
+      "**Do** neue Karten mit Kartenblatt, 1px Faltlinie, 14px Rundung und 20px Innenabstand bauen.",
+      "**Do** Zahlen in Tabellenziffern setzen und Geschätztes mit der leisen Marke „geschätzt“ kennzeichnen.",
+      "**Do** Umbrüche als Container Query auf `.wrap` schreiben und die Stufen 800px, 620px und 460px wiederverwenden.",
+      "**Do** jede neue Bewegung mit einer Regel für „Bewegung reduzieren“ versehen.",
+      "**Do** die CSS-Marken erhalten, an denen `compare.js` schneidet (`.head{`, `.stage{`, `.settings{`, `@media print{`, `/* glance */` bis `/* end glance */`)."
+    ],
+    "donts": [
+      "**Don't** Karten, Schaltflächen oder Kacheln mit Schatten versehen. Schatten haben nur die Übersichtskarte und das Einstellungsmenü.",
+      "**Don't** Flächen außerhalb der Karte in Routenrot füllen.",
+      "**Don't** Schrift kleiner als 0.875rem setzen.",
+      "**Don't** eine dritte Schrift einführen oder Bricolage Grotesque für Fließtext nutzen.",
+      "**Don't** Fotos, Zierverläufe oder Symbolbilder einbauen. Der einzige Verlauf ist die Unterstreichung des Ortsnamens.",
+      "**Don't** die Farben der drei Tagesarten für anderes verwenden oder vertauschen.",
+      "**Don't** weitere Dateien von außen laden. Die Google-Fonts-Einbindung ist eine bekannte Abweichung und kein Vorbild."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "3a8493705ad72f6c7ebc4534ef3ba03769416ed0a2d225c653206387c948a572"
+  }
+}
