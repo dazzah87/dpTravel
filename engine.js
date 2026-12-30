@@ -249,18 +249,22 @@ line.addEventListener('pointerup',scrubEnd);line.addEventListener('pointercancel
 line.addEventListener('click',ev=>{if(scrubbed){ev.stopPropagation();ev.preventDefault()}},true);
 // Preisrechner
 const calc=$('calc');
-if(calc&&T.calc){const eur=n=>n.toLocaleString('de-DE')+'\u00a0€',F=T.calc.flight;
- // Reisegruppe aus dem Vergleich übernehmen, falls dort eine gewählt wurde
- try{const st=JSON.parse(localStorage.getItem('dptravel-party'));if(st&&Array.isArray(st.ages)){const B=T.calc.bands,low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi)),n=T.calc.prices[0].map(()=>0);n[0]=+st.adults||0;
-  st.ages.forEach(a=>{n[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++});n.forEach((v,i)=>{$('calcN'+i).value=v})}}catch{}
+if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,cols=T.calc.prices[0].length;let carried=null;
+ // Reisegruppe aus dem Vergleich übernehmen, falls dort eine gewählt wurde; das Alter der Kinder bleibt für die Hinweise erhalten
+ try{const st=JSON.parse(localStorage.getItem('dptravel-party'));if(st&&Array.isArray(st.ages)){const low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi)),n=Array(cols).fill(0),ages=st.ages.map(Number);
+  ages.forEach(a=>{n[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++});const adults=Math.max(0,Math.min(9-n[0],Math.round(+st.adults||0)));n[0]+=adults;
+  n.forEach((v,i)=>{$('calcN'+i).value=v});carried={n,adults,ages}}}catch{}
  const cnt=i=>Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));
- const upd=()=>{const row=T.calc.prices[+$('calcSeason').value]||T.calc.prices[0];let sum=0,people=0,adults=0;
-  row.forEach((p,i)=>{const n=cnt(i);sum+=n*p;people+=n;if(i===0)adults=n});
-  $('calcTotal').textContent=sum.toLocaleString('de-DE')+'\u00a0€';
-  $('calcNote').textContent=people?'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge.'+(adults<2&&people>adults?' Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern, deshalb geschätzt.':''):'Bitte Personen eintragen';
-  const fl=$('calcFlight');if(F&&fl){fl.hidden=!people;const per=p=>Math.round(p/(F.adults+F.children)*people),exact=adults===F.adults&&people===F.adults+F.children,si=+$('calcSeason').value;
-   fl.textContent='Mit Flug ab '+F.from+', '+F.dates+': '+(exact?'':'rund ')+eur(sum+per(F.cheap))+' mit dem günstigsten Flug ('+eur(per(F.cheap))+') oder '+(exact?'':'rund ')+eur(sum+per(F.fast))+' mit dem schnellsten ('+eur(per(F.fast))+').'+
-    (exact?'':' Der Flugpreis ist aus der Suche für '+F.adults+' Erwachsene + '+F.children+' Kind je Sitz hochgerechnet, also geschätzt.')+(si!==F.season?' Der Flugtermin liegt in der Reisezeit '+T.calc.seasons[F.season]+'.':'')}};
+ // Gerechnet wird mit party.js wie im Vergleich. Die Felder nennen nur die Altersstufe: ohne übernommenes Alter zählt das jüngste der Stufe.
+ const upd=()=>{const si=P.rows[+$('calcSeason').value]?+$('calcSeason').value:0,n=Array.from({length:cols},(_,i)=>cnt(i)),people=n.reduce((a,v)=>a+v,0);
+  const same=carried&&carried.n.every((v,i)=>v===n[i]),adults=same?carried.adults:n[0],ages=same?carried.ages:[].concat(...B.map(b=>Array(n[b.col]).fill(b.lo)));
+  const q=Party.quote(Object.assign({},P,{season:si}),adults,ages),fl=$('calcFlight');
+  if(!people||!q.ok){$('calcTotal').textContent=people?'–':eur(0);$('calcNote').textContent=people?q.why:'Bitte Personen eintragen';if(fl)fl.hidden=true;return}
+  $('calcTotal').textContent=(q.est?'rund ':'')+eur(q.trip);
+  $('calcNote').textContent='für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge.'+(q.notes.length?(q.est?' Geschätzt: ':' Hinweis: ')+q.notes.join('; ')+'.':'');
+  if(F&&fl){fl.hidden=false;const r=q.est||q.flEst?'rund ':'';
+   fl.textContent='Mit Flug ab '+F.from+', '+F.dates+': '+r+eur(q.trip+q.cheap)+' mit dem günstigsten Flug ('+eur(q.cheap)+') oder '+r+eur(q.trip+q.fast)+' mit dem schnellsten ('+eur(q.fast)+').'+
+    (q.flEst?' Der Flugpreis ist aus der Suche für '+F.adults+' Erwachsene + '+F.children+' Kind (2 bis 11 Jahre) je Sitz hochgerechnet, also geschätzt.':'')+(si!==F.season?' Der Flugtermin liegt in der Reisezeit '+T.calc.seasons[F.season]+'.':'')}};
  calc.addEventListener('input',upd);
  // Eingaben außerhalb von 0 bis 9 beim Verlassen des Feldes sichtbar berichtigen
  calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}

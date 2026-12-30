@@ -18,11 +18,14 @@ on:
 permissions:
   contents: read
 
+# Je Zweig läuft nur der neueste Lauf, damit ein älterer das Release nicht nachträglich überschreibt.
+concurrency:
+  group: seiten-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   seiten:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -34,13 +37,30 @@ jobs:
         env:
           REISEN: ${{ inputs.reisen }}
         run: node seiten.js $REISEN
+      - name: Prüfen, ob export/ zum Quelltext passt
+        if: inputs.reisen == ''
+        run: |
+          if [ -n "$(git status --porcelain -- export)" ]; then
+            git status --short -- export
+            echo "::error::export/ passt nicht zum Quelltext. Bitte 'npm run seiten' laufen lassen und export/ mit einchecken."
+            exit 1
+          fi
       - uses: actions/upload-artifact@v7
         with:
           name: dpTravel-Seiten
           path: export/*.html
           if-no-files-found: error
+
+  # Nur dieser Teil darf ins Repository schreiben (Tag und Release), und nur für main.
+  release:
+    needs: seiten
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.reisen == ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
       - name: Seiten im Release "Aktuelle Seiten" ablegen
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && inputs.reisen == ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
