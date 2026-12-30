@@ -4,6 +4,8 @@
 // für andere Gruppen rechnen die Seiten den Preis je Sitz hoch und kennzeichnen ihn als geschätzt.
 // season: Index der Zeile in prices.rows der Reisedatei, deren Reisepreis zum Flugtermin gilt.
 // Je Reise zwei Angebote: cheap (günstigstes, das zum Programm passt) und fast (kürzeste Flugzeit).
+// extra: nötiger Flug innerhalb der Reise, der nicht im Reisepreis steckt (Preis für die Gruppe der Flugsuche, mit Aufgabegepäck).
+// Er zählt zu beiden Angeboten dazu und steht dort als eigene Zeile.
 // src: Schlüssel in sources, von dort stammt der Preis des Angebots. approx:true heißt: Preis aus einer anderen Währung umgerechnet und auf 10 € gerundet
 // (Expedia nannte US-Dollar, gerechnet mit dem EZB-Kurs vom 29.12.2026: 1 € = 1,0662 US-Dollar). Die Seiten zeigen nur Euro.
 module.exports={
@@ -22,6 +24,7 @@ module.exports={
     back:{date:'24.07.',route:'HAN → BER',airline:'Vietnam Airlines, Lufthansa',dep:'23:00',arr:'09:55 (+1)',via:['Frankfurt'],dur:'15:55'}}},
   'bali':{season:3,dates:'10.07.–24.07.2027',
    note:'Hin- und Rückflug als zwei einzelne Tickets. Ein durchgehendes Ticket für 3.420 € (Qatar Airways, British Airways) ist günstiger, startet aber schon um 00:35 in der Nacht auf Tag 13; die letzte Hotelnacht in Sanur fiele weg, deshalb ist es nicht gewählt.',
+   extra:{label:'Flug Singapur – Denpasar',price:450,src:'letsfg',text:'13.07. SIN → DPS, TransNusa, 10:55 bis 13:30, nonstop, inkl. Aufgabegepäck'},
    cheap:{price:3980,src:'expedia',approx:true,
     out:{date:'10.07.',route:'BER → SIN',airline:'Qatar Airways',dep:'09:40',arr:'08:50 (+1)',via:['Doha'],dur:'17:10'},
     back:{date:'23.07.',route:'DPS → BER',airline:'Emirates, Lufthansa',dep:'19:45',arr:'12:55 (+1)',via:['Dubai','Frankfurt'],dur:'23:10'}},

@@ -45,13 +45,13 @@ const rows=[
  dyn('Reisepreis zur günstigsten Reisezeit, '+pl,'family')
 ].filter(r=>r[1]);
 // Preise zum Flugtermin: hier steht die eigene Recherche in denselben Zeilen wie die Veranstalter
-const extraFl=trips.map((t,i)=>{const m=/Flug ([^,.]+)/.exec(t.notIncluded||'');return m?'Bei '+esc(t.variant||shorts[i])+' fehlt außerdem der Flug '+esc(m[1])+(hasDiy?', beim Veranstalter wie bei „Selbst gebucht“':'')+'.':''}).filter(Boolean).join(' ');
+const extraFl=trips.map((t,i)=>{const m=!M.F.trips[t.slug].extra&&/Flug ([^,.]+)/.exec(t.notIncluded||'');return m?'Bei '+esc(t.variant||shorts[i])+' fehlt außerdem der Flug '+esc(m[1])+(hasDiy?', beim Veranstalter wie bei „Selbst gebucht“':'')+'.':''}).filter(Boolean).join(' ');
 const notIn='<b>Nicht im Endpreis:</b> optionale Ausflüge, Visa, Versicherung, Trinkgelder und Mahlzeiten außerhalb des Programms. '+extraFl;
 const priceRows=[
  ['Termin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null,'dates'],
  dyn('Endpreis, '+pl+'<span class="tag">Reise und günstigster Flug</span>','cheapTotal'),
- dyn('davon Reisepreis','trip'),dyn('davon günstigster Flug','cheap'),
- dyn('Schnellster Flug stattdessen','fast'),dyn('Endpreis mit schnellstem Flug','fastTotal')
+ dyn('davon Reisepreis','trip'),dyn('davon Flüge, günstigste','cheap'),
+ dyn('Schnellste Flüge stattdessen','fast'),dyn('Endpreis mit schnellstem Flug','fastTotal')
 ].filter(r=>r[1]);
 const tripLink=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>';
 const mkTable=(rs,withDiy,src)=>'<table><thead><tr><td></td>'+names.map((n,i)=>'<th scope="col">'+n+(!src?'':'<span class="tag">'+tripLink(trips[i])+'</span>')+'</th>').join('')+(withDiy?'<th scope="col" class="diy">Selbst gebucht<span class="tag">eigene Recherche</span></th>':'')+'</tr></thead><tbody>'+
