@@ -109,6 +109,8 @@ const partyJs=`
  const ib=document.getElementById('whoInfo'),ih=document.getElementById('whoHint');let it=0;
  const hint=o=>{clearTimeout(it);ih.classList.toggle('open',o);ib.setAttribute('aria-expanded',o);if(o)it=setTimeout(()=>hint(false),5000)};
  ib.addEventListener('click',()=>hint(!ih.classList.contains('open')));
+ // Ein Mausklick soll keinen Fokusrahmen hinterlassen; per Tastatur bleibt er sichtbar
+ ib.addEventListener('mousedown',ev=>ev.preventDefault());
  addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>{d.open=true}));draw()})();
 `;
 const cards=trips.map((t,i)=>'<article class="trip"><h2>'+names[i]+'</h2><p class="sub">'+esc(t.sub)+'</p><ul class="facts">'+t.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+
@@ -151,8 +153,8 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 .who input{width:4.6rem;font-variant-numeric:tabular-nums}
 .who .small{flex-basis:100%}
 .who .info{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--muted);cursor:pointer}.who .info:hover,.who .info[aria-expanded="true"]{color:var(--ink);border-color:var(--muted)}
-.who .hint{display:grid;grid-template-rows:0fr;margin-top:-10px;transition:grid-template-rows .25s cubic-bezier(.16,1,.3,1),margin-top .25s cubic-bezier(.16,1,.3,1)}.who .hint>span{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .25s}.who .hint.open{grid-template-rows:1fr;margin-top:0}.who .hint.open>span{visibility:visible;transition-delay:0s}
-@media (prefers-reduced-motion:reduce){.who .hint,.who .hint>span{transition:none}}
+.who .small.hint{flex:1 1 0;min-width:0;align-self:flex-end;min-height:40px;display:flex;align-items:center;opacity:0;visibility:hidden;transform:translateX(-8px);transition:opacity .25s cubic-bezier(.16,1,.3,1),transform .25s cubic-bezier(.16,1,.3,1),visibility 0s .25s}.who .small.hint.open{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+@media (prefers-reduced-motion:reduce){.who .small.hint{transition:none;transform:none}}
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
 .small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
