@@ -63,7 +63,7 @@ const gmaps=(d)=>{const G='https://www.google.com/maps/',dir=s=>({route:true,url
 
 // Zeitleiste
 const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
-for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.title=DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
 btns.forEach((b,i)=>b.classList.add('k-'+DAYS[i].kind));
 const stayEls=STAYS.map(s=>{const e=document.createElement('div');e.className='stay';e.textContent=s[0];e.title=s[3];e.style.gridColumn=s[1]+' / '+(s[2]+1);$('stays').appendChild(e);return e});
 
@@ -93,7 +93,7 @@ function setVB(v){vbNow=v;svg.setAttribute('viewBox',v.join(' '));
  const s=Math.min(v[2]/(svg.clientWidth||960),v[3]/(svg.clientHeight||700));svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
  const r=$('mView');r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':''}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
- setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'Tag von '+N;
+ setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
  const ul=$('dList');ul.classList.remove('is-shown');ul.innerHTML='';d.li.forEach((it,k)=>{const li=document.createElement('li');li.className='t-stagger-line '+it.k;li.style.setProperty('--i',k);li.textContent=it.t;
   if(it.k==='opt'){const bd=document.createElement('span');bd.className='badge';bd.textContent='optional';li.append(' ',bd)}ul.appendChild(li)});void ul.offsetHeight;ul.classList.add('is-shown');
@@ -129,10 +129,10 @@ function frame(i,t){const d=DAYS[i];
 function change(update,dir){
  if(!started||reduce||!document.startViewTransition){update();return}
  try{document.startViewTransition({update,types:[dir]})}catch{try{document.startViewTransition(update)}catch{update()}}}
-function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;cur=to;vbFrom=vbNow.slice();
+function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;if(jump&&started&&playing)setPlay(false);cur=to;vbFrom=vbNow.slice();
  if(jump&&!playing){e=dur(DAYS[cur]);vbFrom=DAYS[cur].vb}else e=0;
  change(()=>{panel(cur);frame(cur,e)},cur>=from?'forward':'backward');
- movePill(started);label();started=true}
+ movePill(started);label();$('prev').disabled=cur===0;$('next').disabled=cur===FIN;started=true}
 function label(){$('play').textContent=playing?'Pause':cur===FIN?'Nochmal von vorn':'Abspielen'}
 function setPlay(p){playing=p;label()}
 function tick(now){const dt=Math.min(100,now-last);last=now;
@@ -146,9 +146,10 @@ $('prev').onclick=()=>go(cur-1,true);
 $('next').onclick=()=>go(cur+1,true);
 $('all').onclick=()=>{setPlay(false);go(FIN,true)};
 addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
+ const onCtl=ev.target.closest&&ev.target.closest('button,summary,[role=switch]');
  if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
  else if(ev.key==='ArrowLeft'){go(cur-1,true);ev.preventDefault()}
- else if(ev.key===' '){$('play').click();ev.preventDefault()}});
+ else if(ev.key===' '&&!onCtl){$('play').click();ev.preventDefault()}});
 addEventListener('resize',()=>{setVB(vbNow);movePill(false)});
 // Preisrechner
 const calc=$('calc');
@@ -156,14 +157,17 @@ if(calc&&T.calc){const eur=n=>n.toLocaleString('de-DE')+'\u00a0€',F=T.calc.fli
  // Reisegruppe aus dem Vergleich übernehmen, falls dort eine gewählt wurde
  try{const st=JSON.parse(localStorage.getItem('dptravel-party'));if(st&&Array.isArray(st.ages)){const B=T.calc.bands,low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi)),n=T.calc.prices[0].map(()=>0);n[0]=+st.adults||0;
   st.ages.forEach(a=>{n[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++});n.forEach((v,i)=>{$('calcN'+i).value=v})}}catch{}
+ const cnt=i=>Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));
  const upd=()=>{const row=T.calc.prices[+$('calcSeason').value]||T.calc.prices[0];let sum=0,people=0,adults=0;
-  row.forEach((p,i)=>{const n=Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));sum+=n*p;people+=n;if(i===0)adults=n});
+  row.forEach((p,i)=>{const n=cnt(i);sum+=n*p;people+=n;if(i===0)adults=n});
   $('calcTotal').textContent=sum.toLocaleString('de-DE')+'\u00a0€';
-  $('calcNote').textContent=people?(adults<2&&people>adults?'Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern. ':'')+'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge':'Bitte Personen eintragen';
+  $('calcNote').textContent=people?'für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge.'+(adults<2&&people>adults?' Kinderpreise gelten nur im Zimmer mit zwei Vollzahlern, deshalb geschätzt.':''):'Bitte Personen eintragen';
   const fl=$('calcFlight');if(F&&fl){fl.hidden=!people;const per=p=>Math.round(p/(F.adults+F.children)*people),exact=adults===F.adults&&people===F.adults+F.children,si=+$('calcSeason').value;
-   fl.textContent='Mit Flug ab '+F.from+', '+F.dates+': '+(exact?'':'rund ')+eur(sum+per(F.cheap))+' mit dem günstigsten Flug ('+eur(per(F.cheap))+') oder '+eur(sum+per(F.fast))+' mit dem schnellsten ('+eur(per(F.fast))+').'+
+   fl.textContent='Mit Flug ab '+F.from+', '+F.dates+': '+(exact?'':'rund ')+eur(sum+per(F.cheap))+' mit dem günstigsten Flug ('+eur(per(F.cheap))+') oder '+(exact?'':'rund ')+eur(sum+per(F.fast))+' mit dem schnellsten ('+eur(per(F.fast))+').'+
     (exact?'':' Der Flugpreis ist aus der Suche für '+F.adults+' Erwachsene + '+F.children+' Kind je Sitz hochgerechnet, also geschätzt.')+(si!==F.season?' Der Flugtermin liegt in der Reisezeit '+T.calc.seasons[F.season]+'.':'')}};
- calc.addEventListener('input',upd);upd()}
+ calc.addEventListener('input',upd);
+ // Eingaben außerhalb von 0 bis 9 beim Verlassen des Feldes sichtbar berichtigen
+ calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
 // Drucken: Gesamtroute zeigen
 addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);vbFrom=DAYS[FIN].vb;panel(FIN);frame(FIN,e);movePill(false);label()});
 if(self.ResizeObserver)new ResizeObserver(()=>movePill(false)).observe(line);

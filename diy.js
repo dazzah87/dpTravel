@@ -40,7 +40,7 @@ module.exports={
    notes:[
     'Ohne die durchgehende deutschsprachige Reiseleitung des Veranstalters; gerechnet sind englischsprachige Führer an einzelnen Tagen.',
     'Die Mai Chau Ecolodge war nicht buchbar. Ihre Sterneklasse nennt das Programm nicht.',
-    'Ausflüge und Führer sind meine Schätzung aus üblichen Preisen vor Ort. Einige Hotelpreise sind nicht stornierbar.']},
+    'Ausflüge und Führer sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']},
   'bali':{
    groups:[
     {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
@@ -61,6 +61,6 @@ module.exports={
    notes:[
     'Der Flug von Singapur nach Bali fehlt hier wie beim Veranstalter.',
     'Das Tandjung Sari war nicht buchbar.',
-    'Dorfspaziergang, Foodie-Tour und Eintritte sind meine Schätzung aus üblichen Preisen vor Ort. Einige Hotelpreise sind nicht stornierbar.']}
+    'Dorfspaziergang, Foodie-Tour und Eintritte sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']}
  }
 };
