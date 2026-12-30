@@ -110,7 +110,7 @@ const esc=M.esc;
 T.days.forEach(d=>{d.li=d.li.map(x=>d.fin?{t:x,k:'none'}:M.item(x,d.kind))});
 const K=M.metrics(T),FLT=M.flights(T);
 const H=T.hotels||{};
-for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?String(h.r.toFixed(1)).replace('.',',')+' bei Google':''}
+for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?'Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google':''}
 const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><span>'+small+'</span></li>';
 const STATS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Transfer','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
  stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):'',

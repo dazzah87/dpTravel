@@ -101,12 +101,6 @@ $('mini').setAttribute('viewBox',OVER.join(' '));
 
 // Google-Maps-Link je Tag (echte Koordinaten)
 const real=k=>(PL[k].real||PL[k].c).map(v=>v.toFixed(4)).join(',');
-const gmaps=(d)=>{const G='https://www.google.com/maps/',dir=s=>({route:true,url:G+'dir/?api=1&origin='+real(s[0])+'&destination='+real(s[s.length-1])+(s.length>2?'&waypoints='+s.slice(1,-1).map(real).join('%7C'):'')}),spot=k=>({route:false,url:G+'search/?api=1&query='+real(k)});
- if(d.fin){const s=T.finStops&&T.finStops.length?T.finStops:[DAYS[0].at];return s.length<2?spot(s[0]):dir(s)}
- const stops=(d.fly?d.on:[d.at,...d.on]).filter((k,i,a)=>a.indexOf(k)===i&&!PL[k].real);
- if(d.fly&&!d.route||stops.length<2)return spot(d.on[d.on.length-1]||d.at);
- const main=d.on.filter(k=>!PL[k].minor&&k!==stops[0]&&stops.includes(k)),end=main.length?main[main.length-1]:stops[0];
- return dir([stops[0],...stops.slice(1).filter(k=>k!==end),end])};
 
 // Zeitleiste
 const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
@@ -168,8 +162,6 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  if(d.fin||!st)ds.textContent=d.fin?d.stay:noStay;
  else{if(st[4]){const a=document.createElement('a');a.href=st[4];a.target='_blank';a.rel='noopener';a.textContent=st[3];ds.append(a)}else ds.append(st[3]);ds.append(', '+nights);if(st[5]){const g=document.createElement('span');g.className='g';g.textContent=st[5];ds.append(' ',g)}}
  $('dMove').textContent=d.mv;$('dMeal').textContent=d.meal;
- // In der Gesamtansicht gibt es keinen Kartenlink, nur an den einzelnen Tagen
- const gm=gmaps(d);$('gm').href=gm.url;$('gm').style.display=d.fin?'none':'';$('gm').textContent=gm.route?'Tagesroute in Google Maps öffnen':'Ort in Google Maps öffnen';
  $('live').textContent=d.fin?d.w+': '+d.t:'Tag '+n+': '+d.w;
 
  btns.forEach((b,j)=>{b.classList.toggle('past',j<i);b.style.removeProperty('--p');if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});

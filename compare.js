@@ -60,7 +60,7 @@ const mkTable=(rs,withDiy,src)=>'<table><thead><tr><td></td>'+names.map((n,i)=>'
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,hasDiy,true);
 // Kasten mit allen Posten der eigenen Recherche
 const srcLink=k=>'<a href="'+esc(D.sources[k][1])+'" target="_blank" rel="noopener">'+esc(D.sources[k][0])+'</a>';
-const rate=r=>r?', Google '+String(r.toFixed(1)).replace('.',','):'';
+const rate=r=>r?', Bewertung '+String(r.toFixed(1)).replace('.',',')+' von 5 bei Google':'';
 const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Selbst gebucht</span>: woraus sich der Preis ergibt</h2>'+
  '<p class="sub">Dieselbe Route, alles einzeln gebucht, für '+esc(dParty)+', ohne Flüge ab Deutschland. Stand '+esc(D.asOf)+'.</p><div class="dtrips">'+
  diy.map((d,i)=>!d?'':'<article class="dtrip"><h3>'+names[i]+'</h3>'+
