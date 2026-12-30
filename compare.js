@@ -27,10 +27,9 @@ const dLines=fn=>diy.map((d,i)=>'<span class="dl"><b>'+tag(i)+'</b> '+(d?fn(d,i)
 const dCell=(inner,est)=>'<td class="diy" data-n="Selbst gebucht"><span class="dv">'+inner+(est?'<span class="est">geschätzt, für '+esc(dParty)+'</span>':'')+'</span><span class="dn" hidden>nur für '+esc(dParty)+' recherchiert</span></td>';
 const dDyn={trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
  cheapTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].cheap.price))),1),fastTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].fast.price))),1)};
-const dSum=()=>'<div class="dsum"><p><b>Gleiche Route, alles einzeln gebucht.</b> Vergleichbare Hotels, Transfers und Ausflüge, ohne durchgehende Reiseleitung. Gerechnet für '+esc(dParty)+', Stand '+esc(D.asOf)+'.</p>'+
- diy.map((d,i)=>d?'<p class="dh">'+shorts[i]+'</p><dl>'+d.groups.map(g=>'<div><dt>'+esc(g.label)+(g.est?' <span class="est">geschätzt</span>':'')+'</dt><dd>'+M.eur(g.sum)+'</dd></div>').join('')+
-  '<div><dt>Puffer '+Math.round(D.buffer*100)+' %</dt><dd>'+M.eur(d.buf)+'</dd></div><div class="tot"><dt>Zusammen rund</dt><dd>'+M.eur(d.total)+'</dd></div></dl>':'').join('')+
- '<p class="small">Alle Posten, Annahmen und Quellen stehen unten im Kasten „Selbst gebucht“.</p></div>';
+const dSum=()=>'<div class="dsum"><p><b>Gleiche Route, alles einzeln gebucht.</b> Hotels wie im Programm, ohne durchgehende Reiseleitung.</p>'+
+ diy.map((d,i)=>d?'<p class="dh">'+shorts[i]+'</p><p class="dbig">rund '+M.eur(d.total)+'</p><p class="dless">rund '+M.eur(r10(d.agency-d.total))+' weniger als beim Veranstalter</p>':'').join('')+
+ '<p class="small">Geschätzt, für '+esc(dParty)+', Stand '+esc(D.asOf)+'. <a href="#diy">So setzt sich der Preis zusammen</a></p></div>';
 const rows=[
  ['Dauer',K.map(k=>k.N+' Tage'),null],
  ['Reiseart',trips.map(t=>esc(t.facts[1])),null],
@@ -59,16 +58,18 @@ const table='<table><thead><tr><td></td>'+names.map(n=>'<th scope="col">'+n+'</t
 const srcLink=k=>'<a href="'+esc(D.sources[k][1])+'" target="_blank" rel="noopener">'+esc(D.sources[k][0])+'</a>';
 const rate=r=>r?', Google '+String(r.toFixed(1)).replace('.',','):'';
 const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Selbst gebucht</span>: woraus sich der Preis ergibt</h2>'+
- '<p class="sub">Dieselbe Route wie beim Veranstalter, aber jedes Hotel, jeder Transfer und jeder Ausflug einzeln gebucht. Die Hotels sind vergleichbar, nicht immer dieselben. Gerechnet für '+esc(dParty)+' zum Flugtermin, ohne Flüge ab Deutschland, Stand '+esc(D.asOf)+'.</p><div class="dtrips">'+
- diy.map((d,i)=>!d?'':'<article class="dtrip"><h3>'+names[i]+'</h3><p class="dcmp">Beim Veranstalter '+M.eur(d.agency)+', selbst gebucht rund '+M.eur(d.total)+': <b>rund '+M.eur(r10(d.agency-d.total))+' weniger</b> <span class="est">geschätzt</span></p>'+
+ '<p class="sub">Dieselbe Route, alles einzeln gebucht, für '+esc(dParty)+', ohne Flüge ab Deutschland. Stand '+esc(D.asOf)+'.</p><div class="dtrips">'+
+ diy.map((d,i)=>!d?'':'<article class="dtrip"><h3>'+names[i]+'</h3>'+
+  '<dl class="dsum">'+d.groups.map(g=>'<div><dt>'+esc(g.label)+(g.est?' <span class="est">geschätzt</span>':'')+'</dt><dd>'+M.eur(g.sum)+'</dd></div>').join('')+
+  '<div><dt>Puffer '+Math.round(D.buffer*100)+' %</dt><dd>'+M.eur(d.buf)+'</dd></div><div class="tot"><dt>Zusammen</dt><dd>rund '+M.eur(d.total)+'</dd></div></dl>'+
+  '<p class="dcmp">Beim Veranstalter '+M.eur(d.agency)+', also <b>rund '+M.eur(r10(d.agency-d.total))+' weniger</b>.</p>'+
+  '<details class="dmore"><summary>Hotels und alle Posten</summary>'+
   d.groups.map(g=>{const ks=[...new Set([g.src,...g.items.map(x=>x[4])].filter(Boolean))];
-   return '<div class="dgroup"><p class="dgh"><b>'+esc(g.label)+(g.est?' <span class="est">geschätzt</span>':'')+'</b><span class="pr">'+M.eur(g.sum)+'</span></p><ul class="ditems">'+
+   return '<div class="dgroup"><p class="dgh"><b>'+esc(g.label)+'</b></p><ul class="ditems">'+
    g.items.map(x=>'<li><span><b>'+esc(x[0])+'</b><span class="dd">'+esc(x[1])+rate(x[3])+'</span></span><span class="pr">'+M.eur(x[2])+'</span></li>').join('')+'</ul>'+
    (ks.length?'<p class="small">Quelle: '+ks.map(srcLink).join(', ')+'</p>':'')+'</div>'}).join('')+
-  '<div class="dgroup"><p class="dgh"><span>Puffer '+Math.round(D.buffer*100)+' % für Buchungsgebühren, Kurse und Unvorhergesehenes</span><span class="pr">'+M.eur(d.buf)+'</span></p>'+
-  '<p class="dgh tot"><b>Zusammen, auf 10 € gerundet</b><span class="pr">rund '+M.eur(d.total)+'</span></p></div>'+
-  '<ul class="small notes">'+d.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></article>').join('')+'</div>'+
- '<p class="small">Hotelpreise: je Aufenthalt für die ganze Gruppe in einem Zimmer mit Frühstück, zum Termin der Flugsuche; wo nicht anders genannt, kostenlos stornierbar. Es sind Momentaufnahmen, die sich täglich ändern. „Geschätzt“ heißt: kein festes Angebot für den Termin, sondern übliche Preise. '+esc(D.fx)+'.</p></section>';
+  '<ul class="small notes">'+d.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details></article>').join('')+'</div>'+
+ '<p class="small">Hotels mit Frühstück, ein Zimmer für alle; Preise vom '+esc(D.asOf)+', sie ändern sich täglich. „Geschätzt“ heißt: übliche Preise, kein festes Angebot. '+esc(D.fx)+'.</p></section>';
 // kurze, aus den Zahlen abgeleitete Einordnung
 const verdict=[];
 const cmp=(label,vals,low,fmt)=>{const i=best(vals,low);if(i<0)return;verdict.push('<li><b>'+label+':</b> '+names[i]+' ('+fmt(vals[i])+' gegenüber '+vals.filter((v,j)=>j!==i).map(fmt).join(' und ')+')</li>')};
@@ -144,8 +145,8 @@ td.diy{border-bottom-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .tag{display:block;font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}
 .dl{display:block}.dl b{display:inline-block;min-width:1.3em}.diy .est{display:block}
 .dsum{display:flex;flex-direction:column;gap:10px}.dsum p,.dsum dl,.dsum dd{margin:0}.dsum .dh{font-family:var(--display);font-weight:700;margin-top:6px}
-.dsum dl{display:flex;flex-direction:column;gap:5px}
-.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+dl.dsum,.dsum dl{display:flex;flex-direction:column;gap:5px}dl.dsum{margin:0}.dbig{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.dless{font-size:.875rem;color:var(--muted)}.dmore{display:flex;flex-direction:column;gap:12px}.dmore summary{font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px}.dmore summary::before{content:"+";display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:1px solid var(--line);border-radius:6px;font-weight:700}.dmore[open] summary::before{content:"\\2212"}.dmore summary::-webkit-details-marker{display:none}.dmore .dgroup{margin-top:10px}.dmore .notes{margin:12px 0 0}
+dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
 .dsum dd,.pr{white-space:nowrap;font-variant-numeric:tabular-nums}.dsum dt .est{display:inline}
 .tot{font-weight:700;border-top:1px solid var(--muted);padding-top:5px}
 .mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 55%,transparent) 58%);padding:0 .12em;margin:0 -.12em}
