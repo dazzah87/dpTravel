@@ -12,8 +12,14 @@ const through=q=>{let d='M'+q[0].join(' ');for(let i=0;i<q.length-1;i++){const a
 const svg=$('map'),geo=el('g',{id:'geo0'});svg.insertBefore(geo,svg.firstChild);
 T.geo.forEach(d=>{el('path',{class:'landshape',d},geo);el('path',{class:'landshape',d},$('mShapes'))});
 const sh=$('shapes');let mainRiver=null;
+// Hügel: weicher Verlauf statt Weichzeichner. Der Filter musste bei jeder Kamerabewegung neu gerechnet werden
+// und hat dabei die meiste Zeit gekostet. soft() ist die Deckkraft einer um 22 px weichgezeichneten Fläche im Abstand r von der Mitte.
+const HILL_S=22,HILL_E=HILL_S*2.5,erf=x=>{const t=1/(1+.3275911*Math.abs(x));return Math.sign(x)*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-.284496736)*t+.254829592)*t*Math.exp(-x*x))};
+const soft=(R,r)=>(erf((R-r)/(HILL_S*Math.SQRT2))+erf((R+r)/(HILL_S*Math.SQRT2)))/2;
 (T.shapes||[]).forEach(s=>{
- if(s.k==='hills')s.items.forEach(h=>{const [x,y]=P(h[0],h[1]);el('ellipse',{class:'hill',cx:x,cy:y,rx:h[2],ry:h[3]},$('hills'))});
+ if(s.k==='hills')s.items.forEach((h,i)=>{const [x,y]=P(h[0],h[1]),rx=h[2]+HILL_E,ry=h[3]+HILL_E,g=el('radialGradient',{id:'hill'+i},$('hillDefs')),cx=soft(h[2],0),cy=soft(h[3],0);
+   for(let k=0;k<=10;k++)el('stop',{offset:k/10,'stop-opacity':(.7*(soft(h[2],k/10*rx)*cy+soft(h[3],k/10*ry)*cx)/2).toFixed(3)},g);
+   el('ellipse',{cx:x,cy:y,rx,ry,fill:'url(#hill'+i+')'},$('hills'))});
  else if(s.k==='islets')s.items.forEach(i=>{const [x,y]=P(i[0],i[1]);el('circle',{class:'landshape',cx:x,cy:y,r:i[2]},sh)});
  else if(s.k==='land')el('path',{class:'landshape',d:closed(s.pts)},sh);
 });
@@ -23,16 +29,33 @@ T.rivers.forEach(r=>{const p=el('path',{class:'river'+(r.main?'':' thin'),d:r.d}
  const t=el('text',{class:'geo small inset',x:n.x,y:n.y+n.h},$('geo'));t.textContent=n.label;t.setAttribute('dy','1.4em')});
 (T.labels||[]).forEach(g=>{const [x,y]=P(g[1],g[2]);el('text',{class:'geo'+(g[3]?' small':''),x,y},$('geo')).textContent=g[0]});
 
+// Länge und Punkt auf einem Pfad, selbst gerechnet: Kurven (Q, C) werden dafür in kurze Geraden zerlegt.
+// Das spart die teuren Abfragen an den Browser beim Laden und in jedem Bild. Unbekannte Pfade fragt die Seite weiter beim Browser ab.
+const pathOf=(d,node)=>{
+ if(/[^MLlQC\d\s.-]/.test(d)){let len;return {get len(){return len??(len=node.getTotalLength())},at:l=>{const p=node.getPointAtLength(l);return [p.x,p.y]}}}
+ const xs=[],ys=[],cum=[];let x=0,y=0,L=0;
+ const add=(nx,ny,move)=>{if(!move)L+=Math.hypot(nx-x,ny-y);x=nx;y=ny;xs.push(x);ys.push(y);cum.push(L)};
+ d.replace(/([MLlQC])([^MLlQC]*)/g,(m,c,a)=>{const n=(a.match(/-?\d*\.?\d+(?:e-?\d+)?/g)||[]).map(Number),w=c==='Q'?4:c==='C'?6:2;
+  for(let i=0;i+w<=n.length;i+=w){
+   if(w===2)add(c==='l'?x+n[i]:n[i],c==='l'?y+n[i+1]:n[i+1],c==='M'&&!i);
+   else{const x0=x,y0=y,q=n.slice(i,i+w);for(let k=1;k<=32;k++){const t=k/32,u=1-t;
+    if(w===4)add(u*u*x0+2*u*t*q[0]+t*t*q[2],u*u*y0+2*u*t*q[1]+t*t*q[3]);
+    else add(u*u*u*x0+3*u*u*t*q[0]+3*u*t*t*q[2]+t*t*t*q[4],u*u*u*y0+3*u*u*t*q[1]+3*u*t*t*q[3]+t*t*t*q[5])}}}});
+ const at=l=>{l=Math.max(0,Math.min(L,l));let a=0,b=cum.length-1;while(b-a>1){const m=(a+b)>>1;if(cum[m]<=l)a=m;else b=m}const s=cum[b]-cum[a],t=s?(l-cum[a])/s:0;return [xs[a]+(xs[b]-xs[a])*t,ys[a]+(ys[b]-ys[a])*t]};
+ // nächster Punkt auf dem Linienzug
+ const near=q=>{let bl=0,bd=1e9,bp=[xs[0],ys[0]];for(let i=0;i<xs.length-1;i++){const s=cum[i+1]-cum[i];if(!s)continue;const dx=xs[i+1]-xs[i],dy=ys[i+1]-ys[i],t=Math.max(0,Math.min(1,((q[0]-xs[i])*dx+(q[1]-ys[i])*dy)/(dx*dx+dy*dy))),px=xs[i]+dx*t,py=ys[i]+dy*t,e=(px-q[0])**2+(py-q[1])**2;if(e<bd){bd=e;bl=cum[i]+s*t;bp=[px,py]}}return {l:bl,xy:bp}};
+ return {len:L,at,near}};
+
 // Orte
 const PL=T.places;
-const mLen=mainRiver?mainRiver.getTotalLength():0;
-const snap=xy=>{let best=0,bd=1e9;const scan=(a,b,step)=>{for(let l=Math.max(0,a);l<=Math.min(mLen,b);l+=step){const p=mainRiver.getPointAtLength(l),d=(p.x-xy[0])**2+(p.y-xy[1])**2;if(d<bd){bd=d;best=l}}};scan(0,mLen,8);scan(best-8,best+8,.5);const p=mainRiver.getPointAtLength(best);return {l:best,xy:[p.x,p.y]}};
+const mRiv=mainRiver?pathOf(mainRiver.getAttribute('d'),mainRiver):null,mLen=mRiv?mRiv.len:0;
+const snap=xy=>{if(mRiv.near)return mRiv.near(xy);let best=0,bd=1e9;const scan=(a,b,step)=>{for(let l=Math.max(0,a);l<=Math.min(mLen,b);l+=step){const p=mRiv.at(l),d=(p[0]-xy[0])**2+(p[1]-xy[1])**2;if(d<bd){bd=d;best=l}}};scan(0,mLen,8);scan(best-8,best+8,.5);return {l:best,xy:mRiv.at(best)}};
 for(const k in PL){const p=PL[k];p.xy=P(p.c[0],p.c[1]);if(p.river&&mainRiver){const s=snap(p.xy);p.xy=s.xy;p.l=s.l}
  const g=el('g',{class:'place'+(p.minor?' minor':''),transform:`translate(${p.xy[0]} ${p.xy[1]})`,style:'--side:'+p.side},$('places'));p.g=g;
  const s=el('g',{class:'sc'},g);el('circle',{r:5},s);
  el('text',{x:p.side*10,y:4.5,'text-anchor':p.side>0?'start':'end'},s).textContent=p.n;}
 const pt=x=>typeof x==='string'?PL[x].xy:P(x[0],x[1]);
-const alongRiver=(a,b)=>{const out=[],n=Math.max(24,Math.ceil(Math.abs(PL[b].l-PL[a].l)));for(let i=0;i<=n;i++){const p=mainRiver.getPointAtLength(PL[a].l+(PL[b].l-PL[a].l)*i/n);out.push([Math.round(p.x*10)/10,Math.round(p.y*10)/10])}return out};
+const alongRiver=(a,b)=>{const out=[],n=Math.max(24,Math.ceil(Math.abs(PL[b].l-PL[a].l)));for(let i=0;i<=n;i++){const p=mRiv.at(PL[a].l+(PL[b].l-PL[a].l)*i/n);out.push([Math.round(p[0]*10)/10,Math.round(p[1]*10)/10])}return out};
 const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;
 
 const DAYS=T.days,N=DAYS.length-1,FIN=N,STAYS=T.stays;
@@ -44,7 +67,7 @@ DAYS.forEach(d=>{ let dd;
  else if(d.fly){dd=arc(pt(d.fly[0]),pt(d.fly[1]),d.bend||1);if(d.route)dd+=d.rd?d.rd.replace(/^M[^lLC]*/,' '):through(d.route.map(pt)).replace(/^M[^C]*/,' ')}
  else if(d.route)dd=d.rd||through(d.route.map(pt));
  if(dd){el('path',{class:'ghost',d:dd},$('ghosts'));
-  d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.len=d.path.getTotalLength();
+  d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.m=pathOf(dd,d.path);d.len=d.m.len;
   d.path.style.strokeDasharray='0 '+(d.len+10);
   el('path',{class:'mroute',d:dd},$('mRoutes'));}
  const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx,h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
@@ -52,7 +75,7 @@ DAYS.forEach(d=>{ let dd;
 const OVER=DAYS[FIN].vb;
 // Durchfahrt: an welcher Stelle der Tagesstrecke ein Ort liegt. Er leuchtet auf, wenn die Route ihn erreicht.
 {const seen=new Set([DAYS[0].at]);
- DAYS.forEach(d=>{if(d.path&&!d.fin){const n=Math.max(60,Math.ceil(d.len/4)),pts=[];for(let i=0;i<=n;i++){const q=d.path.getPointAtLength(d.len*i/n);pts.push([q.x,q.y])}
+ DAYS.forEach(d=>{if(d.path&&!d.fin){const n=Math.max(60,Math.ceil(d.len/4)),pts=[];for(let i=0;i<=n;i++)pts.push(d.m.at(d.len*i/n))
    d.pass=[...new Set([d.at,...d.on])].map(k=>{const xy=PL[k].xy;let l=0,bd=1e9;pts.forEach((q,i)=>{const dd=(q[0]-xy[0])**2+(q[1]-xy[1])**2;if(dd<bd-1e-6){bd=dd;l=d.len*i/n}});
     return {g:PL[k].g,l:bd>30*30?0:l,old:seen.has(k),on:null}})}
   d.on.forEach(k=>seen.add(k))})}
@@ -108,9 +131,13 @@ const aim=from=>{vbFrom=from.slice();cam=flight(vbFrom,DAYS[cur].vb)};
 const FOLLOW=.42,TIGHT=.16;
 
 let boxW=0,boxH=0;const measure=()=>{boxW=svg.clientWidth||960;boxH=svg.clientHeight||700};
+// Die Marke liegt als eigenes Element über der Karte. So pulsiert sie, ohne dass der Browser die Karte neu zeichnet.
+let mePos=null;const mDot=$('mDot'),mView=$('mView');
+function putMe(){if(!mePos)return;const v=vbNow,k=Math.max(boxW/v[2],boxH/v[3]);
+ me.style.transform='translate('+((mePos[0]-v[0]-v[2]/2)*k+boxW/2).toFixed(2)+'px,'+((mePos[1]-v[1]-v[3]/2)*k+boxH/2).toFixed(2)+'px)'}
 function setVB(v){if(!boxW)measure();vbNow=v;svg.setAttribute('viewBox',v.join(' '));
  const s=Math.min(v[2]/boxW,v[3]/boxH);svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
- const r=$('mView');r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':''}
+ const r=mView;r.setAttribute('x',v[0]);r.setAttribute('y',v[1]);r.setAttribute('width',v[2]);r.setAttribute('height',v[3]);r.style.display=v[2]>OVER[2]*.8?'none':'';putMe()}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
@@ -133,7 +160,7 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  for(const k in PL){PL[k].g.classList.toggle('seen',seen.has(k));PL[k].g.classList.toggle('now',!d.fin&&(d.on.includes(k)||k===d.at))}
  DAYS.forEach((x,j)=>{if(!x.path)return;x.path.classList.toggle('done',j<i);x.path.style.strokeDasharray=j<i?(x.len+' 0'):('0 '+(x.len+10))});
  if(d.pass)d.pass.forEach(q=>{q.on=null});me.style.removeProperty('--lift');
- svg.classList.toggle('final',!!d.fin);me.style.display=$('mDot').style.display=d.fin?'none':'';
+ svg.classList.toggle('final',!!d.fin);me.style.display=mDot.style.display=d.fin?'none':'';
  document.querySelector('.mini').style.display=d.fin?'none':'';
 }
 function ping(g){const c=el('circle',{class:'ping',r:5},g.firstChild);
@@ -141,18 +168,17 @@ function ping(g){const c=el('circle',{class:'ping',r:5},g.firstChild);
 function frame(i,t){const d=DAYS[i];
  const lead=i===0?900:0,k=ease(clamp((t-lead)/cam.ms)),v=cam(k);let pos=null,r=1;
  if(!d.fin){
-  if(d.path){r=ease(clamp((t-1200)/4000));const L=d.len*r;d.path.style.strokeDasharray=L+' '+(d.len+10);const p=d.path.getPointAtLength(L);pos=[p.x,p.y];
+  if(d.path){r=ease(clamp((t-1200)/4000));const L=d.len*r;d.path.style.strokeDasharray=L+' '+(d.len+10);pos=d.m.at(L);
    d.pass.forEach(q=>{const on=L>=q.l-.5;if(on===q.on)return;if(q.on===false&&playing&&!reduce)ping(q.g);q.on=on;q.g.classList.toggle('now',on);if(!q.old)q.g.classList.toggle('seen',on)});
    // Flug: die Marke hebt ab und setzt wieder auf
    if(d.fly&&!d.route)me.style.setProperty('--lift',(1+.28*Math.sin(Math.PI*r)).toFixed(3))}
   else pos=PL[d.at].xy;
-  me.setAttribute('transform',`translate(${pos[0]} ${pos[1]})`);
-  $('mDot').setAttribute('cx',pos[0]);$('mDot').setAttribute('cy',pos[1]);
+  mePos=pos;mDot.setAttribute('cx',pos[0]);mDot.setAttribute('cy',pos[1]);
   btns[i].style.setProperty('--p',clamp(t/dur(d)))}
  // Die Kamera fährt mit: unterwegs näher an der Marke, zur Ankunft gibt sie den ganzen Tagesausschnitt frei
  if(d.path&&pos){const w=k*(1-ease(clamp((r-.55)/.45))),tv=d.vb;v[0]+=(pos[0]-tv[0]-tv[2]/2)*FOLLOW*w;v[1]+=(pos[1]-tv[1]-tv[3]/2)*FOLLOW*w;v[2]*=1-TIGHT*w}
  const nv=[v[0]-v[2]/2,v[1]-v[2]*ASP/2,v[2],v[2]*ASP];
- if(nv.some((a,n)=>Math.abs(a-vbNow[n])>1e-3))setVB(nv);
+ if(nv.some((a,n)=>Math.abs(a-vbNow[n])>1e-3))setVB(nv);else putMe();
 }
 // Tageswechsel als View Transition: die Karte gleitet in Blätterrichtung, die Karte dahinter läuft live weiter
 function change(update,dir){
@@ -163,14 +189,17 @@ function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to
  change(()=>{panel(cur);frame(cur,e)},cur>=from?'forward':'backward');
  movePill(started);label();$('prev').disabled=cur===0;$('next').disabled=cur===FIN;started=true}
 function label(){$('play').textContent=playing?'Pause':cur===FIN?'Nochmal von vorn':'Abspielen'}
-function setPlay(p){playing=p;label()}
-function tick(now){const dt=Math.min(100,now-last);last=now;
+function setPlay(p){playing=p;label();run()}
+// Die Bildschleife läuft nur beim Abspielen. Steht die Reise, hat der Browser nichts zu tun.
+let looping=false;
+function run(){if(playing&&!looping){looping=true;last=0;requestAnimationFrame(tick)}}
+function tick(now){const dt=last?Math.min(100,now-last):0;last=now;
  if(playing){e+=dt;const d=DAYS[cur];
   if(e>=dur(d)){frame(cur,dur(d));if(cur<FIN)go(cur+1);else setPlay(false)}
   else frame(cur,e)}
- requestAnimationFrame(tick)}
+ if(playing)requestAnimationFrame(tick);else looping=false}
 
-$('play').onclick=()=>{if(!playing&&cur===FIN){playing=true;go(0)}else{if(!playing&&e>=dur(DAYS[cur])){e=0;aim(vbNow)}setPlay(!playing)}};
+$('play').onclick=()=>{if(!playing&&cur===FIN){playing=true;go(0);run()}else{if(!playing&&e>=dur(DAYS[cur])){e=0;aim(vbNow)}setPlay(!playing)}};
 $('prev').onclick=()=>go(cur-1,true);
 $('next').onclick=()=>go(cur+1,true);
 $('all').onclick=()=>{setPlay(false);go(FIN,true)};
@@ -214,8 +243,7 @@ if(calc&&T.calc){const eur=n=>n.toLocaleString('de-DE')+'\u00a0€',F=T.calc.fli
  calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
 // Drucken: Gesamtroute zeigen
 addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
-if(self.ResizeObserver)new ResizeObserver(()=>movePill(false)).observe(line);
+if(self.ResizeObserver){new ResizeObserver(()=>movePill(false)).observe(line);new ResizeObserver(()=>{measure();setVB(vbNow)}).observe(svg)}
 
-setVB(OVER);go(0,true);
-requestAnimationFrame(t=>{last=t;requestAnimationFrame(tick)});
+setVB(OVER);go(0,true);run();
 })();
