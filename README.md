@@ -38,7 +38,7 @@ Er baut alle Reisen aus `trips/` und den Vergleich und legt die fertigen Seiten 
 Nur bestimmte Reisen, auch im Vergleich:
 
 ```sh
-npm run seiten -- bali vietnam
+npm run seiten -- bali laos-vietnam
 ```
 
 Ohne eigenen Rechner: GitHub baut die Seiten bei jeder Änderung auf `main` selbst. Unter „Actions“ den Lauf „Seiten bauen“ öffnen und unten bei „Artifacts“ `dpTravel-Seiten` herunterladen. Über „Run workflow“ lässt sich der Bau auch von Hand starten, auf Wunsch nur für einzelne Reisen.

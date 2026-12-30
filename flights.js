@@ -25,14 +25,6 @@ module.exports={
     back:{date:'23.07.',route:'DPS → BER',airline:'EVA Air, Austrian',dep:'16:30',arr:'14:20 (+1)',via:['Taipeh','Wien'],dur:'27:50'}},
    fast:{price:6465,
     out:{date:'10.07.',route:'BER → SIN',airline:'Lufthansa',dep:'19:50',arr:'16:35 (+1)',via:['München'],dur:'14:45'},
-    back:{date:'23.07.',route:'DPS → BER',airline:'Qatar Airways',dep:'09:55',arr:'20:35',via:['Doha'],dur:'16:40'}}},
-  'vietnam':{season:0,dates:'10.07.–25.07.2027',
-   note:'Beide Angebote sind durchgehende Tickets. Der günstigste Rückflug dauert mit zwei Umstiegen über 38 Stunden. In die Sommerferien passen die Termine ab 10.07., 17.07. und 24.07.; der Termin 31.07.–15.08. endet am Sonntag vor Schulbeginn, die Termine ab 07.08. und 14.08. liegen in der Schulzeit. Gesucht wurden die Flüge nur für den ersten Termin.',
-   cheap:{price:3762,
-    out:{date:'10.07.',route:'BER → HAN',airline:'Qatar Airways',dep:'16:30',arr:'18:10 (+1)',via:['Doha','Hongkong'],dur:'20:40'},
-    back:{date:'24.07.',route:'DAD → BER',airline:'Qatar Airways',dep:'11:25',arr:'20:35 (+1)',via:['Kuala Lumpur','Doha'],dur:'38:10'}},
-   fast:{price:6870,
-    out:{date:'10.07.',route:'BER → HAN',airline:'Lufthansa',dep:'10:50',arr:'05:20 (+1)',via:['München'],dur:'13:30'},
-    back:{date:'24.07.',route:'DAD → BER',airline:'Vietnam Airlines',dep:'18:40',arr:'09:55 (+1)',via:['Ho-Chi-Minh-Stadt','Frankfurt'],dur:'20:15'}}}
+    back:{date:'23.07.',route:'DPS → BER',airline:'Qatar Airways',dep:'09:55',arr:'20:35',via:['Doha'],dur:'16:40'}}}
  }
 };

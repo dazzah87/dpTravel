@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       reisen:
-        description: 'Nur diese Reisen bauen, mit Leerzeichen getrennt (leer = alle), z. B. "bali vietnam"'
+        description: 'Nur diese Reisen bauen, mit Leerzeichen getrennt (leer = alle), z. B. "bali laos-vietnam"'
         required: false
         default: ''
 

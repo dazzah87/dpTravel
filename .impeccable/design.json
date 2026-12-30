@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T20:52:12Z",
+  "generatedAt": "2026-12-30T21:01:11Z",
   "title": "Design System: dpTravel",
   "extensions": {
     "colorMeta": {
@@ -350,11 +350,23 @@
       },
       "number": {
         "displayName": "Number",
-        "purpose": "Kennzahlen, Kacheln, Gesamtpreis."
+        "purpose": "Kennzahlen, Kacheln, Tagesnummer."
       },
       "body": {
         "displayName": "Body",
         "purpose": "Fließtext, Listen, Tabellen."
+      },
+      "total": {
+        "displayName": "Total",
+        "purpose": "Gesamtpreis im Rechner."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Untertitel, Titel des Tages, Unterüberschriften."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Tabellen und Angaben in Karten."
       },
       "label": {
         "displayName": "Label",
@@ -528,6 +540,11 @@
         "section": "typography"
       },
       {
+        "name": "The Stufen Rule",
+        "body": "Es gibt genau diese Schriftgrößen: 0.875rem, 1rem, 1.0625rem, 1.125rem, 1.3rem, 1.5rem, 1.7rem und die beiden fließenden Größen für Display und Headline. Eine neue Stelle nimmt die nächstliegende Stufe.",
+        "section": "typography"
+      },
+      {
         "name": "The Schwebe Rule",
         "body": "Einen Schatten bekommt nur, was über anderem Inhalt liegt. Karten, Schaltflächen und Kacheln bleiben schattenlos.",
         "section": "elevation"
@@ -555,6 +572,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "9353e284fed0b25641e75f916282417c0560a9907b0f50032517a09898f006ad"
+    "digest": "4e8a40d4a8fca1cbe310e28b242b84716e84d745fc4c1f3715c313d6b0b2ed68"
   }
 }
