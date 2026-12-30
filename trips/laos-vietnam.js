@@ -11,6 +11,7 @@ shapes:[
 ],
 // osm: Relationen der Flüsse in OpenStreetMap; names gilt nur für den Ersatz Natural Earth
 riverNames:[{names:['Lancang','Mekong'],main:true,osm:[215354]},{names:['Hong'],osm:[2377017]},{names:['Ou'],osm:[225626]},{names:['Da'],osm:[1067684]}],
+modeIcons:{boat:'🚢'}, // Symbol der Marke auf Bootsabschnitten ohne eigenes Tagessymbol (Halong-Bucht)
 finStops:['lp','vte','han','mai','nb','hal'],
 labels:[['LAOS',19.1,103.3],['VIETNAM',19.0,105.25],['Golf von Tonkin',19.7,106.9,1],['Mekong',18.55,101.2,1],['Roter Fluss',21.75,104.55,1]],
 flight:{out:'Nach Luang Prabang ab Berlin mit zwei Umstiegen, rund 19 bis 20 Std.',back:'Zurück ab Hanoi mit Umstieg ab rund 16 Std.'},

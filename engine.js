@@ -73,11 +73,29 @@ DAYS.forEach(d=>{ let dd;
  const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx,h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
 });
 const OVER=DAYS[FIN].vb;
+// Unterkunftsorte: wo eine Unterkunft beginnt, steht ein Haus statt eines Punktes, am Ankunftstag mit Hinweis
+STAYS.forEach(s=>{const d=DAYS[s[1]-1],named=(d.route||[]).filter(x=>typeof x==='string'),k=named.length?named[named.length-1]:d.fly?d.fly[1]:d.at,p=PL[k];if(!p)return;s.place=k;
+ const sc=p.g.firstChild;if(!p.note){sc.insertBefore(el('path',{class:'house',d:'M0-8.5 8.5 0H6V7.5H-6V0H-8.5Z'}),sc.firstChild);
+  sc.querySelector('text').setAttribute('x',p.side*13);p.note=el('text',{class:'newstay',x:p.side*13,y:23,'text-anchor':p.side>0?'start':'end'},sc)}});
+const newStay=n=>STAYS.find(s=>s[1]===n&&s.place);
+// Symbol der Marke je Abschnitt: Boot nur auf dem Wasser, Fahrzeug an Land, Zug auf der Schiene
+const ICON=Object.assign({air:'✈️',rail:'🚆',road:'🚐',boat:'⛴️'},T.modeIcons),KIND={};
+[['air','✈️'],['rail','🚆🚄🚂'],['road','🚐🚌🚗🚕🛺'],['boat','🛶🚤🛥️⛴️🚢⛵']].forEach(([m,l])=>{for(const ch of l)if(ch!=='\ufe0f')KIND[ch]=m});
+const kindOf=ic=>KIND[[...(ic||'')][0]];
+let curIcon='';const setIcon=ic=>{if(ic!==curIcon){curIcon=ic;$('meIcon').textContent=ic}};
+const iconAt=(d,L,r)=>{if(!d.modes||!d.modes.length)return d.icon;const own=kindOf(d.icon);if(!own&&(r<=0||r>=1))return d.icon;
+ let m=d.modes[0].m;for(const q of d.modes)if(L>=q.l-.5)m=q.m;return own===m?d.icon:ICON[m]};
 // Durchfahrt: an welcher Stelle der Tagesstrecke ein Ort liegt. Er leuchtet auf, wenn die Route ihn erreicht.
 {const seen=new Set([DAYS[0].at]);
  DAYS.forEach(d=>{if(d.path&&!d.fin){const n=Math.max(60,Math.ceil(d.len/4)),pts=[];for(let i=0;i<=n;i++)pts.push(d.m.at(d.len*i/n))
    d.pass=[...new Set([d.at,...d.on])].map(k=>{const xy=PL[k].xy;let l=0,bd=1e9;pts.forEach((q,i)=>{const dd=(q[0]-xy[0])**2+(q[1]-xy[1])**2;if(dd<bd-1e-6){bd=dd;l=d.len*i/n}});
-    return {g:PL[k].g,l:bd>30*30?0:l,old:seen.has(k),on:null}})}
+    return {g:PL[k].g,k,l:bd>30*30?0:l,old:seen.has(k),on:null}});
+   // Verkehrsmittel je Abschnitt: wo auf der Tagesstrecke welcher Abschnitt beginnt
+   if(d.riverTrip)d.modes=[{l:0,m:'boat'}];
+   else{d.modes=d.fly?[{l:0,m:'air'}]:[];let from=0;
+    (d.route||[]).forEach((x,j,a)=>{if(j===a.length-1)return;const xy=pt(x);let bi=from,bd=1e9;
+     for(let i=from;i<=n;i++){const dd=(pts[i][0]-xy[0])**2+(pts[i][1]-xy[1])**2;if(dd<bd-1e-6){bd=dd;bi=i}else if(bd<64&&dd>bd+900)break}
+     from=bi;d.modes.push({l:d.len*bi/n,m:(d.legs||[])[j]||'road'})})}}
   d.on.forEach(k=>seen.add(k))})}
 $('mini').setAttribute('viewBox',OVER.join(' '));
 
@@ -152,13 +170,16 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  $('dMove').textContent=d.mv;$('dMeal').textContent=d.meal;
  const gm=gmaps(d);$('gm').href=gm.url;$('gm').textContent=d.fin?(T.finGm||(gm.route?'Ganze Route in Google Maps öffnen':'Ort in Google Maps öffnen')):gm.route?'Tagesroute in Google Maps öffnen':'Ort in Google Maps öffnen';
  $('live').textContent=d.fin?d.w+': '+d.t:'Tag '+n+': '+d.w;
- $('meIcon').textContent=d.icon;
+
  btns.forEach((b,j)=>{b.classList.toggle('past',j<i);b.style.removeProperty('--p');if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
  STAYS.forEach((s,j)=>stayEls[j].classList.toggle('on',!d.fin&&n>=s[1]&&n<=s[2]));
  $('all').setAttribute('aria-pressed',d.fin?'true':'false');
  const seen=new Set([DAYS[0].at]);for(let j=0;j<=i;j++)DAYS[j].on.forEach(k=>seen.add(k));
  for(const k in PL){PL[k].g.classList.toggle('seen',seen.has(k));PL[k].g.classList.toggle('now',!d.fin&&(d.on.includes(k)||k===d.at))}
  DAYS.forEach((x,j)=>{if(!x.path)return;x.path.classList.toggle('done',j<i);x.path.style.strokeDasharray=j<i?(x.len+' 0'):('0 '+(x.len+10))});
+ const ns=d.fin?null:newStay(n);STAYS.forEach(x=>{if(x.place)PL[x.place].g.classList.remove('arrive','hotel')});STAYS.forEach(x=>{if(x.place&&(d.fin||n>=x[1]))PL[x.place].g.classList.add('hotel')});
+ if(ns){const nn=ns[2]-ns[1]+1;PL[ns.place].note.textContent=(/schiff/i.test(ns[3])?'Schiff':'Hotel')+' · '+nn+(nn>1?' Nächte':' Nacht');PL[ns.place].g.classList.add('arrive')}
+ d.arr=ns?ns.place:null;$('dStay').previousElementSibling.textContent=ns?'Neue Unterkunft':'Unterkunft';
  if(d.pass)d.pass.forEach(q=>{q.on=null});me.style.removeProperty('--lift');
  svg.classList.toggle('final',!!d.fin);me.style.display=mDot.style.display=d.fin?'none':'';
  document.querySelector('.mini').style.display=d.fin?'none':'';
@@ -169,10 +190,11 @@ function frame(i,t){const d=DAYS[i];
  const lead=i===0?900:0,k=ease(clamp((t-lead)/cam.ms)),v=cam(k);let pos=null,r=1;
  if(!d.fin){
   if(d.path){r=ease(clamp((t-1200)/4000));const L=d.len*r;d.path.style.strokeDasharray=L+' '+(d.len+10);pos=d.m.at(L);
-   d.pass.forEach(q=>{const on=L>=q.l-.5;if(on===q.on)return;if(q.on===false&&playing&&!reduce)ping(q.g);q.on=on;q.g.classList.toggle('now',on);if(!q.old)q.g.classList.toggle('seen',on)});
+   d.pass.forEach(q=>{const on=L>=q.l-.5;if(on===q.on)return;if(q.on===false&&playing&&!reduce)ping(q.g);q.on=on;q.g.classList.toggle('now',on);if(!q.old)q.g.classList.toggle('seen',on);if(q.k===d.arr)q.g.classList.toggle('arrive',on)});
    // Flug: die Marke hebt ab und setzt wieder auf
-   if(d.fly&&!d.route)me.style.setProperty('--lift',(1+.28*Math.sin(Math.PI*r)).toFixed(3))}
-  else pos=PL[d.at].xy;
+   if(d.fly){const end=d.modes[1]?d.modes[1].l:d.len;me.style.setProperty('--lift',(L<end?1+.28*Math.sin(Math.PI*L/end):1).toFixed(3))}
+   setIcon(iconAt(d,L,r))}
+  else{pos=PL[d.at].xy;setIcon(d.icon)}
   mePos=pos;mDot.setAttribute('cx',pos[0]);mDot.setAttribute('cy',pos[1]);
   btns[i].style.setProperty('--p',clamp(t/dur(d)))}
  // Die Kamera fährt mit: unterwegs näher an der Marke, zur Ankunft gibt sie den ganzen Tagesausschnitt frei
