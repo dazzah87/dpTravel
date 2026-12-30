@@ -521,7 +521,8 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  if(d.fin||!st)ds.textContent=d.fin?d.stay:noStay;
  else{if(st[4]){const a=document.createElement('a');a.href=st[4];a.target='_blank';a.rel='noopener';a.textContent=st[3];ds.append(a)}else ds.append(st[3]);ds.append(', '+nights);if(st[5]){const g=document.createElement('span');g.className='g';g.textContent=st[5];ds.append(' ',g)}}
  $('dMove').textContent=d.mv;$('dMeal').textContent=d.meal;
- const gm=gmaps(d);$('gm').href=gm.url;$('gm').textContent=d.fin?(T.finGm||(gm.route?'Ganze Route in Google Maps öffnen':'Ort in Google Maps öffnen')):gm.route?'Tagesroute in Google Maps öffnen':'Ort in Google Maps öffnen';
+ // In der Gesamtansicht gibt es keinen Kartenlink, nur an den einzelnen Tagen
+ const gm=gmaps(d);$('gm').href=gm.url;$('gm').style.display=d.fin?'none':'';$('gm').textContent=gm.route?'Tagesroute in Google Maps öffnen':'Ort in Google Maps öffnen';
  $('live').textContent=d.fin?d.w+': '+d.t:'Tag '+n+': '+d.w;
 
  btns.forEach((b,j)=>{b.classList.toggle('past',j<i);b.style.removeProperty('--p');if(j===i)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});
