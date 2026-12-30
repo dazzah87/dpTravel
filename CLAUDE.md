@@ -30,7 +30,7 @@ Tests und Linter gibt es nicht. Die Prüfung ist `build.js`: es validiert die Re
 - `compare.js` schneidet sein CSS anhand fester Marken aus `template.html` (`.head{`, `.stage{`, `.settings{`, `@media print{`, `/* glance */` bis `/* end glance */`). Diese Marken und ihre Reihenfolge beim Umbau des CSS erhalten.
 - `compare.js` nimmt jede `.js`-Datei in `trips/` auf. Dort keine Entwürfe oder Sicherungskopien ablegen.
 - Fehlt eine Reise in `flights.js`, zeigt der Vergleich für alle Reisen keine Flug-Bestwerte und für die fehlende "nicht recherchiert".
-- `diy.js` ist die eigene Recherche „selbst gebucht“ (Hotels, Transfers, Ausflüge einzeln). Sie gilt nur für die dort genannte Gruppe (`party`); für andere Gruppen zeigt der Vergleich keine Zahl. Die Spalte erscheint nur, wenn alle Reisen Flüge haben. Posten ohne festes Angebot mit `est:true` kennzeichnen.
+- `diy.js` ist die eigene Recherche „selbst gebucht“ (Hotels, Transfers, Ausflüge einzeln). Sie gilt nur für die dort genannte Gruppe (`party`); für andere Gruppen zeigt der Vergleich keine Zahl. Die Spalte erscheint nur, wenn alle Reisen Flüge haben. Posten ohne festes Angebot mit `est:true` kennzeichnen. Hotels dort: dasselbe Haus wie im Programm, sonst gleiche Sterneklasse und gleiche Lage (Strand bleibt Strand).
 - Der letzte Eintrag in `days` ist immer die Gesamtansicht (`fin:1`), kein Reisetag.
 - `data/rivers.geojson` ist 7 MB groß und wird nur für Reisen mit `riverNames` gelesen. Anderer Pfad über die Umgebungsvariable `RIVERS`.
 - Jede fertige Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. Keine CDN-Links, Schriften oder Bilder von außen einbauen.
