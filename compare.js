@@ -67,7 +67,7 @@ const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Se
   d.groups.map(g=>{const ks=[...new Set([g.src,...g.items.map(x=>x[4])].filter(Boolean))];
    return '<div class="dgroup"><p class="dgh"><b>'+esc(g.label)+(g.est?' <span class="est">geschätzt</span>':'')+'</b></p><ul class="ditems">'+
    g.items.map(x=>'<li><span><b>'+esc(x[0])+'</b><span class="dd">'+esc(x[1])+rate(x[3])+'</span></span><span class="pr">'+M.eur(x[2])+'</span></li>').join('')+'</ul>'+
-   (ks.length?'<p class="small">Quelle: '+ks.map(srcLink).join(', ')+'</p>':'')+'</div>'}).join('')+
+   (ks.length?'<p class="small">'+(ks.length>1?'Quellen':'Quelle')+': '+ks.map(srcLink).join(', ')+'</p>':'')+'</div>'}).join('')+
   '<ul class="small notes">'+d.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details></article>').join('')+'</div>'+
  '<p class="small">Hotels mit Frühstück, ein Zimmer für alle; Preise vom '+esc(D.asOf)+', sie ändern sich täglich. „Geschätzt“ heißt: übliche Preise, kein festes Angebot. '+esc(D.fx)+'.</p></section>';
 // kurze, aus den Zahlen abgeleitete Einordnung
@@ -167,7 +167,7 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 <header class="head"><div><h1>Reisevergleich</h1><p>${trips.length===2?'Zwei':trips.length} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}</p></div>${M.themeHtml}</header>
 <section class="box"><h2>Was es kostet</h2>${partyHtml}<div class="tablewrap">${priceTable}</div>
 <p class="small">Reisepreise ohne An- und Abreise und ohne optionale Ausflüge.</p>
-${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quelle: <a href="'+esc(M.F.sourceUrl)+'" target="_blank" rel="noopener">'+esc(M.F.source)+'</a>, Stand '+esc(M.F.asOf)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit.</p><ul class="small notes">'+trips.map((t,i)=>'<li><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}
+${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. '+esc(M.F.fx)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit.</p><ul class="small notes">'+trips.map((t,i)=>'<li><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
 </section>
 <section class="box"><h2>Die Reise im Vergleich</h2><div class="tablewrap">${table}</div>

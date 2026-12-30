@@ -3,12 +3,15 @@
 // party: die Gruppe, für die recherchiert wurde. Für andere Gruppen zeigt der Vergleich keine Zahl, er rechnet nichts hoch.
 // Hotels: dasselbe Haus wie im Programm, sonst gleiche Sterneklasse und gleiche Lage (Strand bleibt Strand, Stadt bleibt Stadt).
 // Je Reise Gruppen von Posten. est:true heißt geschätzt (kein festes Angebot), src verweist auf sources.
+// Je Posten gilt der günstigste Preis aus LetsFG, Booking.com und Expedia; ein fünfter Wert im Posten nennt die Quelle, wenn sie von der Gruppe abweicht.
 // buffer: Aufschlag auf die Summe für Buchungsgebühren, Kurse und Unvorhergesehenes.
 module.exports={
  asOf:'30.12.2026',party:{adults:2,ages:[6]},buffer:0.1,
- fx:'Umgerechnet mit 1 € = 1,082 US-Dollar = 19.899 Rupiah = 1,402 Singapur-Dollar (Banque de France, 11.12.2026)',
+ fx:'Umgerechnet mit 1 € = 1,082 US-Dollar = 19.899 Rupiah = 1,402 Singapur-Dollar (Banque de France, 11.12.2026), der Flug von Expedia mit 1 € = 1,0662 US-Dollar (EZB, 29.12.2026)',
  sources:{
   letsfg:['LetsFG, Hotelsuche und Flugsuche','https://letsfg.co/de'],
+  booking:['Booking.com, Hotelsuche','https://www.booking.com/'],
+  expedia:['Expedia, Flugsuche','https://www.expedia.de/'],
   fahrer:['Bali Holiday Secrets, Preise für Fahrer mit Auto 2026','https://www.baliholidaysecrets.com/book-private-car-driver/'],
   boot:['12Go, Schnellboote Sanur nach Nusa Lembongan','https://12go.asia/en/ferry/sanur/nusa-lembongan'],
   penida:['Klook, Tagestour Nusa Penida ab Lembongan','https://www.klook.com/activity/164996-penida-island-day-tour-depart-from-lembongan-island/'],
@@ -20,16 +23,16 @@ module.exports={
   'laos-vietnam':{
    groups:[
     {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
-     ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, wie im Programm',544,4.6],
+     ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, wie im Programm, Preis von Booking.com',470,4.6,'booking'],
      ['Vientiane, 1 Nacht','Mintra Hotel, wie im Programm',117,4.5],
      ['Hanoi, 2 Nächte','Soleil Boutique Hotel, wie im Programm',263,4.8],
-     ['Mai Chau, 3 Nächte','Mai Chau Mountain View Resort, 4 Sterne, Ersatz für die Ecolodge',332,4.4],
+     ['Mai Chau, 3 Nächte','Mai Chau Ecolodge, wie im Programm, Preis von Booking.com',339,4.5,'booking'],
      ['Ninh Binh, 2 Nächte','Le Clos du Fil, wie im Programm',156,4.6]]},
     {label:'Schiff in der Halong-Bucht, 1 Nacht',est:true,src:'orchid',items:[
      ['Orchid Trendy, 2 Tage','195 US-Dollar je Erwachsenem, Kind 75 %; Preis ohne Datum',496]]},
     {label:'Zug und Flug in Laos',items:[
      ['Zug Luang Prabang nach Vientiane','2. Klasse, Kind voll gerechnet',45,null,'zug'],
-     ['Flug Vientiane nach Hanoi','Vietnam Airlines, nonstop, mit Gepäck',462,null,'letsfg']]},
+     ['Flug Vientiane nach Hanoi','Vietnam Airlines, nonstop, mit Gepäck, Preis von Expedia',428,null,'expedia']]},
     {label:'Transfers mit Auto und Fahrer',est:true,src:'daytrip',items:[
      ['Vietnam','alle Strecken ab und bis Flughafen Hanoi',360],
      ['Laos','Flughäfen, Bahnhöfe, Hotels',55]]},
@@ -39,7 +42,6 @@ module.exports={
      ['Mai Chau und Ninh Binh','Radtour, Wanderung, Bootsfahrt, Thung Nham, Cuc Phuong',250]]}],
    notes:[
     'Ohne die durchgehende deutschsprachige Reiseleitung des Veranstalters; gerechnet sind englischsprachige Führer an einzelnen Tagen.',
-    'Die Mai Chau Ecolodge war nicht buchbar. Ihre Sterneklasse nennt das Programm nicht.',
     'Ausflüge und Führer sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']},
   'bali':{
    groups:[
@@ -60,7 +62,7 @@ module.exports={
      ['Eintritte','Tempel, Reisterrassen, Nusa Penida',45]]}],
    notes:[
     'Der Flug von Singapur nach Bali fehlt hier wie beim Veranstalter.',
-    'Das Tandjung Sari war nicht buchbar.',
+    'Das Tandjung Sari gibt es bei Booking.com: Der Bungalow für 657 € ist nur für zwei Personen ausgewiesen, der Familienbungalow kostet 1.284 €. Gerechnet ist deshalb weiter das Maya Sanur.',
     'Dorfspaziergang, Foodie-Tour und Eintritte sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']}
  }
 };
