@@ -53,7 +53,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 - Karte: OpenStreetMap (Küsten, Grenzen, Flüsse, Gleise und über OSRM der Straßenverlauf, abgelegt in `data/osm/`). Die Quellenangabe „© OpenStreetMap-Mitwirkende“ steht auf jeder Seite. Der Straßenverlauf ist die schnellste Strecke laut OSRM, also eine Annahme über die tatsächliche Fahrt. Ersatz ohne diese Daten: Natural Earth.
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`.
 - Flüge: LetsFG, Stand in `flights.js` (`asOf`).
-- Selbst gebucht: eigene Recherche in `diy.js`, was dieselbe Route einzeln gebucht kostet. Daryl hat sie am 30.12.2026 als hervorgehobene Spalte im Vergleich gewünscht; die Hotels müssen nicht dieselben sein. Vieles ist geschätzt und so gekennzeichnet.
+- Selbst gebucht: eigene Recherche in `diy.js`, was dieselbe Route einzeln gebucht kostet. Daryl hat sie am 30.12.2026 als hervorgehobene Spalte im Vergleich gewünscht; die Hotels müssen nicht dieselben sein, aber dem Niveau des Angebots entsprechen: gleiche Sterneklasse und gleiche Lage, kein Stadthotel für ein Strandhotel. Vieles ist geschätzt und so gekennzeichnet.
 - Nicht vorhanden und nicht zu erfinden: Fotos, Erfahrungsberichte, eigene Preise.
 
 ## Product Principles

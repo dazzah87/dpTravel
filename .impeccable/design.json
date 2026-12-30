@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T21:17:26Z",
+  "generatedAt": "2026-12-30T21:38:53Z",
   "title": "Design System: dpTravel",
   "extensions": {
     "colorMeta": {
@@ -560,7 +560,7 @@
       "**Do** die CSS-Marken erhalten, an denen `compare.js` schneidet (`.head{`, `.stage{`, `.settings{`, `@media print{`, `/* glance */` bis `/* end glance */`)."
     ],
     "donts": [
-      "**Don't** Karten, Schaltflächen oder Kacheln mit Schatten versehen. Schatten haben nur die Übersichtskarte und das Einstellungsmenü.",
+      "**Don't** Karten, Schaltflächen oder Kacheln mit Schatten versehen. Einen Schatten hat nur die Übersichtskarte.",
       "**Don't** Flächen außerhalb der Karte in Routenrot füllen.",
       "**Don't** Schrift kleiner als 0.875rem setzen.",
       "**Don't** eine dritte Schrift einführen oder Bricolage Grotesque für Fließtext nutzen.",
@@ -572,6 +572,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "295cb309718c1fcfa291253667db873ffcb90645e0ca7ab3764a87e2b6ec6d6c"
+    "digest": "182fb872c10d2d680e4bc80d3abd91cc34f61f17cf1b9f194ecc89c5208fe878"
   }
 }

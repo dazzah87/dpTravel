@@ -78,7 +78,6 @@ rounded:
   stay: "6px"
   chip: "8px"
   control: "10px"
-  popover: "12px"
   card: "14px"
   pill: "999px"
 spacing:
@@ -216,7 +215,7 @@ Die Bühne teilt sich in Karte und Tageskarte im Verhältnis 1.55 zu 1, mit 16px
 
 Umbrüche hängen an der Breite des Containers, nicht des Fensters (Container Queries auf `.wrap`):
 - bis 800px: Karte und Tageskarte untereinander.
-- bis 620px: Zeitleiste in Siebenerreihen, die Reihe der Unterkünfte entfällt, die Tagestabelle wird zur Liste, das Einstellungsmenü öffnet nach links.
+- bis 620px: Zeitleiste in Siebenerreihen, die Reihe der Unterkünfte entfällt, die Tagestabelle wird zur Liste, „Abspielen“ nimmt die ganze Breite und die drei anderen Schaltflächen teilen sich die Zeile darunter, die Übersichtskarte ist 72px breit.
 - bis 460px: Tabellen in 0.875rem mit engerem Innenabstand, Karten mit 16px Innenabstand.
 
 Raster ohne feste Spaltenzahl füllen sich selbst: Kennzahlen ab 150px, Kacheln ab 132px, Kartenpaare ab 300px Spaltenbreite. Der Abstand in Rastern ist 16px, zwischen Bedienelementen 10px, innerhalb der Zeitleiste 4px.
@@ -225,17 +224,16 @@ Für den Druck gibt es eine eigene Ansicht: immer hell, ohne Steuerung, Rechner 
 
 ## Elevation & Depth
 
-Flach. Tiefe entsteht durch zwei Ebenen, Kartenblatt auf Papiergrün, und durch die Faltlinie als Rahmen (1px). Schatten gibt es nur an zwei Stellen, wo etwas wirklich über anderem schwebt.
+Flach. Tiefe entsteht durch zwei Ebenen, Kartenblatt auf Papiergrün, und durch die Faltlinie als Rahmen (1px). Einen Schatten gibt es nur an einer Stelle, wo etwas wirklich über anderem schwebt.
 
 **Shadow Vocabulary**
 - `0 2px 10px rgb(0 0 0/.12)`: die Übersichtskarte in der Ecke der Karte.
-- `0 8px 24px rgb(0 0 0/.18)`: das aufgeklappte Einstellungsmenü.
 
 **The Schwebe Rule.** Einen Schatten bekommt nur, was über anderem Inhalt liegt. Karten, Schaltflächen und Kacheln bleiben schattenlos.
 
 ## Shapes
 
-Weiche, aber nicht runde Ecken, gestuft nach Größe: Karten 14px, das Einstellungsmenü 12px, Schaltflächen und Kacheln 10px, Zeitleistentage und Eingabefelder 8px, Unterkunftsmarken 6px, Balken 4px rundum, Farbkästchen 3px. Volle Rundung (999px) ist Chips, Tags und Marken vorbehalten.
+Weiche, aber nicht runde Ecken, gestuft nach Größe: Karten 14px, Schaltflächen und Kacheln 10px, Zeitleistentage und Eingabefelder 8px, Unterkunftsmarken 6px, Balken 4px rundum, Farbkästchen 3px. Volle Rundung (999px) ist Chips, Tags und Marken vorbehalten.
 
 Rahmen sind 1px in Faltlinie. Der gewählte Zustand wechselt die Rahmenfarbe zu Routenrot, statt die Fläche zu füllen. Eine gestrichelte Linie heißt „nicht aktiv“ oder „gedacht“: Unterkünfte außerhalb des gewählten Tages, die noch nicht gefahrene Route, Flugstrecken.
 
@@ -248,7 +246,9 @@ Sachlich und ruhig, Kartenblatt mit Faltlinie.
 - **Hover** (nur mit Maus): Fläche mischt 16 % Bernstein ins Kartenblatt, in 120ms.
 - **Gedrückt:** schrumpft auf 97 % in 80ms, löst sich in 150ms.
 - **Eingeschaltet** („Ganze Route“): Rahmen in Routenrot, innen 1px verstärkt.
+- **Umschalter Hell/Dunkel:** ein Schalter oben rechts im Kopf, voll gerundet, 40px hoch, mit den Wörtern „Hell“ und „Dunkel“ als Label. Unter dem gewählten Wort liegt eine Marke in Bernstein (30 % im Kartenblatt), die in 250ms hinübergleitet: Bernstein heißt „hier“. Das nicht gewählte Wort steht in Moosgrau. Ohne eigene Wahl gilt die Einstellung des Geräts.
 - **Fokus:** 3px Routenrot mit 2px Abstand, für alle Bedienelemente gleich.
+- **Auswahl und Rollbalken:** markierter Text liegt auf Bernstein (45 % deckend), Rollbalken in Faltlinie, Auswahlfelder in Routenrot.
 
 ### Zeitleiste (Signature Component)
 Eine Schaltfläche je Reisetag, 62px hoch, 8px Rundung. Oben ein Balken in der Farbe der Tagesart, dessen Höhe die Fahrzeit zeigt, darunter die Tagesnummer. Vergangene Tage füllen sich mit Bernstein (45 % deckend), der laufende Tag füllt sich anteilig. Ein Rahmen in Routenrot gleitet in 250ms zum gewählten Tag. Darunter eine zweite Reihe mit den Unterkünften: gestrichelt, wenn nicht gewählt, durchgezogen in Routenrot für die aktuelle.
@@ -269,10 +269,10 @@ Karten: Kartenblatt, Faltlinie, 14px Rundung, 20px Innenabstand, 12px Abstand in
 Volle Breite, Zeilen durch die Faltlinie getrennt, Innenabstand 11px 10px, Köpfe in Moosgrau. Preise rechtsbündig, Text linksbündig. Im Vergleich ist der Bestwert einer Zeile fett. Auf schmalen Breiten wird jede Zeile zu einem kleinen Raster, die Spaltenköpfe entfallen.
 
 ### Recherche-Spalte
-Die Spalte „Selbst gebucht“ im Vergleich ist die einzige getönte Fläche einer Tabelle: 14 % Bernstein im Kartenblatt, oben 10px gerundet, die Trennlinien mit Bernstein gemischt. Sie zeigt eigene Recherche statt Angaben des Veranstalters und hebt sich deshalb ab, wie mit dem Textmarker auf der Karte angestrichen. Der Kasten mit den Posten darunter trägt dieselbe Markierung nur als Unterstreichung in der Überschrift. Schmal wird jede Zelle der Spalte zu einem getönten Block unter der Zeile. Geschätzte Beträge tragen immer das kursive „geschätzt“.
+Die Spalte „Selbst gebucht“ im Vergleich ist die einzige getönte Fläche einer Tabelle: 14 % Bernstein im Kartenblatt, oben 10px gerundet, die Trennlinien mit Bernstein gemischt. Sie zeigt eigene Recherche statt Angaben des Veranstalters und hebt sich deshalb ab, wie mit dem Textmarker auf der Karte angestrichen. Der Kasten mit den Posten darunter trägt dieselbe Markierung nur als Unterstreichung in der Überschrift. Schmal wird jede Zelle der Spalte zu einem getönten Block unter der Zeile. Geschätzte Beträge tragen immer das kursive „geschätzt“. Spalte und Kasten bleiben knapp: in der Spalte je Reise nur die Summe in Anzeigeschrift und die Ersparnis, im Kasten je Reise die Gruppensummen; Hotels, Einzelposten, Quellen und Hinweise liegen eingeklappt hinter „Hotels und alle Posten“.
 
 ### Eingaben
-Felder des Preisrechners und der Reisegruppe: Papiergrün als Grund, Faltlinie, 8px Rundung, mindestens 40px hoch, Beschriftung darüber als Label. Die Auswahl im Einstellungsmenü nutzt Routenrot als Akzentfarbe.
+Felder des Preisrechners und der Reisegruppe: Papiergrün als Grund, Faltlinie, 8px Rundung, mindestens 40px hoch, Beschriftung darüber als Label.
 
 ### Bewegung
 Alle Übergänge nutzen `cubic-bezier(0.22,1,0.36,1)` und dauern zwischen 80ms und 500ms. Bei „Bewegung reduzieren“ entfallen alle Animationen und Übergänge.
@@ -289,7 +289,7 @@ Alle Übergänge nutzen `cubic-bezier(0.22,1,0.36,1)` und dauern zwischen 80ms u
 - **Do** die CSS-Marken erhalten, an denen `compare.js` schneidet (`.head{`, `.stage{`, `.settings{`, `@media print{`, `/* glance */` bis `/* end glance */`).
 
 ### Don't:
-- **Don't** Karten, Schaltflächen oder Kacheln mit Schatten versehen. Schatten haben nur die Übersichtskarte und das Einstellungsmenü.
+- **Don't** Karten, Schaltflächen oder Kacheln mit Schatten versehen. Einen Schatten hat nur die Übersichtskarte.
 - **Don't** Flächen außerhalb der Karte in Routenrot füllen.
 - **Don't** Schrift kleiner als 0.875rem setzen.
 - **Don't** eine dritte Schrift einführen oder Bricolage Grotesque für Fließtext nutzen.

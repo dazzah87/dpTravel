@@ -122,9 +122,10 @@ const DAYROWS=T.days.filter(d=>!d.fin).map((d,i)=>{const n=i+1,s=T.stays.find(x=
   else if(!s)stay='<td class="inn">'+esc(n===lastN?T.lastNight:'unterwegs')+'</td>';
   return '<tr><td><span class="k k-'+d.kind+'"></span>'+n+'</td><td><b class="ort">'+esc(d.w)+'</b><span class="sub">'+esc(d.t)+'</span></td>'+stay+'<td>'+esc(d.mv)+'</td></tr>'}).join('');
 const PRC=T.prices,defaults=PRC.head.slice(1).map((h,i)=>i===0?2:i===1?1:0);
-const CALC_FIELDS='<label>Reisezeit<select id="calcSeason">'+PRC.rows.map((r,i)=>'<option value="'+i+'">'+esc(r[0])+'</option>').join('')+'</select></label>'+
+const season0=FLT&&PRC.rows[FLT.seasonIndex]?FLT.seasonIndex:0;
+const CALC_FIELDS='<label>Reisezeit<select id="calcSeason">'+PRC.rows.map((r,i)=>'<option value="'+i+'"'+(i===season0?' selected':'')+'>'+esc(r[0])+'</option>').join('')+'</select></label>'+
  PRC.head.slice(1).map((h,i)=>'<label>'+esc(h)+'<input type="number" id="calcN'+i+'" min="0" max="9" step="1" inputmode="numeric" value="'+defaults[i]+'"></label>').join('');
-const total0=defaults.reduce((a,n,i)=>a+n*M.num(PRC.rows[0][i+1]),0);
+const total0=defaults.reduce((a,n,i)=>a+n*M.num(PRC.rows[season0][i+1]),0);
 T.calc={prices:PRC.rows.map(r=>r.slice(1).map(M.num)),seasons:PRC.rows.map(r=>r[0]),bands:M.bands(T),
  flight:FLT?{season:FLT.seasonIndex,dates:FLT.dates,from:M.F.from,cheap:FLT.cheap.price,fast:FLT.fast.price,adults:M.F.searched.adults,children:M.F.searched.children}:null};
 const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');

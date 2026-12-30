@@ -1,7 +1,7 @@
 // Kennzahlen einer Reise, gemeinsam für Einzelseite und Vergleich
 const num=s=>parseInt(String(s).replace(/\./g,''),10);
 const fmtH=h=>{const r=Math.round(h*2)/2;return String(r).replace('.',',')+' Std.'};
-const eur=n=>n.toLocaleString('de-DE')+' €';
+const eur=n=>n.toLocaleString('de-DE')+'\u00a0€';
 function metrics(T){
   const days=T.days.filter(d=>!d.fin),N=days.length,hs=days.map(d=>d.h||0);
   const longest=Math.max(...hs),longestDay=hs.indexOf(longest)+1;
@@ -46,19 +46,17 @@ const liHtml=(it,i)=>'<li class="t-stagger-line '+it.k+'" style="--i:'+i+'">'+es
 // Unterkunft: Link zum Google-Maps-Eintrag und Bewertung
 const hotelUrl=(name,h)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name)+(h&&h.pid?'&query_place_id='+encodeURIComponent(h.pid):'');
 const ratingText=h=>h&&h.r?String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google ('+h.n.toLocaleString('de-DE')+' Bewertungen)':'';
-// Einstellung "Darstellung": System, Hell oder Dunkel; gespeichert im Browser
-const themeHtml='<details class="settings"><summary>Darstellung</summary><fieldset><legend>Hell oder dunkel</legend>'+
- '<label><input type="radio" name="scheme" id="schemeAuto" value="light dark" checked> Wie das Gerät</label>'+
- '<label><input type="radio" name="scheme" id="schemeLight" value="light"> Hell</label>'+
- '<label><input type="radio" name="scheme" id="schemeDark" value="dark"> Dunkel</label></fieldset></details>';
+// Umschalter Hell/Dunkel; die Wahl wird im Browser gespeichert
+const themeHtml='<button type="button" class="settings" role="switch" aria-checked="false" aria-label="Dunkle Darstellung">'+
+ '<span>Hell</span><span>Dunkel</span></button>';
+// Ohne eigene Wahl gilt die Einstellung des Geräts; ein Klick legt Hell oder Dunkel fest
 const themeJs=`
-(function(){const meta=document.querySelector('meta[name="color-scheme"]'),box=document.querySelector('.settings');if(!meta||!box)return;
- box.querySelectorAll('input[name="scheme"]').forEach(r=>{r.checked=r.value===meta.content;
-  r.addEventListener('change',()=>{meta.content=r.value;try{if(r.value==='light dark')localStorage.removeItem('color-scheme');else localStorage.setItem('color-scheme',r.value)}catch{}})});
- document.addEventListener('click',ev=>{if(box.open&&!box.contains(ev.target))box.open=false});
- document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&box.open){box.open=false;box.querySelector('summary').focus()}});
-})();
-`;
+(function(){const meta=document.querySelector('meta[name="color-scheme"]'),sw=document.querySelector('.settings');if(!meta||!sw)return;
+ const mq=matchMedia('(prefers-color-scheme:dark)');
+ const dark=()=>meta.content==='dark'||(meta.content!=='light'&&mq.matches);
+ const show=()=>sw.setAttribute('aria-checked',dark());
+ sw.addEventListener('click',()=>{const v=dark()?'light':'dark';meta.content=v;try{localStorage.setItem('color-scheme',v)}catch{}show()});
+ mq.addEventListener('change',show);show()})();`;
 // Woran build.js erkennt, ob die in data/osm/ abgelegte Strecke eines Tages noch zur Reisedatei passt
 const routeKey=(T,d)=>{const c=x=>{const p=typeof x==='string'?(T.places[x].real||T.places[x].c):x;return p.map(v=>v.toFixed(4)).join(',')};
  return d.route.map(c).join(';')+'|'+d.route.slice(1).map((_,i)=>(d.legs||[])[i]||'road').join(',')};
