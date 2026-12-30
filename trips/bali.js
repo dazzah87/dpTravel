@@ -13,7 +13,7 @@ shapes:[
 insetSpecs:[{at:[1.33,103.83],to:[-7.78,114.95],w:0.7,h:0.42,label:'Singapur, rund 1.700 km nordwestlich'}],
 riverNames:[],finStops:['dps','munduk','ubud','sanur'],
 labels:[['BALI',-8.42,114.82],['JAVA',-8.15,114.3],['Balisee',-8.02,115.55,1],['Indischer Ozean',-8.85,114.8,1]],
-flight:{out:'Frankfurt oder München nach Singapur nonstop in rund 12 Std.;',back:'zurück ab Denpasar nur mit Umstieg, meist 16 bis 22 Std.'},
+flight:{out:'Ab Berlin nach Singapur mit einem Umstieg ab rund 15 Std.;',back:'zurück ab Denpasar mit Umstieg ab rund 17 Std.'},
 tz:['+7 Std.','in der Sommerzeit +6'],
 highlights:['Zwei Tage Singapur','Reisterrassen von Jatiluwih und Tegallalang','Dorfleben bei Ubud','Schnellboot nach Nusa Lembongan','Klippen von Nusa Penida','Foodie-Tour in Denpasar','Strand von Sanur'],
 places:{

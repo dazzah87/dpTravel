@@ -8,7 +8,7 @@ search:'Animierte Präsentation des 16-tägigen Reiseverlaufs der Gruppenreise V
 proj:{lon0:102.36,lat0:21.9,kx:103.5,ky:109},
 shapes:[],riverNames:[{names:['Hong']}],finStops:['han','nb','hue','hoian','dad'],
 labels:[['VIETNAM',19.3,105.15],['LAOS',18.4,103.9],['Golf von Tonkin',19.7,107.4,1]],
-flight:{out:'Frankfurt nach Hanoi nonstop in rund 11 Std.;',back:'der Rückflug ab Da Nang geht nur mit Umstieg, ab rund 17 Std.'},
+flight:{out:'Ab Berlin nach Hanoi mit Umstieg ab rund 13,5 Std.;',back:'der Rückflug ab Da Nang braucht zwei Umstiege, ab rund 20 Std.'},
 tz:['+5 Std.','im Sommer; im Winter +6'],
 highlights:['Tuk-Tuk-Fahrt durch Hanois Altstadt','Töpfern in Bat Trang','Nacht auf der Dschunke in der Lan-Ha-Bucht','Radtour durch Reisfelder und Karstfelsen','Nachtzug nach Hue','Drachen und Laternen basteln','Hai-Van-Pass','Strandtage in Hoi An'],
 places:{
