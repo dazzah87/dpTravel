@@ -92,7 +92,8 @@ const PRC=T.prices,defaults=PRC.head.slice(1).map((h,i)=>i===0?2:i===1?1:0);
 const CALC_FIELDS='<label>Reisezeit<select id="calcSeason">'+PRC.rows.map((r,i)=>'<option value="'+i+'">'+esc(r[0])+'</option>').join('')+'</select></label>'+
  PRC.head.slice(1).map((h,i)=>'<label>'+esc(h)+'<input type="number" id="calcN'+i+'" min="0" max="9" step="1" inputmode="numeric" value="'+defaults[i]+'"></label>').join('');
 const total0=defaults.reduce((a,n,i)=>a+n*M.num(PRC.rows[0][i+1]),0);
-T.calc={prices:PRC.rows.map(r=>r.slice(1).map(M.num))};
+T.calc={prices:PRC.rows.map(r=>r.slice(1).map(M.num)),seasons:PRC.rows.map(r=>r[0]),bands:M.bands(T),
+ flight:FLT?{season:FLT.seasonIndex,dates:FLT.dates,from:M.F.from,cheap:FLT.cheap.price,fast:FLT.fast.price,adults:M.F.searched.adults,children:M.F.searched.children}:null};
 const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
 const liStatic=d=>d.li.map(M.liHtml).join('');
 const d0=T.days[0],N=T.days.length-1,st=T.stays.find(x=>x[1]<=1&&x[2]>=1),n0=st?st[2]-st[1]+1:0;

@@ -1,10 +1,12 @@
 // Flugpreise und Flugzeiten je Reise. Hier ändern, dann `npm run build`.
-// Preise gelten für die ganze Reisegruppe (party) zusammen, Economy, Hin- und Rückflug.
+// party: Reisegruppe, mit der die Seiten starten (ages = Alter der Kinder); im Vergleich und im Preisrechner einstellbar.
+// searched: Reisegruppe der Flugsuche. Die Preise gelten für sie zusammen, Economy, Hin- und Rückflug;
+// für andere Gruppen rechnen die Seiten den Preis je Sitz hoch und kennzeichnen ihn als geschätzt.
 // season: Index der Zeile in prices.rows der Reisedatei, deren Reisepreis zum Flugtermin gilt.
 // Je Reise zwei Angebote: cheap (günstigstes, das zum Programm passt) und fast (kürzeste Flugzeit).
 module.exports={
  asOf:'30.12.2026',source:'LetsFG',sourceUrl:'https://letsfg.co/de',
- from:'Frankfurt (FRA)',party:{adults:2,children:1},childAge:'8 bis 11 Jahre',
+ from:'Frankfurt (FRA)',party:{adults:2,ages:[9]},searched:{adults:2,children:1},
  trips:{
   'laos-vietnam':{season:1,dates:'10.07.–25.07.2027',
    note:'Hin- und Rückflug als zwei einzelne Tickets. Der Rückflug startet am Abend von Tag 14, weil die Reise an dem Tag erst aus der Halong-Bucht nach Hanoi zurückkommt.',

@@ -11,6 +11,7 @@ Macht aus einem Reiseplan eine einzelne, animierte HTML-Seite und stellt mehrere
 | `engine.js` | Logik der Seite im Browser: Karte, Animation, Zeitleiste, Preisrechner |
 | `metrics.js` | Kennzahlen und gemeinsame Bausteine für Einzelseite und Vergleich |
 | `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
+| `party.js` | Preislogik für eine frei wählbare Reisegruppe (Erwachsene, Kinder, Alter je Kind); läuft beim Bauen und im Browser |
 | `build.js` | Baut eine Reise: `node build.js <reise>` schreibt `out/<slug>/index.html` |
 | `compare.js` | Baut den Vergleich aller Reisen: `out/vergleich/index.html` |
 | `data/rivers.geojson` | Flusslinien (Natural Earth) |

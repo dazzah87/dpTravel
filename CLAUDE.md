@@ -40,7 +40,8 @@ Maßgeblich ist `PRODUCT.md`. Das Wichtigste daraus:
 - Deutsch, Anrede "ihr". Seiten ruhig und gut lesbar halten, nichts Überflüssiges.
 - Unsichere Angaben (geschätzte Orte, unklare Leistungen) immer als solche benennen.
 - Preise, Termine, Flüge und Bewertungen sind Momentaufnahmen. Stand immer mitführen: `stand` und `ratingsAsOf` in der Reisedatei, `asOf` in `flights.js`.
-- Flugpreise in `flights.js` gelten für die ganze Reisegruppe (`party`) zusammen, je Reise ein günstigstes (`cheap`) und ein schnellstes (`fast`) Angebot.
+- Flugpreise in `flights.js` gelten für die Reisegruppe der Flugsuche (`searched`) zusammen, je Reise ein günstigstes (`cheap`) und ein schnellstes (`fast`) Angebot. `party` ist die Gruppe, mit der die Seiten starten.
+- Die Reisegruppe ist im Vergleich einstellbar. Die Preislogik dafür steht in `party.js` und läuft beim Bauen und im Browser; was sie hochrechnet oder annimmt, kennzeichnet sie als geschätzt.
 
 ## Design
 
