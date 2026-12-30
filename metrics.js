@@ -13,15 +13,21 @@ function metrics(T){
 }
 // Flüge aus flights.js: Reisepreis zum Flugtermin, Flugpreis und Gesamtpreis für die Reisegruppe
 const F=require('./flights.js');
-const partyLabel=(()=>{const a=F.party.adults,c=F.party.children;return a+' Erwachsene'+(c?' + '+c+(c===1?' Kind':' Kinder'):'')})();
+const Party=require('./party.js'),partyLabel=Party.label(F.party.adults,F.party.ages);
+// Altersstufen aus den Spaltenköpfen der Preistabelle, z. B. 'Kind 4–11 J.' oder '5–7'
+const bands=T=>T.prices.head.slice(2).map((h,i)=>{const m=/(\d+)\s*[–-]\s*(\d+)/.exec(h);if(!m)throw new Error('Altersstufe nicht lesbar: '+h+' in '+T.slug);return {lo:+m[1],hi:+m[2],col:i+1,label:m[1]+' bis '+m[2]+' Jahre'}});
+// Daten einer Reise für party.js
+function priceData(T,name){const f=flights(T),age=/ab (\d+)/.exec(T.facts[2]||''),b=bands(T);
+  return {name,rows:T.prices.rows.map(r=>r.slice(1).map(num)),bands:b,minAge:age?+age[1]:Math.min(...b.map(x=>x.lo)),hardMin:!!age&&!/empfohlen/.test(T.facts[2]),
+    season:f?f.seasonIndex:0,seasonLabel:f?esc(f.season):'',searched:F.searched,fl:f?{cheap:f.cheap.price,fast:f.fast.price,legs:{cheap:f.cheap.text.map(esc).join('<br>'),fast:f.fast.text.map(esc).join('<br>')}}:null}}
 const fmtDur=d=>{const [h,m]=String(d).split(':').map(Number);return h+' Std.'+(m?' '+m+' Min.':'')};
 const durH=d=>{const [h,m]=String(d).split(':').map(Number);return h+m/60};
 const legText=(l,label)=>label+' '+l.date+' '+l.route+', '+l.airline+', '+l.dep+' bis '+l.arr+', '+(l.via.length?l.via.length+(l.via.length===1?' Stopp':' Stopps')+' ('+l.via.join(', ')+')':'nonstop')+', '+fmtDur(l.dur);
 function flights(T){const f=F.trips[T.slug];if(!f)return null;
   const row=T.prices.rows[f.season];if(!row)throw new Error('flights.js: season '+f.season+' fehlt in '+T.slug);
-  const trip=F.party.adults*num(row[1])+F.party.children*num(row[2]);
+  const trip=F.party.adults*num(row[1])+F.party.ages.length*num(row[2]);
   const opt=o=>({price:o.price,total:trip+o.price,out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück')]});
-  return {dates:f.dates,season:row[0],trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
+  return {dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Balken je Tag: Höhe = Transferstunden, Farbe = Tagestyp
@@ -53,4 +59,4 @@ const themeJs=`
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&box.open){box.open=false;box.querySelector('summary').focus()}});
 })();
 `;
-module.exports={F,partyLabel,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,KIND};
+module.exports={F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,KIND};

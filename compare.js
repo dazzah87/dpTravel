@@ -8,14 +8,16 @@ const glance=style.slice(style.indexOf('/* glance */'),style.indexOf('/* end gla
 const head=style.slice(style.indexOf('.head{'),style.indexOf('.stage{'));
 const settings=style.slice(style.indexOf('.settings{'),style.indexOf('@media print{'));
 const K=trips.map(M.metrics),esc=M.esc,FL=trips.map(M.flights),hasFl=FL.every(Boolean);
-const flCell=k=>f=>f?M.eur(f[k].price)+'<span class="legs">'+f[k].text.map(esc).join('<br>')+'</span>':'nicht recherchiert';
-const flVals=fn=>hasFl?best(FL.map(fn),true):null;
 const best=(vals,low)=>{const b=low?Math.min(...vals):Math.max(...vals);return vals.filter(v=>v===b).length===1?vals.indexOf(b):-1};
+const names=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.h1));
+// Preise, die von der Reisegruppe abhängen, rechnet party.js: hier für die Startgruppe, im Browser für die gewählte
+const P0=M.F.party,Ps=trips.map((t,i)=>M.priceData(t,names[i])),V=M.Party.view(Ps,P0.adults,P0.ages);
+const pl='<span class="party">'+esc(V.party)+'</span>',dyn=(label,key)=>[label,V.rows[key],V.wins[key],key];
 const rows=[
  ['Dauer',K.map(k=>k.N+' Tage'),null],
  ['Reiseart',trips.map(t=>esc(t.facts[1])),null],
  ['Preis pro Erwachsenem',K.map(k=>k.adultMin===k.adultMax?M.eur(k.adultMin):M.eur(k.adultMin)+' bis '+M.eur(k.adultMax)),best(K.map(k=>k.adultMin),true)],
- ['2 Erwachsene + 1 Kind, günstigste Reisezeit',K.map(k=>M.eur(k.familyMin)+' (Kind '+esc(k.childCol.replace(/^Kind\s*/,''))+')'),best(K.map(k=>k.familyMin),true)],
+ dyn(pl+', günstigste Reisezeit','family'),
  ['Transferzeit laut Programm',K.map(k=>M.fmtH(k.hours)),best(K.map(k=>k.hours),true)],
  ['Längste Etappe',K.map(k=>M.fmtH(k.longest)+', Tag '+k.longestDay),best(K.map(k=>k.longest),true)],
  ['Etappen ab 3 Std.',K.map(k=>String(k.longDrives)),best(K.map(k=>k.longDrives),true)],
@@ -28,21 +30,38 @@ const rows=[
  ['Zeitverschiebung',trips.map(t=>esc(t.tz[0])+', '+esc(t.tz[1])),null],
  ['Flug ab Deutschland',trips.map(t=>esc(t.flight.out)+' '+esc(t.flight.back)),null],
  ['Flugtermin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null],
- ['Reisepreis zum Flugtermin, '+esc(M.partyLabel),FL.map(f=>f?M.eur(f.trip)+' ('+esc(f.season)+')':'nicht recherchiert'),flVals(f=>f.trip)],
- ['Günstigster Flug, '+esc(M.partyLabel),FL.map(flCell('cheap')),flVals(f=>f.cheap.price)],
- ['Gesamt mit günstigstem Flug',FL.map(f=>f?M.eur(f.cheap.total):'nicht recherchiert'),flVals(f=>f.cheap.total)],
- ['Schnellster Flug, '+esc(M.partyLabel),FL.map(flCell('fast')),flVals(f=>f.fast.price)],
- ['Gesamt mit schnellstem Flug',FL.map(f=>f?M.eur(f.fast.total):'nicht recherchiert'),flVals(f=>f.fast.total)]
-];
-const names=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.h1));
+ dyn('Reisepreis zum Flugtermin, '+pl,'trip'),dyn('Günstigster Flug, '+pl,'cheap'),dyn('Gesamt mit günstigstem Flug','cheapTotal'),
+ dyn('Schnellster Flug, '+pl,'fast'),dyn('Gesamt mit schnellstem Flug','fastTotal')
+].filter(r=>r[1]);
 const table='<table><thead><tr><td></td>'+names.map(n=>'<th scope="col">'+n+'</th>').join('')+'</tr></thead><tbody>'+
- rows.map(r=>'<tr><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">weniger ist hier besser</span>'.replace('weniger ist hier besser',r[0]==='Freie Tage'?'mehr':'im Vorteil'):'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ rows.map(r=>'<tr'+(r[3]?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">weniger ist hier besser</span>'.replace('weniger ist hier besser',r[0]==='Freie Tage'?'mehr':'im Vorteil'):'')+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 // kurze, aus den Zahlen abgeleitete Einordnung
 const verdict=[];
 const cmp=(label,vals,low,fmt)=>{const i=best(vals,low);if(i<0)return;verdict.push('<li><b>'+label+':</b> '+names[i]+' ('+fmt(vals[i])+' gegenüber '+vals.filter((v,j)=>j!==i).map(fmt).join(' und ')+')</li>')};
 if(trips.length>1){cmp('Weniger Zeit im Auto und Boot',K.map(k=>k.hours),true,M.fmtH);cmp('Mehr freie Tage',K.map(k=>k.free),false,String);cmp('Weniger Hotelwechsel',K.map(k=>k.changes),true,String);
- cmp('Günstiger für 2 Erwachsene + 1 Kind',K.map(k=>k.familyMin),true,M.eur);cmp('Mehr Programmtage',K.map(k=>k.program),false,String);
- if(hasFl){cmp('Günstiger mit dem günstigsten Flug',FL.map(f=>f.cheap.total),true,M.eur);cmp('Günstiger mit dem schnellsten Flug',FL.map(f=>f.fast.total),true,M.eur);cmp('Kürzeste Flugzeit hin und zurück',FL.map(f=>f.fast.hours),true,M.fmtH)}}
+ cmp('Mehr Programmtage',K.map(k=>k.program),false,String);
+ if(hasFl){cmp('Kürzeste Flugzeit hin und zurück',FL.map(f=>f.fast.hours),true,M.fmtH)}
+ for(const k in V.verdict)verdict.push('<li data-verdict="'+k+'"'+(V.verdict[k]?'':' hidden')+'>'+V.verdict[k]+'</li>')}
+// Einstellung der Reisegruppe: Erwachsene, Kinder und Alter je Kind
+const ageSel=(n,a)=>'<label>Alter Kind '+n+'<select data-age>'+Array.from({length:16},(_,i)=>i+2).map(y=>'<option value="'+y+'"'+(y===a?' selected':'')+'>'+y+' Jahre</option>').join('')+'</select></label>';
+const partyHtml='<fieldset class="who" id="who"><legend>Wer reist mit?</legend><label>Erwachsene<input type="number" id="whoAdults" min="1" max="6" step="1" inputmode="numeric" value="'+P0.adults+'"></label>'+
+ '<label>Kinder<input type="number" id="whoKids" min="0" max="5" step="1" inputmode="numeric" value="'+P0.ages.length+'"></label><span id="whoAges">'+P0.ages.map((a,i)=>ageSel(i+1,a)).join('')+'</span>'+
+ '<p class="small">Kinder von 2 bis 17 Jahren. Die Preise in der Tabelle rechnen mit; was nur geschätzt ist, steht dabei.</p></fieldset>';
+const partyJs=`
+(function(){const Ps=${JSON.stringify(Ps).replace(/</g,'\\u003c')},KEY='dptravel-party',$=id=>document.getElementById(id),who=$('who');if(!who)return;
+ const clamp=(v,a,b,d)=>{v=Math.round(+v);return v>=a&&v<=b?v:d};
+ const ageSel=${ageSel.toString()};
+ const read=()=>({adults:clamp($('whoAdults').value,1,6,2),ages:[...who.querySelectorAll('[data-age]')].map(s=>+s.value)});
+ const draw=()=>{const st=read(),v=Party.view(Ps,st.adults,st.ages);
+  document.querySelectorAll('.party').forEach(e=>{e.textContent=v.party});
+  document.querySelectorAll('tr[data-dyn]').forEach(tr=>{const k=tr.dataset.dyn;tr.querySelectorAll('td').forEach((td,i)=>{const w=v.wins[k]===i;td.className=w?'win':'';td.innerHTML=v.rows[k][i]+(w?' <span class="badge">im Vorteil</span>':'')})});
+  document.querySelectorAll('[data-verdict]').forEach(li=>{const t=v.verdict[li.dataset.verdict];li.hidden=!t;li.innerHTML=t||''});
+  $('whoNotes').innerHTML=v.notes;$('whoNotes').hidden=!v.notes;
+  try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
+ const kids=n=>{const box=$('whoAges'),have=[...box.querySelectorAll('[data-age]')].map(s=>+s.value);while(have.length<n)have.push(9);have.length=n;box.innerHTML=have.map((a,i)=>ageSel(i+1,a)).join('')};
+ try{const st=JSON.parse(localStorage.getItem(KEY));if(st&&Array.isArray(st.ages)){$('whoAdults').value=clamp(st.adults,1,6,2);const a=st.ages.slice(0,5).map(x=>clamp(x,2,17,9));$('whoKids').value=a.length;$('whoAges').innerHTML=a.map((x,i)=>ageSel(i+1,x)).join('')}}catch{}
+ who.addEventListener('input',ev=>{if(ev.target.id==='whoKids')kids(clamp(ev.target.value,0,5,0));draw()});draw()})();
+`;
 const cards=trips.map((t,i)=>'<article class="trip"><h2>'+names[i]+'</h2><p class="sub">'+esc(t.sub)+'</p><ul class="facts">'+t.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+
  '<div class="bars">'+M.bars(t,false)+'</div><h3>Höhepunkte</h3><ul class="hi">'+t.highlights.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>'+
  '<h3>Stationen</h3><ul class="hi">'+t.days[t.days.length-1].li.map(h=>'<li>'+esc(typeof h==='string'?h:h.t)+'</li>').join('')+'</ul>'+
@@ -73,6 +92,14 @@ td.win{font-weight:700}
 .badge{display:inline-block;border:1px solid var(--route);color:var(--route);border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;white-space:nowrap}
 .pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .hi,.verdict{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px}
+.who{border:1px solid var(--line);border-radius:10px;margin:0;padding:10px 14px 12px;display:flex;flex-wrap:wrap;align-items:end;gap:10px 14px}
+.who legend{font-family:var(--display);font-weight:700;padding:0 6px}
+.who label,#whoAges label{display:flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:var(--muted)}
+#whoAges{display:contents}
+.who input,.who select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 8px;min-height:40px}
+.who input{width:4.6rem;font-variant-numeric:tabular-nums}
+.who .small{flex-basis:100%}
+.est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
 .small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
 @container (max-width:620px){thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}}
@@ -82,17 +109,20 @@ td.win{font-weight:700}
 <body>
 <div class="wrap">
 <header class="head"><div><h1>Reisevergleich</h1><p>${trips.length} Varianten nebeneinander: ${names.join(', ')}</p></div>${M.themeHtml}</header>
-<section class="box"><h2>Die Zahlen</h2><div class="tablewrap">${table.replace(/<td( class="win")?>/g,(m)=>m)}</div>
+<section class="box"><h2>Die Zahlen</h2>${partyHtml}<div class="tablewrap">${table.replace(/<td( class="win")?>/g,(m)=>m)}</div>
 <p class="small">Transferzeit: Summe der im Programm genannten Fahr- und Bootszeiten, ohne Flüge und Zug. Reisepreise ohne An- und Abreise und ohne optionale Ausflüge; die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
-${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Preis für '+esc(M.partyLabel)+' ('+esc(M.F.childAge)+') zusammen, Hin- und Rückflug. Quelle: <a href="'+esc(M.F.sourceUrl)+'" target="_blank" rel="noopener">'+esc(M.F.source)+'</a>, Stand '+esc(M.F.asOf)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Abflugort, Termin und Alter des Kindes sind Annahmen. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit. '+trips.map((t,i)=>names[i]+': '+esc(FL[i].note)).join(' ')+'</p>':''}</section>
+${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quelle: <a href="'+esc(M.F.sourceUrl)+'" target="_blank" rel="noopener">'+esc(M.F.source)+'</a>, Stand '+esc(M.F.asOf)+'. Flugpreise sind Momentaufnahmen und ändern sich täglich. Abflugort und Termin sind Annahmen. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit. '+trips.map((t,i)=>names[i]+': '+esc(FL[i].note)).join(' ')+'</p>':''}
+<p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
+</section>
 ${verdict.length?'<section class="box"><h2>Was die Zahlen sagen</h2><ul class="verdict">'+verdict.join('')+'</ul></section>':''}
 <section class="pair">${cards}</section>
 ${M.legend}
 </div>
 <script>${M.themeJs}</script>
+<script>${fs.readFileSync(path.join(__dirname,'party.js'),'utf8')}${partyJs}</script>
 </body>
 </html>`;
 // Spaltenname je Zelle für die schmale Ansicht
-let col=0;const out=html.replace(/<tr><th scope="row">|<td( class="win")?>/g,m=>{if(m.startsWith('<tr')){col=0;return m}const n=names[col++];return m.replace('<td','<td data-n="'+n+'"')});
+let col=0;const out=html.replace(/<tr[^>]*><th scope="row">|<td( class="win")?>/g,m=>{if(m.startsWith('<tr')){col=0;return m}const n=names[col++];return m.replace('<td','<td data-n="'+n+'"')});
 const dir=path.join(__dirname,'out','vergleich');fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),out);
 console.log('vergleich',(out.length/1024).toFixed(0)+' KB',names.join(' | '));
