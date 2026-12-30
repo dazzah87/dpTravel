@@ -21,7 +21,7 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a18;--land:#22362f;--sea:#11323a;--river:#2f6f80;--ink:#e6efe9;--muted:#a6b9b2;--accent:#f2a23a;--route:#ff8a4c;--card:#16231f;--line:#374b42;--hill:#223630}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#0f1a18;--land:#22362f;--sea:#11323a;--river:#2f6f80;--ink:#e6efe9;--muted:#a6b9b2;--accent:#f2a23a;--route:#ff8a4c;--card:#16231f;--line:#374b42;--hill:#223630}
 :root[data-theme="light"]{color-scheme:light}
-/* Eigene Wahl über die Einstellung "Darstellung": das Meta-Element steuert color-scheme */
+/* Eigene Wahl über den Umschalter Hell/Dunkel: das Meta-Element steuert color-scheme */
 :root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark;--bg:#0f1a18;--land:#22362f;--sea:#11323a;--river:#2f6f80;--ink:#e6efe9;--muted:#a6b9b2;--accent:#f2a23a;--route:#ff8a4c;--card:#16231f;--line:#374b42;--hill:#223630}
 :root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light;--bg:#eef2ec;--land:#dde7d6;--sea:#b6d6da;--river:#7fb6c4;--ink:#16302b;--muted:#4f635d;--accent:#e08a1e;--route:#c2410c;--card:#fbfcf9;--line:#c7d3c6;--hill:#c9d8c2}
 /* Wo light-dark() verfügbar ist, steht jede Farbe nur einmal und folgt color-scheme */
@@ -223,14 +223,10 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .overview td.inn{border-left:1px solid var(--line)}
 @container (min-width:801px){.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
-.settings{position:relative;align-self:flex-start}
-.settings summary{list-style:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;background:var(--card)}
-.settings summary::-webkit-details-marker{display:none}
-.settings fieldset{position:absolute;right:0;top:calc(100% + 6px);z-index:5;margin:0;min-width:15rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 8px 24px rgb(0 0 0/.18)}
-.settings legend{font-weight:700;padding:0 4px}
-.settings label{display:flex;align-items:center;gap:8px;min-height:40px}
-.settings input{accent-color:var(--route);width:1.1rem;height:1.1rem}
-@container (max-width:620px){.settings fieldset{right:auto;left:0}}
+.settings{align-self:flex-start;display:flex;gap:2px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.settings button{min-height:36px;padding:4px 12px;border:1px solid transparent;border-radius:8px;background:none;font-size:1rem;font-weight:600;transition:background-color var(--press-hover-out) ease}
+.settings button[aria-pressed="true"]{border-color:var(--route);box-shadow:inset 0 0 0 1px var(--route)}
+@media (hover:hover) and (pointer:fine){.settings button:not([aria-pressed="true"]):hover{background-color:color-mix(in srgb,var(--accent) 16%,var(--card));transition-duration:var(--press-hover-in)}}
 .foot{text-align:center}
 @media print{
  :root,:root[data-theme="dark"],:root:not([data-theme="light"]){color-scheme:light}

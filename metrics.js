@@ -46,17 +46,16 @@ const liHtml=(it,i)=>'<li class="t-stagger-line '+it.k+'" style="--i:'+i+'">'+es
 // Unterkunft: Link zum Google-Maps-Eintrag und Bewertung
 const hotelUrl=(name,h)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(name)+(h&&h.pid?'&query_place_id='+encodeURIComponent(h.pid):'');
 const ratingText=h=>h&&h.r?String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google ('+h.n.toLocaleString('de-DE')+' Bewertungen)':'';
-// Einstellung "Darstellung": System, Hell oder Dunkel; gespeichert im Browser
-const themeHtml='<details class="settings"><summary>Darstellung</summary><fieldset><legend>Hell oder dunkel</legend>'+
- '<label><input type="radio" name="scheme" id="schemeAuto" value="light dark" checked> Wie das Gerät</label>'+
- '<label><input type="radio" name="scheme" id="schemeLight" value="light"> Hell</label>'+
- '<label><input type="radio" name="scheme" id="schemeDark" value="dark"> Dunkel</label></fieldset></details>';
+// Umschalter Hell/Dunkel; die Wahl wird im Browser gespeichert
+const themeHtml='<div class="settings" role="group" aria-label="Darstellung">'+
+ '<button type="button" data-scheme="light" aria-pressed="false">Hell</button>'+
+ '<button type="button" data-scheme="dark" aria-pressed="false">Dunkel</button></div>';
+// Ohne eigene Wahl gilt die Einstellung des Geräts; ein Klick legt Hell oder Dunkel fest
 const themeJs=`
 (function(){const meta=document.querySelector('meta[name="color-scheme"]'),box=document.querySelector('.settings');if(!meta||!box)return;
- box.querySelectorAll('input[name="scheme"]').forEach(r=>{r.checked=r.value===meta.content;
-  r.addEventListener('change',()=>{meta.content=r.value;try{if(r.value==='light dark')localStorage.removeItem('color-scheme');else localStorage.setItem('color-scheme',r.value)}catch{}})});
- document.addEventListener('click',ev=>{if(box.open&&!box.contains(ev.target))box.open=false});
- document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&box.open){box.open=false;box.querySelector('summary').focus()}});
-})();
-`;
+ const mq=matchMedia('(prefers-color-scheme:dark)'),btns=box.querySelectorAll('button[data-scheme]');
+ const now=()=>meta.content==='dark'||(meta.content!=='light'&&mq.matches)?'dark':'light';
+ const show=()=>{const n=now();btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.scheme===n))};
+ btns.forEach(b=>b.addEventListener('click',()=>{meta.content=b.dataset.scheme;try{localStorage.setItem('color-scheme',b.dataset.scheme)}catch{}show()}));
+ mq.addEventListener('change',show);show()})();`;
 module.exports={F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,KIND};
