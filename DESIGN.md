@@ -281,6 +281,8 @@ Die Karte hat als einzige eine längere, erzählende Bewegung, die Kamerafahrt (
 - Von Tag zu Tag fährt die Kamera nach van Wijk und Nuij: bei weiten Wegen zieht sie erst auf und fährt dann wieder heran (1,4 bis 2,6 Sekunden).
 - Unterwegs bleibt sie näher an der Marke und gibt zur Ankunft den ganzen Tagesausschnitt frei. Der Endzustand eines Tages ist immer genau sein `view`.
 - Ein Ort wird erst „hier“ (Bernstein), wenn die Route ihn erreicht; beim Abspielen zeigt das ein einzelner Bernsteinring (500ms). Bei Flügen hebt die Marke leicht ab.
+- Die Marke zeigt das Verkehrsmittel des Abschnitts, auf dem sie gerade fährt (aus `legs`): Boot nur auf dem Wasser, Fahrzeug an Land, Zug auf der Schiene.
+- Unterkunftsorte tragen ab dem Ankunftstag ein Haus statt eines Punktes. Am Ankunftstag steht unter dem Ortsnamen „Hotel · 3 Nächte“ (beim Schiff „Schiff · 1 Nacht“), und die Tageskarte nennt die Zeile „Neue Unterkunft“. Ausflugsziele und Durchgangsorte bleiben Punkte.
 - Die Zeitleiste lässt sich mit Maus oder Finger ziehen und fährt dann stufenlos durch die Reise. Bei „Bewegung reduzieren“ springt das Ziehen von Tag zu Tag, Ring und Kamerafahrt entfallen.
 
 ## Do's and Don'ts
