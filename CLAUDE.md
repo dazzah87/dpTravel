@@ -51,4 +51,4 @@ Maßgeblich ist `PRODUCT.md`. Das Wichtigste daraus:
 
 ## Design
 
-Für Gestaltung, Kritik und Feinschliff der Seiten das Skill `/impeccable` nutzen (liegt unter `.claude/skills/impeccable`, Hinweise in der `README.md`). Die bestehende Gestaltung steht in `DESIGN.md` (Farben, Schrift, Abstände, Bausteine, Regeln), die Ergänzungen dazu in `.impeccable/design.json`. Nach Änderungen an der Gestaltung `/impeccable document` erneut laufen lassen.
+Für Gestaltung, Kritik und Feinschliff der Seiten das Skill `/impeccable` nutzen (liegt unter `.claude/skills/impeccable`, Hinweise in der `README.md`). Die bestehende Gestaltung steht als Kurzfassung in `DESIGN.md` (Farben, Schrift, Abstände, Regeln), ausführlich mit allen Bausteinen in `.impeccable/design-full.md`, die Ergänzungen dazu in `.impeccable/design.json`. Der Prüfhaken für Oberflächenänderungen ist in `.claude/settings.json` eingerichtet. Nach Änderungen an der Gestaltung `/impeccable document` erneut laufen lassen.
