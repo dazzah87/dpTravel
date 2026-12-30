@@ -33,6 +33,7 @@ Tests und Linter gibt es nicht. Die Prüfung ist `build.js`: es validiert die Re
 - Der letzte Eintrag in `days` ist immer die Gesamtansicht (`fin:1`), kein Reisetag.
 - `data/rivers.geojson` ist 7 MB groß und wird nur für Reisen mit `riverNames` gelesen. Anderer Pfad über die Umgebungsvariable `RIVERS`.
 - Jede fertige Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. Keine CDN-Links, Schriften oder Bilder von außen einbauen.
+- Die Schriften liegen als Dateien in `fonts/` und werden von `fonts.js` als data:-URL in jede Seite eingebettet (`{{FONTS}}` in `template.html`, in `compare.js` direkt). Das macht jede Seite rund 140 KB größer. Ein neuer Schnitt braucht eine Datei in `fonts/` und einen Eintrag in `fonts.js`.
 
 ## Inhalt und Ton
 

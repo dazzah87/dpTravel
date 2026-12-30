@@ -20,7 +20,7 @@ Gelesen wird am Rechner, allein und gemeinsam, und am Handy, dort allein (Daryl,
 
 dpTravel macht aus Reiseplan-Links einzelne, animierte HTML-Seiten und stellt mehrere Reisen in einem Vergleich nebeneinander. Es dient dazu, sich zwischen den Reisen zu entscheiden.
 
-Den Ausschlag geben Preis, Unterkünfte und Programm (Daryl, 30.12.2026). Ob die Reihenfolge eine Rangfolge ist, ist offen.
+Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinander (Daryl, 30.12.2026).
 
 ## Operating Context
 
@@ -34,7 +34,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm (Daryl, 30.12.2026). Ob die
 - Der Vergleich stellt alle Reisen aus `trips/` nebeneinander.
 - Flüge stehen in `flights.js`: je Reise ein günstigstes und ein schnellstes Angebot ab Berlin (BER), mit Quelle und Stand. Sie fließen in Einzelseite und Vergleich.
 - Die Reisegruppe (Erwachsene, Kinder, Alter je Kind) ist im Vergleich und im Preisrechner einstellbar. `party.js` rechnet die Preise dafür und kennzeichnet Hochgerechnetes und Angenommenes als „geschätzt“.
-- Jede fertige Seite soll ohne externe Abhängigkeiten auskommen: keine CDN-Links, Schriften oder Bilder von außen (Regel aus `CLAUDE.md`). Stand 30.12.2026 laden `template.html` und `compare.js` die beiden Schriften noch von Google Fonts; ohne Netz greifen Systemschriften. Offen: Schriften einbetten oder die Regel anpassen.
+- Jede fertige Seite kommt ohne externe Abhängigkeiten aus: keine CDN-Links, Schriften oder Bilder von außen. Die beiden Schriften sind fest eingebettet (Daryl, 30.12.2026).
 - Tests und Linter gibt es nicht. `build.js` prüft die Reisedaten und bricht bei Fehlern ab.
 - Gebaut wird mit Node: `build.js` je Reise, `compare.js` für den Vergleich, `template.html` als Gerüst mit dem gesamten CSS, `engine.js` als Logik im Browser.
 - Jede neue Reise ist bisher Handarbeit, und nur ein Anbieter ist erprobt.

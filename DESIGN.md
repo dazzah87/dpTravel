@@ -120,7 +120,7 @@ components:
 
 # Design System: dpTravel
 
-Stand 30.12.2026, mit `/impeccable document` aus `template.html`, `compare.js` und `engine.js` ausgelesen. Die Werte stammen aus dem Code. Der Leitgedanke und die Farbnamen sind ein Vorschlag und noch nicht von Daryl bestätigt.
+Stand 30.12.2026, mit `/impeccable document` aus `template.html`, `compare.js` und `engine.js` ausgelesen. Die Werte stammen aus dem Code. Den Leitgedanken „Die Wanderkarte“ hat Daryl am 30.12.2026 bestätigt. Die Farbnamen sind ein Vorschlag.
 
 ## Overview
 
@@ -172,7 +172,7 @@ Eine Kartenpalette: grünliches Papier, dunkle Tannentinte, und zwei warme Töne
 **Display Font:** Bricolage Grotesque (Ersatz Trebuchet MS), in den Schnitten 500 und 700. Eine Grotesk mit etwas Eigensinn, sie trägt Ortsnamen, Überschriften und große Zahlen.
 **Body Font:** Figtree (Ersatz Systemschrift), 400 bis 700. Ruhig und offen, für Fließtext, Tabellen und Beschriftungen.
 
-Beide Schriften kommen derzeit von Google Fonts. Das widerspricht der Regel in `CLAUDE.md`, nichts von außen zu laden. Ohne Netz greifen die Ersatzschriften.
+Beide Schriften sind fest in jede Seite eingebettet (lateinischer Zeichensatz, Dateien in `fonts/`, eingebunden über `fonts.js`). Die Seiten laden nichts von außen. Bricolage Grotesque bringt die Achse für optische Größe mit, große Überschriften fallen dadurch etwas enger und kontrastreicher aus als kleine.
 
 ### Hierarchy
 - **Display** (700, `clamp(1.6rem, 3.6vw, 2.5rem)`, Zeilenhöhe 1.1): der Reisetitel, einmal je Seite.
@@ -271,4 +271,4 @@ Alle Übergänge nutzen `cubic-bezier(0.22,1,0.36,1)` und dauern zwischen 80ms u
 - **Don't** eine dritte Schrift einführen oder Bricolage Grotesque für Fließtext nutzen.
 - **Don't** Fotos, Zierverläufe oder Symbolbilder einbauen. Der einzige Verlauf ist die Unterstreichung des Ortsnamens.
 - **Don't** die Farben der drei Tagesarten für anderes verwenden oder vertauschen.
-- **Don't** weitere Dateien von außen laden. Die Google-Fonts-Einbindung ist eine bekannte Abweichung und kein Vorbild.
+- **Don't** Dateien von außen laden, auch keine Schriften. Neue Schriftschnitte kommen als Datei nach `fonts/` und über `fonts.js` in die Seite.

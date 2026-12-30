@@ -78,8 +78,7 @@ const html=`<!DOCTYPE html>
 <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch{}</script>
 <title>${esc(title)}</title>
 <meta name="claude:search" content="Vergleich mehrerer Familienreisen nebeneinander: Dauer, Preise, Transferzeit, Hotelwechsel, freie Tage, Zeitverschiebung, Flugpreise, Flugzeiten und Gesamtpreis mit Flug. Dazu je Reise ein Balkenbild der Tage, Höhepunkte und Stationen. Eine Vergleichstabelle mit kurzer Einordnung aus den Zahlen.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+${require('./fonts.js').html}
 <style>${base}${head}${glance}details summary{cursor:pointer}
 ${settings}
 .box,.trip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}

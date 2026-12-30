@@ -11,6 +11,7 @@ Macht aus einem Reiseplan eine einzelne, animierte HTML-Seite und stellt mehrere
 | `engine.js` | Logik der Seite im Browser: Karte, Animation, Zeitleiste, Preisrechner |
 | `metrics.js` | Kennzahlen und gemeinsame Bausteine für Einzelseite und Vergleich |
 | `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
+| `fonts.js`, `fonts/` | Die beiden Schriften als Dateien und ihre feste Einbettung in jede Seite; die Seiten laden nichts von außen |
 | `party.js` | Preislogik für eine frei wählbare Reisegruppe (Erwachsene, Kinder, Alter je Kind); läuft beim Bauen und im Browser |
 | `seiten.js` | Baut alles in einem Schritt und legt die Seiten nach `export/`: `npm run seiten` |
 | `build.js` | Baut eine Reise: `node build.js <reise>` schreibt `out/<slug>/index.html` |
@@ -58,6 +59,7 @@ Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, 
 - Karte: Natural Earth (Küsten, Grenzen, Flüsse)
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`
 - Übergänge: Rezepte von transitions.dev
+- Schriften: Bricolage Grotesque und Figtree, Dateien von Fontsource, SIL Open Font License 1.1 (Lizenztexte in `fonts/`)
 
 ## Versionierung
 

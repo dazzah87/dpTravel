@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-30T20:43:25Z",
+  "generatedAt": "2026-12-30T20:52:12Z",
   "title": "Design System: dpTravel",
   "extensions": {
     "colorMeta": {
@@ -549,12 +549,12 @@
       "**Don't** eine dritte Schrift einführen oder Bricolage Grotesque für Fließtext nutzen.",
       "**Don't** Fotos, Zierverläufe oder Symbolbilder einbauen. Der einzige Verlauf ist die Unterstreichung des Ortsnamens.",
       "**Don't** die Farben der drei Tagesarten für anderes verwenden oder vertauschen.",
-      "**Don't** weitere Dateien von außen laden. Die Google-Fonts-Einbindung ist eine bekannte Abweichung und kein Vorbild."
+      "**Don't** Dateien von außen laden, auch keine Schriften. Neue Schriftschnitte kommen als Datei nach `fonts/` und über `fonts.js` in die Seite."
     ]
   },
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "3a8493705ad72f6c7ebc4534ef3ba03769416ed0a2d225c653206387c948a572"
+    "digest": "9353e284fed0b25641e75f916282417c0560a9907b0f50032517a09898f006ad"
   }
 }
