@@ -50,7 +50,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .mini .landshape{stroke:none}
 .border{fill:none;stroke:var(--muted);stroke-opacity:.45;stroke-width:calc(.8px*var(--s));stroke-linejoin:round}
 .frame{fill:none;stroke:var(--muted);stroke-width:calc(1.2px*var(--s));stroke-dasharray:calc(4px*var(--s)) calc(4px*var(--s));opacity:.7}
-.hill{fill:var(--hill);opacity:.7}
+#hillDefs stop{stop-color:var(--hill)}
 .river.thin{stroke-width:calc(2px*var(--s));opacity:.75}
 .ghost{fill:none;stroke:var(--route);opacity:.4;stroke-width:calc(2px*var(--s));stroke-linecap:round;stroke-dasharray:calc(1px*var(--s)) calc(7px*var(--s))}
 .river{fill:none;stroke:var(--river);stroke-width:calc(3.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
@@ -75,12 +75,13 @@ svg.final .place.seen text{font-weight:700;font-size:14.5px}
 @media (prefers-reduced-motion:no-preference){.place.minor{transition:opacity .4s}.place text{transition:font-size .3s var(--ease-out),transform .3s var(--ease-out),fill .3s var(--ease-out)}.place circle{transition:fill .3s var(--ease-out),stroke .3s var(--ease-out)}}
 .ping{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke;opacity:0;transform-box:fill-box;transform-origin:center;pointer-events:none}
 svg.zoomed .place.minor,.place.minor.now{opacity:1}
-.me .sc{transform:scale(calc(var(--s)*var(--lift,1)))}
-.me .badge{fill:var(--card);stroke:var(--route);stroke-width:2.5}
-.me .halo{fill:var(--accent);opacity:.3;transform-origin:0 0}
+.me{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.me .sc{position:absolute;transform:scale(var(--lift,1))}
+.me .halo,.me .badge{position:absolute;border-radius:50%;box-sizing:border-box}
+.me .badge{inset:-16.25px;width:32.5px;height:32.5px;background:var(--card);border:2.5px solid var(--route);display:grid;place-items:center;font-size:17px;line-height:1}
+.me .halo{inset:-22px;width:44px;height:44px;background:var(--accent);opacity:.3}
 @media (prefers-reduced-motion:no-preference){.me .halo{animation:pulse 2s ease-in-out infinite}}
 @keyframes pulse{50%{transform:scale(1.35);opacity:.12}}
-.me text{font-size:17px;text-anchor:middle;dominant-baseline:central}
 .mini{position:absolute;right:10px;bottom:10px;width:clamp(88px,17%,140px);border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--sea);box-shadow:0 2px 10px rgb(0 0 0/.12)}
 .mini svg{display:block;--s:1}
 .mini .mroute{fill:none;stroke:var(--route);stroke-width:9;stroke-linecap:round;opacity:.55}
@@ -138,7 +139,7 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 .ctrl button.play{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:150px}
 .line{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px}
 .line button{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 0;font-weight:700;font-variant-numeric:tabular-nums}
-.line button::before{content:"";position:absolute;inset:0 auto 0 0;width:calc(var(--p,0)*100%);background:var(--accent);opacity:.45}
+.line button::before{content:"";position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--p,0));background:var(--accent);opacity:.45}
 .line button i{position:relative;font-style:normal}
 #line{touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #line.scrubbing,#line.scrubbing button{cursor:grabbing}
@@ -267,15 +268,15 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 <section class="stage" aria-label="Animierter Reiseverlauf">
   <div class="mapbox">
     <svg id="map" viewBox="0 0 960 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{MAPLABEL}}">
-      <defs><filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter></defs>
-      <g id="hills" filter="url(#soft)"></g>
+      <defs id="hillDefs"></defs>
+      <g id="hills"></g>
       <g id="shapes"></g>
       <g id="geo"></g>
       <g id="ghosts"></g>
       <g id="segs"></g>
       <g id="places"></g>
-      <g id="me" class="me"><g class="sc"><circle class="halo" r="22"/><circle class="badge" r="15"/><text id="meIcon" y="1">🧳</text></g></g>
     </svg>
+    <div id="me" class="me" aria-hidden="true"><div class="sc"><span class="halo"></span><span class="badge" id="meIcon">🧳</span></div></div>
     <div class="mini" aria-hidden="true"><svg id="mini" viewBox="0 0 960 700"><g id="mShapes"></g><g id="mRoutes"></g><rect id="mView"/><circle id="mDot" r="16"/></svg></div>
   </div>
   <article class="day" id="day">
