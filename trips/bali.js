@@ -78,5 +78,5 @@ hotels:{
 lastNight:'Heimflug oder Verlängerung',finTonight:'12 Nächte in <b>5 Hotels</b>',finOf:'Tage, 5 Hotels',
 included:['12 Übernachtungen in ausgewählten Hotels','Frühstück täglich ab Tag 2, weitere Mahlzeiten laut Programm','Ausflüge und Besichtigungen laut Programm inklusive Eintritt','Foodie-Tour in Denpasar','Englischsprachige lokale Fahrer, bei Ausflügen teils Reiseleitung','Alle Transfers laut Programm'],
 notIncluded:'An- und Abreise, Flug Singapur – Denpasar, optionale Ausflüge, Einreise- und Visagebühr, Versicherung, Trinkgelder.',
-prices:{head:['Reisezeit','Erwachsene','Kind 4–11 J.'],rows:[['15.12.26–10.01.27','2.699','1.959'],['11.01.–31.01.27','2.349','2.049'],['01.04.–30.06.27','2.369','2.049'],['01.07.–31.08.27','3.199','2.049'],['01.09.–31.10.27','2.369','2.049'],['01.11.–14.12.27','2.999','2.199'],['15.12.27–10.01.28','2.599','2.049']],note:'Kinderpreis im Zimmer mit zwei Vollzahlern, saisonale Zuschläge möglich.'}
+prices:{head:['Reisezeit','Erwachsene','Kind 4–11 J.'],rows:[['15.12.2026–10.01.2027','2.699','1.959'],['11.01.–31.01.2027','2.349','2.049'],['01.04.–30.06.2027','2.369','2.049'],['01.07.–31.08.2027','3.199','2.049'],['01.09.–31.10.2027','2.369','2.049'],['01.11.–14.12.2027','2.999','2.199'],['15.12.2027–10.01.2028','2.599','2.049']],note:'Kinderpreis im Zimmer mit zwei Vollzahlern, saisonale Zuschläge möglich.'}
 };
