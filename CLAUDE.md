@@ -26,7 +26,7 @@ Tests und Linter gibt es nicht. Die Prüfung ist `build.js`: es validiert die Re
 ## Stolpersteine
 
 - `out/` ist nicht versioniert, `export/` schon. `seiten.js` befüllt `export/` (Dateiname aus `title`); `build.js` und `compare.js` allein schreiben nur nach `out/`. Nach Änderungen `npm run seiten` laufen lassen und `export/` mit einchecken.
-- `.github/workflows/seiten.yml` baut die Seiten auf GitHub und hängt sie als Download `dpTravel-Seiten` an den Lauf. Bei Änderungen auf `main` legt es sie außerdem ins Release „Aktuelle Seiten“ (Tag `seiten`, wird dabei verschoben); darauf zeigen die Download-Links oben in der README. Bei einer neuen Reise dort einen Link ergänzen. Dateien im Repository ändert der Lauf nicht.
+- `.github/workflows/seiten.yml` baut die Seiten auf GitHub und hängt sie als Download `dpTravel-Seiten` an den Lauf. Bei Änderungen auf `main` legt es sie außerdem ins Release „Aktuelle Seiten“ (Tag `seiten`, wird dabei verschoben); darauf zeigen die Download-Links oben in der README. Bei einer neuen Reise dort einen Link ergänzen, bei einer entfernten den Link streichen; die Datei selbst nimmt der Lauf aus dem Release, und `npm run seiten` löscht sie aus `export/`. Dateien im Repository ändert der Lauf nicht.
 - `compare.js` schneidet sein CSS anhand fester Marken aus `template.html` (`.head{`, `.stage{`, `.settings{`, `@media print{`, `/* glance */` bis `/* end glance */`). Diese Marken und ihre Reihenfolge beim Umbau des CSS erhalten.
 - `compare.js` nimmt jede `.js`-Datei in `trips/` auf. Dort keine Entwürfe oder Sicherungskopien ablegen.
 - Fehlt eine Reise in `flights.js`, zeigt der Vergleich für alle Reisen keine Flug-Bestwerte und für die fehlende "nicht recherchiert".
