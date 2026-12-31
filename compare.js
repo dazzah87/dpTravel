@@ -89,6 +89,8 @@ trips.forEach((t,ti)=>{const base=cols.length,fl=FL[ti],x=hasNk?dQ[ti].extras:0,
   const sk=k=>(M.F.trips[o.slug]||{}).same===t.slug&&f[k].raw===fl[k].raw&&f[k].hours===fl[k].hours,same={cheap:sk('cheap'),fast:sk('fast')},c=O.total+f.cheap.raw,vo=o.variant?esc(o.variant)+': ':'';
   cols.push({k:'o',ti,t:o,K:M.metrics(o),fl:f,base,df:same.cheap&&same.fast?base:-1,O,same,id:o.slug,v:esc(o.variant||short(o)),name:vo+esc(o.h1),short:vo+short(o),
    val:{trip:O.total,cheap:f.cheap.raw,cheapTotal:c,extras:x,withExtras:c+x,fast:f.fast.raw,fastTotal:O.total+f.fast.raw}})}});
+// data-cs: sichtbar, solange eine der genannten Spalten gezeigt wird (die Reise selbst oder ihre selbst gebuchte Fassung)
+const csAt=ci=>'data-cs="'+cols.map((c,i)=>i===ci||(c.k==='d'&&c.base===ci)?i:-1).filter(i=>i>=0).join(',')+'"';
 const bv=c=>cols[c.base].v,est=s=>'<span class="est">'+s+'</span>',legs=s=>'<span class="legs">'+s+'</span>';
 // Zellen der eigenen Fassungen: der Betrag gilt nur für die recherchierte Gruppe, für jede andere steht der Hinweis da
 const fixed=inner=>'<span class="dv">'+inner+'</span><span class="dn" hidden>nur für '+esc(dParty)+' gerechnet</span>';
@@ -171,15 +173,18 @@ const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Se
 const nkLink=k=>'<a href="'+esc(NK.sources[k][1])+'" target="_blank" rel="noopener">'+esc(NK.sources[k][0])+'</a>';
 const nkBox=!hasNk?'':'<section class="box" id="neben"><h2>Einreise und Visa</h2>'+
  '<p class="sub">Die Gebühren, die sicher zum Endpreis dazukommen, je Person. Stand '+esc(NK.asOf)+'.</p><div class="dtrips">'+
- trips.map((t,i)=>{const x=NK.trips[t.slug].visa;return '<article class="dtrip" data-t="'+i+'"><h3>'+names[i]+'</h3><p class="nkt">'+esc(x.text+(x.agency?' '+x.agency:''))+'</p><p class="small">'+(x.src.length>1?'Quellen':'Quelle')+': '+x.src.map(nkLink).join(', ')+'</p></article>'}).join('')+
- cols.map((c,ci)=>{if(!c.solo||!c.nk)return '';const x=c.nk.visa;return '<article class="dtrip" data-c="'+ci+'"><h3>'+c.name+'</h3><p class="nkt">'+esc(x.text)+'</p><p class="small">'+(x.src.length>1?'Quellen':'Quelle')+': '+x.src.map(nkLink).join(', ')+'</p></article>'}).join('')+'</div>'+
+ // je Spalte ein Kasten, in der Reihenfolge der Spalten: Reise und selbst gebuchte Fassung teilen sich einen (data-cs), jeder eigene Entwurf hat seinen eigenen
+ cols.map((c,ci)=>{if(c.k==='d')return '';const x=c.solo?(c.nk||{}).visa:NK.trips[trips[c.ti].slug].visa;if(!x)return '';
+  const at=c.k==='a'?csAt(ci):'data-c="'+ci+'"';
+  return '<article class="dtrip" '+at+'><h3>'+c.name+'</h3><p class="nkt">'+esc(x.text+(c.k==='a'&&x.agency?' '+x.agency:''))+'</p><p class="small">'+(x.src.length>1?'Quellen':'Quelle')+': '+x.src.map(nkLink).join(', ')+'</p></article>'}).join('')+'</div>'+
  '<p class="small">'+esc(NK.fx)+'. Die Gebühren werden in fremder Währung erhoben, der Betrag in Euro schwankt mit dem Kurs.</p></section>';
 // Wetter im Reisemonat: je Reise die Stationen mit langjährigen Mittelwerten
 const wLink=k=>'<a href="'+esc(W.sources[k][1])+'" target="_blank" rel="noopener">'+esc(W.sources[k][0])+'</a>';
 const wBox=!hasW?'':'<section class="box" id="wetter"><h2>Wetter '+wTitle+'</h2>'+
  '<p class="sub">Langjährige Mittelwerte je Station, keine Vorhersage. Ein Regentag heißt nicht Dauerregen; in den Tropen fällt Regen oft als kräftiger Schauer.</p><div class="dtrips">'+
- // je Reise ein Kasten (data-t), dahinter je eigenem Entwurf mit eigenem Eintrag in wetter.js einer (data-c = seine Spalte)
- trips.flatMap((t,i)=>[{w:W.trips[t.slug],at:'data-t="'+i+'"',name:names[i],mon:wMon[i],days:wDays[i],mm:wMm[i]},...cols.map((c,ci)=>c.k==='o'&&c.ti===i&&wO[c.t.slug]?{...wO[c.t.slug],at:'data-c="'+ci+'"',name:c.name}:null).filter(Boolean)]).concat(cols.map((c,ci)=>c.solo&&wO[c.t.slug]?{...wO[c.t.slug],at:'data-c="'+ci+'"',name:c.name}:null).filter(Boolean)).map(x=>{const w=x.w,ks=[...new Set(w.stations.map(s=>s.src))],est=w.stations.filter(s=>s.est);
+ // je Spalte ein Kasten in der Reihenfolge der Spalten; ein eigener Entwurf ohne eigenen Eintrag in wetter.js zeigt das Wetter seiner Reise unter seinem Namen
+ cols.map((c,ci)=>{if(c.k==='d')return null;const i=c.ti,o=c.k==='o'&&wO[c.t.slug];if(o)return {...o,at:'data-c="'+ci+'"',name:c.name};if(c.solo)return null;
+  return {w:W.trips[trips[i].slug],at:c.k==='a'?csAt(ci):'data-c="'+ci+'"',name:c.name,mon:wMon[i],days:wDays[i],mm:wMm[i]}}).filter(Boolean).map(x=>{const w=x.w,ks=[...new Set(w.stations.map(s=>s.src))],est=w.stations.filter(s=>s.est);
   return '<article class="dtrip" '+x.at+'><h3>'+x.name+'</h3><p class="wsum"><b>'+(wOne?'':esc(x.mon)+': ')+esc(w.season)+'.</b> Je Station '+x.days+' Regentage im Monat, '+x.mm+' Regen, tagsüber '+rng(w.stations.map(s=>Math.round(s.hi)),'\u00a0°C')+'.</p>'+
   '<table class="wt"><thead><tr><th scope="col">Station</th><th scope="col">Tag / Nacht</th><th scope="col">Regen</th><th scope="col">Regentage</th></tr></thead><tbody>'+
   w.stations.map(s=>'<tr><th scope="row">'+esc(s.n)+(s.est?'<sup>*</sup>':'')+'<span class="legs">'+esc(s.days)+'</span></th><td class="w">'+deg(s.hi)+' / '+deg(s.lo)+'\u00a0°C</td><td class="w">'+s.mm+'\u00a0mm</td><td class="w">'+s.rd+'</td></tr>').join('')+'</tbody></table>'+
@@ -217,10 +222,10 @@ const partyJs=`
  const C=${JSON.stringify(cols.map(c=>({k:c.k,ti:c.ti,base:c.base,df:c.df,name:c.name,val:c.val||null}))).replace(/</g,'\\u003c')},cs=[...document.querySelectorAll('[data-col]')],CK='dptravel-cols2',cnt=$('cnt');
  const draw=()=>{const st=read(),v=Party.view(Ps,st.adults,st.ages),on=C.map(()=>true);
   cs.forEach(c=>{on[+c.dataset.i]=c.checked});C.forEach((c,i)=>{if(c.k==='d')on[i]=on[c.base]});
-  const shown=on.filter(Boolean).length,fam=Ps.map((p,t)=>C.some((c,i)=>c.ti===t&&on[i]));
-  // Spalten, Karten und Kästen ausgeblendeter Reisen verschwinden (data-c = Spalte, data-t = Reise mit allen ihren Fassungen); die letzte gezeigte lässt sich nicht abwählen
+  const shown=on.filter(Boolean).length;
+  // Spalten, Karten und Kästen ausgeblendeter Reisen verschwinden (data-c = Spalte, data-cs = mehrere Spalten, etwa Reise und ihre Fassungen); die letzte gezeigte lässt sich nicht abwählen
   document.querySelectorAll('[data-c]').forEach(e=>{e.hidden=!on[+e.dataset.c]});
-  document.querySelectorAll('[data-t]').forEach(e=>{e.hidden=!fam[+e.dataset.t]});
+  document.querySelectorAll('[data-cs]').forEach(e=>{e.hidden=!e.dataset.cs.split(',').some(i=>on[+i])});
   cs.forEach(c=>{c.disabled=c.checked&&cs.filter(x=>x.checked).length===1});
   const rs=document.documentElement.style;rs.setProperty('--cols',Math.min(shown,2));rs.setProperty('--n',shown);
   if(cnt)cnt.textContent=shown===C.length?'':' (gezeigt: '+shown+' von '+C.length+' Spalten)';
@@ -311,7 +316,7 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 .who select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
 .who input{width:4.6rem;font-variant-numeric:tabular-nums}
 .who .small{flex-basis:100%}
-[data-c][hidden],[data-t][hidden],.box[hidden]{display:none!important}
+[data-c][hidden],[data-cs][hidden],.box[hidden]{display:none!important}
 .cols{align-items:center}.who.cols label.chip{flex-direction:row;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 11px;border:1px solid var(--muted);border-radius:999px;background:var(--bg);color:var(--ink);font-size:1rem;cursor:pointer}
 .who.cols input{width:18px;height:18px;min-height:0;margin:0;padding:0;accent-color:var(--ink)}
 .cols .chip:has(input:not(:checked)){border-color:var(--line);background:transparent;color:var(--muted)}.cols .chip:has(input:disabled){cursor:default}.cols .chip:has(input:focus-visible){outline:2px solid var(--route);outline-offset:2px}
@@ -357,7 +362,7 @@ tr.sum>th{color:var(--ink);font-weight:700}tr.sum>td{font-family:var(--display);
 <div class="wrap">
 <header class="head"><div><h1>Reisevergleich</h1><p>${(n=>n===2?'Zwei':n)(trips.length+cols.filter(c=>c.solo).length)} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}${cols.some(c=>c.k==='o')?(hasDiy?' und':', dazu')+' eigene Entwürfe':''}<span id="cnt"></span></p></div>${M.themeHtml}</header>
 <main>
-<section class="box"><h2>Was es kostet</h2>${colsHtml}${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb" data-t="'+i+'">'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>
+<section class="box"><h2>Was es kostet</h2>${colsHtml}${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb" '+csAt(cols.findIndex(c=>c.k==='a'&&c.ti===i))+'>'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>
 <p class="small">${notIn}</p>
 ${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit; beides kann derselbe Flug sein. Was davon abweicht, steht in der Anmerkung zur Reise.</p><ul class="small notes">'+cols.map((c,i)=>c.k==='d'||!c.fl?'':'<li data-c="'+i+'"><b>'+c.name+':</b> '+esc(c.fl.note)+'</li>').join('')+'</ul>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
