@@ -1,9 +1,9 @@
 // Eigene Reise ohne Veranstalter und ohne Vorlage (kein basis): ein verlängertes Wochenende in Paris Mitte März 2027, hin und zurück im Nachtzug ab Berlin.
-// Aufbau wie trips/japan-entschleunigt-herbst.js (own, boxes, compare:false). Neu hier: arrival (Kennzahl zur Anreise statt flight) und own.travel
+// Aufbau wie trips/japan-entschleunigt-herbst.js (own, boxes), aber ohne basis und ohne compare:false: eigene Spalte im Vergleich wie New York. Neu hier: arrival (Kennzahl zur Anreise statt flight) und own.travel
 // (die Anreise steckt in der Rechnung, die Summe ist damit der Endpreis). Kein Eintrag in flights.js, deshalb auch kein Abschnitt aus endBox.
 // Im Vergleich erscheint die Reise nicht: Sie steht nicht zur Wahl gegen die Fernreisen, sondern kommt 2027 dazu (Daryl, 31.12.2026: „eigene reise. ziel drei reisen 2027“).
 module.exports={
-variant:'E',compare:false,
+variant:'E',
 slug:'paris',url:'https://www.europeansleeper.eu/de/night-train-berlin-paris',stand:'31.12.2026',
 title:'Paris im Nachtzug Reiseverlauf',h1:'Paris im Nachtzug',sub:'Ein verlängertes Wochenende, 10. bis 15. März 2027: Mittwochabend in Berlin einsteigen, vier Tage und drei Nächte in Paris, Montagfrüh zurück',
 facts:['6 Tage, davon 4 in Paris','selbst gebucht','eigener Entwurf, kein Veranstalter','Berlin bis Paris'],
