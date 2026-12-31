@@ -38,7 +38,7 @@ function view(Ps,adults,ages){
     cheap:[q=>q.cheap,q=>q.flEst,i=>'<span class="legs">'+Ps[i].fl.legs.cheap+'</span>'],cheapTotal:[q=>q.trip+q.cheap,q=>q.est||q.flEst],
     fast:[q=>q.fast,q=>q.flEst,i=>'<span class="legs">'+Ps[i].fl.legs.fast+'</span>'],fastTotal:[q=>q.trip+q.fast,q=>q.est||q.flEst]});
   // Einreise und Visa: eigene Zeile unter dem Endpreis, fester Betrag je Person; darunter die Summe aus Endpreis und diesem Betrag
-  if(hasFl&&Ps.every(P=>P.extras))Object.assign(defs,{extras:[q=>q.extras,()=>false,i=>'<span class="legs">'+(adults+ages.length)+' × '+eur(Ps[i].extras.visa)+'</span>'],
+  if(hasFl&&Ps.every(P=>P.extras))Object.assign(defs,{extras:[q=>q.extras,()=>false,i=>'<span class="legs">'+(Ps[i].extras.visa?(adults+ages.length)+' × '+eur(Ps[i].extras.visa)+(Ps[i].extras.what?', ':''):'')+(Ps[i].extras.what||'')+'</span>'],
     withExtras:[q=>q.trip+q.cheap+q.extras,q=>q.est||q.flEst]});
   const rows={},wins={},verdict={},vals={};
   // vals: der Betrag je Reise als Zahl (null = nicht buchbar), für Vergleiche über die Spalten des Vergleichs hinweg
