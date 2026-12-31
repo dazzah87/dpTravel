@@ -91,7 +91,7 @@ boxes:[
  {h:'Warum dieser Termin',items:[
   'Eure Vorgaben: Frühjahr 2027, sechs bis sieben Nächte, Direktflug bevorzugt. Nicht möglich sind die erste Märzwoche, der 23. und 24. April und die Zeit von Mitte Mai bis Anfang Juni. Schulferien spielen erst ab August eine Rolle.',
   'Vorschlag: Dienstag, 27. April, bis Dienstag, 4. Mai 2027, sechs Nächte. In den zwei Wochen zwischen dem 25. April und dem 9. Mai hat die Flugsuche diese Tage als die günstigsten für einen Direktflug gefunden. Geprüft wurden nicht alle Tage einzeln.',
-  'Gegenüber Ostern spart das rund 1.100 €: Für den 20. bis 28. März (sieben Nächte, Direktflug mit United, Arthouse Hotel ohne Küche) kam der Endpreis mit ESTA auf rund 7.760 €. Die Flüge kosten mit Gepäck 2.251 € statt 3.226 €; das Arthouse Hotel kostet je Nacht fast gleich viel, 475 € statt 435 €. Der Unterschied kommt also aus dem Flug und aus der einen Nacht weniger.',
+  'Gegenüber Ostern spart das rund 1.100 €, beide Male mit drei Koffern gerechnet: Für den 20. bis 28. März (sieben Nächte, Direktflug mit United, Arthouse Hotel ohne Küche) kam der Endpreis mit ESTA auf rund 7.760 €. Die Flüge kosten mit drei Koffern 2.251 € statt 3.226 €; das Arthouse Hotel kostet je Nacht fast gleich viel, 475 € statt 435 €. Der Unterschied kommt also aus dem Flug und aus der einen Nacht weniger.',
   'Das Wetter ist besser: Ende April sind es im Mittel 17 Grad am Tag, Anfang Mai 22; Ende März nur 10. Im Park blüht es.',
   'Gebucht ist nichts. Sagt, wenn Termin, Dauer oder Unterkunft anders sein sollen; dann rechne ich neu.']},
  {h:'Ist Ende April eine gute Zeit?',items:[
@@ -104,7 +104,7 @@ boxes:[
   src:[['Wikipedia, Klima von New York, Station Central Park (dort: NOAA, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Climate_of_New_York_City']]},
  {h:'So würde ich buchen',ol:true,items:[
   'Zuerst die Reisepässe prüfen: Ohne Visum einreisen kann nur, wer einen eigenen elektronischen Reisepass hat, auch das Kind. Ein Kinderreisepass reicht nicht. Der Pass muss bis zum Tag der Ausreise gültig sein.',
-  'Flüge: den Direktflug hin und zurück auf einem Ticket. Der günstigste Tarif ist ohne Aufgabegepäck, und der Aufpreis für Koffer ist hoch (769 € für alle drei). Reicht euch ein Koffer für drei oder nur Handgepäck, spart ihr den größten Teil davon; das lässt sich bei der Buchung wählen. Auf Sitzplätze nebeneinander achten.',
+  'Flüge: den Direktflug hin und zurück auf einem Ticket. Der günstigste Tarif ist ohne Aufgabegepäck, und der Aufpreis für Koffer ist hoch (769 € für alle drei). Gerechnet ist mit zwei Koffern, geschätzt rund 513 €; den genauen Preis je Koffer zeigt erst die Buchung. Auf Sitzplätze nebeneinander achten.',
   'Gleich danach das Apartment, mit kostenloser Stornierung, und dabei die Betten für drei prüfen.',
   'ESTA für alle drei auf der amtlichen Seite esta.cbp.dhs.gov beantragen, spätestens 72 Stunden vor dem Abflug, besser einige Wochen vorher. Die Genehmigung gilt zwei Jahre. Andere Seiten verlangen für denselben Antrag ein Vielfaches.',
   'Zwei bis drei Wochen vorher: CityPASS kaufen und die Zeitfenster buchen, zuerst die Fähre zur Freiheitsstatue (erste Abfahrt am Morgen) und das Empire State Building.',
