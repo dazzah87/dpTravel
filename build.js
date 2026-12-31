@@ -216,7 +216,7 @@ const fill=(s,map)=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in map))throw new 
 const SRC=esc(new URL(T.url).hostname.replace(/^www\./,''));
 // Steckt die Anreise in der eigenen Rechnung (own.travel), ist sie schon der Endpreis; sonst kommt der Endpreis aus endpreis() (Reise, günstigste Flüge, Einreise und Visa)
 const OWNTOP=!!OWN&&!!T.own.travel,END=OWNTOP?null:M.endpreis(T);
-// Kurzfassung unter dem Kopf: der Endpreis in wenigen Posten mit Balken, was drin ist, was dazukommt, Eckdaten.
+// Kurzfassung unter der Karte: der Endpreis in wenigen Posten mit Balken, was drin ist, was dazukommt, Eckdaten.
 // Die Posten müssen genau den Endpreis ergeben. Auf Seiten mit Preisrechner rechnet engine.js die Felder mit id für eine andere Gruppe neu.
 function kurz(){const rows=[];
   if(OWN){for(const g of OWN.groups)rows.push({l:g.label,v:g.sum,est:g.est});

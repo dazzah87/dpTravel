@@ -8,7 +8,7 @@
 <title>{{TITLE}}</title>
 <meta name="claude:search" content="{{SEARCH}}">
 {{FONTS}}
-<style>/* Layout: Kopfzeile, Kurzfassung (Preis, Leistungen, Eckdaten), Bühne aus Karte, Tageskarte und Zeitleiste, darunter eingeklappt alles zum Nachlesen */
+<style>/* Layout: Kopfzeile, Bühne aus Karte, Tageskarte und Zeitleiste, Kurzfassung (Preis, Leistungen, Eckdaten), darunter eingeklappt alles zum Nachlesen */
 :root{color-scheme:light dark;
 --bg:#eef2ec;--land:#dde7d6;--sea:#b6d6da;--river:#7fb6c4;--ink:#16302b;--muted:#4f635d;--accent:#e08a1e;--route:#c2410c;--card:#fbfcf9;--line:#c7d3c6;--hill:#c9d8c2;
 --gain:color-mix(in srgb,#1f8a4c 80%,var(--ink));--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -255,7 +255,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .overview .sub{display:block;font-size:.875rem;color:var(--muted)}
 @container (min-width:801px){.overview td:nth-child(-n+3) .sub{white-space:nowrap}.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
-/* Kurzfassung unter dem Kopf: Preis in Posten, was drin ist, was dazukommt, Eckdaten. Alles Weitere steht eingeklappt unter der Karte (.mehr). */
+/* Kurzfassung unter der Karte: Preis in Posten, was drin ist, was dazukommt, Eckdaten. Alles Weitere steht eingeklappt unter der Karte (.mehr). */
 .kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 44px}
 .kurz h2{font-size:1.3rem}
 .kurz h3{font-family:var(--body);font-size:1rem;font-weight:700;margin-top:6px}
@@ -277,7 +277,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .kfacts b{font-family:var(--display);font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums}
 .kfacts span{font-size:.875rem;color:var(--muted)}
 .kurz a,.mehr a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
-.stagehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-top:10px}
+.stagehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
 .stagehead h2{font-size:1.3rem}
 .stage{grid-template-areas:"map day" "player player"}
 .stage>.mapbox{grid-area:map}.stage>.player{grid-area:player}.stage>.day{grid-area:day}
@@ -332,7 +332,6 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   {{THEME}}
 </header>
 <main>
-{{KURZ}}
 <div class="stagehead"><h2>Die Reise Tag für Tag</h2><p class="small">Tippt einen Tag an oder lasst die Reise ablaufen.</p></div>
 <section class="stage" aria-label="Animierter Reiseverlauf">
   <div class="mapbox">
@@ -374,6 +373,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   </article>
 </section>
 <p class="sr" id="live" aria-live="polite"></p>
+{{KURZ}}
 {{MEHR}}
 <p class="small foot">{{DATASRC}} {{RATED}} {{MAPSOURCE}}</p>
 </main>

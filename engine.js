@@ -263,7 +263,7 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  const num=v=>v.toLocaleString('de-DE'),end=(people,adults,ages,same)=>{if(!F||!$('endTotal'))return;
   const q=people?Party.quote(Object.assign({},P,{season:F.season}),adults,ages):{ok:false,why:'Bitte Personen eintragen'},set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
   $('endWho').textContent=!people?q.why:!q.ok?'für '+people+(people===1?' Person':' Personen')+': '+q.why:'für '+(same?Party.label(adults,ages):people+(people===1?' Person':' Personen'));
-  // Kurzfassung oben: dieselben Zahlen, Balken im Verhältnis zum größten Posten
+  // Kurzfassung: dieselben Zahlen, Balken im Verhältnis zum größten Posten
   const kz=v=>{const m=Math.max(...v.map(x=>x||0),1);['kTrip','kFl','kX'].forEach((id,i)=>{const e=$(id);if(!e)return;e.querySelector('b').textContent=v[i]===null?'–':eur(v[i]);e.style.setProperty('--w',v[i]===null?0:(v[i]/m).toFixed(3))})};
   set('kWho',$('endWho').textContent);
   if(!q.ok){for(const id of ['endTotal','endTrip','endFl','endSum','endX','endAll','endFast','kTotal'])set(id,'–');kz([null,null,null]);return}
