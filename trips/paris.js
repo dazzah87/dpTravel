@@ -1,11 +1,11 @@
-// Eigene Reise ohne Veranstalter und ohne Vorlage (kein basis): ein verlängertes Wochenende in Paris zu Beginn der Sommerferien 2027, hin und zurück im Nachtzug ab Berlin.
+// Eigene Reise ohne Veranstalter und ohne Vorlage (kein basis): ein verlängertes Wochenende in Paris Anfang Juli 2027, hin und zurück im Nachtzug ab Berlin.
 // Aufbau wie trips/japan-entschleunigt-herbst.js (own, boxes, compare:false). Neu hier: arrival (Kennzahl zur Anreise statt flight) und own.travel
 // (die Anreise steckt in der Rechnung, die Summe ist damit der Endpreis). Kein Eintrag in flights.js, deshalb auch kein Abschnitt aus endBox.
 // Im Vergleich erscheint die Reise nicht: Sie steht nicht zur Wahl gegen die Fernreisen, sondern kommt 2027 dazu (Daryl, 31.12.2026: „eigene reise. ziel drei reisen 2027“).
 module.exports={
 variant:'E',compare:false,
 slug:'paris',url:'https://www.europeansleeper.eu/de/night-train-berlin-paris',stand:'31.12.2026',
-title:'Paris im Nachtzug Reiseverlauf',h1:'Paris im Nachtzug',sub:'Ein verlängertes Wochenende zum Ferienbeginn, 30. Juni bis 5. Juli 2027: am Abend des letzten Schultags in Berlin einsteigen, drei Nächte in Paris, Montagfrüh zurück. Kein Schultag fällt aus',
+title:'Paris im Nachtzug Reiseverlauf',h1:'Paris im Nachtzug',sub:'Ein verlängertes Wochenende, 30. Juni bis 5. Juli 2027: Mittwochabend in Berlin einsteigen, vier Tage und drei Nächte in Paris, Montagfrüh zurück',
 facts:['6 Tage, davon 4 in Paris','selbst gebucht','eigener Entwurf, kein Veranstalter','Berlin bis Paris'],
 mapLabel:'Karte von Berlin bis Paris mit der Strecke des Nachtzugs über Hamburg und Brüssel',
 search:'Animierte Präsentation eines eigenen Entwurfs für ein verlängertes Wochenende in Paris mit Kind, hin und zurück im Nachtzug ab Berlin. Eine Karte zeichnet die Reise Tag für Tag, von der Abfahrt in Berlin über Hamburg und Brüssel bis zu den Zielen in Paris; daneben stehen Ort, Programm, Unterkunft und Fahrzeit des Tages. Darunter der Endpreis mit Zug, Hotel und Eintritten, der Buchungsweg und wie der Termin zustande kommt.',
@@ -33,7 +33,7 @@ places:{
 days:[
  {kind:'travel',h:4.5,hRail:4.5,tags:['Nachtzug','eigenes Abteil'],hl:'Einsteigen und schlafen gehen',scene:'train',t:'Abends in den Nachtzug',w:'Berlin → Paris',land:'Deutschland',at:'berlin',on:['berlin','hamburg'],icon:'🚆',mode:'Nachtzug',view:[52.6,10.2,7.5],
   route:['berlin','hamburg'],legs:['rail'],
-  li:['Mittwoch, 30. Juni, letzter Schultag vor den Sommerferien: Zeugnis abholen, packen, Abfahrt am Hauptbahnhof um 19:33','Ein Abteil nur für euch, mit fünf Liegen, Bettwäsche und Decke','Abendessen mitbringen: Der Speisewagen ist nicht in Betrieb','Der Zug hält in Hamburg; gelegentlich fährt er ab Berlin-Gesundbrunnen statt ab Hauptbahnhof, das steht kurz vorher in der Buchung'],mv:'Nachtzug, Abfahrt 19:33, bis Mitternacht rund 4,5 Std.',meal:'selbst mitgebracht'},
+  li:['Mittwoch, 30. Juni: Kita und Arbeit wie gewohnt, Abfahrt am Hauptbahnhof um 19:33','Ein Abteil nur für euch, mit fünf Liegen, Bettwäsche und Decke','Abendessen mitbringen: Der Speisewagen ist nicht in Betrieb','Der Zug hält in Hamburg; gelegentlich fährt er ab Berlin-Gesundbrunnen statt ab Hauptbahnhof, das steht kurz vorher in der Buchung'],mv:'Nachtzug, Abfahrt 19:33, bis Mitternacht rund 4,5 Std.',meal:'selbst mitgebracht'},
  {kind:'travel',h:10.25,hRail:10.25,tags:['Ankommen','Notre-Dame','Park'],hl:'Aufwachen in Belgien, mittags an der Seine',scene:'city',t:'Ankunft, Notre-Dame und Jardin du Luxembourg',w:'Paris',land:'Frankreich',at:'paris',on:['paris','hotel','notredame','luxembourg'],icon:'🚆',mode:'Nachtzug und Métro',view:[50.7,7.0,10.5],
   route:['hamburg','bruessel','paris'],legs:['rail','rail'],
   li:['Frühstück im Zug, über Lüttich und Brüssel nach Paris, Ankunft am Gare du Nord um 10:09','Mit der Métro 5 drei Stationen bis République, Koffer im Hotel abgeben','Zu Fuß durch das Marais zur Île de la Cité: Notre-Dame, seit Dezember 2024 wieder offen, Eintritt frei','Nachmittags im Jardin du Luxembourg: Segelboote auf dem Bassin, großer Spielplatz, Karussell','Donnerstag, 1. Juli: früh essen und schlafen, die Nacht im Zug war kurz'],mv:'Nachtzug seit Mitternacht rund 10 Std., die meisten davon im Schlaf; Métro 10 Min.',meal:'Frühstück im Zug, sonst nach eigener Wahl'},
@@ -46,7 +46,7 @@ days:[
   li:['Sonntag, 4. Juli: Koffer im Hotel lassen','Vormittags in den Jardin des Plantes: die Ménagerie, ein kleiner Zoo mit roten Pandas und Schneeleoparden, oder bei Regen und Hitze die Galerie der Evolution nebenan','Mittagessen im Marais, Proviant für den Zug einkaufen; sonntags haben viele Läden nur vormittags offen (eigenes Wissen)','Koffer holen, mit der Métro 5 zum Gare du Nord, Abfahrt um 18:00','Wieder ein Abteil nur für euch'],mv:'Métro 10 Min.; Nachtzug, Abfahrt 18:00, bis Mitternacht 6 Std.',meal:'nach eigener Wahl, Abendessen selbst mitgebracht'},
  {kind:'travel',h:10,hRail:10,tags:['Ankunft'],hl:'Zum Frühstück wieder in Berlin',scene:'train',t:'Ankunft in Berlin',w:'Berlin',land:'Deutschland',at:'berlin',on:['hamburg','berlin'],icon:'🚆',mode:'Nachtzug',view:[51.9,9.0,10.5],
   route:['bruessel','hamburg','berlin'],legs:['rail','rail'],
-  li:['Montag, 5. Juli: Ankunft am Hauptbahnhof um 10:00','Es sind Ferien: Der Tag bleibt zum Ausschlafen und Auspacken'],mv:'Nachtzug seit Mitternacht rund 10 Std., die meisten davon im Schlaf',meal:'Frühstück im Zug'},
+  li:['Montag, 5. Juli: Ankunft am Hauptbahnhof um 10:00','Der Rest des Tages bleibt zum Ausschlafen und Auspacken'],mv:'Nachtzug seit Mitternacht rund 10 Std., die meisten davon im Schlaf',meal:'Frühstück im Zug'},
  {fin:1,t:'Von Berlin nach Paris und zurück',w:'Die ganze Reise',land:'Deutschland und Frankreich',on:[],icon:'',mode:'Ganze Route',view:[51.4,7.6,13],
   li:['Nachtzug: 2 Nächte','Paris: 3 Nächte, 4 Tage'],stay:'5 Nächte: 3 im Hotel, 2 im Zug',mv:'Nachtzug, Métro und zu Fuß',meal:'Frühstück im Zug, sonst nach eigener Wahl'}
 ],
@@ -93,15 +93,15 @@ own:{
   'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe.']},
 boxes:[
  {h:'Warum dieser Termin?',items:[
-  'Der Nachtzug bestimmt den Termin. Den Nightjet der ÖBB gibt es seit Dezember 2025 nicht mehr; seit März 2026 fährt European Sleeper, aber nur dreimal je Woche: ab Berlin montags, mittwochs und freitags, ab Paris dienstags, donnerstags und sonntags. Ein gewöhnliches Wochenende geht damit nicht ohne Schultage: Ihr wäret frühestens am Montag um 10 Uhr zurück.',
-  'Der Ferienbeginn passt genau: Mittwoch, 30. Juni, ist der letzte Schultag, am Abend fährt der Zug. Vier Tage Paris von Donnerstag bis Sonntag, Rückkehr am Montag in den Ferien. Für euch sind es drei Urlaubstage: Donnerstag, Freitag und Montag.',
-  'Eure Sperren sind berücksichtigt: die erste Märzwoche, der 23. und 24. April und die Zeit von Mitte Mai bis Anfang Juni. Die Osterferien sind für New York vorgesehen, die Herbstferien für Japan.',
-  'Geprüft und verworfen: Pfingsten (14. bis 19. Mai) wäre ohne Schultag gegangen, fällt aber in eure Sperre. Himmelfahrt (Abfahrt Mittwoch, 5. Mai, Ankunft zurück am Montag, 10. Mai, um 10 Uhr) kostet im Zug doppelt so viel, am Montag fiele der Vormittag in der Schule aus, und der 10. Mai liegt am Rand eurer Sperre.',
-  'Nicht mit Preisen geprüft: die Winterferien (Abfahrt Freitag, 29. Januar, zurück am Dienstag, 2. Februar). Das ginge ebenfalls ohne Schultag, bei im Mittel 8 Grad am Tag.',
+  'Der Nachtzug bestimmt den Termin. Den Nightjet der ÖBB gibt es seit Dezember 2025 nicht mehr; seit März 2026 fährt European Sleeper, aber nur dreimal je Woche: ab Berlin montags, mittwochs und freitags, ab Paris dienstags, donnerstags und sonntags. Ein Wochenende von Freitag bis Sonntag ließe nur eine Nacht in Paris.',
+  'Deshalb Mittwochabend hin und Sonntagabend zurück: vier Tage Paris von Donnerstag bis Sonntag. Für euch sind es drei Urlaubstage, Donnerstag, Freitag und Montag. Schulferien spielen bis zur Einschulung im August 2027 keine Rolle; die Schließzeit der Kita in den letzten drei Wochen der Sommerferien liegt später.',
+  'Eure Sperren sind berücksichtigt: die erste Märzwoche, der 23. und 24. April und die Zeit von Mitte Mai bis Anfang Juni. Mit New York im Frühjahr überschneidet sich der Termin nicht.',
+  'Verglichen habe ich dasselbe Muster (Mittwoch bis Montag, eigenes Abteil) an anderen Terminen. 16. bis 21. Juni: Zug 789,94 € im Schlafwagen, aber das Hotel dieser Seite ist nicht frei und vergleichbare im Marais kosten ab 905 € mit zwei Sternen. 14. bis 19. April: Zug 879,96 €, im Mittel 17 Grad am Tag; den Hotelpreis habe ich dafür nicht bekommen. Himmelfahrt (5. bis 10. Mai): Zug 1.689,96 €.',
+  'Der Wochentag zählt mehr als die Jahreszeit: Mittwochs hin und dienstags zurück ist am günstigsten (im April je 349,99 € im eigenen Abteil), freitags hin und sonntags zurück am teuersten (im April je 599,99 €).',
   'Wetter: In Paris sind es im Juli im Mittel 26 Grad am Tag und 16 in der Nacht, bei 59 mm Regen an rund 7 Tagen im Monat (Station Parc Montsouris, Mittel 1991 bis 2020). Das sind Mittelwerte, keine Vorhersage; Hitzetage über 30 Grad kommen vor (eigenes Wissen). Dafür stehen der Louvre und die Galerie der Evolution im Plan, und das Hotel hat laut Booking.com eine Klimaanlage.',
   'Anfang Juli ist Hauptsaison. Eiffelturm und Louvre sind voll; ohne vorab gebuchtes Zeitfenster würde ich nicht hingehen. Der Nationalfeiertag am 14. Juli mit seinen Sperrungen liegt nach eurer Reise.',
   'Ob eure Familie Paris schon kennt, weiß ich nicht. Der Plan nimmt an, dass für das Kind alles neu ist, und setzt auf wenige große Ziele mit viel Park dazwischen.'],
-  src:[['European Sleeper, Nachtzug Berlin–Paris','https://www.europeansleeper.eu/de/night-train-berlin-paris'],['Kalenderpedia, Ferien in Berlin 2027','https://www.kalenderpedia.de/ferien/ferien-berlin-2027.html'],['Wikipedia, Klimatabelle Paris (Parc Montsouris, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Paris']]},
+  src:[['European Sleeper, Nachtzug Berlin–Paris','https://www.europeansleeper.eu/de/night-train-berlin-paris'],['Wikipedia, Klimatabelle Paris (Parc Montsouris, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Paris']]},
  {h:'So würde ich buchen',ol:true,items:[
   'Zuerst den Zug: Für beide Fahrten sind heute alle Klassen frei. Hin- und Rückfahrt lassen sich in einer Buchung zusammenfassen.',
   'Vor dem Bezahlen den Tarif ansehen: Mit „Good Night“ oder „Flex Night“ bekommt ihr das Geld zurück, wenn sich der Plan ändert.',
@@ -118,8 +118,8 @@ boxes:[
   'Die Zeiten können sich noch ändern, das schreibt der Anbieter bei der Buchung dazu.'],
   src:[['European Sleeper, Buchung','https://booking.europeansleeper.eu/de'],['The Man in Seat 61, European Sleeper Paris–Berlin','https://www.seat61.com/trains-and-routes/european-sleeper-paris-berlin.htm']]},
  {h:'Varianten',items:[
-  'Zwei Tage länger: zurück am Dienstag, 6. Juli, um 17:42, Ankunft am Mittwoch. Der Zug fährt an dem Tag; Preise habe ich dafür nicht abgerufen.',
-  'Zurück am Tag statt in der Nacht: Zwischen Paris und Berlin fährt ein direkter ICE in rund acht Stunden (eigenes Wissen, Preis und Fahrplan für Juli 2027 nicht geprüft). Dann wäret ihr an jedem Wochentag frei.',
+  'Zwei Tage länger: zurück am Dienstag, 6. Juli, um 17:42, Ankunft am Mittwoch. Der Zug fährt an dem Tag; Preise habe ich dafür nicht abgerufen, dienstags war die Rückfahrt in meinen Stichproben günstiger als sonntags.',
+  'Zurück am Tag statt in der Nacht: Zwischen Paris und Berlin fährt ein direkter ICE in rund acht Stunden (eigenes Wissen, Preis und Fahrplan für Juli 2027 nicht geprüft). Dann wäret ihr nicht an die Fahrtage gebunden.',
   'Disneyland Paris statt Louvre und Montmartre: mit der RER A rund 40 Minuten ab Châtelet. Ein voller Tag und teuer; Preise habe ich nicht gesucht.',
   'Versailles als halber Tag: Schloss und vor allem der Park mit Booten und Rädern, mit der RER C rund 40 Minuten. Montags ist das Schloss zu (eigenes Wissen), das trifft euch nicht.',
   'Ein Apartment mit Küche statt Hotel: Aparthotel Adagio Montmartre für 911 € in denselben Nächten, bei Google mit 4,4 von 5 bewertet (1.199 Bewertungen), dafür weiter vom Zentrum.']}
