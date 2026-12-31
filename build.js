@@ -160,8 +160,10 @@ function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.s
   // Zum Vergleich: die Veranstalterreise, von der der Entwurf abgeleitet ist, und deren Route selbst gebucht (diy.js)
   let cmp='';
   if(T.basis){const B=require('./trips/'+T.basis+'.js'),bf=M.flights(B),D=require('./diy.js'),d=D.trips[T.basis];
-    if(bf){cmp='Zum Vergleich: '+esc((B.variant?B.variant+': ':'')+B.h1)+' kostet beim Veranstalter für dieselbe Gruppe zum selben Termin '+M.eur(bf.trip);
-      if(d){const sub=d.groups.reduce((a,g)=>a+g.items.reduce((b,x)=>b+x[2],0),0);cmp+=', dieselbe Route mit '+(NUMWORD[B.stays.length]||B.stays.length)+' Unterkünften selbst gebucht rund '+M.eur(Math.round((sub+Math.round(sub*D.buffer))/10)*10)+' (eigene Recherche, Stand '+esc(D.asOf)+')'}
+    // Hat der Entwurf einen eigenen Termin, gilt beim Veranstalter die Preiszeile für diesen Termin; die Recherche in diy.js bleibt die zum Termin der Reise aus basis und nennt ihn
+    if(bf){const other=!!FLT&&FLT.dates!==bf.dates,at=other?M.tripAt(B,FLT.dates):null;
+      cmp='Zum Vergleich: '+esc((B.variant?B.variant+': ':'')+B.h1)+' kostet beim Veranstalter für dieselbe Gruppe '+(!other?'zum selben Termin '+M.eur(bf.trip):at!==null?'zu eurem Termin laut Preistabelle '+M.eur(at):'zum Termin '+esc(bf.dates)+' '+M.eur(bf.trip));
+      if(d){const sub=d.groups.reduce((a,g)=>a+g.items.reduce((b,x)=>b+x[2],0),0);cmp+=', dieselbe Route mit '+(NUMWORD[B.stays.length]||B.stays.length)+' Unterkünften selbst gebucht '+(other?'zum Termin '+esc(bf.dates)+' ':'')+'rund '+M.eur(Math.round((sub+Math.round(sub*D.buffer))/10)*10)+' (eigene Recherche, Stand '+esc(D.asOf)+')'}
       else console.warn('Hinweis: Für '+T.basis+' steht nichts in diy.js; im Vergleichssatz fehlt der Preis für dieselbe Route selbst gebucht.');
       cmp='<p class="small">'+cmp+'.</p>'}
     else console.warn('Hinweis: Für '+T.basis+' stehen keine Flüge in flights.js; der Vergleichssatz unter der Rechnung entfällt.')}

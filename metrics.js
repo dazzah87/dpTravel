@@ -39,6 +39,11 @@ const flightEntry=slug=>{const f=F.trips[slug];if(!f||!f.same)return f;
 const md=s=>{const m=/(\d{2})\.(\d{2})\./.exec(s);return m?+m[2]*100+ +m[1]:null};
 const inSeason=(dates,season)=>{const p=String(season).split('–'),a=md(p[0]),b=md(p[1]||''),d=md(dates);return a===null||b===null||d===null||(a<=b?d>=a&&d<=b:d>=a||d<=b)};
 const warned=new Set();
+// Reisepreis des Veranstalters für die Startgruppe nach einer Zeile der Preistabelle
+const rowPrice=(T,row)=>{const B=bands(T),low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi));
+  return F.party.adults*num(row[1])+F.party.ages.reduce((s,a)=>s+num(row[(a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col)+1]),0)};
+// Derselbe Preis zu einem anderen Termin ('TT.MM.–TT.MM.JJJJ'): die Zeile, in deren Reisezeit der erste Tag liegt; null, wenn keine passt oder die Zeilen anders geschrieben sind
+const tripAt=(T,dates)=>{const row=T.prices&&md(dates)!==null&&T.prices.rows.find(r=>md(r[0])!==null&&md(String(r[0]).split('–')[1]||'')!==null&&inSeason(dates,r[0]));return row?rowPrice(T,row):null};
 function flights(T){const f=flightEntry(T.slug);if(!f)return null;
   let row,trip;
   if(T.own&&T.basis&&F.trips[T.slug].same&&F.trips[T.slug].same!==T.basis)throw new Error('flights.js: same bei '+T.slug+' muss die Reise aus basis nennen ('+T.basis+')');
@@ -47,8 +52,7 @@ function flights(T){const f=flightEntry(T.slug);if(!f)return null;
     row=[T.own.dates||f.dates];trip=own(T).total}
   else{row=T.prices.rows[f.season];if(!row)throw new Error('flights.js: season '+f.season+' fehlt in '+T.slug);
   if(!inSeason(f.dates,row[0]))throw new Error('flights.js: season '+f.season+' bei '+T.slug+' ist die Reisezeit '+row[0]+', der Flugtermin '+f.dates+' liegt nicht darin');
-  const B=bands(T),low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi));
-  trip=F.party.adults*num(row[1])+F.party.ages.reduce((s,a)=>s+num(row[(a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col)+1]),0)}
+  trip=rowPrice(T,row)}
   const x=f.extra;if(x&&!F.sources[x.src])throw new Error('flights.js: src von extra fehlt oder unbekannt in '+T.slug);
   const xp=x?x.price:0,xt=x?['Dazu '+x.label+' '+eur(x.price)+': '+x.text+', Preis von '+F.sources[x.src][0]]:[];
   // Weicht die Startgruppe von der Flugsuche ab, gilt der Preis je Sitz mal Zahl der Reisenden, wie in party.js (est = geschätzt); raw bleibt der Preis der Suche
@@ -89,4 +93,4 @@ const themeJs=`
 // Woran build.js erkennt, ob die in data/osm/ abgelegte Strecke eines Tages noch zur Reisedatei passt
 const routeKey=(T,d)=>{const c=x=>{const p=typeof x==='string'?(T.places[x].real||T.places[x].c):x;return p.map(v=>v.toFixed(4)).join(',')};
  return d.route.map(c).join(';')+'|'+d.route.slice(1).map((_,i)=>(d.legs||[])[i]||'road').join(',')};
-module.exports={own,routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};
+module.exports={own,tripAt,routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};
