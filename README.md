@@ -25,7 +25,7 @@ GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht 
 | `engine.js` | Logik der Seite im Browser: Karte, Animation, Zeitleiste, Preisrechner |
 | `metrics.js` | Kennzahlen und gemeinsame Bausteine für Einzelseite und Vergleich |
 | `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
-| `diy.js` | Eigene Recherche „selbst gebucht“: was dieselbe Route einzeln gebucht kostet, mit Posten, Quellen, Annahmen und Stand; erscheint im Vergleich als hervorgehobene Spalte |
+| `diy.js` | Eigene Recherche „selbst gebucht“: was dieselbe Route einzeln gebucht kostet, mit Posten, Quellen, Annahmen und Stand; erscheint im Vergleich als hervorgehobene Spalte neben jeder Reise (A1, B1 ...) |
 | `nebenkosten.js` | Feste Nebenkosten je Reise: Gebühren für Einreise und Visa je Person, mit Quellen und Stand; im Vergleich eigene Zeilen unter dem Endpreis |
 | `wetter.js` | Wetter im Reisemonat je Station (langjährige Mittelwerte) mit Quellen und Stand; im Vergleich ein eigener Abschnitt |
 | `fonts.js`, `fonts/` | Die beiden Schriften als Dateien und ihre feste Einbettung in jede Seite; die Seiten laden nichts von außen |

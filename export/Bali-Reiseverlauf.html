@@ -410,15 +410,16 @@ function view(Ps,adults,ages){
   // Einreise und Visa: eigene Zeile unter dem Endpreis, fester Betrag je Person; darunter die Summe aus Endpreis und diesem Betrag
   if(hasFl&&Ps.every(P=>P.extras))Object.assign(defs,{extras:[q=>q.extras,()=>false,i=>'<span class="legs">'+(adults+ages.length)+' × '+eur(Ps[i].extras.visa)+'</span>'],
     withExtras:[q=>q.trip+q.cheap+q.extras,q=>q.est||q.flEst]});
-  const rows={},wins={},verdict={};
-  for(const k in defs){rows[k]=cell(...defs[k]);wins[k]=k==='extras'?-1:win(defs[k][0])}
+  const rows={},wins={},verdict={},vals={};
+  // vals: der Betrag je Reise als Zahl (null = nicht buchbar), für Vergleiche über die Spalten des Vergleichs hinweg
+  for(const k in defs){rows[k]=cell(...defs[k]);vals[k]=Q.map(q=>q.ok?defs[k][0](q):null);wins[k]=k==='extras'?-1:win(defs[k][0])}
   const say=(k,text)=>{const i=wins[k];verdict[k]=i<0?'':'<b>'+text+':</b> '+Ps[i].name+' ('+eur(defs[k][0](Q[i]))+' gegenüber '+list(Q.map((q,j)=>j===i?null:q.ok?eur(defs[k][0](q)):'nicht buchbar').filter(Boolean))+')'};
   say('family','Günstiger ohne Flug, günstigste Reisezeit');
   if(hasFl){say('cheapTotal','Günstiger mit dem günstigsten Flug');say('fastTotal','Günstiger mit dem schnellsten Flug')}
   if(defs.withExtras)say('withExtras','Günstiger mit dem günstigsten Flug, Einreise und Visa');
   const s=Ps[0].searched,notes=Q.map((q,i)=>q.notes.length?Ps[i].name+': '+q.notes.join('; ')+'.':'').filter(Boolean);
   if(hasFl&&Q.some(q=>q.ok&&q.flEst))notes.push('Flugpreise hochgerechnet: Gesucht wurde für '+s.adults+' Erwachsene + '+s.children+' Kind (2 bis 11 Jahre), daraus der Preis je Sitz mal Zahl der Reisenden. Der echte Preis für diese Gruppe kann abweichen.');
-  return {party:label(adults,ages),rows,wins,verdict,notes:notes.join(' ')}}
+  return {party:label(adults,ages),rows,wins,vals,verdict,notes:notes.join(' ')}}
 const api={eur,label,list,quote,view};
 if(typeof module!=='undefined')module.exports=api;else root.Party=api;
 })(this);
