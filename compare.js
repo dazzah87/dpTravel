@@ -22,7 +22,13 @@ const NK=require('./nebenkosten.js'),W=require('./wetter.js'),hasNk=hasFl&&trips
 const deg=n=>String(Math.round(n)),rng=(a,u)=>{const lo=Math.min(...a),hi=Math.max(...a);return (lo===hi?lo:lo+' bis '+hi)+u};
 const wSt=trips.map(t=>hasW?W.trips[t.slug].stations:[]),wDays=wSt.map(s=>rng(s.map(x=>x.rd),'')),wMm=wSt.map(s=>rng(s.map(x=>x.mm),'\u00a0mm'));
 // Reisen mit eigenem Termin tragen in wetter.js ein eigenes month; sind die Monate verschieden, steht der Monat je Reise dabei.
-const wMon=trips.map(t=>hasW?W.trips[t.slug].month||W.month:''),wOne=wMon.every(m=>m===wMon[0]),wTitle=wOne?'im '+esc(wMon[0]):'im Reisemonat';
+const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],MDAYS=[31,28,31,30,31,30,31,31,30,31,30,31];
+const wMon=trips.map(t=>hasW?W.trips[t.slug].month||W.month:''),wLen=wMon.map(m=>MDAYS[MONTHS.indexOf(m)]||31);
+// Der Monat in wetter.js muss zum Flugtermin passen (Monat des ersten oder letzten Tages); sonst stünden Werte eines anderen Monats unter falscher Überschrift
+if(hasW)trips.forEach((t,i)=>{if(!MONTHS.includes(wMon[i])){console.error('wetter.js: month fehlt oder ist kein Monatsname bei '+t.slug);process.exit(1)}
+ const ms=FL[i]?[...String(FL[i].dates).matchAll(/\d{2}\.(\d{2})\./g)].map(m=>MONTHS[+m[1]-1]):[];
+ if(ms.length&&!ms.includes(wMon[i])){console.error('wetter.js: month '+wMon[i]+' bei '+t.slug+' passt nicht zum Flugtermin '+FL[i].dates+' in flights.js. Eigenes month eintragen und die Werte für den Monat recherchieren.');process.exit(1)}});
+const wOne=wMon.every(m=>m===wMon[0]),wTitle=wOne?'im '+esc(wMon[0]):'im Reisemonat';
 const nkData=t=>({visa:NK.trips[t.slug].visa.eur});
 const P0=M.F.party,Ps=trips.map((t,i)=>Object.assign(M.priceData(t,names[i]),hasNk?{extras:nkData(t)}:{})),V=M.Party.view(Ps,P0.adults,P0.ages);
 const pl='<span class="party">'+esc(V.party)+'</span>',dyn=(label,key)=>[label,V.rows[key],V.wins[key],key];
@@ -30,6 +36,8 @@ const pl='<span class="party">'+esc(V.party)+'</span>',dyn=(label,key)=>[label,V
 const D=require('./diy.js'),r10=n=>Math.round(n/10)*10,dParty=M.Party.label(D.party.adults,D.party.ages),tag=i=>esc(trips[i].variant||trips[i].title);
 // Die Endpreise dieser Spalte nehmen den Flugpreis der Suche unverändert, deshalb muss die Gruppe von diy.js zur Flugsuche passen
 {const s=M.F.searched;if(hasFl&&!(D.party.adults===s.adults&&D.party.ages.length===s.children&&D.party.ages.every(a=>a<=11))){console.error('diy.js: party ('+dParty+') passt nicht zur Flugsuche in flights.js (searched: '+s.adults+' Erwachsene + '+s.children+' Kind bis 11 Jahre). Beides auf dieselbe Gruppe bringen.');process.exit(1)}}
+{const bad=[];for(const t of trips)for(const g of (D.trips[t.slug]||{}).groups||[])for(const x of g.items||[])if(typeof x[2]!=='number'||!(x[2]>0))bad.push(t.slug+': '+x[0]);
+ if(bad.length){console.error('diy.js: Posten ohne Preis:\n- '+bad.join('\n- '));process.exit(1)}}
 const diy=trips.map((t,i)=>{const d=D.trips[t.slug];if(!d||!hasFl)return null;
  const groups=d.groups.map(g=>({...g,sum:g.items.reduce((a,x)=>a+x[2],0)})),sub=groups.reduce((a,g)=>a+g.sum,0),buf=Math.round(sub*D.buffer),total=r10(sub+buf);
  return {groups,sub,buf,total,notes:d.notes,agency:M.Party.quote(Ps[i],D.party.adults,D.party.ages).trip}});
@@ -53,7 +61,7 @@ const dDyn={hotels:dCell(dLines(d=>'darin '+dHotels(d))+dSwap),dates:'<td class=
 const rows=[
  ['Dauer',K.map(k=>k.N+' Tage'),null],
  ['Reiseart',trips.map(t=>esc(t.facts[1])),null],
- ['Transferzeit laut Programm',K.map(k=>M.fmtH(k.hours)),adv(K.map(k=>k.hours),true)],
+ ['Transferzeit laut Programm',K.map(k=>M.fmtH(k.hours)+(k.rail?'<span class="legs">davon '+M.fmtH(k.rail)+' in der Bahn</span>':'')),adv(K.map(k=>k.hours),true)],
  ['Längste Etappe',K.map(k=>M.fmtH(k.longest)+', Tag '+k.longestDay),adv(K.map(k=>k.longest),true)],
  ['Etappen ab 3 Std.',K.map(k=>String(k.longDrives)),adv(K.map(k=>k.longDrives),true)],
  ['Hotelwechsel',K.map(k=>String(k.changes)),adv(K.map(k=>k.changes),true)],
@@ -62,7 +70,7 @@ const rows=[
  ['Reisetage',K.map(k=>String(k.travel)),adv(K.map(k=>k.travel),true)],
  ['Google-Bewertung der Unterkünfte',K.map(k=>k.ratings.length?String(Math.min(...k.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...k.ratings).toFixed(1)).replace('.',',')+'\u00a0von\u00a05':'keine Angabe'),null],
  ['Altersempfehlung',trips.map(t=>esc(t.facts[2])),null],
- hasW?['Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',wSt.map((s,i)=>wDays[i]+' von 31'+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)),null]:[null,null],
+ hasW?['Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',wSt.map((s,i)=>wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)),null]:[null,null],
  ['Zeitverschiebung',trips.map(t=>esc(t.tz[0])+', '+esc(t.tz[1])),null],
  ['Flug ab Deutschland',trips.map(t=>esc(t.flight.out)+' '+esc(t.flight.back)),null],
  ['Katalogpreis pro Erwachsenem',K.map(k=>k.adultMin===k.adultMax?M.eur(k.adultMin):M.eur(k.adultMin)+' bis '+M.eur(k.adultMax)),adv(K.map(k=>k.adultMin),true)],
@@ -108,7 +116,7 @@ const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Se
    g.items.map(x=>'<li><span><b>'+esc(x[0])+'</b><span class="dd">'+esc(x[1])+rate(x[3])+'</span></span><span class="pr">'+M.eur(x[2])+'</span></li>').join('')+'</ul>'+
    (ks.length?'<p class="small">'+(ks.length>1?'Quellen':'Quelle')+': '+ks.map(srcLink).join(', ')+'</p>':'')+'</div>'}).join('')+
   '<ul class="small notes">'+d.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details></article>').join('')+'</div>'+
- '<p class="small">Hotels mit Frühstück, ein Zimmer für alle; Preise vom '+esc(D.asOf)+', sie ändern sich täglich. „Geschätzt“ heißt: übliche Preise, kein festes Angebot.</p></section>';
+ '<p class="small">Hotels mit Frühstück, soweit die Anmerkungen zur Reise nichts anderes sagen, ein Zimmer für alle; Preise vom '+esc(D.asOf)+', sie ändern sich täglich. „Geschätzt“ heißt: übliche Preise, kein festes Angebot.</p></section>';
 // Kasten zu den festen Nebenkosten: je Reise, welche Gebühren bei der Einreise anfallen, mit Quelle
 const nkLink=k=>'<a href="'+esc(NK.sources[k][1])+'" target="_blank" rel="noopener">'+esc(NK.sources[k][0])+'</a>';
 const nkBox=!hasNk?'':'<section class="box" id="neben"><h2>Einreise und Visa</h2>'+
@@ -131,7 +139,7 @@ const wBox=!hasW?'':'<section class="box" id="wetter"><h2>Wetter '+wTitle+'</h2>
 const verdict=[];
 // Jede Zeile trägt Werte und Wortlaut je Reise mit, damit der Browser sie für die eingeblendeten Spalten neu schreibt
 const cmp=(label,vals,low,fmt)=>{const i=best(vals,low),f=vals.map(fmt);verdict.push('<li data-cmp="'+esc(label)+'" data-v="'+esc(JSON.stringify(vals))+'" data-f="'+esc(JSON.stringify(f))+'" data-low="'+(low?1:0)+'"'+(i<0?' hidden>':'><b>'+label+':</b> '+names[i]+' ('+f[i]+' gegenüber '+M.Party.list(f.filter((v,j)=>j!==i))+')')+'</li>')};
-if(trips.length>1){cmp('Weniger Zeit im Auto und Boot',K.map(k=>k.hours),true,M.fmtH);cmp('Mehr freie Tage',K.map(k=>k.free),false,String);cmp('Weniger Hotelwechsel',K.map(k=>k.changes),true,String);
+if(trips.length>1){cmp('Weniger Zeit unterwegs in Fahrzeug, Bahn und Boot',K.map(k=>k.hours),true,M.fmtH);cmp('Mehr freie Tage',K.map(k=>k.free),false,String);cmp('Weniger Hotelwechsel',K.map(k=>k.changes),true,String);
  cmp('Mehr Programmtage',K.map(k=>k.program),false,String);
  if(hasFl){cmp('Kürzeste Flugzeit hin und zurück',FL.map(f=>f.fast.hours),true,M.fmtH)}
  for(const k in V.verdict)verdict.push('<li data-verdict="'+k+'"'+(V.verdict[k]?'':' hidden')+'>'+V.verdict[k]+'</li>')}
@@ -278,11 +286,11 @@ tr.sum>th{color:var(--ink);font-weight:700}tr.sum>td:not(.diy),tr.sum .dl b{font
 <main>
 <section class="box"><h2>Was es kostet</h2>${colsHtml}${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb" data-c="'+i+'">'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>
 <p class="small">${notIn}</p>
-${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit.</p><ul class="small notes">'+trips.map((t,i)=>'<li data-c="'+i+'"><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}
+${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit; beides kann derselbe Flug sein. Was davon abweicht, steht in der Anmerkung zur Reise.</p><ul class="small notes">'+trips.map((t,i)=>'<li data-c="'+i+'"><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
 </section>
 <section class="box"><h2>Die Reise im Vergleich</h2><div class="tablewrap">${table}</div>
-<p class="small">Transferzeit: Summe der im Programm genannten Fahr- und Bootszeiten, ohne Flüge und Zug. Die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
+<p class="small">Transferzeit: Summe der Zeiten in Fahrzeug, Bahn und Boot von Ort zu Ort und bei Ausflügen, ohne Flüge und ohne Wege innerhalb einer Stadt. Wo der Anbieter keine Zeit nennt, ist sie geschätzt; das steht dann am Tag auf der Seite der Reise. Die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
 </section>
 ${verdict.length?'<section class="box" id="verdict"><h2>Was die Zahlen sagen</h2><ul class="verdict">'+verdict.join('')+'</ul></section>':''}
 ${nkBox}
