@@ -5,5 +5,5 @@
 module.exports={
  label:'Reisejahr 2027',
  trips:['paris','new-york','japan-entschleunigt-herbst'],
- notes:{paris:'Termin ist ein Vorschlag, noch nicht zugesagt'}
+ notes:{}
 };
