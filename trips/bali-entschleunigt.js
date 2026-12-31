@@ -1,7 +1,7 @@
 // Eigener Entwurf: die Bali-Reise (trips/bali.js) mit weniger Ortswechseln. Kein Angebot eines Veranstalters, alles einzeln zu buchen.
 // own: was die Reise selbst gebucht kostet, aufgebaut wie ein Eintrag in diy.js (est:true = geschätzt, list:true = Preisliste eines Anbieters ohne Angebot für den Termin, src = Schlüssel in sources;
 // je Posten: Name, Erläuterung, Euro, optional Bewertung, optional abweichende Quelle). Die Reise braucht dann keine prices.
-// compare:false hält die Reise aus dem Vergleich heraus; basis nennt die Veranstalterreise, von der sie abgeleitet ist.
+// compare:false: im Vergleich keine eigene Reise, sondern eine Spalte neben der Reise aus basis; basis nennt die Veranstalterreise, von der sie abgeleitet ist.
 module.exports={
 variant:'B2',compare:false,basis:'bali',
 slug:'bali-entschleunigt',url:'https://www.familien-reisen.com/privatreisen/bali-for-family-deluxe/',stand:'31.12.2026',

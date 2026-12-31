@@ -1,6 +1,6 @@
 // node compare.js  ->  out/vergleich/index.html  (alle Reisen aus trips/ nebeneinander)
 const fs=require('fs'),path=require('path'),M=require('./metrics.js');
-// node compare.js [reise ...]: ohne Angabe alle Reisen, sonst nur die genannten; Reisen mit compare:false (eigene Entwürfe ohne Veranstalterpreis) bleiben draußen
+// node compare.js [reise ...]: ohne Angabe alle Reisen, sonst nur die genannten; Reisen mit compare:false (eigene Entwürfe mit basis) sind keine eigene Reise, sondern eine Spalte neben ihrer Reise
 const only=process.argv.slice(2);
 const files=fs.readdirSync(path.join(__dirname,'trips')).filter(f=>f.endsWith('.js')).map(f=>require('./trips/'+f)),byVar=(a,b)=>String(a.variant).localeCompare(String(b.variant));
 const trips=files.filter(t=>t.compare!==false&&t.prices&&(!only.length||only.includes(t.slug))).sort(byVar);

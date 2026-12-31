@@ -477,7 +477,7 @@
       "kind": "card",
       "refersTo": "day-card",
       "description": "Ein Reisetag: Nummer, Ort, Titel, Programm.",
-      "html": "<article class=\"ds-daycard\"><div class=\"ds-top\"><div class=\"ds-daynum\"><b>3</b><span>Tag von 15</span></div><span class=\"ds-land\">Vietnam</span></div><p class=\"ds-where\"><span>Hanoi</span></p><h2 class=\"ds-dtitle\">Altstadt und Wasserpuppen</h2><ul class=\"ds-list\"><li>Stadtrundgang</li><li>Wasserpuppentheater</li></ul></article>",
+      "html": "<article class=\"ds-daycard\"><div class=\"ds-top\"><div class=\"ds-daynum\"><b>3</b><span>Tag von 13</span></div><span class=\"ds-land\">Japan</span></div><p class=\"ds-where\"><span>Kyoto</span></p><h2 class=\"ds-dtitle\">Tempel und Bambuswald</h2><ul class=\"ds-list\"><li>Stadtrundgang</li><li>Teezeremonie</li></ul></article>",
       "css": ".ds-daycard{font-family:Figtree,system-ui,sans-serif;background:#fbfcf9;color:#16302b;border:1px solid #c7d3c6;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;max-width:360px;line-height:1.55}.ds-top{display:flex;justify-content:space-between;align-items:flex-start}.ds-daynum{display:flex;align-items:baseline;gap:10px;font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;color:#c2410c;font-weight:700}.ds-daynum b{font-size:1.5rem;line-height:.9}.ds-daynum span{letter-spacing:.08em;text-transform:uppercase}.ds-land{border:1px solid #c7d3c6;border-radius:999px;padding:3px 12px;font-size:.875rem;font-weight:700}.ds-where{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-weight:700;font-size:2rem;line-height:1.15;margin:0}.ds-where span{background:linear-gradient(transparent 58%,color-mix(in srgb,#e08a1e 55%,transparent) 58%);padding:0 .12em}.ds-dtitle{font-size:1.2rem;font-weight:600;color:#4f635d;margin:-8px 0 0}.ds-list{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}.ds-list li::marker{color:#e08a1e}"
     },
     {
@@ -606,6 +606,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "35ac06c822354f8f639441e75b5d5adfbed4c8fd25ea6e2ad6beb83a1f4cf929"
+    "digest": "0195cf42f89d93af6dfec0064511f19e2013178c6eead86da1b4c24892291500"
   }
 }
