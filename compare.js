@@ -34,7 +34,7 @@ const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{
 const dSwap=trips.map((t,i)=>{const w=(D.trips[t.slug]||{}).swap||[];return '<span class="legs">'+shorts[i]+': '+(w.length?'dieselben Häuser, nur in '+w.map(x=>esc(x.place)+' '+hLink(x.name)+' statt '+esc(x.for)+' ('+hMeta(x.s,0,x.r)+')').join('; '):'dieselben Häuser')+'</span>'}).join('');
 const dHotels=d=>{const g=d.groups.find(g=>/^Unterk/.test(g.label));return g?M.eur(g.sum):'keine Angabe'};
 // Ersparnis gegenüber dem Veranstalter für dieselbe Gruppe und dieselben Flüge; nur wenn selbst gebucht günstiger ist
-const dSave=d=>{const v=d?r10(d.agency-d.total):0;return v>0?'<span class="save">rund '+M.eur(v)+' günstiger</span>':''};
+const dSave=d=>{const v=d?r10(d.agency-d.total):0;return v>0?'<span class="save">'+M.eur(v)+' günstiger</span>':''};
 const dDyn={hotels:dCell(dLines(d=>'darin '+dHotels(d))+dSwap),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell(dLines((d,i)=>M.eur(FL[i].cheap.raw))+'<span class="legs">dieselben Flüge</span>'),fast:dCell(dLines((d,i)=>M.eur(FL[i].fast.raw))+'<span class="legs">dieselben Flüge</span>'),
  cheapTotal:dCell(diy.map((d,i)=>'<span class="dl"><span>'+shorts[i]+'</span><b>'+(d?'rund '+M.eur(r10(d.total+FL[i].cheap.raw)):'nicht recherchiert')+'</b>'+dSave(d)+'</span>').join(''),1),fastTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].fast.raw))),1)};
 const rows=[
