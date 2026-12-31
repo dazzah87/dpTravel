@@ -8,7 +8,7 @@
 <title>{{TITLE}}</title>
 <meta name="claude:search" content="{{SEARCH}}">
 {{FONTS}}
-<style>/* Layout: Kopfzeile, Bühne aus Karte (links) und Tageskarte (rechts), darunter Zeitleiste mit Hotelnächten, dann Leistungen und Preise */
+<style>/* Layout: Kopfzeile, Kurzfassung (Preis, Leistungen, Eckdaten), Bühne aus Karte, Tageskarte und Zeitleiste, darunter eingeklappt alles zum Nachlesen */
 :root{color-scheme:light dark;
 --bg:#eef2ec;--land:#dde7d6;--sea:#b6d6da;--river:#7fb6c4;--ink:#16302b;--muted:#4f635d;--accent:#e08a1e;--route:#c2410c;--card:#fbfcf9;--line:#c7d3c6;--hill:#c9d8c2;
 --gain:color-mix(in srgb,#1f8a4c 80%,var(--ink));--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -165,17 +165,12 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 .stay.on{color:var(--ink);border-style:solid;border-color:var(--route)}
 .ctrl button[aria-pressed="true"]{border-color:var(--route);box-shadow:inset 0 0 0 1px var(--route)}
 @container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px;top:10px;bottom:auto}}
-.more{display:flex;flex-wrap:wrap;gap:16px}
-.more>.box{flex:1 1 300px;min-width:0}
-.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.box h2{font-size:1.3rem}
-.box ul,.box ol{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}.box ol{padding-left:1.4em}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600}
-@container (max-width:460px){table{font-size:.875rem}th,td{padding:6px 3px}.box{padding:16px}}
+@container (max-width:460px){table{font-size:.875rem}th,td{padding:6px 3px}}
 .small{font-size:.875rem;color:var(--muted);margin:0}
 .small a{color:inherit}
 /* glance */
@@ -260,8 +255,47 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .overview .sub{display:block;font-size:.875rem;color:var(--muted)}
 @container (min-width:801px){.overview td:nth-child(-n+3) .sub{white-space:nowrap}.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
-/* Abschnitte unter der Karte: solange sie außerhalb des Bildschirms liegen, lässt der Browser sie beim Zeichnen aus. Das entlastet jedes Bild der Kartenfahrt. */
-.overview,.stats,.more,.cost{content-visibility:auto;contain-intrinsic-size:auto 600px}
+/* Kurzfassung unter dem Kopf: Preis in Posten, was drin ist, was dazukommt, Eckdaten. Alles Weitere steht eingeklappt unter der Karte (.mehr). */
+.kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 44px}
+.kurz h2{font-size:1.3rem}
+.kurz h3{font-family:var(--body);font-size:1rem;font-weight:700;margin-top:6px}
+.kpreis,.kdrin{display:flex;flex-direction:column;gap:12px;min-width:0}
+.ksum{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.ksum b{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ksum span{font-size:1rem;color:var(--muted)}
+.kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.kpost li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:1rem}
+.kpost b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kpost i{grid-column:1/-1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.kpost i::after{content:"";display:block;height:100%;width:calc(var(--w,0)*100%);min-width:6px;border-radius:4px;background:var(--muted);transition:width var(--tabs-dur) var(--ease-out)}
+.kdrin ul{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
+.kdrin li{list-style-type:"✓  "}.kdrin li::marker{color:var(--accent);font-weight:700}
+.kdrin ul.dazu li{list-style-type:"+  "}.kdrin ul.dazu li::marker{color:var(--muted)}
+.kfacts{grid-column:1/-1;list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 36px}
+.kfacts li{display:flex;flex-direction:column;gap:1px;min-width:0}
+.kfacts b{font-family:var(--display);font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.kfacts span{font-size:.875rem;color:var(--muted)}
+.kurz a,.mehr a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
+.stagehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px;margin-top:10px}
+.stagehead h2{font-size:1.3rem}
+.stage{grid-template-areas:"map day" "player player"}
+.stage>.mapbox{grid-area:map}.stage>.player{grid-area:player}.stage>.day{grid-area:day}
+.dmore{display:none;align-self:flex-start;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:1rem;font-weight:600;min-height:44px}
+.mehr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 4px;display:flex;flex-direction:column}
+.mehr>h2{font-size:1.3rem;margin-bottom:14px}
+.fold{border-top:1px solid var(--line);scroll-margin-top:12px}
+.fold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;min-height:48px;font-size:1.0625rem;font-weight:600;list-style:none}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);rotate:45deg;transition:rotate var(--tabs-dur) var(--ease-out)}
+.fold[open]>summary::after{rotate:225deg;margin-bottom:-4px}
+@media (hover:hover) and (pointer:fine){.fold>summary:hover{color:var(--route)}}
+.fbody{display:flex;flex-direction:column;gap:12px;padding:2px 0 20px}
+.fbody ul,.fbody ol{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}.fbody ol{padding-left:1.4em}
+.fbody .stats{background:none;border:0;padding:0}.fbody .stats li.wide:first-child{border-top:0;padding-top:0}
+.fbody .overview{background:none;border:0;padding:0}
+@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.kfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.stage{grid-template-areas:"map" "player" "day"}
+ .day:not(.all) #dList li:nth-child(n+4){display:none}.dmore:not([hidden]){display:block}}
+@container (max-width:620px){.player .line{order:-1}.ctrl #prev{order:1}.ctrl button.play{order:2;flex:1 1 auto;min-width:0}.ctrl #next{order:3}.ctrl #all{order:4}.ctrl .legend{order:5}.ctrl button:not(.play){flex:0 1 auto}.player .ctrl .legend{flex-basis:auto;flex:1 1 0}.kurz{padding:16px}.mehr{padding:16px 16px 2px}}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
 .settings::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--accent) 30%,var(--card));transition:translate var(--tabs-dur) var(--ease-out)}
 .settings[aria-checked="true"]::before{translate:100% 0}
@@ -277,11 +311,11 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  body{background:#fff}
  .wrap{max-width:none;padding:0;gap:12px}
- .player,.mini,.calc,.day,details summary,.settings{display:none!important}
+ .player,.mini,.calc,.day,.stagehead,.dmore,details:not(.fold)>summary,.fold>summary::after,.settings{display:none!important}
  .stage{grid-template-columns:minmax(0,1fr)}
  .mapbox{max-height:120mm}
- .overview,.stats,.more,.cost{content-visibility:visible}
- .glance,.overview,.box,.mapbox{break-inside:avoid;box-shadow:none}
+ .glance,.kurz,.mapbox{break-inside:avoid;box-shadow:none}
+ .mehr{border:0;padding:0}
  .overview tr{break-inside:avoid}
  a{color:inherit;text-decoration:none}
 }
@@ -297,6 +331,8 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   {{THEME}}
 </header>
 <main>
+{{KURZ}}
+<div class="stagehead"><h2>Die Reise Tag für Tag</h2><p class="small">Tippt einen Tag an oder lasst die Reise ablaufen.</p></div>
 <section class="stage" aria-label="Animierter Reiseverlauf">
   <div class="mapbox">
     <svg id="map" viewBox="0 0 960 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="{{MAPLABEL}}">
@@ -311,12 +347,24 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
     <div id="me" class="me" aria-hidden="true"><div class="sc"><span class="halo"></span><span class="badge" id="meIcon">🧳</span></div></div>
     <div class="mini" aria-hidden="true"><svg id="mini" viewBox="0 0 960 700"><g id="mShapes"></g><g id="mRoutes"></g></svg><span class="mview" id="mView"></span><span class="mdot" id="mDot"></span></div>
   </div>
+  <div class="player" role="group" aria-label="Steuerung und Zeitleiste">
+    <div class="ctrl">
+      <button class="play" id="play" type="button">Abspielen</button>
+      <button id="prev" type="button" aria-label="Zurück, vorheriger Tag">Zurück</button>
+      <button id="next" type="button" aria-label="Weiter, nächster Tag">Weiter</button>
+      <button id="all" type="button" aria-pressed="false">Ganze Route</button>
+      {{LEGEND}}
+    </div>
+    <div class="line" id="line"><span class="t-tabs-pill" aria-hidden="true"></span></div>
+    <div class="line" id="stays" aria-hidden="true"></div>
+  </div>
   <article class="day" id="day">
     <div class="top"><div class="daynum"><b id="dNum" class="t-subtle-number">1</b><span id="dOf">Tag von {{N}}</span></div><span class="land" id="dLand">{{D_LAND}}</span></div>
     <p class="where"><span id="dWhere">{{D_WHERE}}</span></p>
     <h2 id="dTitle">{{D_TITLE}}</h2>
     <ul class="tags" id="dTags">{{D_TAGS}}</ul>
     <ul id="dList" class="t-stagger is-shown">{{D_LIST}}</ul>
+    <button type="button" id="dMore" class="dmore" aria-expanded="false" hidden>Alle Punkte zeigen</button>
     <dl class="meta">
       <dt>Unterkunft</dt><dd id="dStay">{{D_STAY}}</dd>
       <dt>Unterwegs</dt><dd id="dMove">{{D_MOVE}}</dd>
@@ -325,32 +373,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   </article>
 </section>
 <p class="sr" id="live" aria-live="polite"></p>
-<section class="player" aria-label="Steuerung und Zeitleiste">
-  <div class="ctrl">
-    <button class="play" id="play" type="button">Abspielen</button>
-    <button id="prev" type="button" aria-label="Zurück, vorheriger Tag">Zurück</button>
-    <button id="next" type="button" aria-label="Weiter, nächster Tag">Weiter</button>
-    <button id="all" type="button" aria-pressed="false">Ganze Route</button>
-    {{LEGEND}}
-  </div>
-  <div class="line" id="line"><span class="t-tabs-pill" aria-hidden="true"></span></div>
-  <div class="line" id="stays" aria-hidden="true"></div>
-</section>
-<section class="overview" aria-label="Alle Tage">
-  <h2>Alle Tage und Unterkünfte</h2>
-  <div class="tablewrap"><table>
-    <thead><tr><th scope="col">Tag</th><th scope="col">Ort und Programm</th><th scope="col">Unterkunft</th><th scope="col">Unterwegs</th></tr></thead>
-    <tbody>{{DAYROWS}}</tbody>
-  </table></div>
-</section>
-<ul class="stats" aria-label="Reise auf einen Blick">{{STATS}}</ul>{{ENDBOX}}
-<section class="more">{{CHANGES}}{{PRICEBOX}}
-  <div class="box">
-    <h2>{{INC_TITLE}}</h2>
-    <ul>{{INCLUDED}}</ul>
-    <p class="small">Nicht enthalten: {{NOTINCLUDED}}</p>
-  </div>
-</section>{{OWNCOST}}
+{{MEHR}}
 <p class="small foot">{{DATASRC}} {{RATED}} {{MAPSOURCE}}</p>
 </main>
 </div>

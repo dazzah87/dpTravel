@@ -59,6 +59,8 @@ hotels:{
 lastNight:'Ankunft in Berlin',finTonight:'5 Nächte, <b>3 im Hotel und 2 im Zug</b>',finOf:'Tage, 1 Hotel',
 included:['Nachtzug Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen','3 Übernachtungen im Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer','Eiffelturm mit dem Aufzug bis zur Spitze','Eintritt in den Louvre (das Kind ist frei)','Batobus auf der Seine für 24 Stunden','Métro in Paris','Zoo im Jardin des Plantes, Karussells und Boote','5 % Aufschlag für Unvorhergesehenes'],
 notIncluded:'Alles Essen und Trinken, auch das Frühstück (auf euren Wunsch nicht gerechnet; Hotel und Zug sind ohne Frühstück), der Weg zum Berliner Hauptbahnhof, Versicherung. Es gibt keinen Veranstalter und damit keine Absicherung als Pauschalreise: Fällt der Zug aus, erstattet die Bahn die Fahrkarte, nicht das Hotel. Deshalb das Hotel stornierbar buchen.',
+// kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
+kommtDazu:['Essen und Trinken, auch das Frühstück','Weg zum Berliner Hauptbahnhof','Versicherung'],
 own:{
  asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.05,bufferNote:'Unvorhergesehenes, Preise von 2027 für Posten, die heute geschätzt sind',dates:'10.03.–15.03.2027',travel:'Nachtzug hin und zurück',
  sources:{
