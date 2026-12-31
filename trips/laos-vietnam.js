@@ -79,7 +79,7 @@ hotels:{
  'Soleil Boutique Hotel':{s:5,pid:'ChIJA4AdhWWrNTERO7HYgoGwMrQ',r:4.8,n:1182},
  'Mai Chau Ecolodge':{s:4,sOwn:1,pid:'ChIJhwcfY1MINDERFnWr9OFoAr0',r:4.5,n:2086},
  'Le Clos du Fil':{s:3,sSrc:'Agoda',pid:'ChIJVVVVVaF7NjERxI7sNv1VRj8',r:4.6,n:381},
- 'Kreuzfahrtschiff Orchid Trendy':{pid:'ChIJMT1mzN1eSjERQRb-Sr1dZOs',r:4.9,n:600}
+ 'Kreuzfahrtschiff Orchid Trendy':{s:5,pid:'ChIJMT1mzN1eSjERQRb-Sr1dZOs',r:4.9,n:600}
 },
 lastNight:'Heimflug ab Hanoi',finTonight:'13 Nächte: <b>12 im Hotel, 1 an Bord</b>',finOf:'Tage, 2 Länder',
 included:['12 Nächte in Boutique-Hotels, 1 Nacht auf dem Kreuzfahrtschiff','Deutschsprachige lokale Reiseleitung','Schnellzug Luang Prabang – Vientiane','Flug Vientiane – Hanoi (Economy)','Ausflüge und Eintritte laut Programm','Transfers im klimatisierten Fahrzeug','Frühstück täglich ab Tag 2, weitere Mahlzeiten laut Programm'],
