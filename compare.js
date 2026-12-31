@@ -5,7 +5,9 @@ const only=process.argv.slice(2);
 const files=fs.readdirSync(path.join(__dirname,'trips')).filter(f=>f.endsWith('.js')).map(f=>require('./trips/'+f)),byVar=(a,b)=>String(a.variant).localeCompare(String(b.variant));
 const trips=files.filter(t=>t.compare!==false&&t.prices&&(!only.length||only.includes(t.slug))).sort(byVar);
 // Eigenständige eigene Entwürfe (own ohne basis, etwa new-york): eine eigene Spalte ohne Veranstalter daneben, mit eigenen Flügen, Gebühren und eigenem Wetter
-const solos=files.filter(t=>t.compare!==false&&t.own&&!t.prices&&!t.basis&&(!only.length||only.includes(t.slug))).sort(byVar);
+// Eigenständige Entwürfe stehen vorn, in der Reihenfolge aus jahr.js (Paris, New York), sonst nach Variante
+const JAHR=(()=>{try{return require('./jahr.js').trips||[]}catch{return []}})(),jIdx=t=>{const i=JAHR.indexOf(t.slug);return i<0?JAHR.length:i};
+const solos=files.filter(t=>t.compare!==false&&t.own&&!t.prices&&!t.basis&&(!only.length||only.includes(t.slug))).sort((a,b)=>jIdx(a)-jIdx(b)||byVar(a,b));
 // Eigene Entwürfe (compare:false mit basis): keine eigene Reise im Vergleich, sondern eine Spalte neben der Reise, auf der sie beruhen
 const owns=files.filter(t=>t.compare===false&&t.own&&trips.some(b=>b.slug===t.basis)).sort(byVar);
 const tpl=fs.readFileSync(path.join(__dirname,'template.html'),'utf8');
@@ -34,7 +36,7 @@ if(hasW)trips.forEach((t,i)=>{if(!MONTHS.includes(wMon[i])){console.error('wette
  const ms=FL[i]?[...String(FL[i].dates).matchAll(/\d{2}\.(\d{2})\./g)].map(m=>MONTHS[+m[1]-1]):[];
  if(ms.length&&!ms.includes(wMon[i])){console.error('wetter.js: month '+wMon[i]+' bei '+t.slug+' passt nicht zum Flugtermin '+FL[i].dates+' in flights.js. Eigenes month eintragen und die Werte für den Monat recherchieren.');process.exit(1)}});
 // Eigene Entwürfe mit eigenem Termin (japan-entschleunigt-herbst) können in wetter.js einen eigenen Eintrag tragen: eigener Monat, eigene Stationen. Ohne Eintrag gelten Wetter und Monat der Reise aus basis
-const wO={};if(hasW)for(const o of [...owns,...solos]){const w=W.trips[o.slug];if(!w){if(solos.includes(o)){console.error('wetter.js: Eintrag fehlt für '+o.slug+' (eigenständiger Entwurf, braucht eigenes Wetter)');process.exit(1)}continue}const mon=w.month||W.month,f=M.flights(o);
+const wO={};if(hasW)for(const o of [...owns,...solos]){const w=W.trips[o.slug];if(!w){if(solos.includes(o)&&!o.own.travel){console.error('wetter.js: Eintrag fehlt für '+o.slug+' (eigenständiger Entwurf, braucht eigenes Wetter)');process.exit(1)}continue}const mon=w.month||W.month,f=M.flights(o);
  if(!MONTHS.includes(mon)){console.error('wetter.js: month fehlt oder ist kein Monatsname bei '+o.slug);process.exit(1)}
  const ms=f?[...String(f.dates).matchAll(/\d{2}\.(\d{2})\./g)].map(m=>MONTHS[+m[1]-1]):[];
  if(ms.length&&!ms.includes(mon)){console.error('wetter.js: month '+mon+' bei '+o.slug+' passt nicht zum Flugtermin '+f.dates+' in flights.js. Eigenes month eintragen und die Werte für den Monat recherchieren.');process.exit(1)}
@@ -68,6 +70,13 @@ const dSave=(d,i)=>{const f=FL[i].cheap.raw,v=d?d.agency+f-r10(d.total+f):0;retu
 // Spalten: je Reise die Fassung des Veranstalters (A), dieselbe Route selbst gebucht aus diy.js (A1) und eigene Entwürfe, die auf ihr beruhen (A2 ...).
 // val: feste Beträge der eigenen Fassungen, sie gelten nur für die Gruppe aus diy.js. base: Spalte der Reise; df: Spalte mit denselben Flügen (-1 = eigene Flüge)
 const short=t=>esc(t.title.replace(/\s*Reiseverlauf$/,'')),cols=[];
+for(const o of hasFl?solos:[]){const tr=o.own.travel,f=tr?null:M.flights(o),O=M.own(o);if(!f&&!tr){console.warn('Hinweis: '+o.slug+' hat keine Flüge in flights.js und fehlt deshalb im Vergleich.');continue}
+ if(!(o.own.party.adults===D.party.adults&&String(o.own.party.ages)===String(D.party.ages))){console.error(o.slug+': own.party passt nicht zu party in diy.js. Beides auf dieselbe Gruppe bringen.');process.exit(1)}
+ // own.travel (Paris im Nachtzug): Die Anreise steckt in der Rechnung, Flüge gibt es nicht; ohne Eintrag in nebenkosten.js fallen keine Gebühren an
+ const nk=NK.trips[o.slug];if(hasNk&&!nk&&!tr){console.error('nebenkosten.js: Eintrag fehlt für '+o.slug);process.exit(1)}
+ const x=hasNk&&nk?nk.visa.eur*(D.party.adults+D.party.ages.length):0,c=O.total+(f?f.cheap.raw:0),vo=o.variant?esc(o.variant)+': ':'';
+ cols.push({k:'o',solo:true,ti:-1,t:o,K:M.metrics(o),fl:f,base:cols.length,df:-1,O,same:{cheap:false,fast:false},nk,id:o.slug,v:esc(o.variant||short(o)),name:vo+esc(o.h1),short:vo+short(o),
+  val:{trip:O.total,cheap:f?f.cheap.raw:null,cheapTotal:c,extras:x,withExtras:c+x,fast:f?f.fast.raw:null,fastTotal:f?O.total+f.fast.raw:null}})}
 trips.forEach((t,ti)=>{const base=cols.length,fl=FL[ti],x=hasNk?dQ[ti].extras:0,v=esc(t.variant||short(t));
  cols.push({k:'a',ti,t,K:K[ti],fl,base,df:-1,id:t.slug,v,name:names[ti],short:shorts[ti]});
  if(diy[ti]){const d=diy[ti],c=r10(d.total+fl.cheap.raw),v1=t.variant?esc(t.variant)+'1':'';
@@ -79,26 +88,20 @@ trips.forEach((t,ti)=>{const base=cols.length,fl=FL[ti],x=hasNk?dQ[ti].extras:0,
   const sk=k=>(M.F.trips[o.slug]||{}).same===t.slug&&f[k].raw===fl[k].raw&&f[k].hours===fl[k].hours,same={cheap:sk('cheap'),fast:sk('fast')},c=O.total+f.cheap.raw,vo=o.variant?esc(o.variant)+': ':'';
   cols.push({k:'o',ti,t:o,K:M.metrics(o),fl:f,base,df:same.cheap&&same.fast?base:-1,O,same,id:o.slug,v:esc(o.variant||short(o)),name:vo+esc(o.h1),short:vo+short(o),
    val:{trip:O.total,cheap:f.cheap.raw,cheapTotal:c,extras:x,withExtras:c+x,fast:f.fast.raw,fastTotal:O.total+f.fast.raw}})}});
-for(const o of hasFl?solos:[]){const f=M.flights(o),O=M.own(o);if(!f){console.warn('Hinweis: '+o.slug+' hat keine Flüge in flights.js und fehlt deshalb im Vergleich.');continue}
- if(!(o.own.party.adults===D.party.adults&&String(o.own.party.ages)===String(D.party.ages))){console.error(o.slug+': own.party passt nicht zu party in diy.js. Beides auf dieselbe Gruppe bringen.');process.exit(1)}
- const nk=NK.trips[o.slug];if(hasNk&&!nk){console.error('nebenkosten.js: Eintrag fehlt für '+o.slug);process.exit(1)}
- const x=hasNk?nk.visa.eur*(D.party.adults+D.party.ages.length):0,c=O.total+f.cheap.raw,vo=o.variant?esc(o.variant)+': ':'';
- cols.push({k:'o',solo:true,ti:-1,t:o,K:M.metrics(o),fl:f,base:cols.length,df:-1,O,same:{cheap:false,fast:false},nk,id:o.slug,v:esc(o.variant||short(o)),name:vo+esc(o.h1),short:vo+short(o),
-  val:{trip:O.total,cheap:f.cheap.raw,cheapTotal:c,extras:x,withExtras:c+x,fast:f.fast.raw,fastTotal:O.total+f.fast.raw}})}
 const bv=c=>cols[c.base].v,est=s=>'<span class="est">'+s+'</span>',legs=s=>'<span class="legs">'+s+'</span>';
 // Zellen der eigenen Fassungen: der Betrag gilt nur für die recherchierte Gruppe, für jede andere steht der Hinweis da
 const fixed=inner=>'<span class="dv">'+inner+'</span><span class="dn" hidden>nur für '+esc(dParty)+' gerechnet</span>';
 const swap=c=>{const w=(D.trips[c.t.slug]||{}).swap||[];return legs('dieselben Häuser wie '+bv(c)+(w.length?', nur in '+w.map(x=>esc(x.place)+' '+hLink(x.name)+' statt '+esc(x.for)+' ('+hMeta(x.s,0,x.r)+')').join('; '):''))};
-const pCell=(c,key)=>{if(key==='dates')return c.fl?esc(c.fl.dates):'nicht recherchiert';
+const pCell=(c,key)=>{if(key==='dates')return c.fl?esc(c.fl.dates):c.solo&&c.t.own.dates?esc(c.t.own.dates):'nicht recherchiert';
  if(c.k==='a')return key==='hotels'?hList(c.t):V.rows[key][c.ti];
  const x=c.val,d=c.k==='d',rough=est(d?'geschätzt':c.O.est?'teils geschätzt':'eigene Rechnung');
  switch(key){
   case 'hotels':return d?fixed('darin '+dHotels(c.d)+swap(c)):hList(c.t);
   case 'trip':return fixed('rund '+M.eur(x.trip)+est(d?'geschätzt, ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>':'eigene Rechnung'+(c.O.est?', darin '+M.eur(c.O.est)+' geschätzt':'')+'. Alle Posten auf der Seite „'+esc(c.t.h1)+'“'));
-  case 'cheap':case 'fast':return fixed(M.eur(x[key])+legs(d||c.same[key]?'dieselben Flüge wie '+bv(c):c.fl[key].text.map(esc).join('<br>')));
+  case 'cheap':case 'fast':if(!c.fl)return 'keine Flüge'+legs(esc(c.t.own.travel)+', im Reisepreis enthalten');return fixed(M.eur(x[key])+legs(d||c.same[key]?'dieselben Flüge wie '+bv(c):c.fl[key].text.map(esc).join('<br>')));
   case 'cheapTotal':return fixed('rund '+M.eur(x.cheapTotal)+(d?dSave(c.d,c.ti):'')+rough);
-  case 'extras':return fixed(M.eur(x.extras)+(c.solo?'':legs('dieselben Gebühren wie '+bv(c))));
-  default:return fixed('rund '+M.eur(x[key])+rough)}};
+  case 'extras':return fixed(M.eur(x.extras)+(c.solo?(c.nk?'':legs('keine Gebühren recherchiert, Reise innerhalb der EU')):legs('dieselben Gebühren wie '+bv(c))));
+  default:return x[key]==null?'entfällt, keine Flüge':fixed('rund '+M.eur(x[key])+rough)}};
 // Zeile der Tabelle: label, cell je Spalte, val = Zahl für „im Vorteil“ (ohne val kein Vorteil), low = weniger ist besser, key = Zeile, die mit der Reisegruppe rechnet
 const R=(label,cell,val,low)=>({label,cell,val,low});
 const rows=[
@@ -113,9 +116,9 @@ const rows=[
  R('Reisetage',c=>String(c.K.travel),c=>c.K.travel,true),
  R('Google-Bewertung der Unterkünfte',c=>c.K.ratings.length?String(Math.min(...c.K.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...c.K.ratings).toFixed(1)).replace('.',',')+'\u00a0von\u00a05':'keine Angabe'),
  R('Altersempfehlung',c=>esc(c.t.facts[2])),
- hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti,x=c.k==='o'&&wO[c.t.slug];return x?x.days+' von '+x.len+(wOne?'':' im '+esc(x.mon))+', '+esc(x.w.season):wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)+(c.k==='o'?legs('Stationen von '+bv(c)):'')}),
- R('Zeitverschiebung',c=>esc(c.t.tz[0])+', '+esc(c.t.tz[1])),
- R('Flug ab Deutschland',c=>esc(c.t.flight.out)+' '+esc(c.t.flight.back)),
+ hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti,x=c.k==='o'&&wO[c.t.slug];return c.solo&&!x?'nicht recherchiert':x?x.days+' von '+x.len+(wOne?'':' im '+esc(x.mon))+', '+esc(x.w.season):wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)+(c.k==='o'?legs('Stationen von '+bv(c)):'')}),
+ R('Zeitverschiebung',c=>c.t.tz?esc(c.t.tz[0])+', '+esc(c.t.tz[1]):'keine'),
+ R('Flug ab Deutschland',c=>c.t.flight?esc(c.t.flight.out)+' '+esc(c.t.flight.back):c.t.arrival?'kein Flug: '+esc(c.t.arrival.text):'keine Angabe'),
  R('Katalogpreis pro Erwachsenem',c=>c.k!=='a'?est('kein Katalogpreis'):c.K.adultMin===c.K.adultMax?M.eur(c.K.adultMin):M.eur(c.K.adultMin)+' bis '+M.eur(c.K.adultMax),c=>c.k==='a'?c.K.adultMin:null,true),
  Object.assign(R('Reisepreis zur günstigsten Reisezeit, '+pl,c=>c.k==='a'?V.rows.family[c.ti]:est('nur zum Termin gerechnet')),{key:'family'})
 ].filter(Boolean);
@@ -188,12 +191,14 @@ const verdict=[];
 const cmp=(label,val,low,fmt,dup)=>{const vals=cols.map(val);verdict.push('<li data-cmp="'+esc(label)+'" data-v="'+esc(JSON.stringify(vals))+'" data-f="'+esc(JSON.stringify(vals.map(fmt)))+'" data-low="'+(low?1:0)+'" data-dup="'+dup+'" hidden></li>')};
 if(cols.length>1){cmp('Weniger Zeit unterwegs in Fahrzeug, Bahn und Boot',c=>c.K.hours,true,M.fmtH,'s');cmp('Mehr freie Tage',c=>c.K.free,false,String,'s');cmp('Weniger Hotelwechsel',c=>c.K.changes,true,String,'s');
  cmp('Mehr Programmtage',c=>c.K.program,false,String,'s');
- if(hasFl)cmp('Kürzeste Flugzeit hin und zurück',c=>c.fl.fast.hours,true,M.fmtH,'f');
+ if(hasFl)cmp('Kürzeste Flugzeit hin und zurück',c=>c.fl?c.fl.fast.hours:null,true,x=>x==null?'':M.fmtH(x),'f');
  for(const [k,l] of [['family','Günstiger ohne Flug, günstigste Reisezeit'],['cheapTotal','Günstiger mit dem günstigsten Flug'],['fastTotal','Günstiger mit dem schnellsten Flug'],['withExtras','Günstiger mit dem günstigsten Flug, Einreise und Visa']])if(V.rows[k])verdict.push('<li data-verdict="'+k+'" data-label="'+esc(l)+'" hidden></li>')}
 
 // Auswahl der Spalten: jede Reise und jeder eigene Entwurf hat einen Schalter; die selbst gebuchte Fassung (A1) hat keinen, sie steht immer neben ihrer Reise
+// Beim ersten Öffnen stehen die Reisen des Reisejahrs (jahr.js) nebeneinander, alle anderen sind ausgeblendet und lassen sich einblenden
+const startOn=JAHR.length&&JAHR.every(s=>cols.some(c=>c.id===s))?JAHR:null;
 const colsHtml=cols.length<2?'':'<fieldset class="who cols" id="cols"><legend>Welche Reisen zeigen?</legend>'+cols.map((c,i)=>{if(c.k==='d')return '';const d=cols[i+1]&&cols[i+1].k==='d'?cols[i+1]:null;
-  return '<label class="chip"><input type="checkbox" data-col="'+esc(c.id)+'" data-i="'+i+'" checked><span>'+(d?c.v+' und '+d.v+': '+short(c.t):c.short)+'</span></label>'}).join('')+
+  return '<label class="chip"><input type="checkbox" data-col="'+esc(c.id)+'" data-i="'+i+'"'+(!startOn||startOn.includes(c.id)?' checked':'')+'><span>'+(d?c.v+' und '+d.v+': '+short(c.t):c.short)+'</span></label>'}).join('')+
  '<p class="small">Vorteile und Einordnung gelten für die gezeigten Spalten.'+(hasDiy?' Die selbst gebuchte Fassung ('+M.Party.list(cols.filter(c=>c.k==='d').map(c=>c.v))+') steht immer neben ihrer Reise.':'')+'</p></fieldset>';
 // Einstellung der Reisegruppe: Erwachsene, Kinder und Alter je Kind
 const ageSel=(n,a)=>'<label>Alter Kind '+n+'<select data-age>'+Array.from({length:16},(_,i)=>i+2).map(y=>'<option value="'+y+'"'+(y===a?' selected':'')+'>'+y+' Jahre</option>').join('')+'</select></label>';
@@ -207,7 +212,7 @@ const partyJs=`
  const ageSel=${ageSel.toString()};
  const read=()=>({adults:clamp($('whoAdults').value,1,6,2),ages:[...who.querySelectorAll('[data-age]')].map(s=>+s.value)});
  // Spalten: a = Veranstalter, d = selbst gebucht (folgt ihrer Reise), o = eigener Entwurf
- const C=${JSON.stringify(cols.map(c=>({k:c.k,ti:c.ti,base:c.base,df:c.df,name:c.name,val:c.val||null}))).replace(/</g,'\\u003c')},cs=[...document.querySelectorAll('[data-col]')],CK='dptravel-cols',cnt=$('cnt');
+ const C=${JSON.stringify(cols.map(c=>({k:c.k,ti:c.ti,base:c.base,df:c.df,name:c.name,val:c.val||null}))).replace(/</g,'\\u003c')},cs=[...document.querySelectorAll('[data-col]')],CK='dptravel-cols2',cnt=$('cnt');
  const draw=()=>{const st=read(),v=Party.view(Ps,st.adults,st.ages),on=C.map(()=>true);
   cs.forEach(c=>{on[+c.dataset.i]=c.checked});C.forEach((c,i)=>{if(c.k==='d')on[i]=on[c.base]});
   const shown=on.filter(Boolean).length,fam=Ps.map((p,t)=>C.some((c,i)=>c.ti===t&&on[i]));
@@ -348,11 +353,11 @@ tr.sum>th{color:var(--ink);font-weight:700}tr.sum>td{font-family:var(--display);
 </head>
 <body>
 <div class="wrap">
-<header class="head"><div><h1>Reisevergleich</h1><p>${trips.length===2?'Zwei':trips.length} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}${cols.some(c=>c.k==='o')?(hasDiy?' und':', dazu')+' eigene Entwürfe':''}<span id="cnt"></span></p></div>${M.themeHtml}</header>
+<header class="head"><div><h1>Reisevergleich</h1><p>${(n=>n===2?'Zwei':n)(trips.length+cols.filter(c=>c.solo).length)} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}${cols.some(c=>c.k==='o')?(hasDiy?' und':', dazu')+' eigene Entwürfe':''}<span id="cnt"></span></p></div>${M.themeHtml}</header>
 <main>
 <section class="box"><h2>Was es kostet</h2>${colsHtml}${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb" data-t="'+i+'">'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>
 <p class="small">${notIn}</p>
-${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit; beides kann derselbe Flug sein. Was davon abweicht, steht in der Anmerkung zur Reise.</p><ul class="small notes">'+cols.map((c,i)=>c.k==='d'?'':'<li data-c="'+i+'"><b>'+c.name+':</b> '+esc(c.fl.note)+'</li>').join('')+'</ul>':''}
+${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit; beides kann derselbe Flug sein. Was davon abweicht, steht in der Anmerkung zur Reise.</p><ul class="small notes">'+cols.map((c,i)=>c.k==='d'||!c.fl?'':'<li data-c="'+i+'"><b>'+c.name+':</b> '+esc(c.fl.note)+'</li>').join('')+'</ul>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
 </section>
 ${yearBox}
