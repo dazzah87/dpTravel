@@ -2,7 +2,7 @@
 const num=s=>parseInt(String(s).replace(/\./g,''),10);
 const fmtH=h=>{const r=Math.round(h*2)/2;return String(r).replace('.',',')+'\u00a0Std.'};
 // Zahl und Einheit bleiben in einer Zeile: geschütztes Leerzeichen in „3,5 Std.“, „ca. 20 Min.“, „4,6 von 5“, „2 Nächte“
-const glue=s=>String(s).replace(/(\d) (?=Std\.|Min\.|km\b|Uhr\b|%|Nächte|Nacht\b|Tagen?\b|Jahren?\b|Stopps?\b|Sterne\b)/g,'$1\u00a0').replace(/(Std\.|ca\.) (?=\d)/g,'$1\u00a0').replace(/(\d) von (?=\d)/g,'$1\u00a0von\u00a0');
+const glue=s=>String(s).replace(/(\d) (?=Std\.|Min\.|km\b|Uhr\b|%|Nächte|Nacht\b|Tag(?:en?)?\b|Jahr(?:en?)?\b|Stopps?\b|Sterne?\b)/g,'$1\u00a0').replace(/(Std\.|ca\.) (?=\d)/g,'$1\u00a0').replace(/(\d) von (?=\d)/g,'$1\u00a0von\u00a0');
 const eur=n=>n.toLocaleString('de-DE')+'\u00a0€';
 function metrics(T){
   const days=T.days.filter(d=>!d.fin),N=days.length,hs=days.map(d=>d.h||0);

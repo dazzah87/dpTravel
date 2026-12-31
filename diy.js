@@ -23,13 +23,13 @@ module.exports={
  trips:{
   'laos-vietnam':{
    groups:[
-    {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
+    {label:'Unterkünfte, 12 Nächte',stay:true,src:'letsfg',items:[
      ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, wie im Programm, Preis von Booking.com',470,4.6,'booking'],
      ['Vientiane, 1 Nacht','Mintra Hotel, wie im Programm',117,4.5],
      ['Hanoi, 2 Nächte','Soleil Boutique Hotel, wie im Programm',263,4.8],
      ['Mai Chau, 3 Nächte','Mai Chau Ecolodge, wie im Programm, Preis von Booking.com',339,4.5,'booking'],
      ['Ninh Binh, 2 Nächte','Le Clos du Fil, wie im Programm',156,4.6]]},
-    {label:'Schiff in der Halong-Bucht, 1 Nacht',est:true,src:'orchid',items:[
+    {label:'Schiff in der Halong-Bucht, 1 Nacht',stay:true,est:true,src:'orchid',items:[
      ['Orchid Trendy, 2 Tage','Kind zu 75 % des Erwachsenenpreises; Preis ohne Datum',496]]},
     {label:'Zug und Flug in Laos',items:[
      ['Zug Luang Prabang nach Vientiane','2. Klasse, Kind voll gerechnet',45,null,'zug'],
@@ -48,7 +48,7 @@ module.exports={
    // swap: anderes Haus als im Programm (for: Name in stays der Reise), s Sterne laut Booking.com, r Bewertung bei Google
    swap:[{for:'Tandjung Sari',place:'Sanur',name:'Maya Sanur Resort & Spa',s:5,r:4.8}],
    groups:[
-    {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
+    {label:'Unterkünfte, 12 Nächte',stay:true,src:'letsfg',items:[
      ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, wie im Programm',669,4.5],
      ['Munduk, 2 Nächte','Munduk Moding Plantation, wie im Programm',966,4.9],
      ['Ubud, 3 Nächte','Alaya Resort Ubud, wie im Programm',596,4.7],
