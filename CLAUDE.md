@@ -9,7 +9,7 @@ Aufbau der Dateien: siehe `README.md`. Zweck, Zielgruppe und Grundsätze: siehe 
 ```sh
 npm install                # einmalig (topojson-client, world-atlas)
 npm run seiten             # alles bauen und nach export/ legen (npm run build macht dasselbe)
-npm run seiten -- bali laos-vietnam   # nur diese Reisen, auch im Vergleich
+npm run seiten -- bali japan-12-tage  # nur diese Reisen, auch im Vergleich
 node osm.js <reise>        # Kartendaten aus OpenStreetMap -> data/osm/<slug>.json (braucht Netz, --neu holt frisch)
 node build.js <reise>      # eine Reise: trips/<reise>.js -> out/<slug>/index.html
 node compare.js            # Vergleich aller Reisen -> out/vergleich/index.html

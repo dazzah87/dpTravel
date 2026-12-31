@@ -7,7 +7,7 @@
 // (Daryl, 31.12.2026: „immer maximal 1 zwischenstopp“); metrics.js meldet Strecken mit mehr Stopps beim Bauen.
 // extra: nötiger Flug innerhalb der Reise, der nicht im Reisepreis steckt (Preis für die Gruppe der Flugsuche, mit Aufgabegepäck).
 // Er zählt zu beiden Angeboten dazu und steht dort als eigene Zeile.
-// Gibt es eine Strecke nicht mit höchstens einem Stopp (Berlin – Luang Prabang), wird sie geteilt: out endet am Umsteigeort, Weiterflug und Hotelnacht stehen in extra.
+// Gibt es eine Strecke nicht mit höchstens einem Stopp (früher Berlin – Luang Prabang, heute Berlin – Denpasar), wird sie geteilt: out endet am Umsteigeort, Weiterflug und Hotelnacht stehen in extra.
 // src: Schlüssel in sources, von dort stammt der Preis des Angebots. approx:true heißt: Preis aus einer anderen Währung umgerechnet und auf 10 € gerundet
 // (Expedia nannte US-Dollar, gerechnet mit dem EZB-Kurs vom 30.12.2026: 1 € = 1,0597 US-Dollar). Die Seiten zeigen nur Euro.
 module.exports={
@@ -16,15 +16,6 @@ module.exports={
  // Ferien am Wohnort (Ostern, Sommer, Herbst), für den Abgleich mit den Terminen
  holidays:{label:'Ferien in Berlin',dates:'Osterferien 22.03.–02.04.2027 (Brandenburg bis 03.04.), Sommerferien 01.07.–14.08.2027 (Sommer auch Brandenburg), Herbstferien 11.10.–23.10.2027 (auch Brandenburg)'},
  trips:{
-  'laos-vietnam':{season:1,dates:'09.07.–25.07.2027',
-   note:'Nach Luang Prabang gibt es ab Berlin keine Verbindung mit höchstens einem Zwischenstopp: Von 110 Angeboten für den 10.07. hatte keines weniger als zwei. Deshalb fliegt ihr einen Tag früher mit einem Stopp bis Bangkok, schlaft dort eine Nacht am Flughafen und nehmt am 11.07. den Direktflug nach Luang Prabang; ihr kommt wie bisher um 12:05 an. Das sind drei einzelne Tickets, die Flugzeit oben zählt nur bis Bangkok, der Weiterflug dauert 2:10 Std. Fahrten zwischen Flughafen und Hotel in Bangkok sind nicht eingerechnet. Kürzer nach Bangkok geht es mit Turkish Airlines und Thai Airways (10:45 bis 05:30, 13:45 Std., rund 1.990 €, also etwa 350 € mehr). Der Rückflug startet am Abend von Tag 14, weil die Reise an dem Tag erst aus der Halong-Bucht nach Hanoi zurückkommt; er ist zugleich der günstigste und der schnellste mit einem Stopp.',
-   extra:{label:'Weiterflug Bangkok – Luang Prabang mit Hotelnacht in Bangkok',price:704,src:'letsfg',text:'11.07. BKK → LPQ, Bangkok Airways, 09:55 bis 12:05, nonstop, inkl. Aufgabegepäck, 630 €; dazu die Nacht vom 10. auf den 11.07. im The Park Nine Hotel Suvarnabhumi beim Flughafen (5 Sterne, 4,5 von 5 bei Google), 74 €, ohne Frühstück, nicht stornierbar'},
-   cheap:{price:3610,src:'expedia',approx:true,
-    out:{date:'09.07.',route:'BER → BKK',airline:'Hainan Airlines',dep:'13:55',arr:'12:20 (+1)',via:['Peking'],dur:'17:25'},
-    back:{date:'24.07.',route:'HAN → BER',airline:'Turkish Airlines',dep:'22:35',arr:'09:10 (+1)',via:['Istanbul'],dur:'15:35'}},
-   fast:{price:5577,src:'letsfg',
-    out:{date:'09.07.',route:'BER → BKK',airline:'Austrian',dep:'21:10',arr:'14:50 (+1)',via:['Wien'],dur:'12:40'},
-    back:{date:'24.07.',route:'HAN → BER',airline:'Turkish Airlines',dep:'22:35',arr:'09:10 (+1)',via:['Istanbul'],dur:'15:35'}}},
   'bali':{season:3,dates:'10.07.–24.07.2027',
    note:'Hin- und Rückflug als zwei einzelne Tickets, je Richtung ein Zwischenstopp. Der günstigste Rückflug wartet 9:30 Std. in Doha. Derselbe Preis gilt für einen Abflug um 00:35 in der Nacht auf Tag 13; damit fiele die letzte Hotelnacht in Sanur weg, deshalb ist er nicht gewählt. Singapur – Denpasar gibt es ab 411 € (Scoot, 07:20 oder 14:00), dann aber ohne Koffer; mit Koffer ist Garuda Indonesia das günstigste Angebot.',
    extra:{label:'Flug Singapur – Denpasar',price:621,src:'letsfg',text:'13.07. SIN → DPS, Garuda Indonesia, 09:40 bis 12:35, nonstop, inkl. Aufgabegepäck'},
