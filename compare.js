@@ -3,7 +3,9 @@ const fs=require('fs'),path=require('path'),M=require('./metrics.js');
 // node compare.js [reise ...]: ohne Angabe alle Reisen, sonst nur die genannten; Reisen mit compare:false (eigene Entwürfe ohne Veranstalterpreis) bleiben draußen
 const only=process.argv.slice(2);
 const files=fs.readdirSync(path.join(__dirname,'trips')).filter(f=>f.endsWith('.js')).map(f=>require('./trips/'+f)),byVar=(a,b)=>String(a.variant).localeCompare(String(b.variant));
-const trips=files.filter(t=>t.compare!==false&&(!only.length||only.includes(t.slug))).sort(byVar);
+const trips=files.filter(t=>t.compare!==false&&t.prices&&(!only.length||only.includes(t.slug))).sort(byVar);
+// Eigenständige eigene Entwürfe (own ohne basis, etwa new-york): eine eigene Spalte ohne Veranstalter daneben, mit eigenen Flügen, Gebühren und eigenem Wetter
+const solos=files.filter(t=>t.compare!==false&&t.own&&!t.prices&&!t.basis&&(!only.length||only.includes(t.slug))).sort(byVar);
 // Eigene Entwürfe (compare:false mit basis): keine eigene Reise im Vergleich, sondern eine Spalte neben der Reise, auf der sie beruhen
 const owns=files.filter(t=>t.compare===false&&t.own&&trips.some(b=>b.slug===t.basis)).sort(byVar);
 const tpl=fs.readFileSync(path.join(__dirname,'template.html'),'utf8');
@@ -32,7 +34,7 @@ if(hasW)trips.forEach((t,i)=>{if(!MONTHS.includes(wMon[i])){console.error('wette
  const ms=FL[i]?[...String(FL[i].dates).matchAll(/\d{2}\.(\d{2})\./g)].map(m=>MONTHS[+m[1]-1]):[];
  if(ms.length&&!ms.includes(wMon[i])){console.error('wetter.js: month '+wMon[i]+' bei '+t.slug+' passt nicht zum Flugtermin '+FL[i].dates+' in flights.js. Eigenes month eintragen und die Werte für den Monat recherchieren.');process.exit(1)}});
 // Eigene Entwürfe mit eigenem Termin (japan-entschleunigt-herbst) können in wetter.js einen eigenen Eintrag tragen: eigener Monat, eigene Stationen. Ohne Eintrag gelten Wetter und Monat der Reise aus basis
-const wO={};if(hasW)for(const o of owns){const w=W.trips[o.slug];if(!w)continue;const mon=w.month||W.month,f=M.flights(o);
+const wO={};if(hasW)for(const o of [...owns,...solos]){const w=W.trips[o.slug];if(!w){if(solos.includes(o)){console.error('wetter.js: Eintrag fehlt für '+o.slug+' (eigenständiger Entwurf, braucht eigenes Wetter)');process.exit(1)}continue}const mon=w.month||W.month,f=M.flights(o);
  if(!MONTHS.includes(mon)){console.error('wetter.js: month fehlt oder ist kein Monatsname bei '+o.slug);process.exit(1)}
  const ms=f?[...String(f.dates).matchAll(/\d{2}\.(\d{2})\./g)].map(m=>MONTHS[+m[1]-1]):[];
  if(ms.length&&!ms.includes(mon)){console.error('wetter.js: month '+mon+' bei '+o.slug+' passt nicht zum Flugtermin '+f.dates+' in flights.js. Eigenes month eintragen und die Werte für den Monat recherchieren.');process.exit(1)}
@@ -54,9 +56,9 @@ const hasDiy=diy.some(Boolean),dQ=Ps.map(P=>M.Party.quote(P,D.party.adults,D.par
 
 
 // Hotelzeile: je Haus Link zum Google-Eintrag, Nächte, Sterne (Hotelkategorie) und Google-Bewertung; fehlt eine Angabe, steht das da
-const hMeta=(s,own,r,src)=>M.glue((s?s+(s===1?' Stern':' Sterne')+(own?' (eigene Angabe des Hauses)':src?' (laut '+esc(src)+')':''):'Sterne: keine Angabe')+', Google '+(r?r.toFixed(1).replace('.',',')+' von 5':'keine Angabe'));
+const hMeta=(s,own,r,src,b)=>M.glue((s?s+(s===1?' Stern':' Sterne')+(own?' (eigene Angabe des Hauses)':src?' (laut '+esc(src)+')':''):'Sterne: keine Angabe')+(!r&&b?', Booking.com '+b.toFixed(1).replace('.',',')+' von 10':', Google '+(r?r.toFixed(1).replace('.',',')+' von 5':'keine Angabe')));
 const hLink=(name,h)=>'<a href="'+esc(M.hotelUrl(name,h))+'" target="_blank" rel="noopener">'+esc(name)+'</a>';
-const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{},n=s[2]-s[1]+1;return '<li>'+hLink(s[3],h)+'<span class="legs">'+n+(n===1?'\u00a0Nacht':'\u00a0Nächte')+', '+hMeta(h.s,h.sOwn,h.r,h.sSrc)+'</span></li>'}).join('')+'</ul>';
+const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{},n=s[2]-s[1]+1;return '<li>'+hLink(s[3],h)+'<span class="legs">'+n+(n===1?'\u00a0Nacht':'\u00a0Nächte')+', '+hMeta(h.s,h.sOwn,h.r,h.sSrc,h.b)+'</span></li>'}).join('')+'</ul>';
 
 // Alle Übernachtungen (stay:true in diy.js), auch die Nacht auf dem Schiff; ist ein Teil davon geschätzt, steht das dabei
 const dHotels=d=>{const g=d.groups.filter(g=>g.stay);return g.length?M.eur(g.reduce((a,x)=>a+x.sum,0))+(g.some(x=>x.est)?' <span class="est">teils geschätzt</span>':''):'keine Angabe'};
@@ -77,6 +79,12 @@ trips.forEach((t,ti)=>{const base=cols.length,fl=FL[ti],x=hasNk?dQ[ti].extras:0,
   const sk=k=>(M.F.trips[o.slug]||{}).same===t.slug&&f[k].raw===fl[k].raw&&f[k].hours===fl[k].hours,same={cheap:sk('cheap'),fast:sk('fast')},c=O.total+f.cheap.raw,vo=o.variant?esc(o.variant)+': ':'';
   cols.push({k:'o',ti,t:o,K:M.metrics(o),fl:f,base,df:same.cheap&&same.fast?base:-1,O,same,id:o.slug,v:esc(o.variant||short(o)),name:vo+esc(o.h1),short:vo+short(o),
    val:{trip:O.total,cheap:f.cheap.raw,cheapTotal:c,extras:x,withExtras:c+x,fast:f.fast.raw,fastTotal:O.total+f.fast.raw}})}});
+for(const o of hasFl?solos:[]){const f=M.flights(o),O=M.own(o);if(!f){console.warn('Hinweis: '+o.slug+' hat keine Flüge in flights.js und fehlt deshalb im Vergleich.');continue}
+ if(!(o.own.party.adults===D.party.adults&&String(o.own.party.ages)===String(D.party.ages))){console.error(o.slug+': own.party passt nicht zu party in diy.js. Beides auf dieselbe Gruppe bringen.');process.exit(1)}
+ const nk=NK.trips[o.slug];if(hasNk&&!nk){console.error('nebenkosten.js: Eintrag fehlt für '+o.slug);process.exit(1)}
+ const x=hasNk?nk.visa.eur*(D.party.adults+D.party.ages.length):0,c=O.total+f.cheap.raw,vo=o.variant?esc(o.variant)+': ':'';
+ cols.push({k:'o',solo:true,ti:-1,t:o,K:M.metrics(o),fl:f,base:cols.length,df:-1,O,same:{cheap:false,fast:false},nk,id:o.slug,v:esc(o.variant||short(o)),name:vo+esc(o.h1),short:vo+short(o),
+  val:{trip:O.total,cheap:f.cheap.raw,cheapTotal:c,extras:x,withExtras:c+x,fast:f.fast.raw,fastTotal:O.total+f.fast.raw}})}
 const bv=c=>cols[c.base].v,est=s=>'<span class="est">'+s+'</span>',legs=s=>'<span class="legs">'+s+'</span>';
 // Zellen der eigenen Fassungen: der Betrag gilt nur für die recherchierte Gruppe, für jede andere steht der Hinweis da
 const fixed=inner=>'<span class="dv">'+inner+'</span><span class="dn" hidden>nur für '+esc(dParty)+' gerechnet</span>';
@@ -89,7 +97,7 @@ const pCell=(c,key)=>{if(key==='dates')return c.fl?esc(c.fl.dates):'nicht recher
   case 'trip':return fixed('rund '+M.eur(x.trip)+est(d?'geschätzt, ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>':'eigene Rechnung'+(c.O.est?', darin '+M.eur(c.O.est)+' geschätzt':'')+'. Alle Posten auf der Seite „'+esc(c.t.h1)+'“'));
   case 'cheap':case 'fast':return fixed(M.eur(x[key])+legs(d||c.same[key]?'dieselben Flüge wie '+bv(c):c.fl[key].text.map(esc).join('<br>')));
   case 'cheapTotal':return fixed('rund '+M.eur(x.cheapTotal)+(d?dSave(c.d,c.ti):'')+rough);
-  case 'extras':return fixed(M.eur(x.extras)+legs('dieselben Gebühren wie '+bv(c)));
+  case 'extras':return fixed(M.eur(x.extras)+(c.solo?'':legs('dieselben Gebühren wie '+bv(c))));
   default:return fixed('rund '+M.eur(x[key])+rough)}};
 // Zeile der Tabelle: label, cell je Spalte, val = Zahl für „im Vorteil“ (ohne val kein Vorteil), low = weniger ist besser, key = Zeile, die mit der Reisegruppe rechnet
 const R=(label,cell,val,low)=>({label,cell,val,low});
@@ -158,14 +166,15 @@ const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Se
 const nkLink=k=>'<a href="'+esc(NK.sources[k][1])+'" target="_blank" rel="noopener">'+esc(NK.sources[k][0])+'</a>';
 const nkBox=!hasNk?'':'<section class="box" id="neben"><h2>Einreise und Visa</h2>'+
  '<p class="sub">Die Gebühren, die sicher zum Endpreis dazukommen, je Person. Stand '+esc(NK.asOf)+'.</p><div class="dtrips">'+
- trips.map((t,i)=>{const x=NK.trips[t.slug].visa;return '<article class="dtrip" data-t="'+i+'"><h3>'+names[i]+'</h3><p class="nkt">'+esc(x.text+(x.agency?' '+x.agency:''))+'</p><p class="small">'+(x.src.length>1?'Quellen':'Quelle')+': '+x.src.map(nkLink).join(', ')+'</p></article>'}).join('')+'</div>'+
+ trips.map((t,i)=>{const x=NK.trips[t.slug].visa;return '<article class="dtrip" data-t="'+i+'"><h3>'+names[i]+'</h3><p class="nkt">'+esc(x.text+(x.agency?' '+x.agency:''))+'</p><p class="small">'+(x.src.length>1?'Quellen':'Quelle')+': '+x.src.map(nkLink).join(', ')+'</p></article>'}).join('')+
+ cols.map((c,ci)=>{if(!c.solo||!c.nk)return '';const x=c.nk.visa;return '<article class="dtrip" data-c="'+ci+'"><h3>'+c.name+'</h3><p class="nkt">'+esc(x.text)+'</p><p class="small">'+(x.src.length>1?'Quellen':'Quelle')+': '+x.src.map(nkLink).join(', ')+'</p></article>'}).join('')+'</div>'+
  '<p class="small">'+esc(NK.fx)+'. Die Gebühren werden in fremder Währung erhoben, der Betrag in Euro schwankt mit dem Kurs.</p></section>';
 // Wetter im Reisemonat: je Reise die Stationen mit langjährigen Mittelwerten
 const wLink=k=>'<a href="'+esc(W.sources[k][1])+'" target="_blank" rel="noopener">'+esc(W.sources[k][0])+'</a>';
 const wBox=!hasW?'':'<section class="box" id="wetter"><h2>Wetter '+wTitle+'</h2>'+
  '<p class="sub">Langjährige Mittelwerte je Station, keine Vorhersage. Ein Regentag heißt nicht Dauerregen; in den Tropen fällt Regen oft als kräftiger Schauer.</p><div class="dtrips">'+
  // je Reise ein Kasten (data-t), dahinter je eigenem Entwurf mit eigenem Eintrag in wetter.js einer (data-c = seine Spalte)
- trips.flatMap((t,i)=>[{w:W.trips[t.slug],at:'data-t="'+i+'"',name:names[i],mon:wMon[i],days:wDays[i],mm:wMm[i]},...cols.map((c,ci)=>c.k==='o'&&c.ti===i&&wO[c.t.slug]?{...wO[c.t.slug],at:'data-c="'+ci+'"',name:c.name}:null).filter(Boolean)]).map(x=>{const w=x.w,ks=[...new Set(w.stations.map(s=>s.src))],est=w.stations.filter(s=>s.est);
+ trips.flatMap((t,i)=>[{w:W.trips[t.slug],at:'data-t="'+i+'"',name:names[i],mon:wMon[i],days:wDays[i],mm:wMm[i]},...cols.map((c,ci)=>c.k==='o'&&c.ti===i&&wO[c.t.slug]?{...wO[c.t.slug],at:'data-c="'+ci+'"',name:c.name}:null).filter(Boolean)]).concat(cols.map((c,ci)=>c.solo&&wO[c.t.slug]?{...wO[c.t.slug],at:'data-c="'+ci+'"',name:c.name}:null).filter(Boolean)).map(x=>{const w=x.w,ks=[...new Set(w.stations.map(s=>s.src))],est=w.stations.filter(s=>s.est);
   return '<article class="dtrip" '+x.at+'><h3>'+x.name+'</h3><p class="wsum"><b>'+(wOne?'':esc(x.mon)+': ')+esc(w.season)+'.</b> Je Station '+x.days+' Regentage im Monat, '+x.mm+' Regen, tagsüber '+rng(w.stations.map(s=>Math.round(s.hi)),'\u00a0°C')+'.</p>'+
   '<table class="wt"><thead><tr><th scope="col">Station</th><th scope="col">Tag / Nacht</th><th scope="col">Regen</th><th scope="col">Regentage</th></tr></thead><tbody>'+
   w.stations.map(s=>'<tr><th scope="row">'+esc(s.n)+(s.est?'<sup>*</sup>':'')+'<span class="legs">'+esc(s.days)+'</span></th><td class="w">'+deg(s.hi)+' / '+deg(s.lo)+'\u00a0°C</td><td class="w">'+s.mm+'\u00a0mm</td><td class="w">'+s.rd+'</td></tr>').join('')+'</tbody></table>'+
@@ -254,7 +263,12 @@ const partyJs=`
 const cards=cols.map((c,i)=>{const t=c.t;return c.k==='d'?'':'<article class="trip" data-c="'+i+'"><h2>'+c.name+'</h2><p class="sub">'+esc(t.sub)+'</p><ul class="facts">'+t.facts.map(f=>'<li>'+esc(f)+'</li>').join('')+'</ul>'+
  '<div class="bars">'+M.bars(t,false)+'</div><h3>Höhepunkte</h3><ul class="hi">'+t.highlights.map(h=>'<li>'+esc(h)+'</li>').join('')+'</ul>'+
  '<h3>Stationen</h3><ul class="hi">'+t.days[t.days.length-1].li.map(h=>'<li>'+esc(typeof h==='string'?h:h.t)+'</li>').join('')+'</ul>'+
- '<p class="small">'+(c.k==='o'?'Eigener Entwurf nach ':'Quelle: ')+'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>, Stand '+esc(t.stand)+'</p></article>'}).join('');
+ '<p class="small">'+(c.solo?'Eigener Entwurf ohne Veranstalter':(c.k==='o'?'Eigener Entwurf nach ':'Quelle: ')+'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>')+', Stand '+esc(t.stand)+'</p></article>'}).join('');
+// Reisejahr (jahr.js): die Reisen, die zusammen geplant sind, mit Endpreis und Summe. Der Kasten gehört zu keiner Spalte und bleibt stehen, wenn Spalten ausgeblendet sind;
+// die Beträge gelten für die Startgruppe wie die Endpreise auf den Einzelseiten.
+const Y=only.length?null:M.year(),yearBox=!Y?'':'<section class="box" id="jahr"><h2>'+esc(Y.label)+'</h2><p class="sub">Die Reisen, die ihr für dieses Jahr zusammen plant, für '+esc(M.partyLabel)+', jeweils mit den günstigsten Flügen, Einreise und Visa. Stand '+esc(M.F.asOf)+'.</p>'+
+ '<dl class="dsum">'+Y.items.map(x=>'<div><dt>'+esc(x.name)+'<span class="dd">'+esc(x.dates)+'</span></dt><dd>rund '+M.eur(x.total)+'</dd></div>').join('')+'<div class="tot"><dt>Zusammen</dt><dd>rund '+M.eur(Y.total)+'</dd></div></dl>'+
+ (Y.open?'<p class="small">'+esc(Y.open)+'. Die Summe steigt dann entsprechend.</p>':'')+'<p class="small">Die Beträge sind die Endpreise mit Einreise und Visa aus der Tabelle oben und von den Seiten der Reisen; eigene Rechnungen sind teils geschätzt. Gebucht ist nichts.</p></section>';
 const title='Reisevergleich';
 const html=`<!DOCTYPE html>
 <html lang="de">
@@ -341,6 +355,7 @@ tr.sum>th{color:var(--ink);font-weight:700}tr.sum>td{font-family:var(--display);
 ${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit; beides kann derselbe Flug sein. Was davon abweicht, steht in der Anmerkung zur Reise.</p><ul class="small notes">'+cols.map((c,i)=>c.k==='d'?'':'<li data-c="'+i+'"><b>'+c.name+':</b> '+esc(c.fl.note)+'</li>').join('')+'</ul>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
 </section>
+${yearBox}
 <section class="box"><h2>Die Reise im Vergleich</h2><div class="tablewrap">${table}</div>
 <p class="small">Transferzeit: Summe der Zeiten in Fahrzeug, Bahn und Boot von Ort zu Ort und bei Ausflügen, ohne Flüge und ohne Wege innerhalb einer Stadt. Wo der Anbieter keine Zeit nennt, ist sie geschätzt; das steht dann am Tag auf der Seite der Reise. Die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
 </section>

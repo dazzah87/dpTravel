@@ -14,7 +14,7 @@ module.exports={
  asOf:'31.12.2026',sources:{letsfg:['LetsFG','https://letsfg.co/de'],expedia:['Expedia','https://www.expedia.de/']},
  from:'Berlin (BER)',party:{adults:2,ages:[6]},searched:{adults:2,children:1},
  // Ferien am Wohnort (Ostern, Sommer, Herbst), für den Abgleich mit den Terminen
- holidays:{label:'Ferien in Berlin',dates:'Osterferien 22.03.–02.04.2027, Sommerferien 01.07.–14.08.2027 (Sommer auch Brandenburg), Herbstferien 11.10.–23.10.2027 (auch Brandenburg)'},
+ holidays:{label:'Ferien in Berlin',dates:'Osterferien 22.03.–02.04.2027 (Brandenburg bis 03.04.), Sommerferien 01.07.–14.08.2027 (Sommer auch Brandenburg), Herbstferien 11.10.–23.10.2027 (auch Brandenburg)'},
  trips:{
   'laos-vietnam':{season:1,dates:'09.07.–25.07.2027',
    note:'Nach Luang Prabang gibt es ab Berlin keine Verbindung mit höchstens einem Zwischenstopp: Von 110 Angeboten für den 10.07. hatte keines weniger als zwei. Deshalb fliegt ihr einen Tag früher mit einem Stopp bis Bangkok, schlaft dort eine Nacht am Flughafen und nehmt am 11.07. den Direktflug nach Luang Prabang; ihr kommt wie bisher um 12:05 an. Das sind drei einzelne Tickets, die Flugzeit oben zählt nur bis Bangkok, der Weiterflug dauert 2:10 Std. Fahrten zwischen Flughafen und Hotel in Bangkok sind nicht eingerechnet. Kürzer nach Bangkok geht es mit Turkish Airlines und Thai Airways (10:45 bis 05:30, 13:45 Std., rund 1.990 €, also etwa 350 € mehr). Der Rückflug startet am Abend von Tag 14, weil die Reise an dem Tag erst aus der Halong-Bucht nach Hanoi zurückkommt; er ist zugleich der günstigste und der schnellste mit einem Stopp.',
@@ -52,6 +52,18 @@ module.exports={
    cheap:{price:5493,src:'letsfg',
     out:{date:'20.03.',route:'BER → HND',airline:'Japan Airlines',dep:'21:40',arr:'22:55 (+1)',via:['Doha'],dur:'17:15'},
     back:{date:'01.04.',route:'KIX → BER',airline:'Japan Airlines',dep:'22:15',arr:'08:05 (+1)',via:['Helsinki'],dur:'16:50'}}},
+  // New York: eigenständiger Entwurf ohne Reise aus basis. Gesucht am 31.12.2026 bei LetsFG; Expedia lieferte an dem Tag keine Antwort.
+  // Daryl, 31.12.2026: „Direktflug bevorzugt, maximal ein zwischenstopp. kein knappes umsteigen.“ Gesucht: Direktflüge mit 6 bis 7 Nächten zwischen 25.04. und 09.05.; der Preiskalender nannte 27.04.–03.05. als günstigstes Paar.
+  // Preis: 1.482 € Grundtarif ohne Aufgabegepäck plus 769 €, die LetsFG als kleinsten Aufpreis für Tarife mit Aufgabegepäck nennt. Günstigster und schnellster Flug sind hier derselbe.
+  // Zuvor für die Osterferien gerechnet: 20.03.–27.03. Direktflug United BER–EWR 2.946 € ohne Gepäck (mit Gepäck ab 280 € mehr); 27.03.–03.04. kein Direktflug, mit einem Umstieg ab 2.121 € ohne Gepäck.
+  'new-york':{dates:'27.04.–04.05.2027',
+   note:'Der Termin ist ein Vorschlag außerhalb der Ferien: Abflug am Dienstag, 27.04., zurück in Berlin am Dienstag, 04.05., um 07:55. Direktflug in beide Richtungen auf einem Ticket; unter den Direktflügen mit sechs bis sieben Nächten zwischen dem 25.04. und dem 09.05. nannte die Suche diese Tage als die günstigsten, einzeln geprüft sind nicht alle. Verkauft wird der Flug von Air France unter der Flugnummer AF 9086 und von KLM für 51 € mehr; welche Gesellschaft ihn durchführt, zeigt die Suche nicht (die Boeing 767 spricht für den Partner Delta, das ist eigenes Wissen). Der Grundtarif kostet 1.482 € ohne Aufgabegepäck; für Tarife mit Aufgabegepäck nennt LetsFG 769 bis 818 € mehr, die 769 € sind eingerechnet. Mit nur einem Koffer oder nur Handgepäck wird es entsprechend günstiger. Zum Vergleich: In den Osterferien (20.03.–28.03.) kostet der Direktflug mit United 3.226 € mit Gepäck.',
+   cheap:{price:2251,src:'letsfg',
+    out:{date:'27.04.',route:'BER → JFK',airline:'Air France',dep:'09:50',arr:'12:55',via:[],dur:'9:05'},
+    back:{date:'03.05.',route:'JFK → BER',airline:'Air France',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}},
+   fast:{price:2251,src:'letsfg',
+    out:{date:'27.04.',route:'BER → JFK',airline:'Air France',dep:'09:50',arr:'12:55',via:[],dur:'9:05'},
+    back:{date:'03.05.',route:'JFK → BER',airline:'Air France',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}}},
   // Eigener Termin in den Herbstferien, deshalb kein same. Gesucht am 31.12.2026 bei LetsFG als Gabelflug mit höchstens einem Zwischenstopp, 70 Angebote; Expedia kann Gabelflüge über die Schnittstelle nicht suchen.
   // fast: 5.670 € Grundtarif ohne Aufgabegepäck plus 128 €, die LetsFG als Aufpreis für Tarife mit Aufgabegepäck nennt.
   'japan-entschleunigt-herbst':{dates:'09.10.–22.10.2027',
