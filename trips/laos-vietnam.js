@@ -78,7 +78,7 @@ hotels:{
  'Mintra Hotel':{s:4,pid:'ChIJRev-RX9pJDERHQ4wy7d4_PI',r:4.5,n:282},
  'Soleil Boutique Hotel':{s:5,pid:'ChIJA4AdhWWrNTERO7HYgoGwMrQ',r:4.8,n:1182},
  'Mai Chau Ecolodge':{s:4,sOwn:1,pid:'ChIJhwcfY1MINDERFnWr9OFoAr0',r:4.5,n:2086},
- 'Le Clos du Fil':{pid:'ChIJVVVVVaF7NjERxI7sNv1VRj8',r:4.6,n:381},
+ 'Le Clos du Fil':{s:3,pid:'ChIJVVVVVaF7NjERxI7sNv1VRj8',r:4.6,n:381},
  'Kreuzfahrtschiff Orchid Trendy':{pid:'ChIJMT1mzN1eSjERQRb-Sr1dZOs',r:4.9,n:600}
 },
 lastNight:'Heimflug ab Hanoi',finTonight:'13 Nächte: <b>12 im Hotel, 1 an Bord</b>',finOf:'Tage, 2 Länder',
