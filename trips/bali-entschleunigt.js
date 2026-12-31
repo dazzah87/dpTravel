@@ -96,28 +96,28 @@ own:{
  },
  groups:[
   {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
-   ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, 5 Sterne, wie beim Veranstalter; Preis vom 30.12.2026',669],
-   ['Ubud, 5 Nächte','Adiwana Unagi Suites, 5 Sterne, rund 2 km nördlich des Palasts von Ubud, Zimmer „Club“ mit Frühstück, nicht stornierbar (stornierbar 829 €)',746],
-   ['Sanur, 5 Nächte','Maya Sanur Resort & Spa, 5 Sterne, am Strand, mit Kinderclub, Zimmer mit Gartenblick und Frühstück, nicht stornierbar (stornierbar 1.764 €)',1309]]},
+   ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, 5 Sterne, wie beim Veranstalter, Zimmer „Lifestyle Premier“ mit Frühstück, stornierbar',694],
+   ['Ubud, 5 Nächte','Adiwana Unagi Suites, 5 Sterne, rund 2 km nördlich des Palasts von Ubud, Zimmer „Suite“ mit Frühstück, nicht stornierbar (stornierbar im Zimmer „Club“ 830 €)',813],
+   ['Sanur, 5 Nächte','Maya Sanur Resort & Spa, 5 Sterne, am Strand, mit Kinderclub, Zimmer mit Gartenblick und Frühstück, nicht stornierbar (stornierbar 1.762 €)',1308]]},
   {label:'Fahrer, Boot und Ausflüge',list:true,items:[
-   ['Fahrer Ubud nach Sanur','Bali Holiday Secrets, Festpreis je Auto 41,30 US-Dollar',38,null,'fahrerweg'],
-   ['Fahrer Sanur zum Flughafen','Bali Holiday Secrets, Festpreis je Auto 34,50 US-Dollar, genannt für die Gegenrichtung',32,null,'fahrerweg'],
-   ['Tagesausflug Jatiluwih mit Fahrer','Bali Holiday Secrets, Auto mit Fahrer für 10 Stunden, 83 US-Dollar; angesetzt ist der höhere Tarif für Nord-Bali',77,null,'fahrer'],
-   ['Schnellboot Sanur und Nusa Lembongan','Rocky Fast Cruise, hin und zurück mit Abholung am Hotel, Steg zu Steg; 55 australische Dollar je Erwachsenem, 35 für das Kind',87,null,'rocky'],
-   ['Dorfspaziergang bei Ubud','Penestanan, privat, 3 Stunden mit Opfergaben-Basteln und Mittagessen; regulär 32 US-Dollar je Person, zurzeit für 16 angeboten',89,null,'dorf'],
-   ['Mangrovenboot auf Nusa Lembongan','Adeeva Tours, 187.500 Rupiah je Person, Kind voll gerechnet',28,null,'mangrove'],
-   ['Foodie-Tour in Denpasar','A Chef\u2019s Tour, 15:30 bis 19:30 Uhr, 45 US-Dollar je Erwachsenem, Kind die Hälfte',104,null,'foodie'],
-   ['Eintritte','Jatiluwih, Taman Ayun, Tegallalang; zusammen 485.000 Rupiah',24,null,'eintritt']]},
+   ['Fahrer Ubud nach Sanur','Bali Holiday Secrets, Festpreis je Auto 41,30 US-Dollar',39,null,'fahrerweg'],
+   ['Fahrer Sanur zum Flughafen','Bali Holiday Secrets, Festpreis je Auto 34,50 US-Dollar, genannt für die Gegenrichtung',33,null,'fahrerweg'],
+   ['Tagesausflug Jatiluwih mit Fahrer','Bali Holiday Secrets, Auto mit Fahrer für 10 Stunden, 83 US-Dollar; angesetzt ist der höhere Tarif für Nord-Bali',78,null,'fahrer'],
+   ['Schnellboot Sanur und Nusa Lembongan','Rocky Fast Cruise, hin und zurück mit Abholung am Hotel, Steg zu Steg; 55 australische Dollar je Erwachsenem, 35 für das Kind',89,null,'rocky'],
+   ['Dorfspaziergang bei Ubud','Penestanan, privat, 3 Stunden mit Opfergaben-Basteln und Mittagessen; regulär 32 US-Dollar je Person, zurzeit für 16 angeboten',91,null,'dorf'],
+   ['Mangrovenboot auf Nusa Lembongan','Adeeva Tours, 187.500 Rupiah je Person, Kind voll gerechnet',29,null,'mangrove'],
+   ['Foodie-Tour in Denpasar','A Chef\u2019s Tour, 15:30 bis 19:30 Uhr, 45 US-Dollar je Erwachsenem, Kind die Hälfte',106,null,'foodie'],
+   ['Eintritte','Jatiluwih, Taman Ayun, Tegallalang; zusammen 485.000 Rupiah',25,null,'eintritt']]},
   {label:'Noch ohne festen Preis',est:true,items:[
    ['Fahrer Flughafen nach Ubud','der Anbieter nennt den Preis erst im Buchungsformular; angesetzt wie Ubud nach Sanur',40,null,'fahrerweg'],
    ['Singapur','zwei Taxifahrten Flughafen und Hotel nach Taxameter; der Flughafen nennt 25 bis 45 Singapur-Dollar je Fahrt plus Zuschlag',60,null,'changi'],
    ['Fahrzeug mit Fahrer auf Nusa Lembongan','Gelbe Brücke und Devil\u2019s Tear, etwa ein halber Tag',25],
    ['Kurze Fahrten','zum Dorfspaziergang, nach Tegallalang und zur Foodie-Tour',35]]}],
  // fx: nur zum Nachrechnen, wie in diy.js
- fx:'Umgerechnet mit 1 € = 1,082 US-Dollar = 19.899 Rupiah = 1,402 Singapur-Dollar (Banque de France, 11.12.2026); australische Dollar über das Preispaar des Anbieters (92,50 australische = 60 US-Dollar)',
+ fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar = 19.605 Rupiah = 1,3800 Singapur-Dollar = 1,6370 australische Dollar (EZB, 30.12.2026)',
  notes:[
   'Hotelpreise: Angebote für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer. Sie ändern sich täglich.',
-  'Fahrer, Boot und Ausflüge: Preise aus den Preislisten der Anbieter, recherchiert am 31.12.2026. Sie sind nicht für euren Termin zugesagt; im Juli und August können Boote und Touren teurer oder ausgebucht sein.',
+  'Fahrer, Boot und Ausflüge: Preise aus den Preislisten der Anbieter, am 31.12.2026 erneut gelesen und unverändert; die Euro-Beträge folgen dem neuen Kurs. Sie sind nicht für euren Termin zugesagt; im Juli und August können Boote und Touren teurer oder ausgebucht sein.',
   'Ein Kindersitz ist beim Fahrer wählbar, der Aufpreis steht nicht in der Preisliste. Parkgebühren und Trinkgelder sind nicht eingerechnet.',
   'Geschätzt bleibt, wofür kein Anbieter einen Preis nennt.']},
 changes:[
