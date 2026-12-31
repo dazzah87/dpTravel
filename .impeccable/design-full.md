@@ -207,6 +207,8 @@ Beide Schriften sind fest in jede Seite eingebettet (lateinischer Zeichensatz, D
 
 **The Stufen Rule.** Es gibt genau diese Schriftgrößen: 0.875rem, 1rem, 1.0625rem, 1.125rem, 1.3rem, 1.5rem, 1.7rem und die beiden fließenden Größen für Display und Headline. Eine neue Stelle nimmt die nächstliegende Stufe.
 
+**The Einheiten Rule.** Zahl und Einheit trennt kein Zeilenumbruch („3,5 Std.“, „ca. 20 Min.“, „4,6 von 5“, „2 Nächte“, „8.447 €“). Dafür sorgt `glue` in `metrics.js` (steckt in `esc`); Text, der an `esc` vorbei gebaut wird, ruft `M.glue` selbst auf.
+
 ## Layout
 
 Eine Spalte mit höchstens 1180px Breite, mittig, 16px Rand seitlich. Die Abschnitte stehen mit 18px Abstand untereinander: Kopf, Kennzahlen, Bühne, Steuerung mit Zeitleiste, Tabelle aller Tage, Preise und Leistungen, Fußzeile.
@@ -221,6 +223,9 @@ Umbrüche hängen an der Breite des Containers, nicht des Fensters (Container Qu
 Raster ohne feste Spaltenzahl füllen sich selbst: Kennzahlen ab 150px, Kacheln ab 132px, Kartenpaare ab 300px Spaltenbreite. Der Abstand in Rastern ist 16px, zwischen Bedienelementen 10px, innerhalb der Zeitleiste 4px.
 
 Für den Druck gibt es eine eigene Ansicht: immer hell, ohne Steuerung, Rechner und Tageskarte, Karten brechen nicht um.
+
+### Named Rules
+**The Breiten Rule.** Hinweise und Fußnoten in Karten nutzen die gesamte Breite der Karte, auch unter der Preistabelle im Vergleich, und der Untertitel im Kopf steht am Computer in einer Zeile (Daryl, 30.12.2026). Keine Zeilenlängen-Grenze an diesen Stellen einführen. Begrenzt auf 58ch ist nur die zentrierte Fußzeile der Reiseseiten.
 
 ## Elevation & Depth
 
@@ -267,6 +272,10 @@ Karten: Kartenblatt, Faltlinie, 14px Rundung, 20px Innenabstand, 12px Abstand in
 
 ### Tabellen
 Volle Breite, Zeilen durch die Faltlinie getrennt, Innenabstand 11px 10px, Köpfe in Moosgrau. Preise rechtsbündig, Text linksbündig. Im Vergleich ist der Bestwert einer Zeile fett. Auf schmalen Breiten wird jede Zeile zu einem kleinen Raster, die Spaltenköpfe entfallen.
+
+Die Preistabelle im Vergleich rechnet von oben nach unten: Posten, dann der Endpreis als Summenzeile mit 2px Tannentinte darüber und der größten Zahl der Tabelle (Number, 1.5rem). Was nicht in diese Summe gehört, steht darunter in eigenen Blöcken mit einer Blocküberschrift in Bricolage Grotesque (1.125rem) und einem Label daneben, das das Verhältnis zur Summe nennt („geschätzt, nicht im Endpreis oben“, „nicht im Endpreis oben“): erst „Dazu kommen: Nebenkosten“, dann „Alternative: schnellste Flüge“. Die Zeile „Endpreis mit Nebenkosten“ ist eine zweite, leisere Summe (Title, 1.3rem, ohne Balken). Aufschlüsselungen einer Zelle stehen darunter als Label in Moosgrau, eine Zeile je Posten.
+
+Die Wettertabelle („Wetter im Juli“) ist eine kleine Tabelle je Reise mit vier Spalten (Station, Tag / Nacht, Regen, Regentage): Köpfe als Label in Moosgrau, Stationsname in Tannentinte mit den Reisetagen als Label darunter, Werte ohne Umbruch. Sie bleibt auch schmal eine Tabelle und wird nicht zum Raster. Orte ohne eigene Messreihe tragen ein Sternchen, die Erklärung steht direkt unter der Tabelle. Sie nutzt keine Farbe für gutes oder schlechtes Wetter.
 
 ### Recherche-Spalte
 Die Spalte „Selbst gebucht“ im Vergleich ist die einzige getönte Fläche einer Tabelle: 14 % Bernstein im Kartenblatt, oben 10px gerundet, die Trennlinien mit Bernstein gemischt. Sie zeigt eigene Recherche statt Angaben des Veranstalters und hebt sich deshalb ab, wie mit dem Textmarker auf der Karte angestrichen. Der Kasten mit den Posten darunter trägt dieselbe Markierung nur als Unterstreichung in der Überschrift. Schmal wird jede Zelle der Spalte zu einem getönten Block unter der Zeile. Geschätzte Beträge tragen immer das kursive „geschätzt“. Die Spalte steht nur in der Preistabelle („Was es kostet“) und folgt deren Zeilen: Der selbst gebuchte Preis steht in derselben Zeile und für denselben Termin wie der Veranstalterpreis, je Reise eine Zeile mit Name links und Betrag rechts. Spalte und Kasten bleiben knapp: im Kasten je Reise die Gruppensummen; Hotels, Einzelposten, Quellen und Hinweise liegen eingeklappt hinter „Hotels und alle Posten“.
