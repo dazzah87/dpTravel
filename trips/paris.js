@@ -1,0 +1,127 @@
+// Eigene Reise ohne Veranstalter und ohne Vorlage (kein basis): ein verlängertes Wochenende in Paris Mitte März 2027, hin und zurück im Nachtzug ab Berlin.
+// Aufbau wie trips/japan-entschleunigt-herbst.js (own, boxes, compare:false). Neu hier: arrival (Kennzahl zur Anreise statt flight) und own.travel
+// (die Anreise steckt in der Rechnung, die Summe ist damit der Endpreis). Kein Eintrag in flights.js, deshalb auch kein Abschnitt aus endBox.
+// Im Vergleich erscheint die Reise nicht: Sie steht nicht zur Wahl gegen die Fernreisen, sondern kommt 2027 dazu (Daryl, 31.12.2026: „eigene reise. ziel drei reisen 2027“).
+module.exports={
+variant:'E',compare:false,
+slug:'paris',url:'https://www.europeansleeper.eu/de/night-train-berlin-paris',stand:'31.12.2026',
+title:'Paris im Nachtzug Reiseverlauf',h1:'Paris im Nachtzug',sub:'Ein verlängertes Wochenende, 10. bis 15. März 2027: Mittwochabend in Berlin einsteigen, vier Tage und drei Nächte in Paris, Montagfrüh zurück',
+facts:['6 Tage, davon 4 in Paris','selbst gebucht','eigener Entwurf, kein Veranstalter','Berlin bis Paris'],
+mapLabel:'Karte von Berlin bis Paris mit der Strecke des Nachtzugs über Hamburg und Brüssel',
+search:'Animierte Präsentation eines eigenen Entwurfs für ein verlängertes Wochenende in Paris mit Kind, hin und zurück im Nachtzug ab Berlin. Eine Karte zeichnet die Reise Tag für Tag, von der Abfahrt in Berlin über Hamburg und Brüssel bis zu den Zielen in Paris; daneben stehen Ort, Programm, Unterkunft und Fahrzeit des Tages. Darunter der Endpreis mit Zug, Hotel und Eintritten, der Buchungsweg und wie der Termin zustande kommt.',
+proj:{lon0:0.5,lat0:54.3,kx:70,ky:111},
+riverNames:[],
+// Die Seine in Paris, von Ost nach West entlang der Brücken (Pont National bis Pont du Garigliano); Koordinaten aus eigenem Wissen, auf rund 100 m genau
+riverLines:[[[48.8266,2.3862],[48.8322,2.3794],[48.838,2.3747],[48.845,2.3655],[48.8497,2.359],[48.8508,2.3553],[48.8527,2.3469],[48.8575,2.341],[48.8597,2.333],[48.8603,2.3299],[48.8635,2.3194],[48.8639,2.3136],[48.8636,2.3104],[48.8636,2.3016],[48.8625,2.297],[48.8598,2.2924],[48.8556,2.2876],[48.8502,2.2802],[48.8466,2.2756],[48.8388,2.268]]],
+riverLinesNote:'Die Seine in Paris ist nach der Lage der Brücken von Hand eingezeichnet, Straßen zeigt die Karte nicht.',finStops:['berlin','paris'],
+labels:[['DEUTSCHLAND',51.3,10.3],['FRANKREICH',48.3,4.6],['BELGIEN',50.55,4.9,1],['Nordsee',54.0,5.2,1]],
+arrival:{h:'Anreise im Nachtzug, im Endpreis enthalten',text:'European Sleeper ab Berlin Hbf mittwochs 19:33, an Paris Nord donnerstags 10:09; zurück ab Paris Nord sonntags 18:03, an Berlin Hbf montags 10:00. Der Zug fährt nur an drei Tagen je Woche und Richtung.'},
+highlights:['Eine Nacht im eigenen Abteil','Notre-Dame nach dem Wiederaufbau','Segelboote im Jardin du Luxembourg','Eiffelturm bis zur Spitze','Mit dem Boot über die Seine','Mona Lisa im Louvre','Standseilbahn nach Montmartre','Der Zoo im Jardin des Plantes'],
+places:{
+ berlin:{n:'Berlin',c:[52.525,13.369],side:-1},
+ hamburg:{n:'Hamburg',c:[53.456,9.991],side:1},
+ bruessel:{n:'Brüssel',c:[50.836,4.336],side:1},
+ paris:{n:'Paris',c:[48.881,2.355],side:1},
+ hotel:{n:'Hotel',c:[48.8663,2.3606],side:1,minor:1},
+ notredame:{n:'Notre-Dame',c:[48.853,2.3499],side:1,minor:1},
+ luxembourg:{n:'Jardin du Luxembourg',c:[48.8462,2.3371],side:-1,minor:1},
+ eiffel:{n:'Eiffelturm',c:[48.8584,2.2945],side:-1,minor:1},
+ louvre:{n:'Louvre',c:[48.8606,2.3376],side:-1,minor:1},
+ montmartre:{n:'Montmartre',c:[48.8867,2.3431],side:-1,minor:1},
+ plantes:{n:'Jardin des Plantes',c:[48.844,2.3596],side:1,minor:1}
+},
+days:[
+ {kind:'travel',h:4.5,hRail:4.5,tags:['Nachtzug','eigenes Abteil'],hl:'Einsteigen und schlafen gehen',scene:'train',t:'Abends in den Nachtzug',w:'Berlin → Paris',land:'Deutschland',at:'berlin',on:['berlin','hamburg'],icon:'🚆',mode:'Nachtzug',view:[52.6,10.2,7.5],
+  route:['berlin','hamburg'],legs:['rail'],
+  li:['Mittwoch, 10. März: Kita und Arbeit wie gewohnt, Abfahrt am Hauptbahnhof um 19:33','Ein Abteil nur für euch, mit fünf Liegen, Bettwäsche und Decke','Abendessen und Frühstück mitbringen: Der Speisewagen ist nicht in Betrieb','Der Zug hält in Hamburg; gelegentlich fährt er ab Berlin-Gesundbrunnen statt ab Hauptbahnhof, das steht kurz vorher in der Buchung'],mv:'Nachtzug, Abfahrt 19:33, bis Mitternacht rund 4,5 Std.',meal:'selbst mitgebracht'},
+ {kind:'travel',h:10.25,hRail:10.25,tags:['Ankommen','Notre-Dame','Park'],hl:'Aufwachen in Belgien, mittags an der Seine',scene:'city',t:'Ankunft, Notre-Dame und Jardin du Luxembourg',w:'Paris',land:'Frankreich',at:'paris',on:['paris','hotel','notredame','luxembourg'],icon:'🚆',mode:'Nachtzug und Métro',view:[50.7,7.0,10.5],
+  route:['hamburg','bruessel','paris'],legs:['rail','rail'],
+  li:['Mitgebrachtes Frühstück im Abteil, über Lüttich und Brüssel nach Paris, Ankunft am Gare du Nord um 10:09','Mit der Métro 5 drei Stationen bis République, Koffer im Hotel abgeben','Zu Fuß durch das Marais zur Île de la Cité: Notre-Dame, seit Dezember 2024 wieder offen, Eintritt frei','Nachmittags im Jardin du Luxembourg: großer Spielplatz, Karussell, bei gutem Wetter Segelboote auf dem Bassin (ob der Verleih im März schon offen hat, habe ich nicht geprüft)','Donnerstag, 11. März: früh essen und schlafen, die Nacht im Zug war kurz'],mv:'Nachtzug seit Mitternacht rund 10 Std., die meisten davon im Schlaf; Métro 10 Min.',meal:'Frühstück selbst mitgebracht, sonst nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Louvre','Montmartre'],hl:'Mona Lisa und die Standseilbahn',scene:'city',t:'Louvre, Tuileries und Montmartre',w:'Paris',land:'Frankreich',at:'paris',on:['hotel','louvre','montmartre'],icon:'🖼️',mode:'auf eigene Faust',view:[48.868,2.345,0.14],
+  li:['Freitag, 12. März: früh in den Louvre, Zeitfenster für 9 Uhr buchen; freitags ist bis 21 Uhr offen, falls der Vormittag anders läuft','Höchstens zwei Stunden: Mona Lisa, ägyptische Abteilung mit den Mumien, die Fundamente der alten Burg','Danach in den Jardin des Tuileries: Trampoline und Karussell; bei Regen stattdessen länger im Louvre bleiben oder in eine der überdachten Passagen in der Nähe','Nachmittags mit Métro und Standseilbahn nach Montmartre: Sacré-Cœur, Blick über die Stadt, Karussell am Fuß des Hügels'],mv:'Métro, je Strecke 15 bis 20 Min.',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Eiffelturm','Boot'],hl:'Paris von ganz oben',scene:'city',t:'Eiffelturm und die Seine',w:'Paris',land:'Frankreich',at:'paris',on:['hotel','eiffel','louvre'],icon:'🗼',mode:'auf eigene Faust',view:[48.864,2.328,0.17],
+  li:['Samstag, 13. März: vormittags auf den Eiffelturm, mit dem Aufzug bis zur Spitze; Karten mit Zeitfenster vorab, oben ist es windig und kälter als unten','Mittagessen in der Nähe, danach auf den Spielplatz am Champ de Mars','Mit dem Batobus über die Seine: ein Schiff im Linienverkehr mit neun Anlegern, verglast und beheizt (eigenes Wissen), die Karte gilt 24 Stunden; im Winterfahrplan fährt es seltener','Aussteigen am Louvre oder an Notre-Dame, zu Fuß zurück ins Hotel','Optional: abends noch einmal zum Trocadéro, der Turm funkelt zu jeder vollen Stunde nach Sonnenuntergang; Mitte März ist das schon um 20 Uhr, für ein Kind gut zu schaffen (eigenes Wissen)'],mv:'Métro je Strecke rund 30 Min., dazu das Boot',meal:'nach eigener Wahl'},
+ {kind:'travel',h:6,hRail:6,tags:['Zoo','Nachtzug'],hl:'Ein Vormittag im Zoo, abends in den Zug',scene:'train',t:'Jardin des Plantes und Abfahrt',w:'Paris → Berlin',land:'Frankreich',at:'paris',on:['hotel','plantes','paris','bruessel'],icon:'🚆',mode:'Nachtzug',view:[50.0,3.9,4.2],
+  route:['paris','bruessel'],legs:['rail'],
+  li:['Sonntag, 14. März: Koffer im Hotel lassen','Vormittags in den Jardin des Plantes: die Ménagerie, ein kleiner Zoo mit roten Pandas und Schneeleoparden, oder bei Regen und Kälte die Galerie der Evolution und die Gewächshäuser nebenan','Mittagessen im Marais, Proviant für Abend und Morgen im Zug einkaufen; sonntags haben viele Läden nur vormittags offen (eigenes Wissen)','Koffer holen, mit der Métro 5 zum Gare du Nord, Abfahrt um 18:03','Wieder ein Abteil nur für euch'],mv:'Métro 10 Min.; Nachtzug, Abfahrt 18:03, bis Mitternacht 6 Std.',meal:'nach eigener Wahl, Abendessen selbst mitgebracht'},
+ {kind:'travel',h:10,hRail:10,tags:['Ankunft'],hl:'Am Vormittag wieder in Berlin',scene:'train',t:'Ankunft in Berlin',w:'Berlin',land:'Deutschland',at:'berlin',on:['hamburg','berlin'],icon:'🚆',mode:'Nachtzug',view:[51.9,9.0,10.5],
+  route:['bruessel','hamburg','berlin'],legs:['rail','rail'],
+  li:['Montag, 15. März: Ankunft am Hauptbahnhof um 10:00','Der Rest des Tages bleibt zum Ausschlafen und Auspacken'],mv:'Nachtzug seit Mitternacht rund 10 Std., die meisten davon im Schlaf',meal:'selbst mitgebracht'},
+ {fin:1,t:'Von Berlin nach Paris und zurück',w:'Die ganze Reise',land:'Deutschland und Frankreich',on:[],icon:'',mode:'Ganze Route',view:[51.4,7.6,13],
+  li:['Nachtzug: 2 Nächte','Paris: 3 Nächte, 4 Tage'],stay:'5 Nächte: 3 im Hotel, 2 im Zug',mv:'Nachtzug, Métro und zu Fuß',meal:'nach eigener Wahl, im Zug selbst mitgebracht'}
+],
+stays:[['Nachtzug',1,1,'Nachtzug European Sleeper, eigenes Abteil'],['Paris France Hotel',2,4,'Paris France Hotel'],['Nachtzug',5,5,'Nachtzug European Sleeper, eigenes Abteil']],
+ratingsAsOf:'31.12.2026',
+// s: Sterne laut Booking.com (offizielle Kategorie), r und n: Bewertung und Zahl der Bewertungen bei Google, abgelesen am 31.12.2026. Bei Booking.com: 8,6 von 10 (1.386 Bewertungen).
+hotels:{
+ 'Paris France Hotel':{s:3,r:4.7,n:1576}
+},
+lastNight:'Ankunft in Berlin',finTonight:'5 Nächte, <b>3 im Hotel und 2 im Zug</b>',finOf:'Tage, 1 Hotel',
+included:['Nachtzug Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen','3 Übernachtungen im Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer','Eiffelturm mit dem Aufzug bis zur Spitze','Eintritt in den Louvre (das Kind ist frei)','Batobus auf der Seine für 24 Stunden','Métro in Paris','Zoo im Jardin des Plantes, Karussells und Boote','5 % Aufschlag für Unvorhergesehenes'],
+notIncluded:'Alles Essen und Trinken, auch das Frühstück (auf euren Wunsch nicht gerechnet; Hotel und Zug sind ohne Frühstück), der Weg zum Berliner Hauptbahnhof, Versicherung. Es gibt keinen Veranstalter und damit keine Absicherung als Pauschalreise: Fällt der Zug aus, erstattet die Bahn die Fahrkarte, nicht das Hotel. Deshalb das Hotel stornierbar buchen.',
+own:{
+ asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.05,bufferNote:'Unvorhergesehenes, Preise von 2027 für Posten, die heute geschätzt sind',dates:'10.03.–15.03.2027',travel:'Nachtzug hin und zurück',
+ sources:{
+  es:['European Sleeper, Buchung für 2 Erwachsene und 1 Kind (4 bis 11 Jahre)','https://booking.europeansleeper.eu/de'],
+  booking:['Booking.com, Suche für 2 Erwachsene und 1 Kind','https://www.booking.com/'],
+  eiffel:['tarifs.org, Preise des Eiffelturms ab 11. Januar 2027','https://www.tarifs.org/news/tour-eiffel-les-nouveaux-tarifs-du-11-janvier-2027-billet-par-billet/'],
+  louvre:['Musée du Louvre, Öffnungszeiten und Preise','https://www.louvre.fr/fr/visiter/horaires-tarifs'],
+  batobus:['Batobus, Karte für 24 Stunden','https://www.batobus.com/en/24-hour-pass'],
+  ratp:['RATP, Preise für Fahrkarten 2027','https://www.bonjour-ratp.fr/en/actualites/articles/tarifs-forfaits-navigo-tickets-2027/']
+ },
+ groups:[
+  {label:'Nachtzug hin und zurück',src:'es',items:[
+   ['Hinfahrt, Mittwoch 10.03.','Berlin Hbf 19:33 bis Paris Nord 10:09, Classic-Privatabteil mit fünf Liegen nur für euch, 249,99 €. Im geteilten Abteil mit bis zu zwei Fremden 199,97 €; Schlafwagen mit drei richtigen Betten 289,97 € (Comfort Standard) oder 469,97 € (Comfort Plus, mit Frühstück)',250],
+   ['Rückfahrt, Sonntag 14.03.','Paris Nord 18:03 bis Berlin Hbf 10:00, Classic-Privatabteil, 249,99 €. Im geteilten Abteil 199,97 €; Schlafwagen 379,97 € (Comfort Standard) oder 439,97 € (Comfort Plus, mit Frühstück)',250]]},
+  {label:'Hotel, 3 Nächte',src:'booking',items:[
+   ['Paris France Hotel','11. bis 14.03., 3 Sterne, Rue de Turbigo im Marais, drei Métro-Stationen vom Gare du Nord, Rezeption rund um die Uhr, Klimaanlage; mit Übernachtungssteuer, ohne Frühstück. Bei Google 4,7 von 5 (1.576 Bewertungen), bei Booking.com 8,6 von 10. Zum Vergleich im selben Viertel: The Originals City Hotel Paix République 834 € (3 Sterne, Booking.com 8,5), Hôtel Bellevue et du Chariot d’Or 635 € (2 Sterne, Booking.com 8,0); deren Bewertung bei Google habe ich nicht abgelesen',843]]},
+  {label:'Eintritte mit festem Preis',list:true,items:[
+   ['Eiffelturm, Aufzug bis zur Spitze','37,70 € je Erwachsenem, 9,40 € für Kinder von 4 bis 11 Jahren. Nur bis zur zweiten Etage: zusammen 54,40 €',85,null,'eiffel'],
+   ['Louvre','22 € je Erwachsenem mit Wohnsitz in Europa, unter 18 Jahren frei',44,null,'louvre'],
+   ['Batobus, 24 Stunden','23 € je Erwachsenem, 13 € für Kinder von 4 bis 11 Jahren',59,null,'batobus']]},
+  {label:'Métro und Kleines',est:true,items:[
+   ['Métro','Einzelfahrt 2,60 €, ermäßigt 1,30 € (Preise 2027 laut RATP); gerechnet mit 16 Fahrten zu dritt und drei Karten „Navigo Easy“ zu 2 €. Dass die Ermäßigung für Kinder von 4 bis 9 Jahren gilt und die Karte 2 € kostet, ist eigenes Wissen',110,null,'ratp'],
+   ['Zoo im Jardin des Plantes','Ménagerie; den Preis für 2027 habe ich nicht gefunden',40],
+   ['Karussells, Segelboot, Trampolin','Jardin du Luxembourg, Tuileries, Montmartre',25]]}],
+ notes:[
+  'Zugpreise: Angebote von European Sleeper für genau diese Fahrten und 2 Erwachsene mit einem Kind (4 bis 11 Jahre), abgerufen am 31.12.2026. Sie steigen, je voller der Zug wird. Welcher Tarif dahinter steht, zeigt erst der nächste Buchungsschritt: „Easy Night“ ohne Erstattung, „Good Night“ mit voller Erstattung bis 30 Tage vorher, „Flex Night“ bis 48 Stunden vorher. Für Kinder gelten laut Anbieter die Bedingungen von „Flex Night“.',
+  'Der Termin entscheidet über den Preis: Über Himmelfahrt (5. bis 10. Mai) kostet derselbe Zug im eigenen Abteil 1.689,96 € statt 499,98 €, über Pfingsten (14. bis 19. Mai) 1.219,96 €, Anfang Juli 839,98 €.',
+  'Hotelpreis: Angebot von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, abgerufen am 31.12.2026. Er ändert sich täglich; ob er stornierbar ist und welche Betten im Zimmer stehen, zeigt die Suche nicht.',
+  'Eintritte mit festem Preis stammen aus den Preislisten für 2027 oder dem Stand von heute und sind nicht für euren Tag zugesagt.',
+  'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe.']},
+boxes:[
+ {h:'Warum dieser Termin?',items:[
+  'Der Nachtzug bestimmt den Termin. Den Nightjet der ÖBB gibt es seit Dezember 2025 nicht mehr; seit März 2026 fährt European Sleeper, aber nur dreimal je Woche: ab Berlin montags, mittwochs und freitags, ab Paris dienstags, donnerstags und sonntags. Ein Wochenende von Freitag bis Sonntag ließe nur eine Nacht in Paris.',
+  'Deshalb Mittwochabend hin und Sonntagabend zurück: vier Tage Paris von Donnerstag bis Sonntag. Für euch sind es drei Urlaubstage, Donnerstag, Freitag und Montag. Schulferien spielen bis zur Einschulung im August 2027 keine Rolle; die Schließzeit der Kita in den letzten drei Wochen der Sommerferien liegt später.',
+  'Eure Sperren sind berücksichtigt: die erste Märzwoche, der 23. und 24. April und die Zeit von Mitte Mai bis Anfang Juni. Paris liegt damit als erste der drei Reisen vor New York (gesucht ab dem 25. April) und Japan im Oktober, wie gewünscht.',
+  'Verglichen habe ich dasselbe Muster (Mittwoch bis Montag, eigenes Abteil, dasselbe Hotel) von Februar bis zum 20. April. Das Hotel kostet an allen geprüften Terminen gleich viel, 843 €; den Unterschied macht allein der Zug. 10. bis 15. März: 499,98 €. 17. bis 22. März: 529,98 €. 14. bis 19. April: 949,98 €, weil die Rückfahrt am Sonntag dann 599,99 € kostet. Im Februar ist der Zug nicht günstiger (Hinfahrt am 17. Februar im geteilten Abteil ab 229,97 €, im März ab 199,97 €), es ist aber vier Grad kälter.',
+  'Mitte März ist damit das beste Verhältnis: der günstigste Zug des ganzen Zeitraums und schon Vorfrühling. Der April wäre vier Grad wärmer, kostet aber rund 470 € mehr.',
+  'Und wenn Paris erst nach New York käme? Anfang Juli (30. Juni bis 5. Juli) kostet dieselbe Reise rund 2.150 € statt rund 1.790 €, Mitte Juni noch etwas mehr, weil das Hotel dieser Seite dann nicht frei ist. Paris zuerst spart also rund 360 €; dafür ist es im Juli 26 statt 13 Grad warm.',
+  'Der Wochentag zählt außerhalb des März mehr als die Jahreszeit: Im April kostet das eigene Abteil mittwochs hin und dienstags zurück je 349,99 €, freitags hin und sonntags zurück je 599,99 €.',
+  'Wetter: In Paris sind es im März im Mittel 13 Grad am Tag und 6 in der Nacht, bei 45 mm Regen an rund 10 Tagen und 135 Sonnenstunden im Monat (Station Parc Montsouris, Mittel 1991 bis 2020). Das sind Mittelwerte, keine Vorhersage. Ihr braucht warme Jacken und für jeden Tag einen Plan für drinnen: Louvre, Galerie der Evolution, das verglaste Boot. Hell ist es von etwa 7 bis 19 Uhr (eigenes Wissen).',
+  'Mitte März ist Nebensaison, zwei Wochen vor Ostern (28. März). Eiffelturm und Louvre sind leerer als im Sommer; ein Zeitfenster würde ich trotzdem vorab buchen. Die französischen Schulferien habe ich für diesen Termin nicht geprüft.',
+  'Ob eure Familie Paris schon kennt, weiß ich nicht. Der Plan nimmt an, dass für das Kind alles neu ist, und setzt auf wenige große Ziele mit viel Park dazwischen.'],
+  src:[['European Sleeper, Nachtzug Berlin–Paris','https://www.europeansleeper.eu/de/night-train-berlin-paris'],['Wikipedia, Klimatabelle Paris (Parc Montsouris, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Paris']]},
+ {h:'So würde ich buchen',ol:true,items:[
+  'Zuerst den Zug: Für beide Fahrten sind heute alle Klassen frei. Hin- und Rückfahrt lassen sich in einer Buchung zusammenfassen.',
+  'Vor dem Bezahlen den Tarif ansehen: Mit „Good Night“ oder „Flex Night“ bekommt ihr das Geld zurück, wenn sich der Plan ändert.',
+  'Gleich danach das Hotel, mit kostenloser Stornierung und einem Zimmer mit drei Betten.',
+  'Rund zwei Monate vorher, also Mitte Januar: Eiffelturm mit Zeitfenster auf der Seite des Turms (wann der Verkauf für März öffnet, steht dort; die Frist ist eigenes Wissen). Louvre mit Zeitfenster, auch für das Kind eine kostenlose Karte.',
+  'In der Woche davor: in der Buchung nachsehen, ob der Zug zur selben Zeit und ab Hauptbahnhof fährt. Der Anbieter verlegt die Abfahrt bei Bauarbeiten manchmal um eine Stunde oder nach Gesundbrunnen.',
+  'Vor Ort: am Gare du Nord drei Karten „Navigo Easy“ am Automaten laden, für das Kind mit ermäßigten Fahrten.']},
+ {h:'Der Nachtzug im Einzelnen',items:[
+  'Classic-Privatabteil: ein Liegewagenabteil mit fünf Liegen, das ihr allein habt. Bettwäsche, Kissen und Decke liegen bereit, Waschräume sind am Ende des Wagens.',
+  'Bequemer ist der Schlafwagen (Comfort): ein Abteil mit drei Betten mit Matratze und Bettdecke, ebenfalls nur für euch, in der Stufe Plus mit eigenem Waschbecken und Frühstück. Für beide Fahrten zusammen kostet er in der Stufe Standard 669,94 € statt 499,98 €.',
+  'Günstiger geht es im geteilten Abteil: zusammen 399,94 €. Dann können zwei Fremde mit im Abteil liegen. Mit einem sechsjährigen Kind würde ich das eigene Abteil nehmen.',
+  'Kein Speisewagen: Abendessen und Getränke bringt ihr mit, Frühstück gäbe es für 14,50 € je Person am Platz; es ist auf euren Wunsch nicht eingerechnet, nehmt für beide Morgen etwas mit.',
+  'Gepäck ist ohne Gewichtsgrenze im Preis.',
+  'Die Zeiten können sich noch ändern, das schreibt der Anbieter bei der Buchung dazu.'],
+  src:[['European Sleeper, Buchung','https://booking.europeansleeper.eu/de'],['The Man in Seat 61, European Sleeper Paris–Berlin','https://www.seat61.com/trains-and-routes/european-sleeper-paris-berlin.htm']]},
+ {h:'Varianten',items:[
+  'Eine Woche später, 17. bis 22. März: Zug 529,98 € im eigenen Abteil, Hotel gleich, zusammen rund 1.820 €. Der 22. März ist der erste Tag der Berliner Osterferien; für die Kita spielt das keine Rolle.','Mitte April, 14. bis 19. April: im Mittel 17 Grad, Zug 949,98 €, zusammen rund 2.260 €.','Zwei Tage länger: zurück am Dienstag, 16. März, um 17:43, Ankunft am Mittwoch. Der Zug fährt an dem Tag; den Preis habe ich dafür nicht abgerufen. Dienstags ist der Louvre zu.',
+  'Zurück am Tag statt in der Nacht: Zwischen Paris und Berlin fährt ein direkter ICE in rund acht Stunden (eigenes Wissen, Preis und Fahrplan für März 2027 nicht geprüft). Dann wäret ihr nicht an die Fahrtage gebunden.',
+  'Disneyland Paris statt Louvre und Montmartre: mit der RER A rund 40 Minuten ab Châtelet. Ein voller Tag und teuer; Preise habe ich nicht gesucht.',
+  'Versailles als halber Tag: Schloss und vor allem der Park mit Booten und Rädern, mit der RER C rund 40 Minuten. Montags ist das Schloss zu (eigenes Wissen), das trifft euch nicht.',
+  'Ein Apartment mit Küche statt Hotel: Das Aparthotel Adagio Montmartre ist bei Google mit 4,4 von 5 bewertet (1.199 Bewertungen) und liegt weiter vom Zentrum; den Preis für März habe ich nicht abgerufen (im Juli 911 €).']}
+]
+};

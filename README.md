@@ -14,6 +14,7 @@ Hier liegt immer der aktuelle Stand, ohne etwas ausführen zu müssen. Anklicken
 - [C2: Japan entschleunigt, eigener Entwurf](https://github.com/dazzah87/dpTravel/releases/download/seiten/Japan-entschleunigt-Reiseverlauf.html)
 - [C3: Japan entschleunigt im Herbst, eigener Entwurf](https://github.com/dazzah87/dpTravel/releases/download/seiten/Japan-entschleunigt-im-Herbst-Reiseverlauf.html)
 - [D: New York im Frühjahr, eigener Entwurf](https://github.com/dazzah87/dpTravel/releases/download/seiten/New-York-Reiseverlauf.html)
+- [E: Paris im Nachtzug, eigene Reise (nicht im Vergleich)](https://github.com/dazzah87/dpTravel/releases/download/seiten/Paris-im-Nachtzug-Reiseverlauf.html)
 - [Alle Seiten als Zip](https://github.com/dazzah87/dpTravel/releases/download/seiten/dpTravel-Seiten.zip)
 
 GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht unter [Aktuelle Seiten](https://github.com/dazzah87/dpTravel/releases/tag/seiten).
