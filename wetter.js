@@ -17,10 +17,8 @@ module.exports={
   ubud:['Climate-Data.org, Ubud (Modelldaten 1991–2021)','https://en.climate-data.org/asia/indonesia/bali/ubud-977880/'],
   dps:['Wikipedia, Klimatabelle Denpasar, Flughafen Ngurah Rai (Mittel 1991–2020)','https://en.wikipedia.org/wiki/Denpasar'],
   tyo:['Wikipedia, Klimatabelle Tokio, Station Kitanomaru-Park (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Tokyo'],
-  oda:['Wikipedia, Klimatabelle Odawara (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Odawara'],
   kawa:['Wikipedia, Klimatabelle Kawaguchiko (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Fujikawaguchiko'],
   kyo:['Wikipedia, Klimatabelle Kyoto (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Kyoto'],
-  nara:['Wikipedia, Klimatabelle Nara (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Nara_(city)'],
   osa:['Wikipedia, Klimatabelle Osaka (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Osaka'],
   him:['Wikipedia, Klimatabelle Himeji (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Himeji'],
   hir:['Wikipedia, Klimatabelle Hiroshima (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Hiroshima'],
@@ -54,17 +52,6 @@ module.exports={
    notes:[
     {t:'Indonesien: Die Monsunregenzeit dauert in weiten Teilen des Landes ungefähr von November bis März. Der Juli liegt außerhalb.',src:'aaIndonesien'},
     {t:'In Singapur regnet es das ganze Jahr; die beiden Tage dort sind die regenreichsten der Reise. In den Bergen um Munduk ist es deutlich kühler als an der Küste, vor allem nachts.'}]},
-  'japan-10-tage':{
-   season:'Hochsommer, feucht und heiß',
-   stations:[
-    {n:'Tokio',days:'Tag 1 bis 4',hi:29.9,lo:22.4,mm:156,rd:12,src:'tyo'},
-    {n:'Hakone',days:'Tag 4 und 5',hi:29.0,lo:22.0,mm:216,rd:12,src:'oda',est:true,near:'Odawara am Fuß der Berge; in Hakone selbst ist es einige Grad kühler'},
-    {n:'Kyoto',days:'Tag 5 bis 8',hi:32.0,lo:23.6,mm:224,rd:13,src:'kyo'},
-    {n:'Nara',days:'Tag 7',hi:31.3,lo:22.2,mm:174,rd:12,src:'nara'},
-    {n:'Osaka',days:'Tag 8 bis 10',hi:31.8,lo:24.6,mm:174,rd:11,src:'osa'}],
-   notes:[
-    {t:'Japan: Die Sommer sind feucht-heiß. Süd- und Westjapan werden im Spätsommer häufig von Taifunen getroffen.',src:'aaJapan'},
-    {t:'Bis etwa Mitte oder Ende Juli dauert in Zentraljapan meist noch die Regenzeit; das ist eigenes Wissen, das Auswärtige Amt nennt sie nicht. Den Fuji seht ihr in Hakone nur bei klarer Sicht, im Juli ist er oft in Wolken.'}]},
   'japan-12-tage':{
    month:'März',season:'Frühling, kühl, Zeit der Kirschblüte',
    stations:[

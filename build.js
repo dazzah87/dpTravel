@@ -162,7 +162,7 @@ const d0=T.days[0],N=T.days.length-1,st=T.stays.find(x=>x[1]<=1&&x[2]>=1),n0=st?
 const rate0=st&&st[5]?' <span class="g">'+esc(st[5])+'</span>':'';
 const stay0=st?(st[4]?'<a href="'+esc(st[4])+'" target="_blank" rel="noopener">'+esc(st[3])+'</a>':esc(st[3]))+', '+(n0>1?'Nacht&nbsp;1&nbsp;von&nbsp;'+n0:'1&nbsp;Nacht')+rate0:'unterwegs';
 const p0=T.places[(d0.on&&d0.on[d0.on.length-1])||d0.at],c0=p0.real||p0.c;
-const data=Object.assign({},T);for(const k of ['included','notIncluded','prices','own','changes','basis','compare','search','riverNames','insetSpecs','facts','sub','h1','title','mapLabel','flight','tz','highlights','hotels','ratingsAsOf'])delete data[k];
+const data=Object.assign({},T);for(const k of ['included','notIncluded','prices','own','changes','boxes','basis','compare','search','riverNames','insetSpecs','facts','sub','h1','title','mapLabel','flight','tz','highlights','hotels','ratingsAsOf'])delete data[k];
 const map0={FONTS:require('./fonts.js').html,THEME:M.themeHtml,THEME_JS:M.themeJs,TITLE:esc(T.title),SEARCH:esc(T.search),N:N,H1:esc(T.h1),SUB:esc(T.sub),MAPLABEL:esc(T.mapLabel),
  D_LAND:esc(d0.land),D_WHERE:esc(d0.w),D_TITLE:esc(d0.t),D_LIST:liStatic(d0),D_TAGS:(d0.tags||[]).map(x=>'<li'+(x==='lange Fahrt'?' class="warn"':'')+'>'+esc(x)+'</li>').join(''),STATS,LEGEND:M.legend,DAYROWS,RATED:esc(T.ratingsAsOf||T.stand),CALC_FIELDS,CALC_TOTAL:M.eur(total0),CALC_NOTE:'ohne Flüge und optionale Ausflüge',D_STAY:stay0,GM_URL:'https://www.google.com/maps/search/?api=1&amp;query='+c0.map(v=>v.toFixed(4)).join(','),SOURCE:esc(new URL(T.url).hostname.replace(/^www\./,'')),D_MOVE:esc(d0.mv),D_MEAL:esc(d0.meal),
  INCLUDED:li(T.included),NOTINCLUDED:esc(T.notIncluded),
@@ -172,7 +172,9 @@ const map0={FONTS:require('./fonts.js').html,THEME:M.themeHtml,THEME_JS:M.themeJ
 const fill=(s,map)=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in map))throw new Error('missing '+k);return map[k]});
 const SRC=esc(new URL(T.url).hostname.replace(/^www\./,''));
 const map=Object.assign({},map0,{PRICEBOX:OWN?ownBox():fill(PRICE_TPL,map0),INC_TITLE:OWN?'In der Rechnung enthalten':'Im Preis enthalten',
- CHANGES:T.changes?'\n  <div class="box">\n    <h2>Was anders ist als beim Veranstalter</h2>\n    <ul>'+li(T.changes)+'</ul>\n  </div>':'',
+ CHANGES:(T.changes?'\n  <div class="box">\n    <h2>Was anders ist als beim Veranstalter</h2>\n    <ul>'+li(T.changes)+'</ul>\n  </div>':'')+
+  // boxes: weitere Kästen eines eigenen Entwurfs (Buchungsweg, Pässe, Varianten)
+  (T.boxes||[]).map(b=>'\n  <div class="box">\n    <h2>'+esc(b.h)+'</h2>\n    <'+(b.ol?'ol':'ul')+'>'+li(b.items)+'</'+(b.ol?'ol':'ul')+'>'+(b.src?'\n    <p class="small">Quellen: '+b.src.map(x=>link(x[1],x[0])).join('; ')+'</p>':'')+'\n  </div>').join(''),
  DATASRC:OWN?'Eigener Entwurf nach der Reise '+link(T.url,(T.basis?require('./trips/'+T.basis+'.js').h1:SRC))+' von '+SRC+', kein Angebot eines Veranstalters. Stand '+esc(T.stand)+'.':'Reisedaten: <a href="'+esc(T.url)+'" target="_blank" rel="noopener">'+SRC+'</a>, Stand '+esc(T.stand)+'.'});
 const html=fill(fs.readFileSync(path.join(__dirname,'template.html'),'utf8'),map);
 const dir=path.join(__dirname,'out',T.slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);

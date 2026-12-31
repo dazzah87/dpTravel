@@ -18,8 +18,7 @@ module.exports={
   penida:['Klook, Tagestour Nusa Penida ab Lembongan','https://www.klook.com/activity/164996-penida-island-day-tour-depart-from-lembongan-island/'],
   orchid:['BestPrice Travel, Orchid Trendy Cruise','https://www.bestpricetravel.com/en-en/halong-bay-cruises/orchid-trendy-cruise.html'],
   zug:['Tourism Laos, Fahrpreise der Laos-China-Bahn ab 1. April 2026','https://www.tourismlaos.org/2026/04/01/laos-china-railway-raises-fares-across-all-routes-starting-1-april/'],
-  daytrip:['Daytrip, Privattransfer Mai Chau nach Ninh Binh','https://daytrip.com/en/transfers/mai-chau-vn/ninh-binh-vn'],
-  hakone:['Hakone Navi, Preise des Hakone Freepass seit 1. Oktober 2025','https://www.hakonenavi.jp/international/en/discount_passes/free_pass']
+  daytrip:['Daytrip, Privattransfer Mai Chau nach Ninh Binh','https://daytrip.com/en/transfers/mai-chau-vn/ninh-binh-vn']
  },
  trips:{
   'laos-vietnam':{
@@ -67,29 +66,6 @@ module.exports={
    notes:[
     'Das Tandjung Sari gibt es bei Booking.com: Der Bungalow für 657 € ist nur für zwei Personen ausgewiesen, der Familienbungalow kostet 1.284 €. Gerechnet ist deshalb weiter das Maya Sanur.',
     'Dorfspaziergang, Foodie-Tour und Eintritte sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']},
-  'japan-10-tage':{
-   groups:[
-    {label:'Unterkünfte, 9 Nächte',stay:true,src:'booking',items:[
-     ['Tokio, 3 Nächte','MIMARU Tokyo Shinjuku West, wie im Programm',1920],
-     ['Hakone, 1 Nacht','Mikawaya Ryokan, wie im Programm',605],
-     ['Kyoto, 3 Nächte','MIMARU Kyoto Nijo Castle, wie im Programm',707],
-     ['Osaka, 2 Nächte','Fraser Residence Nankai, wie im Programm',302]]},
-    {label:'Züge und Nahverkehr',est:true,items:[
-     ['Hakone Freepass ab Tokio-Shinjuku, 2 Tage','7.100 Yen je Erwachsenem, 1.600 Yen für das Kind; fester Preis',91,null,'hakone'],
-     ['Zuschlag für den Expresszug nach Hakone','rund 1.200 Yen je Erwachsenem, Kind die Hälfte',17],
-     ['Shinkansen Odawara nach Kyoto','reservierte Plätze, rund 12.000 Yen je Erwachsenem, Kind die Hälfte',173],
-     ['Zug Kyoto nach Osaka','rund 1.500 Yen je Erwachsenem, Kind die Hälfte',20],
-     ['Guthaben für den Nahverkehr','5.000 Yen je Person, wie beim Veranstalter',87],
-     ['Flughafenbus in Tokio und Osaka','je Strecke rund 1.400 bis 1.800 Yen je Erwachsenem',45]]},
-    {label:'Führungen und Eintritte',est:true,items:[
-     ['Tokio, halber Tag','private deutschsprachige Führung',200],
-     ['Kyoto, halber Tag','private deutschsprachige Führung',200],
-     ['Fushimi Inari und Nara, ganzer Tag','private deutschsprachige Führung',320],
-     ['Osaka','private deutschsprachige Führung, Dauer vom Anbieter nicht genannt',200],
-     ['Eintritte und Fahrten bei den Führungen','Nijo-Burg, Todai-ji, Kasuga-Taisha und Bahn',90]]}],
-   notes:[
-    'Die Hotelpreise stammen von Booking.com für zwei Erwachsene und ein Kind; ob Frühstück enthalten ist, zeigt die Suche nicht. Beim Veranstalter ist es dabei, im Ryokan auch das Abendessen.',
-    'Bahnpreise außer dem Hakone Freepass und alle Führungen sind aus üblichen Preisen geschätzt. Das Apartment in Tokio macht mehr als die Hälfte der Hotelkosten aus.']},
   'japan-12-tage':{
    groups:[
     {label:'Unterkünfte, 11 Nächte',stay:true,src:'booking',items:[

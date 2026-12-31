@@ -1,5 +1,5 @@
 module.exports={
-variant:'D',
+variant:'C',
 slug:'japan-12-tage',url:'https://www.familien-reisen.com/privatreisen/japan-for-family-individuell/',stand:'31.12.2026',
 title:'Japan 12 Tage Reiseverlauf',h1:'Japan for family, 12 Tage',sub:'Der Reiseverlauf Tag für Tag, von Tokio über den Fuji, Kyoto und Hiroshima bis Osaka',
 facts:['12 Tage','Individualreise','empfohlen ab 4 Jahren','Tokio bis Hiroshima'],
