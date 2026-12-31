@@ -19,6 +19,8 @@ const shorts=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.title.replace
 const NK=require('./nebenkosten.js'),W=require('./wetter.js'),hasNk=hasFl&&trips.every(t=>NK.trips[t.slug]),hasW=trips.every(t=>W.trips[t.slug]);
 const deg=n=>String(Math.round(n)),rng=(a,u)=>{const lo=Math.min(...a),hi=Math.max(...a);return (lo===hi?lo:lo+' bis '+hi)+u};
 const wSt=trips.map(t=>hasW?W.trips[t.slug].stations:[]),wDays=wSt.map(s=>rng(s.map(x=>x.rd),'')),wMm=wSt.map(s=>rng(s.map(x=>x.mm),'\u00a0mm'));
+// Reisen mit eigenem Termin tragen in wetter.js ein eigenes month; sind die Monate verschieden, steht der Monat je Reise dabei.
+const wMon=trips.map(t=>hasW?W.trips[t.slug].month||W.month:''),wOne=wMon.every(m=>m===wMon[0]),wTitle=wOne?'im '+esc(wMon[0]):'im Reisemonat';
 const nkData=t=>({visa:NK.trips[t.slug].visa.eur});
 const P0=M.F.party,Ps=trips.map((t,i)=>Object.assign(M.priceData(t,names[i]),hasNk?{extras:nkData(t)}:{})),V=M.Party.view(Ps,P0.adults,P0.ages);
 const pl='<span class="party">'+esc(V.party)+'</span>',dyn=(label,key)=>[label,V.rows[key],V.wins[key],key];
@@ -58,7 +60,7 @@ const rows=[
  ['Reisetage',K.map(k=>String(k.travel)),best(K.map(k=>k.travel),true)],
  ['Google-Bewertung der Unterkünfte',K.map(k=>k.ratings.length?String(Math.min(...k.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...k.ratings).toFixed(1)).replace('.',',')+'\u00a0von\u00a05':'keine Angabe'),null],
  ['Altersempfehlung',trips.map(t=>esc(t.facts[2])),null],
- hasW?['Regentage im '+esc(W.month)+' je Station<span class="tag"><a href="#wetter">Wetter im '+esc(W.month)+'</a></span>',wSt.map((s,i)=>wDays[i]+' von 31, '+esc(W.trips[trips[i].slug].season)),null]:[null,null],
+ hasW?['Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',wSt.map((s,i)=>wDays[i]+' von 31'+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)),null]:[null,null],
  ['Zeitverschiebung',trips.map(t=>esc(t.tz[0])+', '+esc(t.tz[1])),null],
  ['Flug ab Deutschland',trips.map(t=>esc(t.flight.out)+' '+esc(t.flight.back)),null],
  ['Katalogpreis pro Erwachsenem',K.map(k=>k.adultMin===k.adultMax?M.eur(k.adultMin):M.eur(k.adultMin)+' bis '+M.eur(k.adultMax)),best(K.map(k=>k.adultMin),true)],
@@ -112,10 +114,10 @@ const nkBox=!hasNk?'':'<section class="box" id="neben"><h2>Einreise und Visa</h2
  '<p class="small">'+esc(NK.fx)+'. Die Gebühren werden in fremder Währung erhoben, der Betrag in Euro schwankt mit dem Kurs.</p></section>';
 // Wetter im Reisemonat: je Reise die Stationen mit langjährigen Mittelwerten
 const wLink=k=>'<a href="'+esc(W.sources[k][1])+'" target="_blank" rel="noopener">'+esc(W.sources[k][0])+'</a>';
-const wBox=!hasW?'':'<section class="box" id="wetter"><h2>Wetter im '+esc(W.month)+'</h2>'+
+const wBox=!hasW?'':'<section class="box" id="wetter"><h2>Wetter '+wTitle+'</h2>'+
  '<p class="sub">Langjährige Mittelwerte je Station, keine Vorhersage. Ein Regentag heißt nicht Dauerregen; in den Tropen fällt Regen oft als kräftiger Schauer.</p><div class="dtrips">'+
  trips.map((t,i)=>{const w=W.trips[t.slug],ks=[...new Set(w.stations.map(s=>s.src))],est=w.stations.filter(s=>s.est);
-  return '<article class="dtrip"><h3>'+names[i]+'</h3><p class="wsum"><b>'+esc(w.season)+'.</b> Je Station '+wDays[i]+' Regentage im Monat, '+wMm[i]+' Regen, tagsüber '+rng(w.stations.map(s=>Math.round(s.hi)),'\u00a0°C')+'.</p>'+
+  return '<article class="dtrip"><h3>'+names[i]+'</h3><p class="wsum"><b>'+(wOne?'':esc(wMon[i])+': ')+esc(w.season)+'.</b> Je Station '+wDays[i]+' Regentage im Monat, '+wMm[i]+' Regen, tagsüber '+rng(w.stations.map(s=>Math.round(s.hi)),'\u00a0°C')+'.</p>'+
   '<table class="wt"><thead><tr><th scope="col">Station</th><th scope="col">Tag / Nacht</th><th scope="col">Regen</th><th scope="col">Regentage</th></tr></thead><tbody>'+
   w.stations.map(s=>'<tr><th scope="row">'+esc(s.n)+(s.est?'<sup>*</sup>':'')+'<span class="legs">'+esc(s.days)+'</span></th><td class="w">'+deg(s.hi)+' / '+deg(s.lo)+'\u00a0°C</td><td class="w">'+s.mm+'\u00a0mm</td><td class="w">'+s.rd+'</td></tr>').join('')+'</tbody></table>'+
   (est.length?'<p class="small">* Für diesen Ort gibt es keine eigene Messreihe. Die Werte stammen von: '+est.map(s=>esc(s.n)+': '+esc(s.near)).join('; ')+'.</p>':'')+
@@ -238,7 +240,7 @@ tr.sum>th{color:var(--ink);font-weight:700}tr.sum>td:not(.diy),tr.sum .dl b{font
 .dgroup{display:flex;flex-direction:column;gap:7px;padding-top:11px;border-top:1px solid var(--line)}
 .ditems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.ditems b{font-weight:600}
 .dd{display:block;font-size:.875rem;color:var(--muted)}
-@container (max-width:620px){tr.end>*{border-top:0;padding-top:2px;padding-bottom:2px}tbody tr.end{border-top:2px solid var(--ink)}tr.althead .tag{display:block;margin-left:0}tbody tr.althead>th{padding:22px 0 0}.src{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}td{overflow-wrap:break-word}.wt thead{display:table-header-group}.wt tbody tr{display:table-row}.wt th,.wt td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}.wt td::before{content:none}}
+@container (max-width:620px){tr.end>*{border-top:0;padding-top:2px;padding-bottom:2px}tbody tr.end{border-top:2px solid var(--ink)}tr.althead .tag{display:block;margin-left:0}tbody tr.althead>th{padding:22px 0 0}.src{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${Math.min(trips.length,2)},minmax(0,1fr));gap:8px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}td{overflow-wrap:break-word}.wt thead{display:table-header-group}.wt tbody tr{display:table-row}.wt th,.wt td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line)}.wt td::before{content:none}}
 @media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]),:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.settings{display:none}.who{display:none}.box,.trip{break-inside:avoid}}
 </style>
 </head>

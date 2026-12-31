@@ -10,6 +10,8 @@ Hier liegt immer der aktuelle Stand, ohne etwas ausführen zu müssen. Anklicken
 - [A: Laos & Vietnam](https://github.com/dazzah87/dpTravel/releases/download/seiten/Laos-Vietnam-Reiseverlauf.html)
 - [B: Bali](https://github.com/dazzah87/dpTravel/releases/download/seiten/Bali-Reiseverlauf.html)
 - [B2: Bali entschleunigt, eigener Entwurf](https://github.com/dazzah87/dpTravel/releases/download/seiten/Bali-entschleunigt-Reiseverlauf.html)
+- [C: Japan, 10 Tage](https://github.com/dazzah87/dpTravel/releases/download/seiten/Japan-10-Tage-Reiseverlauf.html)
+- [D: Japan, 12 Tage](https://github.com/dazzah87/dpTravel/releases/download/seiten/Japan-12-Tage-Reiseverlauf.html)
 - [Alle Seiten als Zip](https://github.com/dazzah87/dpTravel/releases/download/seiten/dpTravel-Seiten.zip)
 
 GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht unter [Aktuelle Seiten](https://github.com/dazzah87/dpTravel/releases/tag/seiten).

@@ -1,5 +1,5 @@
 // Wetter im Reisemonat je Station: langjährige Mittelwerte, keine Vorhersage. Hier ändern, dann `npm run seiten`.
-// month: Monat des Flugtermins aus flights.js. Je Station: hi/lo = mittlere Tageshöchst- und Tiefsttemperatur in °C,
+// month: Monat des Flugtermins aus flights.js; eine Reise mit anderem Termin trägt ihr eigenes month. Je Station: hi/lo = mittlere Tageshöchst- und Tiefsttemperatur in °C,
 // mm = Regen im Monat, rd = Tage mit Regen im Monat, src = Schlüssel in sources.
 // est:true heißt: für den Ort selbst gibt es keine Messreihe, die Werte stammen vom nächsten Ort mit Daten (near).
 // Die Quellen zählen Regentage unterschiedlich (ab 0,2 oder ab 1 mm, teils ohne Angabe); die Zahlen sind deshalb nur grob vergleichbar.
@@ -16,6 +16,15 @@ module.exports={
   cand:['Climate-Data.org, Candikuning (Modelldaten 1991–2021)','https://en.climate-data.org/asia/indonesia/bali/candikuning-608634/'],
   ubud:['Climate-Data.org, Ubud (Modelldaten 1991–2021)','https://en.climate-data.org/asia/indonesia/bali/ubud-977880/'],
   dps:['Wikipedia, Klimatabelle Denpasar, Flughafen Ngurah Rai (Mittel 1991–2020)','https://en.wikipedia.org/wiki/Denpasar'],
+  tyo:['Wikipedia, Klimatabelle Tokio, Station Kitanomaru-Park (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Tokyo'],
+  oda:['Wikipedia, Klimatabelle Odawara (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Odawara'],
+  kawa:['Wikipedia, Klimatabelle Kawaguchiko (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Fujikawaguchiko'],
+  kyo:['Wikipedia, Klimatabelle Kyoto (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Kyoto'],
+  nara:['Wikipedia, Klimatabelle Nara (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Nara_(city)'],
+  osa:['Wikipedia, Klimatabelle Osaka (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Osaka'],
+  him:['Wikipedia, Klimatabelle Himeji (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Himeji'],
+  hir:['Wikipedia, Klimatabelle Hiroshima (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Hiroshima'],
+  aaJapan:['Auswärtiges Amt, Japan: Reise- und Sicherheitshinweise','https://www.auswaertiges-amt.de/de/reiseundsicherheit/japansicherheit-213032'],
   aaLaos:['Auswärtiges Amt, Laos: Reise- und Sicherheitshinweise','https://www.auswaertiges-amt.de/de/service/laender/laos-node/laossicherheit/201048'],
   aaVietnam:['Auswärtiges Amt, Vietnam: Reise- und Sicherheitshinweise','https://www.auswaertiges-amt.de/de/service/laender/vietnam-node/vietnamsicherheit/217274'],
   aaIndonesien:['Auswärtiges Amt, Indonesien: Reise- und Sicherheitshinweise','https://www.auswaertiges-amt.de/de/service/laender/indonesien-node/indonesiensicherheit-212396']
@@ -44,6 +53,29 @@ module.exports={
     {n:'Sanur',days:'Tag 11 bis 13',hi:29.0,lo:24.1,mm:30,rd:3,src:'dps',est:true,near:'Flughafen Denpasar, rund 12 km südwestlich'}],
    notes:[
     {t:'Indonesien: Die Monsunregenzeit dauert in weiten Teilen des Landes ungefähr von November bis März. Der Juli liegt außerhalb.',src:'aaIndonesien'},
-    {t:'In Singapur regnet es das ganze Jahr; die beiden Tage dort sind die regenreichsten der Reise. In den Bergen um Munduk ist es deutlich kühler als an der Küste, vor allem nachts.'}]}
+    {t:'In Singapur regnet es das ganze Jahr; die beiden Tage dort sind die regenreichsten der Reise. In den Bergen um Munduk ist es deutlich kühler als an der Küste, vor allem nachts.'}]},
+  'japan-10-tage':{
+   season:'Hochsommer, feucht und heiß',
+   stations:[
+    {n:'Tokio',days:'Tag 1 bis 4',hi:29.9,lo:22.4,mm:156,rd:12,src:'tyo'},
+    {n:'Hakone',days:'Tag 4 und 5',hi:29.0,lo:22.0,mm:216,rd:12,src:'oda',est:true,near:'Odawara am Fuß der Berge; in Hakone selbst ist es einige Grad kühler'},
+    {n:'Kyoto',days:'Tag 5 bis 8',hi:32.0,lo:23.6,mm:224,rd:13,src:'kyo'},
+    {n:'Nara',days:'Tag 7',hi:31.3,lo:22.2,mm:174,rd:12,src:'nara'},
+    {n:'Osaka',days:'Tag 8 bis 10',hi:31.8,lo:24.6,mm:174,rd:11,src:'osa'}],
+   notes:[
+    {t:'Japan: Die Sommer sind feucht-heiß. Süd- und Westjapan werden im Spätsommer häufig von Taifunen getroffen.',src:'aaJapan'},
+    {t:'Bis etwa Mitte oder Ende Juli dauert in Zentraljapan meist noch die Regenzeit; das ist eigenes Wissen, das Auswärtige Amt nennt sie nicht. Den Fuji seht ihr in Hakone nur bei klarer Sicht, im Juli ist er oft in Wolken.'}]},
+  'japan-12-tage':{
+   month:'März',season:'Frühling, kühl, Zeit der Kirschblüte',
+   stations:[
+    {n:'Tokio',days:'Tag 1 bis 4',hi:14.2,lo:5.0,mm:116,rd:10,src:'tyo'},
+    {n:'Kawaguchi-See',days:'Tag 4 und 5',hi:10.5,lo:-1.3,mm:108,rd:10,src:'kawa'},
+    {n:'Kyoto',days:'Tag 5 bis 8',hi:14.1,lo:4.3,mm:106,rd:11,src:'kyo'},
+    {n:'Himeji',days:'Tag 8 und 9',hi:13.8,lo:3.2,mm:92,rd:9,src:'him'},
+    {n:'Hiroshima',days:'Tag 9 bis 11',hi:14.5,lo:5.1,mm:118,rd:11,src:'hir'},
+    {n:'Osaka',days:'Tag 11 und 12',hi:14.2,lo:6.0,mm:103,rd:10,src:'osa'}],
+   notes:[
+    {t:'Die Werte sind Mittel für den ganzen März. Die Reise liegt am Monatsende und reicht bis zum 1. April, es dürfte also eher etwas wärmer sein. Am Kawaguchi-See friert es nachts noch, dort fällt im März im Mittel 20 cm Schnee.'},
+    {t:'Die Kirschblüte beginnt in Tokio, Kyoto, Osaka und Hiroshima meist in der letzten Märzwoche; das ist eigenes Wissen und von Jahr zu Jahr um bis zu zwei Wochen verschoben. Dann sind Sehenswürdigkeiten und Hotels besonders voll. Schiff und Seilbahn am Fuji sind laut Anbieter wetterabhängig.'}]}
  }
 };
