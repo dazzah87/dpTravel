@@ -166,7 +166,7 @@ Do:
 - Do Routenrot für den Weg und für Gewähltes als Linie verwenden, Bernstein für „hier“ und „schon vorbei“.
 - Do neue Karten mit Kartenblatt, 1px Faltlinie, 14px Rundung und 20px Innenabstand bauen.
 - (+4 more)
-Components (16): Buttons, Zeitleiste (Signature Component), Karte (Signature Component), Tageskarte, Chips und Tags, Tabellen, Recherche-Spalte, Eingaben, Bewegung, Schaltfläche, Abspielen, Zeitleiste, Chip, Tags, Kennzahl-Kachel, Eingabefeld
+Components (20): Buttons, Zeitleiste (Signature Component), Karte (Signature Component), Tageskarte, Chips und Tags, Tabellen, Endpreis und Rechnung auf der Einzelseite, Reiseauswahl im Vergleich, Reisejahr, Eigene Entwürfe in der Preistabelle, Recherche-Spalte, Eingaben, Bewegung, Schaltfläche, Abspielen, Zeitleiste, Chip, Tags, Kennzahl-Kachel, Eingabefeld
 Map: template.html
 Map: compare.js
 Map: engine.js

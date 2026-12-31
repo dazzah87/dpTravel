@@ -135,7 +135,7 @@ components:
 
 # Design System: dpTravel
 
-Stand 30.12.2026, mit `/impeccable document` aus `template.html`, `compare.js` und `engine.js` ausgelesen, nach `/impeccable polish` am selben Tag nachgezogen. Die Werte stammen aus dem Code. Den Leitgedanken „Die Wanderkarte“ hat Daryl am 30.12.2026 bestätigt. Die Farbnamen sind ein Vorschlag.
+Stand 30.12.2026, mit `/impeccable document` aus `template.html`, `compare.js` und `engine.js` ausgelesen, nach `/impeccable polish` am selben Tag nachgezogen und am 31.12.2026 mit dem Code abgeglichen (Endpreis auf den Einzelseiten, Reiseauswahl, Reisejahr und eigene Entwürfe im Vergleich, Wetter je Reisemonat). Die Werte stammen aus dem Code. Den Leitgedanken „Die Wanderkarte“ hat Daryl am 30.12.2026 bestätigt. Die Farbnamen sind ein Vorschlag.
 
 ## Overview
 
@@ -211,7 +211,7 @@ Beide Schriften sind fest in jede Seite eingebettet (lateinischer Zeichensatz, D
 
 ## Layout
 
-Eine Spalte mit höchstens 1180px Breite, mittig, 16px Rand seitlich. Die Abschnitte stehen mit 18px Abstand untereinander: Kopf, Kennzahlen, Bühne, Steuerung mit Zeitleiste, Tabelle aller Tage, Preise und Leistungen, Fußzeile.
+Eine Spalte mit höchstens 1180px Breite, mittig, 16px Rand seitlich. Die Abschnitte stehen mit 18px Abstand untereinander: Kopf, Bühne, Steuerung mit Zeitleiste, Tabelle aller Tage, Kennzahlen, „Endpreis für uns“, Preise und Leistungen, bei eigenen Entwürfen die Rechnung, Fußzeile. Der Vergleich ordnet so: „Was es kostet“ mit Reiseauswahl, Reisegruppe und Preistabelle, dann „Reisejahr 2027“, „Die Reise im Vergleich“, „Was die Zahlen sagen“, „Einreise und Visa“, „Selbst gebucht“, „Wetter im Reisemonat“ und zuletzt je Reise eine Karte mit Höhepunkten und Stationen.
 
 Die Bühne teilt sich in Karte und Tageskarte im Verhältnis 1.55 zu 1, mit 16px Abstand. Die Karte hat das Seitenverhältnis 960 zu 700, in der breiten Ansicht mindestens 440px Höhe.
 
@@ -275,7 +275,19 @@ Volle Breite, Zeilen durch die Faltlinie getrennt, Innenabstand 11px 10px, Köpf
 
 Die Preistabelle im Vergleich rechnet von oben nach unten: Posten, dann der Endpreis als Summenzeile mit 2px Tannentinte darüber und der größten Zahl der Tabelle (Number, 1.5rem). Was nicht in diese Summe gehört, steht darunter in eigenen Blöcken mit einer Blocküberschrift in Bricolage Grotesque (1.125rem) und einem Label daneben, das das Verhältnis zur Summe nennt („nicht im Endpreis oben“): erst „Dazu kommen: feste Nebenkosten“, dann „Alternative: schnellste Flüge“. Die Zeile „Endpreis mit Einreise und Visa“ ist eine zweite, leisere Summe (Title, 1.3rem, ohne Balken). Die Rechnung hinter einer Zelle steht darunter als Label in Moosgrau („3 × 47 €“). In die Summen kommen nur sichere Beträge; Geschätztes bleibt außerhalb der Preistabelle des Veranstalters.
 
-Die Wettertabelle („Wetter im Juli“) ist eine kleine Tabelle je Reise mit vier Spalten (Station, Tag / Nacht, Regen, Regentage): Köpfe als Label in Moosgrau, Stationsname in Tannentinte mit den Reisetagen als Label darunter, Werte ohne Umbruch. Sie bleibt auch schmal eine Tabelle und wird nicht zum Raster. Orte ohne eigene Messreihe tragen ein Sternchen, die Erklärung steht direkt unter der Tabelle. Sie nutzt keine Farbe für gutes oder schlechtes Wetter.
+Die Wettertabelle („Wetter im Reisemonat“; den Monat nennt jede Reise selbst, weil die Termine verschieden sind) ist eine kleine Tabelle je Reise mit vier Spalten (Station, Tag / Nacht, Regen, Regentage): Köpfe als Label in Moosgrau, Stationsname in Tannentinte mit den Reisetagen als Label darunter, Werte ohne Umbruch. Sie bleibt auch schmal eine Tabelle und wird nicht zum Raster. Orte ohne eigene Messreihe tragen ein Sternchen, die Erklärung steht direkt unter der Tabelle. Sie nutzt keine Farbe für gutes oder schlechtes Wetter.
+
+### Endpreis und Rechnung auf der Einzelseite
+„Endpreis für uns“ ist eine Karte über die volle Breite (`.box.cost`): die Summe als größte Zahl der Seite (Total, 1.7rem) mit der Erklärung daneben, darunter die Posten als Tabelle (Reise, günstigste Flüge, Einreise und Visa). Die Summenzeile trägt wie im Vergleich 2px Tannentinte darüber. Bei eigenen Entwürfen steht hier oder im Abschnitt „Was kostet es für uns?“ die ganze Rechnung: Gruppen mit fetter Überschrift, je Posten Name, Erläuterung in Moosgrau (höchstens 75ch) und Betrag rechts. Reisen aus dem Reisejahr nennen darunter in einem Absatz die Summe des Jahres. Der Abschnitt nutzt keine eigene Farbe; Geschätztes trägt das kursive „geschätzt“.
+
+### Reiseauswahl im Vergleich
+„Welche Reisen zeigen?“ ist eine Reihe von Chips mit Auswahlkästchen, eingefasst wie die Reisegruppe (Faltlinie, 10px Rundung, Überschrift in Bricolage Grotesque). Ein gewählter Chip hat Papiergrün als Grund, einen Rahmen in Moosgrau und Schrift in Tannentinte, 40px hoch; ein abgewählter ist durchsichtig mit Faltlinie und Moosgrau. Das Kästchen selbst ist in Tannentinte gefüllt, nicht in Routenrot. Abgewählte Reisen verschwinden aus allen Abschnitten, „im Vorteil“ und „Was die Zahlen sagen“ rechnen dann nur unter den gezeigten. Im Druck entfällt die Auswahl.
+
+### Reisejahr
+Der Kasten „Reisejahr 2027“ ist eine gewöhnliche Karte: je Reise eine Zeile mit ihrem Endpreis, darunter die Summe als Summenzeile. Er steht nur, wenn der Vergleich alle Reisen enthält.
+
+### Eigene Entwürfe in der Preistabelle
+Ein eigener Entwurf neben einer Veranstalterreise (B2 neben B) ist eine eigene Spalte ohne Tönung; sein Kopf trägt den Buchstaben und ein Tag „eigener Entwurf“. Blöcke unter dem Endpreis beginnen mit einer Blocküberschrift (`.althead`, Bricolage Grotesque 1.125rem, 34px Abstand nach oben). Eigenständige Reisen ohne Veranstalter (Paris, New York) stehen als Spalten vorn.
 
 ### Recherche-Spalte
 Die Spalte „Selbst gebucht“ im Vergleich ist die einzige getönte Fläche einer Tabelle: 14 % Bernstein im Kartenblatt, oben 10px gerundet, die Trennlinien mit Bernstein gemischt. Sie zeigt eigene Recherche statt Angaben des Veranstalters und hebt sich deshalb ab, wie mit dem Textmarker auf der Karte angestrichen. Der Kasten mit den Posten darunter trägt dieselbe Markierung nur als Unterstreichung in der Überschrift. Schmal wird jede Zelle der Spalte zu einem getönten Block unter der Zeile. Geschätzte Beträge tragen immer das kursive „geschätzt“. Die Spalte steht nur in der Preistabelle („Was es kostet“) und folgt deren Zeilen: Der selbst gebuchte Preis steht in derselben Zeile und für denselben Termin wie der Veranstalterpreis, je Reise eine Zeile mit Name links und Betrag rechts. Spalte und Kasten bleiben knapp: im Kasten je Reise die Gruppensummen; Hotels, Einzelposten, Quellen und Hinweise liegen eingeklappt hinter „Hotels und alle Posten“.
