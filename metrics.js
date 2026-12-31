@@ -68,11 +68,14 @@ function endpreis(T){const f=flights(T);if(!f)return null;
   const nk=NK.trips[T.own&&T.basis?T.basis:T.slug]||null,n=F.party.adults+F.party.ages.length,x=nk?nk.visa.eur*n:0;
   const est=f.est||(T.own?true:Party.quote(priceData(T,''),F.party.adults,F.party.ages).est);
   return {f,nk,n,est,trip:f.trip,cheap:f.cheap.price,sum:f.cheap.total,extras:x,total:f.cheap.total+x,fastTotal:f.fast.total+x}}
-// Reisejahr aus jahr.js: Endpreise mit Einreise und Visa der genannten Reisen und ihre Summe, für die Startgruppe. null, wenn dort keine Reise steht.
+// Reisejahr aus jahr.js: Endpreise mit Einreise und Visa der genannten Reisen und ihre Summe, für die Startgruppe (bei own.travel die eigene Rechnung für ihre Gruppe). null, wenn dort keine Reise steht.
 function year(){const Y=require('./jahr.js');if(!Y||!(Y.trips||[]).length)return null;
   const items=Y.trips.map(slug=>{let T;try{T=require('./trips/'+slug+'.js')}catch(e){throw new Error('jahr.js: Reise trips/'+slug+'.js gibt es nicht')}
+    const name=(T.variant?T.variant+': ':'')+T.h1,note=(Y.notes||{})[slug]||'';
+    // Reise mit Anreise in der eigenen Rechnung (own.travel, Paris im Nachtzug): Die Rechnung ist der Endpreis, Flüge gibt es nicht
+    if(T.own&&T.own.travel)return {slug,name,note,dates:T.own.dates,total:own(T).total,est:true,travel:T.own.travel};
     const E=endpreis(T);if(!E)throw new Error('jahr.js: '+slug+' hat keine Flüge in flights.js');
-    return {slug,name:(T.variant?T.variant+': ':'')+T.h1,dates:E.f.dates,total:E.total,est:E.est}});
+    return {slug,name,note,dates:E.f.dates,total:E.total,est:E.est}});
   return {label:Y.label,open:Y.open||'',items,total:items.reduce((a,x)=>a+x.total,0)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>glue(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

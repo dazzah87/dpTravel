@@ -1,8 +1,9 @@
 // Reisen, die zusammen ein Reisejahr bilden: Der Vergleich zeigt ihre Endpreise als Summe, jede ihrer Einzelseiten nennt sie unter dem Endpreis.
-// Hier eine Reise ergänzen (Slug der Datei in trips/), dann `npm run seiten`. Jede Reise braucht Flüge in flights.js.
-// Daryl, 31.12.2026: „ziel drei reisen 2027. new york, paris, japan“. Paris kommt dazu, sobald die Reise angelegt ist.
+// Hier eine Reise ergänzen (Slug der Datei in trips/), dann `npm run seiten`. Jede Reise braucht Flüge in flights.js oder eine Rechnung mit Anreise (own.travel, wie Paris).
+// Daryl, 31.12.2026: „ziel drei reisen 2027. new york, paris, japan“, in dieser Reihenfolge Paris, New York, Japan.
+// notes: Zusatz je Reise im Kasten, etwa wenn ein Termin noch nicht zugesagt ist.
 module.exports={
  label:'Reisejahr 2027',
- trips:['new-york','japan-entschleunigt-herbst'],
- open:'Paris als verlängertes Wochenende ist geplant, aber noch nicht gerechnet'
+ trips:['paris','new-york','japan-entschleunigt-herbst'],
+ notes:{paris:'Termin ist ein Vorschlag, noch nicht zugesagt'}
 };
