@@ -261,9 +261,10 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .kurz h2{font-size:1.3rem}
 .kurz h3{font-family:var(--body);font-size:1rem;font-weight:700;margin-top:6px}
 .kpreis,.kdrin{display:flex;flex-direction:column;gap:12px;min-width:0}
-.ksum{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
+.kwho{margin:-6px 0 0;font-size:1rem;color:var(--muted)}
+.ksum{margin:2px 0 0;padding-top:12px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
 .ksum b{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ksum span{font-size:1rem;color:var(--muted)}
+.ksum span{font-size:1.125rem;font-weight:700}
 .kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .kpost li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:1rem}
 .kpost b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -335,8 +336,9 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 <section class="kurz" aria-label="Preis und Leistungen">
   <div class="kpreis">
     <h2>Was ihr zahlt</h2>
-    <p class="ksum"><b id="kTotal">rund 1.790 €</b><span><span id="kWho">für 2 Erwachsene + 1 Kind (6 J.)</span>, 10.03.–15.03.2027</span></p>
+    <p class="kwho"><span id="kWho">für 2 Erwachsene + 1 Kind (6 J.)</span>, 10.03.–15.03.2027</p>
     <ul class="kpost"><li style="--w:0.593"><span>Nachtzug hin und zurück</span><b>500 €</b><i></i></li><li style="--w:1.000"><span>Hotel, 3 Nächte</span><b>843 €</b><i></i></li><li style="--w:0.223"><span>Eintritte mit festem Preis</span><b>188 €</b><i></i></li><li style="--w:0.208"><span>Métro und Kleines <span class="badge">geschätzt</span></span><b>175 €</b><i></i></li><li style="--w:0.100"><span>Aufschlag für Unvorhergesehenes <span class="badge">geschätzt</span></span><b>84 €</b><i></i></li></ul>
+    <p class="ksum"><span>Zusammen</span><b id="kTotal">rund 1.790 €</b></p>
     <p class="small">Stand 31.12.2026, gebucht ist nichts. Geschätztes ist markiert. <a href="#rechnung">Alle Posten und Quellen</a></p>
   </div>
   <div class="kdrin">

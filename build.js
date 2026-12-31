@@ -228,8 +228,9 @@ function kurz(){const rows=[];
   const max=Math.max(...rows.map(r=>r.v)),est=!!OWN||(END&&END.est),dates=OWN&&T.own.dates?T.own.dates:END?END.f.dates:'',asOf=OWN?T.own.asOf:END?M.F.asOf:T.stand;
   const who=OWN?OWN.party:M.partyLabel,hasEst=rows.some(r=>r.est),target=OWN?'rechnung':END?'endpreis':'rechner';
   return '<section class="kurz" aria-label="Preis und Leistungen">\n  <div class="kpreis">\n    <h2>Was ihr zahlt</h2>\n'+
-   '    <p class="ksum"><b id="kTotal">'+(est?'rund ':'')+M.eur(total)+'</b><span><span id="kWho">für '+esc(who)+'</span>'+(dates?', '+esc(dates):'')+(END||OWNTOP?'':', ohne Flüge')+'</span></p>\n'+
+   '    <p class="kwho"><span id="kWho">für '+esc(who)+'</span>'+(dates?', '+esc(dates):'')+(END||OWNTOP?'':', ohne Flüge')+'</p>\n'+
    '    <ul class="kpost">'+rows.map(r=>'<li'+(r.id?' id="'+r.id+'"':'')+' style="--w:'+(r.v/max).toFixed(3)+'"><span>'+esc(r.l)+(r.est?' <span class="badge">geschätzt</span>':'')+'</span><b>'+M.eur(r.v)+'</b><i></i></li>').join('')+'</ul>\n'+
+   '    <p class="ksum"><span>Zusammen</span><b id="kTotal">'+(est?'rund ':'')+M.eur(total)+'</b></p>\n'+
    '    <p class="small">Stand '+esc(asOf)+', gebucht ist nichts.'+(hasEst?' Geschätztes ist markiert.':'')+' <a href="#'+target+'">'+(OWN?'Alle Posten und Quellen':END?'Der Endpreis im Einzelnen':'Preisrechner')+'</a></p>\n  </div>\n'+
    '  <div class="kdrin">\n    <h2>Was drin ist</h2>\n    <ul>'+li((END?['Flüge ab '+M.F.from+', hin und zurück, mit Aufgabegepäck']:[]).concat(T.included,END&&END.extras?['Gebühren für Einreise und Visa']:[]))+'</ul>\n    <h3>Kommt noch dazu</h3>\n    <ul class="dazu">'+li(T.kommtDazu)+'</ul>\n  </div>\n'+
    '  <ul class="kfacts" aria-label="Eckdaten">'+FACTS+'</ul>\n</section>'}
