@@ -119,7 +119,7 @@ if(OSM){
 }
 // riverLines: von Hand eingezeichnete Flussstücke als Listen aus [Breite, Länge], für Ausschnitte, in denen Natural Earth zu grob ist (die Seine in Paris)
 if(T.riverLines&&!OSM)T.rivers.push(...T.riverLines.map(l=>({d:'M'+l.map(c=>P(c[1],c[0]).map(v=>Math.round(v*100)/100).join(' ')).join('L')})));
-const MAPSOURCE=OSM?'Karte: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Stand '+esc0(OSM.asOf)+'. Straßen zeigen die schnellste Strecke laut OSRM, die tatsächliche Fahrt kann abweichen.':'Karte: Natural Earth.'+(T.riverLinesNote?' '+esc0(T.riverLinesNote):'');
+const MAPSOURCE=OSM?'Karte: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Stand '+esc0(OSM.asOf)+'. Straßen zeigen die schnellste Strecke laut OSRM, die tatsächliche Fahrt kann abweichen.':'Karte: Natural Earth.'+(T.mapNote?' '+esc0(T.mapNote):'')+(T.riverLinesNote?' '+esc0(T.riverLinesNote):'');
 
 const esc=M.esc;
 // Programmpunkte einordnen und Kennzahlen berechnen
@@ -131,8 +131,8 @@ const H=T.hotels||{};
 // Günstigster und schnellster Flug können derselbe sein; dann steht er auf der Seite nur einmal
 const FLSAME=!!FLT&&FLT.cheap.price===FLT.fast.price&&FLT.cheap.text.join()===FLT.fast.text.join();
 // Fußzeile: Google-Bewertungen nur nennen, wenn es welche gibt; sonst die Quelle der Sterne (starsSrc)
-const RATED=Object.values(H).some(h=>h.r)?'Hotelbewertungen: Google, Stand '+esc0(T.ratingsAsOf||T.stand)+'.':(T.starsSrc?'Hotelkategorie: '+esc0(T.starsSrc)+', Stand '+esc0(T.ratingsAsOf||T.stand)+'; ':'')+'Bewertungen bei Google sind noch nicht erfasst.';
-for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?M.glue('Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google'):''}
+const RATED=Object.values(H).some(h=>h.r)?'Hotelbewertungen: Google, Stand '+esc0(T.ratingsAsOf||T.stand)+'.':(T.starsSrc?'Hotelkategorie: '+esc0(T.starsSrc)+', Stand '+esc0(T.ratingsAsOf||T.stand)+'; ':'')+(Object.values(H).some(h=>h.b)?'Hotelbewertungen: Booking.com, Stand '+esc0(T.ratingsAsOf||T.stand)+'; bei Google noch nicht erfasst.':'Bewertungen bei Google sind noch nicht erfasst.');
+for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?M.glue('Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google'):h&&h.b?M.glue('Bewertung '+String(h.b.toFixed(1)).replace('.',',')+' von 10 bei Booking.com'):''}
 const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><span>'+small+'</span></li>';
 const STATS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Transfer','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
  stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):'',
@@ -180,6 +180,10 @@ function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.s
     (o.notes||[]).map(n=>'    <p class="small">'+esc(n)+'</p>\n').join('')+'    '+cmp}
 // Endpreis mit allem, was sich sicher beziffern lässt: Reise, günstigste Flüge, Einreise und Visa. Dieselben Zahlen wie im Vergleich.
 // Bei Reisen mit Preisrechner rechnet engine.js die Felder mit id für eine andere Reisegruppe neu.
+// Reisejahr (jahr.js): gehört die Reise dazu, nennt die Seite die anderen Reisen des Jahres und die Summe aller Endpreise mit Einreise und Visa
+function yearNote(E){const Y=M.year();if(!Y||!Y.items.some(x=>x.slug===T.slug))return '';
+  const o=Y.items.filter(x=>x.slug!==T.slug);if(!o.length)return '';
+  return '    <p class="small"><b>'+esc(Y.label)+':</b> Dazu '+(o.length>1?'kommen':'kommt')+' '+o.map(x=>esc(x.name)+' mit rund '+M.eur(x.total)+' ('+esc(x.dates)+')').join(' und ')+'. Zusammen mit dieser Reise sind das <b>rund '+M.eur(Y.total)+'</b> für '+esc(M.partyLabel)+', jeweils mit den günstigsten Flügen, Einreise und Visa.'+(Y.open?' '+esc(Y.open)+'.':'')+'</p>\n'}
 function endBox(){const E=M.endpreis(T);if(!E)return '';
   const num=n=>n.toLocaleString('de-DE'),f=E.f,fx=(M.F.trips[T.slug]&&M.F.trips[T.slug].extra)||(M.F.trips[T.basis]||{}).extra,nk=E.nk,src=k=>link(M.NK.sources[k][1],M.NK.sources[k][0]);
   const row=(a,b,v,id,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td><div class="it"><span>'+a+'</span>'+(b?'<span class="sub">'+b+'</span>':'')+'</div></td><td'+(id?' id="'+id+'"':'')+'>'+num(v)+'</td></tr>';
@@ -192,8 +196,9 @@ function endBox(){const E=M.endpreis(T);if(!E)return '';
    (nk?row('Einreise und Visa','<span id="endXn">'+(E.extras?E.n+' × '+M.eur(nk.visa.eur)+', ':'')+'</span>'+(E.extras?'amtliche Gebühren':'keine Gebühren')+'. '+(nk.visa.src.length>1?'Quellen':'Quelle')+': '+nk.visa.src.map(src).join(', '),E.extras,'endX')+
     row('Endpreis mit Einreise und Visa','',E.total,'endAll','tot'):'')+'</tbody></table></div>\n'+
    (FLSAME?'':'    <p class="small">Mit den schnellsten Flügen statt der günstigsten: <span id="endFast">'+(E.est?'rund ':'')+M.eur(E.fastTotal)+'</span>. Beide Flüge stehen oben bei den Kennzahlen.</p>\n')+
-   (nk?'    <p class="small">'+esc(nk.visa.text+(!OWN&&nk.visa.agency?' '+nk.visa.agency:''))+(E.extras?' '+esc(M.NK.fx)+'; der Betrag in Euro schwankt mit dem Kurs.':'')+'</p>\n':'    <p class="small">Gebühren für Einreise und Visa sind für diese Reise nicht recherchiert.</p>\n')+
-   '    <p class="small">Nicht enthalten, weil sich dafür kein sicherer Betrag nennen lässt: '+(T.endNotIncluded?esc(T.endNotIncluded)+', ':'')+'Mahlzeiten außerhalb des Programms, Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet.</p>\n</section>'}
+   (nk?'    <p class="small">'+esc(nk.visa.text+(!OWN&&nk.visa.agency?' '+nk.visa.agency:''))+(E.extras?' '+esc(nk.visa.fx||M.NK.fx)+'; der Betrag in Euro schwankt mit dem Kurs.':'')+'</p>\n':'    <p class="small">Gebühren für Einreise und Visa sind für diese Reise nicht recherchiert.</p>\n')+
+   yearNote(E)+
+   '    <p class="small">Nicht enthalten, weil sich dafür kein sicherer Betrag nennen lässt: '+(T.endNotIncluded?esc(T.endNotIncluded)+', ':'')+(/Essen|Mahlzeit/.test(T.endNotIncluded||'')?'':'Mahlzeiten außerhalb des Programms, ')+'Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet.</p>\n</section>'}
 const PRICE_TPL='<h2>Was kostet es für uns?</h2>\n    <div class="calc" id="calc" role="group" aria-label="Preisrechner">\n      <div class="fields">{{CALC_FIELDS}}</div>\n      <p class="sum"><output id="calcTotal" for="calcSeason">{{CALC_TOTAL}}</output><span class="small" id="calcNote">{{CALC_NOTE}}</span></p>\n      <p class="small" id="calcFlight" hidden></p>\n    </div>\n    <details id="priceTable">\n      <summary>Alle Preise pro Person in Euro</summary>\n      <div class="tablewrap">\n        <table>\n          <thead><tr>{{P_HEAD}}</tr></thead>\n          <tbody>{{P_ROWS}}</tbody>\n        </table>\n      </div>\n    </details>\n    <p class="small">{{P_NOTE}}</p>';
 const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
 const liStatic=d=>d.li.map(M.liHtml).join('');
@@ -216,7 +221,7 @@ const map=Object.assign({},map0,{ENDBOX:OWNTOP?OWNSEC:endBox(),PRICEBOX:OWN?'':'
  CHANGES:(T.changes?'\n  <div class="box">\n    <h2>Was anders ist als beim Veranstalter</h2>\n    <ul>'+li(T.changes)+'</ul>\n  </div>':'')+
   // boxes: weitere Kästen eines eigenen Entwurfs (Buchungsweg, Pässe, Varianten)
   (T.boxes||[]).map(b=>'\n  <div class="box">\n    <h2>'+esc(b.h)+'</h2>\n    <'+(b.ol?'ol':'ul')+'>'+li(b.items)+'</'+(b.ol?'ol':'ul')+'>'+(b.src?'\n    <p class="small">Quellen: '+b.src.map(x=>link(x[1],x[0])).join('; ')+'</p>':'')+'\n  </div>').join(''),
- DATASRC:OWN&&!T.basis?'Eigener Entwurf, kein Angebot eines Veranstalters. Anreise: '+link(T.url,SRC)+'. Stand '+esc(T.stand)+'.':OWN?'Eigener Entwurf nach der Reise '+link(T.url,(T.basis?require('./trips/'+T.basis+'.js').h1:SRC))+' von <span class="nw">'+SRC+'</span>, kein Angebot eines Veranstalters. Stand '+esc(T.stand)+'.':'Reisedaten: <a href="'+esc(T.url)+'" target="_blank" rel="noopener">'+SRC+'</a>, Stand '+esc(T.stand)+'.'});
+ DATASRC:OWN&&!T.basis?'Eigener Entwurf ohne Veranstalter; Preise und Quellen stehen in der Rechnung. Stand '+esc(T.stand)+'.':OWN?'Eigener Entwurf nach der Reise '+link(T.url,(T.basis?require('./trips/'+T.basis+'.js').h1:SRC))+' von <span class="nw">'+SRC+'</span>, kein Angebot eines Veranstalters. Stand '+esc(T.stand)+'.':'Reisedaten: <a href="'+esc(T.url)+'" target="_blank" rel="noopener">'+SRC+'</a>, Stand '+esc(T.stand)+'.'});
 const html=fill(fs.readFileSync(path.join(__dirname,'template.html'),'utf8'),map);
 const dir=path.join(__dirname,'out',T.slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);
 console.log(T.slug,(html.length/1024).toFixed(0)+' KB','geo',T.geo.length,'rivers',T.rivers.length,'main',T.rivers.some(r=>r.main));

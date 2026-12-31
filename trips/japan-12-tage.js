@@ -71,14 +71,14 @@ days:[
 ],
 stays:[['Washington Ariake',1,3,'Tokyo Bay Ariake Washington Hotel'],['Fuji View Hotel',4,4,'Fuji View Hotel'],['Keio Prelia Kyoto',5,7,'Keio Prelia Hotel Kyoto Karasuma Gojo'],['Hotel Monterey Himeji',8,8,'Hotel Monterey Himeji'],['Mitsui Garden Hiroshima',9,10,'Mitsui Garden Hotel Hiroshima'],['Cross Hotel Osaka',11,11,'Cross Hotel Osaka']],
 ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
-// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. Bewertungen bei Google (r, n) fehlen noch.
+// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. r, n: Bewertung und Zahl der Bewertungen bei Google Maps, abgelesen am 31.12.2026 (ohne Place-ID, der Link sucht nach dem Namen).
 hotels:{
- 'Tokyo Bay Ariake Washington Hotel':{s:4},
- 'Fuji View Hotel':{s:4},
- 'Keio Prelia Hotel Kyoto Karasuma Gojo':{s:3},
- 'Hotel Monterey Himeji':{s:4,sOwn:1},
- 'Mitsui Garden Hotel Hiroshima':{s:4},
- 'Cross Hotel Osaka':{s:4}
+ 'Tokyo Bay Ariake Washington Hotel':{s:4,r:3.8,n:4298},
+ 'Fuji View Hotel':{s:4,r:4.4,n:2230},
+ 'Keio Prelia Hotel Kyoto Karasuma Gojo':{s:3,r:4.4,n:1658},
+ 'Hotel Monterey Himeji':{s:4,sOwn:1,r:4.3,n:2833},
+ 'Mitsui Garden Hotel Hiroshima':{s:4,r:4.1,n:3110},
+ 'Cross Hotel Osaka':{s:4,r:4.5,n:3733}
 },
 lastNight:'Heimflug ab Osaka',finTonight:'11 Nächte: <b>10 im Hotel, 1 im Ryokan</b>',finOf:'Tage, 6 Unterkünfte',
 included:['10 Nächte in Mittelklasse-Hotels, 1 Nacht im Ryokan','Frühstück täglich ab Tag 2, drei Abendessen (Tag 1, 4 und 9)','Reiseleitung nur am ersten oder zweiten Tag in Tokio, deutsch- oder englischsprachig','Ausflüge und Eintritte laut Programm, sonst ohne Reiseleitung mit Reise-App','Alle Shinkansen-Fahrten in der 2. Klasse mit Sitzplatz','Fahrer am Fuji an Tag 4 und 5','Wege vom und zum Flughafen mit öffentlichen Verkehrsmitteln'],
