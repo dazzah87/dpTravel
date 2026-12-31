@@ -72,13 +72,13 @@ days:[
 stays:[['My Dream Boutique Resort',1,4,'My Dream Boutique Resort'],['Mintra',5,5,'Mintra Hotel'],['Soleil Boutique',6,7,'Soleil Boutique Hotel'],['Mai Chau Ecolodge',8,10,'Mai Chau Ecolodge'],['Le Clos du Fil',11,12,'Le Clos du Fil'],['Schiff',13,13,'Kreuzfahrtschiff Orchid Trendy']],
 // Google-Einträge der Unterkünfte (Bewertung und Anzahl, Stand siehe ratingsAsOf)
 ratingsAsOf:'30.12.2026',
-// s: Hotelkategorie in Sternen laut Booking.com (Stand ratingsAsOf), sOwn: Angabe des Hauses selbst; ohne s: keine Angabe gefunden
+// s: Hotelkategorie in Sternen laut Booking.com (Stand ratingsAsOf), sOwn: Angabe des Hauses selbst, sSrc: andere Quelle als Booking.com; ohne s: keine Angabe gefunden
 hotels:{
  'My Dream Boutique Resort':{s:3,pid:'ChIJ7QvzMj4qLzERa4TuU3dp4qg',r:4.6,n:690},
  'Mintra Hotel':{s:4,pid:'ChIJRev-RX9pJDERHQ4wy7d4_PI',r:4.5,n:282},
  'Soleil Boutique Hotel':{s:5,pid:'ChIJA4AdhWWrNTERO7HYgoGwMrQ',r:4.8,n:1182},
  'Mai Chau Ecolodge':{s:4,sOwn:1,pid:'ChIJhwcfY1MINDERFnWr9OFoAr0',r:4.5,n:2086},
- 'Le Clos du Fil':{s:3,pid:'ChIJVVVVVaF7NjERxI7sNv1VRj8',r:4.6,n:381},
+ 'Le Clos du Fil':{s:3,sSrc:'Agoda',pid:'ChIJVVVVVaF7NjERxI7sNv1VRj8',r:4.6,n:381},
  'Kreuzfahrtschiff Orchid Trendy':{pid:'ChIJMT1mzN1eSjERQRb-Sr1dZOs',r:4.9,n:600}
 },
 lastNight:'Heimflug ab Hanoi',finTonight:'13 Nächte: <b>12 im Hotel, 1 an Bord</b>',finOf:'Tage, 2 Länder',
