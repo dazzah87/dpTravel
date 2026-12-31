@@ -7,7 +7,6 @@ Macht aus einem Reiseplan eine einzelne, animierte HTML-Seite und stellt mehrere
 Hier liegt immer der aktuelle Stand, ohne etwas ausführen zu müssen. Anklicken lädt die Datei herunter, danach im Browser öffnen. Dafür müsst ihr bei GitHub angemeldet sein, das Repository ist privat.
 
 - [Reisevergleich](https://github.com/dazzah87/dpTravel/releases/download/seiten/Reisevergleich.html)
-- [A: Laos & Vietnam](https://github.com/dazzah87/dpTravel/releases/download/seiten/Laos-Vietnam-Reiseverlauf.html)
 - [B: Bali](https://github.com/dazzah87/dpTravel/releases/download/seiten/Bali-Reiseverlauf.html)
 - [B2: Bali entschleunigt, eigener Entwurf](https://github.com/dazzah87/dpTravel/releases/download/seiten/Bali-entschleunigt-Reiseverlauf.html)
 - [C: Japan, 12 Tage](https://github.com/dazzah87/dpTravel/releases/download/seiten/Japan-12-Tage-Reiseverlauf.html)
@@ -59,7 +58,7 @@ Er baut alle Reisen aus `trips/` und den Vergleich und legt die fertigen Seiten 
 Nur bestimmte Reisen, auch im Vergleich:
 
 ```sh
-npm run seiten -- bali laos-vietnam
+npm run seiten -- bali japan-12-tage
 ```
 
 Ohne eigenen Rechner: GitHub baut die Seiten bei jeder Änderung auf `main` selbst, die Links stehen oben unter „Fertige Seiten herunterladen“. Über „Actions“, „Seiten bauen“ und „Run workflow“ lässt sich der Bau auch von Hand starten, auf Wunsch nur für einzelne Reisen.

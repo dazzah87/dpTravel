@@ -10,9 +10,6 @@ module.exports={
  asOf:'31.12.2026',
  fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar = 19.605 Rupiah (EZB, 30.12.2026)',
  sources:{
-  aaLaos:['Auswärtiges Amt, Laos','https://www.auswaertiges-amt.de/de/service/laender/laos-node/laossicherheit/201048'],
-  aaThailand:['Auswärtiges Amt, Thailand','https://www.auswaertiges-amt.de/de/reiseundsicherheit/thailandsicherheit-201558'],
-  aaVietnam:['Auswärtiges Amt, Vietnam','https://www.auswaertiges-amt.de/de/service/laender/vietnam-node/vietnamsicherheit/217274'],
   aaIndonesien:['Auswärtiges Amt, Indonesien','https://www.auswaertiges-amt.de/de/service/laender/indonesien-node/indonesiensicherheit-212396'],
   aaSingapur:['Auswärtiges Amt, Singapur','https://www.auswaertiges-amt.de/de/service/laender/singapur-node/singapursicherheit-225412'],
   aaJapan:['Auswärtiges Amt, Japan','https://www.auswaertiges-amt.de/de/reiseundsicherheit/japansicherheit-213032'],
@@ -20,8 +17,6 @@ module.exports={
   estaFee:['Federal Register, Gebühren des US-Heimatschutzministeriums ab 16.10.2026','https://www.federalregister.gov/documents/2026/10/01/2026-20185/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation']
  },
  trips:{
-  'laos-vietnam':{
-   visa:{eur:usd(50),what:'E-Visum für Laos; Vietnam und Thailand ohne Gebühr',text:'Laos: E-Visum für 50 US-Dollar je Person; für Kinder ist keine Ermäßigung genannt, das Kind ist voll gerechnet. Bei der Einreise am Flughafen kostet das Visum 40 US-Dollar. Vietnam: bis 45 Tage ohne Visum. Thailand, für die Nacht in Bangkok auf dem Hinweg: bis 30 Tage ohne Visum und ohne Gebühr; die kostenlose digitale Einreisekarte füllt ihr vorher online aus.',src:['aaLaos','aaVietnam','aaThailand']}},
   'bali':{
    visa:{eur:idr(500000)+idr(150000),what:'Visum bei der Einreise und Touristenabgabe für Bali',text:'Indonesien: Visum bei der Einreise für 500.000 Rupiah und Touristenabgabe für Bali von 150.000 Rupiah, beides je Person. Ob Kinder weniger zahlen, steht dort nicht; das Kind ist voll gerechnet. Singapur: bis 90 Tage ohne Visum.',src:['aaIndonesien','aaSingapur']}},
   'japan-12-tage':{

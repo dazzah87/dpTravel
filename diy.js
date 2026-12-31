@@ -16,35 +16,8 @@ module.exports={
   fahrer:['Bali Holiday Secrets, Preise für Fahrer mit Auto 2026','https://www.baliholidaysecrets.com/book-private-car-driver/'],
   boot:['12Go, Schnellboote Sanur nach Nusa Lembongan','https://12go.asia/en/ferry/sanur/nusa-lembongan'],
   penida:['Klook, Tagestour Nusa Penida ab Lembongan','https://www.klook.com/activity/164996-penida-island-day-tour-depart-from-lembongan-island/'],
-  orchid:['BestPrice Travel, Orchid Trendy Cruise','https://www.bestpricetravel.com/en-en/halong-bay-cruises/orchid-trendy-cruise.html'],
-  zug:['Tourism Laos, Fahrpreise der Laos-China-Bahn ab 1. April 2026','https://www.tourismlaos.org/2026/04/01/laos-china-railway-raises-fares-across-all-routes-starting-1-april/'],
-  daytrip:['Daytrip, Privattransfer Mai Chau nach Ninh Binh','https://daytrip.com/en/transfers/mai-chau-vn/ninh-binh-vn']
  },
  trips:{
-  'laos-vietnam':{
-   groups:[
-    {label:'Unterkünfte, 12 Nächte',stay:true,src:'letsfg',items:[
-     ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, wie im Programm, Preis von Booking.com',472,4.6,'booking'],
-     ['Vientiane, 1 Nacht','Mintra Hotel, wie im Programm',65,4.5],
-     ['Hanoi, 2 Nächte','Soleil Boutique Hotel, wie im Programm',265,4.8],
-     ['Mai Chau, 3 Nächte','Mai Chau Ecolodge, wie im Programm, Preis von Booking.com',341,4.5,'booking'],
-     ['Ninh Binh, 2 Nächte','Le Clos du Fil, wie im Programm',156,4.6]]},
-    {label:'Schiff in der Halong-Bucht, 1 Nacht',stay:true,est:true,src:'orchid',items:[
-     ['Orchid Trendy, 2 Tage','Kind zu 75 % des Erwachsenenpreises; Preis ohne Datum',506]]},
-    {label:'Zug und Flug in Laos',items:[
-     ['Zug Luang Prabang nach Vientiane','2. Klasse, Kind voll gerechnet',45,null,'zug'],
-     ['Flug Vientiane nach Hanoi','Vietnam Airlines, nonstop, mit Gepäck, Preis von Expedia, gerundet',430,null,'expedia']]},
-    {label:'Transfers mit Auto und Fahrer',est:true,src:'daytrip',items:[
-     ['Vietnam','alle Strecken ab und bis Flughafen Hanoi',360],
-     ['Laos','Flughäfen, Bahnhöfe, Hotels',55]]},
-    {label:'Ausflüge, Eintritte und örtliche Führer',est:true,items:[
-     ['Luang Prabang und Vientiane','Pak-Ou-Höhlen, Kuang Si, Buddha-Park, Stadtrundgang',280],
-     ['Hanoi','Stadtführung, Wasserpuppentheater, Street-Food-Tour',170],
-     ['Mai Chau und Ninh Binh','Radtour, Wanderung, Bootsfahrt, Thung Nham, Cuc Phuong',250]]}],
-   notes:[
-    'Ohne die durchgehende deutschsprachige Reiseleitung des Veranstalters; gerechnet sind englischsprachige Führer an einzelnen Tagen.',
-    'Ausflüge und Führer sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.',
-    'Am 31.12.2026 neu abgefragt: alle Hotels, der Flug Vientiane – Hanoi und der Preis des Schiffs. Die Schätzungen für Transfers und Ausflüge und der Zugpreis sind unverändert vom 30.12.2026.']},
   'bali':{
    // swap: anderes Haus als im Programm (for: Name in stays der Reise), s Sterne laut Booking.com, r Bewertung bei Google
    swap:[{for:'Tandjung Sari',place:'Sanur',name:'Maya Sanur Resort & Spa',s:5,r:4.8}],

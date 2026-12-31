@@ -26,7 +26,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 
 - Ablauf bei einem neuen Link: Seite des Anbieters auslesen, `trips/<reise>.js` anlegen, bauen, Flüge in `flights.js` eintragen, Vergleich neu bauen.
 - Jede Seite ist eine einzige HTML-Datei. Die fertigen Seiten liegen in `export/`.
-- Drei Reisen von familien-reisen.com: A Laos & Vietnam, B Bali, C Japan (12 Tage, Osterferien 2027). Dazu drei eigene Entwürfe ohne Veranstalter, die im Vergleich als Spalte neben ihrer Reise stehen: B2 Bali entschleunigt, C2 Japan entschleunigt (Osterferien) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Dazu E, Paris im Nachtzug: eine eigene Kurzreise ohne Veranstalter, die nicht zur Wahl steht, sondern 2027 dazukommt (Daryl, 31.12.2026: drei Reisen 2027, New York, Paris, Japan); sie hat eine eigene Seite und steht nicht im Vergleich. Die frühere Variante C (Vietnam for family Summer) hat Daryl am 30.12.2026 herausgenommen.
+- Zwei Reisen von familien-reisen.com: B Bali, C Japan (12 Tage, Osterferien 2027). A (Laos & Vietnam) hat Daryl am 31.12.2026 herausgenommen; die Buchstaben der übrigen Reisen bleiben. Dazu drei eigene Entwürfe ohne Veranstalter, die im Vergleich als Spalte neben ihrer Reise stehen: B2 Bali entschleunigt, C2 Japan entschleunigt (Osterferien) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Dazu E, Paris im Nachtzug: eine eigene Kurzreise ohne Veranstalter, die nicht zur Wahl steht, sondern 2027 dazukommt (Daryl, 31.12.2026: drei Reisen 2027, New York, Paris, Japan); sie hat eine eigene Seite und steht nicht im Vergleich. Die frühere Variante C (Vietnam for family Summer) hat Daryl am 30.12.2026 herausgenommen.
 
 ## Capabilities and Constraints
 
@@ -48,7 +48,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 
 ## Evidence on Hand
 
-- Reisedaten: `trips/laos-vietnam.js`, `trips/bali.js`, `trips/japan-12-tage.js`, ausgelesen von den Seiten des Anbieters; die eigenen Entwürfe `trips/bali-entschleunigt.js`, `trips/japan-entschleunigt.js` und `trips/japan-entschleunigt-herbst.js` beruhen auf eigener Recherche.
+- Reisedaten: `trips/bali.js`, `trips/japan-12-tage.js`, ausgelesen von den Seiten des Anbieters; die eigenen Entwürfe `trips/bali-entschleunigt.js`, `trips/japan-entschleunigt.js` und `trips/japan-entschleunigt-herbst.js` beruhen auf eigener Recherche.
 - Fertige Seiten: `export/`.
 - Karte: OpenStreetMap (Küsten, Grenzen, Flüsse, Gleise und über OSRM der Straßenverlauf, abgelegt in `data/osm/`). Die Quellenangabe „© OpenStreetMap-Mitwirkende“ steht auf jeder Seite mit diesen Daten. Der Straßenverlauf ist die schnellste Strecke laut OSRM, also eine Annahme über die tatsächliche Fahrt. Ersatz ohne diese Daten: Natural Earth; das gilt derzeit für die beiden Japan-Reisen.
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`. Für die Japan-Reisen fehlen sie noch; dort stehen nur die Sterne laut Booking.com.
