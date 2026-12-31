@@ -5,5 +5,6 @@
 module.exports={
  label:'Reisejahr 2027',
  trips:['paris','new-york','japan-entschleunigt-herbst'],
+ // Daryl hat am 31.12.2026 für Paris die Fassung Mittwoch bis Montag (10.–15.03.2027) gewählt; gebucht ist nichts.
  notes:{}
 };
