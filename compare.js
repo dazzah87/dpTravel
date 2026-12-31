@@ -268,7 +268,7 @@ ${settings}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 thead th{font-family:var(--display);font-size:1.0625rem}
-tbody th{color:var(--muted);font-weight:600;width:22%}
+tbody th{color:var(--muted);font-weight:600;width:${trips.length>2?19:22}%}
 td.win{font-weight:700}
 tr.end .who1{display:block;white-space:nowrap;font-size:1rem}
 tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:var(--ink)}tr.end>td{font-family:var(--display);font-weight:700;font-variant-numeric:tabular-nums;font-size:1.5rem}tr.end>td.diy{font-size:1.3rem}.dn{font-family:var(--body);font-size:.875rem;font-weight:400;font-style:italic;color:var(--muted)}tr.end .est,tr.end .badge{font-family:var(--body);font-size:.875rem;font-weight:600}
@@ -313,7 +313,7 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 .dsum dd,.pr{white-space:nowrap;font-variant-numeric:tabular-nums}.dsum dt .est{display:inline}
 .tot{font-weight:700;border-top:1px solid var(--muted);padding-top:5px}
 .nkt{margin:0}.wsum{margin:0}
-table.wt{font-size:1rem}table.wt th,table.wt td{padding:8px 10px 8px 0}table.wt thead th{font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}table.wt tbody th{width:auto;color:var(--ink)}table.wt td{white-space:nowrap}table.wt sup{font-size:.875rem;line-height:0}
+table.wt{font-size:1rem}table.wt th,table.wt td{padding:8px 10px 8px 0}table.wt thead th{font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}table.wt tbody th{width:auto;color:var(--ink)}table.wt td,table.wt thead th:not(:first-child){white-space:nowrap}table.wt sup{font-size:.875rem;line-height:0}
 tr.sum>th{color:var(--ink);font-weight:700}tr.sum>td{font-family:var(--display);font-weight:700;font-size:1.3rem}tr.sum .est{font-family:var(--body);font-size:.875rem}
 .mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 55%,transparent) 58%);padding:0 .12em;margin:0 -.12em}
 .dtrips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 32px}
