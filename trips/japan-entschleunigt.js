@@ -96,7 +96,7 @@ own:{
    ['Kansai Area Pass, 1 Tag','für Kyoto, Himeji und Osaka an Tag 10; 2.800 Yen je Erwachsenem, 1.400 für das Kind. Einzeln kosten die Fahrten rund 3.800 Yen',40,null,'kansai']]},
   {label:'Nahverkehr und Gepäck',est:true,items:[
    ['Taxi vom Flughafen Haneda','am Ankunftsabend, mit Nachtzuschlag',60],
-   ['U-Bahn und Bahn in Tokio','Tokyo Subway Ticket für 72 Stunden (zuletzt 1.500 Yen, Kind 750) und Guthaben auf der Suica-Karte',57],
+   ['U-Bahn und Bahn in Tokio','Tokyo Subway Ticket für 72 Stunden (2.000 Yen, Kind 1.000) und Guthaben auf der Suica-Karte',64],
    ['Bahn nach Nara und zurück','Linie JR Nara über Fushimi Inari, 720 Yen je Strecke',21],
    ['Busse und U-Bahn in Kyoto','zwei Tagespässe zu 1.100 Yen, sonst zu Fuß',32],
    ['U-Bahn in Osaka und Bahn zum Flughafen','Nankai ab Namba rund 970 Yen je Erwachsenem',31],
@@ -108,7 +108,7 @@ own:{
  notes:[
   'Hotelpreise: Angebote für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, zur Kirschblüte und in den Osterferien. Sie ändern sich täglich; ob sie stornierbar sind, zeigt die Suche nicht.',
   'Bahnpreise mit festem Preis stammen aus den genannten Quellen und sind nicht für euren Termin zugesagt. Kinder von 6 bis 11 Jahren zahlen in Japan die Hälfte.',
-  'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe. Den Preis des Tokyo Subway Ticket konnte ich nicht auf der Seite des Betreibers prüfen.',
+  'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe.',
   'Ferienwohnungen über Airbnb konnte ich nicht mit Preisen abrufen. Seit dem Gesetz von 2018 brauchen sie eine Registrierung, das Angebot ist kleiner als bei eurer Reise 2017. Die Apartmenthotels hier bieten dasselbe (Küche, Waschmaschine, Platz) mit Rezeption und Gepäckaufbewahrung.']},
 changes:[
  'Drei Unterkünfte statt sechs: Kawaguchi-See, Himeji und Hiroshima entfallen als Übernachtungsorte. Dafür fünf Nächte in Tokio, vier in Kyoto, zwei in Osaka.',
@@ -131,7 +131,7 @@ boxes:[
  {h:'Pässe und Kombitickets: was sich lohnt',items:[
   'Japan Rail Pass: lohnt nicht. Er kostet seit 1. Oktober 2026 für 7 Tage 53.000 Yen je Erwachsenem; eure Fernstrecke Tokio nach Kyoto kostet einzeln 14.170 Yen.',
   'Kansai Area Pass (nur für Gäste aus dem Ausland): lohnt an Tag 10 knapp, 2.800 statt rund 3.800 Yen. Er gilt nicht im Shinkansen, aber im Schnellzug nach Himeji und im Flughafenzug Haruka. Dabei sind Gutscheine für U-Bahn und Privatbahnen in Kyoto.',
-  'Tokyo Subway Ticket (nur für Gäste aus dem Ausland, 24, 48 oder 72 Stunden): lohnt ab etwa vier Fahrten am Tag. Es gilt in allen U-Bahnen, nicht in den Zügen von JR. Für Tag 2 bis 4 passt die Karte für 72 Stunden nur, wenn ihr am Fuji-Tag darauf verzichten könnt; sonst 48 Stunden für Tag 2 und 3.',
+  'Tokyo Subway Ticket (für Gäste von außerhalb der Region Tokio; 24, 48 oder 72 Stunden für 1.000, 1.500 oder 2.000 Yen, Kinder die Hälfte): lohnt ab etwa vier Fahrten am Tag. Es gilt in allen U-Bahnen, nicht in den Zügen von JR. Für Tag 2 bis 4 passt die Karte für 72 Stunden nur, wenn ihr am Fuji-Tag darauf verzichten könnt; sonst 48 Stunden für Tag 2 und 3.',
   'Haruka-Ticket mit Rabatt für Gäste aus dem Ausland: vom Flughafen Kansai nach Kyoto 2.700 Yen. Für euch nur nützlich, wenn ihr die Reise umdreht oder in Kyoto statt Osaka endet.',
   'Osaka Amazing Pass (1 Tag 3.500 Yen, rund 40 Ziele und alle U-Bahnen): lohnt an einem Tag mit Burg, Umeda Sky Building und Riesenrad. Eine Kinderkarte gibt es nicht, und der Verkauf ist bisher nur bis 31. März 2027 angekündigt. Ob das Aquarium dabei ist, konnte ich nicht prüfen; früher war es das nicht.',
   'Smart EX: Wer drei Wochen oder früher bucht, bekommt auf manchen Zügen Frühbucherpreise. Wie hoch der Nachlass für euren Tag ist, zeigt erst die App.']},
@@ -140,6 +140,6 @@ boxes:[
   'Hakone statt Kawaguchi-See: mit dem Hakone Freepass ab Shinjuku (2 Tage, 7.100 Yen, Kind 1.600) eine Runde mit Bergbahn, Seilbahn und Schiff. Mehr Abwechslung für das Kind, aber der Fuji ist seltener zu sehen. Mit einer Nacht im Ryokan mit eigenem Thermalbad wäre es das, was ihr 2017 gemacht habt.',
   'Nur zwei Unterkünfte: sechs Nächte Kyoto, Osaka als Tagesausflug (30 Min. mit der Bahn). Noch ein Umzug weniger, dafür am letzten Tag 80 Min. zum Flughafen.',
   'Anderer Termin: Im Mai nach der Golden Week (ab 29. April ist alles voll) sind Flüge und Hotels deutlich günstiger als zur Kirschblüte. Im Juli kosteten dieselben Flüge 3.174 statt 5.493 €.'],
-  src:[['Japan National Tourism Organization, Preise des Japan Rail Pass ab Oktober 2026','https://www.japan.travel/en/ca/news/price-increases-are-coming-to-the-nationwide-japan-rail-pass-2026/'],['JR West, Kansai Area Pass','https://www.westjr.co.jp/global/en/ticket/pass/kansai/'],['JR West, Kansai-Hiroshima Area Pass','https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/'],['Japan Guide, Pässe von JR West und Haruka-Ticket','https://www.japan-guide.com/e/e2361_jrwest.html'],['Osaka Amazing Pass','https://osaka-amazing-pass.com/en/info.html'],['Ekitan, Fuji Excursion','https://ekitan.com/en/article/fujikaiyu'],['Hakone Navi, Hakone Freepass','https://www.hakonenavi.jp/international/en/discount_passes/free_pass']]}
+  src:[['Japan National Tourism Organization, Preise des Japan Rail Pass ab Oktober 2026','https://www.japan.travel/en/ca/news/price-increases-are-coming-to-the-nationwide-japan-rail-pass-2026/'],['JR West, Kansai Area Pass','https://www.westjr.co.jp/global/en/ticket/pass/kansai/'],['JR West, Kansai-Hiroshima Area Pass','https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/'],['Tokyo Metro, Tokyo Subway Ticket','https://www.tokyometro.jp/en/ticket/value/travel/'],['Japan Guide, Pässe von JR West und Haruka-Ticket','https://www.japan-guide.com/e/e2361_jrwest.html'],['Osaka Amazing Pass','https://osaka-amazing-pass.com/en/info.html'],['Ekitan, Fuji Excursion','https://ekitan.com/en/article/fujikaiyu'],['Hakone Navi, Hakone Freepass','https://www.hakonenavi.jp/international/en/discount_passes/free_pass']]}
 ]
 };
