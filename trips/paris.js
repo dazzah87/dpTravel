@@ -57,8 +57,8 @@ hotels:{
  'Paris France Hotel':{s:3,r:4.7,n:1576}
 },
 lastNight:'Ankunft in Berlin',finTonight:'5 Nächte, <b>3 im Hotel und 2 im Zug</b>',finOf:'Tage, 1 Hotel',
-included:['Nachtzug Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen','3 Übernachtungen im Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer','Eiffelturm mit dem Aufzug bis zur Spitze','Eintritt in den Louvre (das Kind ist frei)','Batobus auf der Seine für 24 Stunden','Métro in Paris','Zoo im Jardin des Plantes, Karussells und Boote','Frühstück aus der Bäckerei in Paris','5 % Aufschlag für Unvorhergesehenes'],
-notIncluded:'Mittag- und Abendessen, der Weg zum Berliner Hauptbahnhof, Versicherung. Es gibt keinen Veranstalter und damit keine Absicherung als Pauschalreise: Fällt der Zug aus, erstattet die Bahn die Fahrkarte, nicht das Hotel. Deshalb das Hotel stornierbar buchen.',
+included:['Nachtzug Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen','3 Übernachtungen im Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer','Eiffelturm mit dem Aufzug bis zur Spitze','Eintritt in den Louvre (das Kind ist frei)','Batobus auf der Seine für 24 Stunden','Métro in Paris','Zoo im Jardin des Plantes, Karussells und Boote','5 % Aufschlag für Unvorhergesehenes'],
+notIncluded:'Alles Essen und Trinken, auch das Frühstück (auf euren Wunsch nicht gerechnet; Hotel und Zug sind ohne Frühstück), der Weg zum Berliner Hauptbahnhof, Versicherung. Es gibt keinen Veranstalter und damit keine Absicherung als Pauschalreise: Fällt der Zug aus, erstattet die Bahn die Fahrkarte, nicht das Hotel. Deshalb das Hotel stornierbar buchen.',
 own:{
  asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.05,bufferNote:'Unvorhergesehenes, Preise von 2027 für Posten, die heute geschätzt sind',dates:'10.03.–15.03.2027',travel:'Nachtzug hin und zurück',
  sources:{
@@ -79,9 +79,8 @@ own:{
    ['Eiffelturm, Aufzug bis zur Spitze','37,70 € je Erwachsenem, 9,40 € für Kinder von 4 bis 11 Jahren. Nur bis zur zweiten Etage: zusammen 54,40 €',85,null,'eiffel'],
    ['Louvre','22 € je Erwachsenem mit Wohnsitz in Europa, unter 18 Jahren frei',44,null,'louvre'],
    ['Batobus, 24 Stunden','23 € je Erwachsenem, 13 € für Kinder von 4 bis 11 Jahren',59,null,'batobus']]},
-  {label:'Métro, Frühstück und Kleines',est:true,items:[
+  {label:'Métro und Kleines',est:true,items:[
    ['Métro','Einzelfahrt 2,60 €, ermäßigt 1,30 € (Preise 2027 laut RATP); gerechnet mit 16 Fahrten zu dritt und drei Karten „Navigo Easy“ zu 2 €. Dass die Ermäßigung für Kinder von 4 bis 9 Jahren gilt und die Karte 2 € kostet, ist eigenes Wissen',110,null,'ratp'],
-   ['Frühstück in Paris, dreimal','Bäckerei oder Café, rund 20 € am Morgen für drei',60],
    ['Zoo im Jardin des Plantes','Ménagerie; den Preis für 2027 habe ich nicht gefunden',40],
    ['Karussells, Segelboot, Trampolin','Jardin du Luxembourg, Tuileries, Montmartre',25]]}],
  notes:[
@@ -97,7 +96,7 @@ boxes:[
   'Eure Sperren sind berücksichtigt: die erste Märzwoche, der 23. und 24. April und die Zeit von Mitte Mai bis Anfang Juni. Paris liegt damit als erste der drei Reisen vor New York (gesucht ab dem 25. April) und Japan im Oktober, wie gewünscht.',
   'Verglichen habe ich dasselbe Muster (Mittwoch bis Montag, eigenes Abteil, dasselbe Hotel) von Februar bis zum 20. April. Das Hotel kostet an allen geprüften Terminen gleich viel, 843 €; den Unterschied macht allein der Zug. 10. bis 15. März: 499,98 €. 17. bis 22. März: 529,98 €. 14. bis 19. April: 949,98 €, weil die Rückfahrt am Sonntag dann 599,99 € kostet. Im Februar ist der Zug nicht günstiger (Hinfahrt am 17. Februar im geteilten Abteil ab 229,97 €, im März ab 199,97 €), es ist aber vier Grad kälter.',
   'Mitte März ist damit das beste Verhältnis: der günstigste Zug des ganzen Zeitraums und schon Vorfrühling. Der April wäre vier Grad wärmer, kostet aber rund 470 € mehr.',
-  'Und wenn Paris erst nach New York käme? Anfang Juli (30. Juni bis 5. Juli) kostet dieselbe Reise rund 2.210 € statt rund 1.850 €, Mitte Juni noch etwas mehr, weil das Hotel dieser Seite dann nicht frei ist. Paris zuerst spart also rund 360 €; dafür ist es im Juli 26 statt 13 Grad warm.',
+  'Und wenn Paris erst nach New York käme? Anfang Juli (30. Juni bis 5. Juli) kostet dieselbe Reise rund 2.150 € statt rund 1.790 €, Mitte Juni noch etwas mehr, weil das Hotel dieser Seite dann nicht frei ist. Paris zuerst spart also rund 360 €; dafür ist es im Juli 26 statt 13 Grad warm.',
   'Der Wochentag zählt außerhalb des März mehr als die Jahreszeit: Im April kostet das eigene Abteil mittwochs hin und dienstags zurück je 349,99 €, freitags hin und sonntags zurück je 599,99 €.',
   'Wetter: In Paris sind es im März im Mittel 13 Grad am Tag und 6 in der Nacht, bei 45 mm Regen an rund 10 Tagen und 135 Sonnenstunden im Monat (Station Parc Montsouris, Mittel 1991 bis 2020). Das sind Mittelwerte, keine Vorhersage. Ihr braucht warme Jacken und für jeden Tag einen Plan für drinnen: Louvre, Galerie der Evolution, das verglaste Boot. Hell ist es von etwa 7 bis 19 Uhr (eigenes Wissen).',
   'Mitte März ist Nebensaison, zwei Wochen vor Ostern (28. März). Eiffelturm und Louvre sind leerer als im Sommer; ein Zeitfenster würde ich trotzdem vorab buchen. Die französischen Schulferien habe ich für diesen Termin nicht geprüft.',
@@ -119,7 +118,7 @@ boxes:[
   'Die Zeiten können sich noch ändern, das schreibt der Anbieter bei der Buchung dazu.'],
   src:[['European Sleeper, Buchung','https://booking.europeansleeper.eu/de'],['The Man in Seat 61, European Sleeper Paris–Berlin','https://www.seat61.com/trains-and-routes/european-sleeper-paris-berlin.htm']]},
  {h:'Varianten',items:[
-  'Eine Woche später, 17. bis 22. März: Zug 529,98 € im eigenen Abteil, Hotel gleich, zusammen rund 1.890 €. Der 22. März ist der erste Tag der Berliner Osterferien; für die Kita spielt das keine Rolle.','Mitte April, 14. bis 19. April: im Mittel 17 Grad, Zug 949,98 €, zusammen rund 2.330 €.','Zwei Tage länger: zurück am Dienstag, 16. März, um 17:43, Ankunft am Mittwoch. Der Zug fährt an dem Tag; den Preis habe ich dafür nicht abgerufen. Dienstags ist der Louvre zu.',
+  'Eine Woche später, 17. bis 22. März: Zug 529,98 € im eigenen Abteil, Hotel gleich, zusammen rund 1.820 €. Der 22. März ist der erste Tag der Berliner Osterferien; für die Kita spielt das keine Rolle.','Mitte April, 14. bis 19. April: im Mittel 17 Grad, Zug 949,98 €, zusammen rund 2.260 €.','Zwei Tage länger: zurück am Dienstag, 16. März, um 17:43, Ankunft am Mittwoch. Der Zug fährt an dem Tag; den Preis habe ich dafür nicht abgerufen. Dienstags ist der Louvre zu.',
   'Zurück am Tag statt in der Nacht: Zwischen Paris und Berlin fährt ein direkter ICE in rund acht Stunden (eigenes Wissen, Preis und Fahrplan für März 2027 nicht geprüft). Dann wäret ihr nicht an die Fahrtage gebunden.',
   'Disneyland Paris statt Louvre und Montmartre: mit der RER A rund 40 Minuten ab Châtelet. Ein voller Tag und teuer; Preise habe ich nicht gesucht.',
   'Versailles als halber Tag: Schloss und vor allem der Park mit Booten und Rädern, mit der RER C rund 40 Minuten. Montags ist das Schloss zu (eigenes Wissen), das trifft euch nicht.',
