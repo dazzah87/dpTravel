@@ -140,7 +140,7 @@ boxes:[
   'Mit Hiroshima und Miyajima: eine Nacht weniger in Tokio, dafür nach Kyoto zwei Nächte Hiroshima. Dann lohnt der Kansai-Hiroshima Area Pass: 5 Tage für 17.000 Yen je Erwachsenem, 8.500 für das Kind, mit Shinkansen zwischen Osaka und Hiroshima, Fähre nach Miyajima und Flughafenzug. Kyoto nach Hiroshima kostet einzeln schon 11.420 Yen je Strecke.',
   'Hakone statt Kawaguchi-See: mit dem Hakone Freepass ab Shinjuku (2 Tage, 7.100 Yen, Kind 1.600) eine Runde mit Bergbahn, Seilbahn und Schiff. Mehr Abwechslung für das Kind, aber der Fuji ist seltener zu sehen. Mit einer Nacht im Ryokan mit eigenem Thermalbad wäre es das, was ihr 2017 gemacht habt.',
   'Nur zwei Unterkünfte: sechs Nächte Kyoto, Osaka als Tagesausflug (30 Min. mit der Bahn). Noch ein Umzug weniger, dafür am letzten Tag 80 Min. zum Flughafen.',
-  'Anderer Termin: Im Mai nach der Golden Week (ab 29. April ist alles voll) sind Flüge und Hotels deutlich günstiger als zur Kirschblüte. Im Juli kosteten dieselben Flüge 3.174 statt 5.493 €.'],
+  'Anderer Termin: Die Golden Week dauert 2027 vom 29. April bis 5. Mai, mit dem Wochenende danach ist bis 9. Mai alles voll. Sicher außerhalb liegt ihr mit einer Reise, die bis 27. April endet oder ab 10. Mai beginnt. Für Mitte Mai habe ich keine Preise gesucht; nach der Kirschblüte dürften Flüge und Hotels günstiger sein. Zum Vergleich: Im Juli kosteten dieselben Flüge 3.174 statt 5.493 €.'],
   src:[['JR West, Kansai-Hiroshima Area Pass','https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/'],['Hakone Navi, Hakone Freepass','https://www.hakonenavi.jp/international/en/discount_passes/free_pass']]}
 ]
 };
