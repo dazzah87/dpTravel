@@ -33,7 +33,7 @@ const hLink=(name,h)=>'<a href="'+esc(M.hotelUrl(name,h))+'" target="_blank" rel
 const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{},n=s[2]-s[1]+1;return '<li>'+hLink(s[3],h)+'<span class="legs">'+n+(n===1?'\u00a0Nacht':'\u00a0Nächte')+', '+hMeta(h.s,h.sOwn,h.r)+'</span></li>'}).join('')+'</ul>';
 const dSwap=trips.map((t,i)=>{const w=(D.trips[t.slug]||{}).swap||[];return '<span class="legs">'+shorts[i]+': '+(w.length?'dieselben Häuser, nur in '+w.map(x=>esc(x.place)+' '+hLink(x.name)+' statt '+esc(x.for)+' ('+hMeta(x.s,0,x.r)+')').join('; '):'dieselben Häuser')+'</span>'}).join('');
 const dHotels=d=>{const g=d.groups.find(g=>/^Unterk/.test(g.label));return g?M.eur(g.sum):'keine Angabe'};
-const dDyn={hotels:dCell(dLines(dHotels)+'<span class="est">im Preis oben enthalten</span>'+dSwap),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell('dieselben Flüge'),fast:dCell('dieselben Flüge'),
+const dDyn={hotels:dCell(dLines(d=>'darin '+dHotels(d))+dSwap),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell(dLines((d,i)=>M.eur(FL[i].cheap.raw))+'<span class="legs">dieselben Flüge</span>'),fast:dCell(dLines((d,i)=>M.eur(FL[i].fast.raw))+'<span class="legs">dieselben Flüge</span>'),
  cheapTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].cheap.raw))),1),fastTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].fast.raw))),1)};
 const rows=[
  ['Dauer',K.map(k=>k.N+' Tage'),null],
@@ -60,13 +60,13 @@ const priceRows=[
  dyn('Endpreis<span class="who1">'+pl+'</span><span class="tag">Reise und günstigster Flug</span>','cheapTotal'),
  dyn('davon Reisepreis','trip'),
  // Hotels stecken beim Veranstalter im Reisepreis (kein Einzelpreis genannt); bei Selbst gebucht steht der Betrag aus diy.js
- ['Hotels<span class="tag">Sterne laut Booking.com, Bewertung von Google, Stand '+esc(trips[0].ratingsAsOf)+'</span>',trips.map(t=>'im Reisepreis enthalten'+hList(t)),null,'hotels'],
+ ['darin Hotels<span class="tag">Sterne laut Booking.com, Bewertung von Google, Stand '+esc(trips[0].ratingsAsOf)+'</span>',trips.map(t=>hList(t)),null,'hotels'],
  dyn('davon Flüge, günstigste','cheap'),
  dyn('Schnellste Flüge stattdessen','fast'),dyn('Endpreis mit schnellstem Flug','fastTotal')
 ].filter(r=>r[1]);
 const tripLink=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>';
 const mkTable=(rs,withDiy,src)=>'<table><thead><tr><td></td>'+names.map((n,i)=>'<th scope="col">'+n+(!src?'':'<span class="tag">'+tripLink(trips[i])+'</span>')+'</th>').join('')+(withDiy?'<th scope="col" class="diy">Selbst gebucht<span class="tag">eigene Recherche</span></th>':'')+'</tr></thead><tbody>'+
- rs.map(r=>'<tr'+(r[3]==='cheapTotal'?' class="end"':'')+(r[3]&&r[3]!=='dates'&&r[3]!=='hotels'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
+ rs.map(r=>'<tr'+(r[3]==='cheapTotal'?' class="end"':r[3]==='hotels'?' class="part"':'')+(r[3]&&r[3]!=='dates'&&r[3]!=='hotels'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
   (withDiy?dDyn[r[3]]:'')+'</tr>').join('')+'</tbody></table>';
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,hasDiy,true);
 // Kasten mit allen Posten der eigenen Recherche
@@ -168,7 +168,8 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 @media (prefers-reduced-motion:reduce){.who .small.hint{transition:none;transform:none}}
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
-.hl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px;font-size:1rem}.hl .legs{margin-top:1px}.hl a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--muted)}
+tr.part>th{padding-left:26px;font-weight:400}tr:has(+tr.part)>*{border-bottom-color:transparent;padding-bottom:4px}tr.part>*{padding-top:2px}tr.part .dl b{font-weight:400;color:var(--muted)}
+.hl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:1rem}.hl .legs{margin-top:1px}.hl a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--muted)}
 .small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
 .notes{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 .diy{background:color-mix(in srgb,var(--accent) 14%,var(--card));width:28%}
