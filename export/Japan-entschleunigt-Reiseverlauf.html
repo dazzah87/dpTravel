@@ -429,7 +429,7 @@ function view(Ps,adults,ages){
   const s=Ps[0].searched,notes=Q.map((q,i)=>q.notes.length?Ps[i].name+': '+q.notes.join('; ')+'.':'').filter(Boolean);
   if(hasFl&&Q.some(q=>q.ok&&q.flEst))notes.push('Flugpreise hochgerechnet: Gesucht wurde für '+s.adults+' Erwachsene + '+s.children+' Kind (2 bis 11 Jahre), daraus der Preis je Sitz mal Zahl der Reisenden. Der echte Preis für diese Gruppe kann abweichen.');
   return {party:label(adults,ages),rows,wins,verdict,notes:notes.join(' ')}}
-const api={eur,label,quote,view};
+const api={eur,label,list,quote,view};
 if(typeof module!=='undefined')module.exports=api;else root.Party=api;
 })(this);
 (function(){
