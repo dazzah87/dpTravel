@@ -55,7 +55,7 @@ ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
 // s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. b, bn: Bewertung von 10 und Zahl der Bewertungen bei Booking.com;
 // die Seiten zeigen sie, solange die Bewertung bei Google (r, n) fehlt (Daryl, 31.12.2026: „für jedes hotel bewertung anzeigen“).
 hotels:{
- 'Radio City Apartments':{s:3,sOwn:1,b:8.8,bn:4193}
+ 'Radio City Apartments':{s:3,sOwn:1,r:4.4,n:2043,b:8.8,bn:4193} // r, n: über reviews.birdeye.com abgelesen (4,4 aus 2.054, davon 2.043 von Google), Google selbst war aus der Cloud nicht erreichbar
 },
 lastNight:'Nachtflug nach Berlin',finTonight:'6 Nächte in <b>einer Unterkunft</b>',finOf:'Tage, eine Unterkunft',
 included:['6 Übernachtungen im Apartment mit Küche in Midtown, mit Steuern','CityPASS für fünf Ziele: Naturkundemuseum, Fähre zur Freiheitsstatue, Empire State Building, Intrepid und ein weiteres','U-Bahn und Busse für die Woche','Taxi zwischen Flughafen und Apartment, hin und zurück','Kleine Eintritte: Zoo im Central Park, Karussells, Linienschiff','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
@@ -71,7 +71,7 @@ own:{
  },
  groups:[
   {label:'Unterkunft, 6 Nächte',src:'booking',items:[
-   ['New York, 6 Nächte','27.04. bis 03.05., Radio City Apartments, Apartmenthotel mit Küche, 3 Sterne nach eigener Angabe, bei Booking.com 8,8 von 10 aus 4.193 Bewertungen. 49. Straße zwischen Sixth und Seventh Avenue: zwei Straßen zum Rockefeller Center, zehn zum Central Park, U-Bahn-Linie 1 um die Ecke, Rezeption rund um die Uhr. Ohne Frühstück gebucht, wie ihr es wollt. Im Preis sind 396 € Steuern und 31 € Übernachtungssteuer',3109]]},
+   ['New York, 6 Nächte','27.04. bis 03.05., Radio City Apartments, Apartmenthotel mit Küche, 3 Sterne nach eigener Angabe, bei Booking.com 8,8 von 10 aus 4.193 Bewertungen. Bei Google 4,4 von 5 aus rund 2.040 Bewertungen; diese Zahl stammt aus dem Verzeichnis Birdeye, bei Google selbst konnte ich sie nicht ablesen. 49. Straße zwischen Sixth und Seventh Avenue: zwei Straßen zum Rockefeller Center, zehn zum Central Park, U-Bahn-Linie 1 um die Ecke, Rezeption rund um die Uhr. Ohne Frühstück gebucht, wie ihr es wollt. Im Preis sind 396 € Steuern und 31 € Übernachtungssteuer',3109]]},
   {label:'Pässe mit festem Preis',list:true,items:[
    ['CityPASS für drei','fünf Ziele nach Wahl aus zehn, neun Tage gültig: 149 US-Dollar je Erwachsenem, 129 für das Kind (6 bis 17 Jahre), dazu 2 US-Dollar Gebühr je Karte',409,null,'citypass'],
    ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',99,null,'mta']]},
@@ -120,7 +120,7 @@ boxes:[
   'Sieben statt sechs Nächte: ein Tag mehr kostet im Apartment rund 520 €. Flugpreise für einen Rückflug am 4. Mai habe ich nicht gesucht; die Suche nannte den 27. April bis 3. Mai als günstigstes Paar.',
   'Über ein Wochenende hin und zurück, etwa Samstag, 1. Mai, bis Samstag, 8. Mai: liegt noch vor eurer Sperrzeit ab Mitte Mai und braucht weniger Urlaubstage. Preise dafür habe ich nicht einzeln gesucht.',
   'Günstiger wohnen: Arthouse Hotel an der Upper West Side für 2.850 € statt 3.109 €, bei Booking.com 7,9 statt 8,8 von 10, ohne Küche. Dafür ruhiger und drei Straßen vom Central Park.',
-  'New York vor Paris, 3. bis 9. April: bringt kaum Ersparnis. Der Direktflug kostet im Grundtarif dasselbe (1.482 € ohne Aufgabegepäck), das Apartment 3.091 € statt 3.109 €. Für Tarife mit Aufgabegepäck nennt die Suche dort 412 statt 769 € Aufpreis; ob das für denselben Flug gilt, zeigt sie nicht. Im besten Fall wären es also rund 375 € weniger, bei im Mittel 17 statt gut 20 Grad am Tag; Anfang April ist es eher noch kühler als dieses Monatsmittel.',
+  'Günstigere Alternative, 3. bis 9. April: bringt kaum Ersparnis. Der Direktflug kostet im Grundtarif dasselbe (1.482 € ohne Aufgabegepäck), das Apartment 3.091 € statt 3.109 €. Für Tarife mit Aufgabegepäck nennt die Suche dort 412 statt 769 € Aufpreis; ob das für denselben Flug gilt, zeigt sie nicht. Im besten Fall wären es also rund 375 € weniger, bei im Mittel 17 statt gut 20 Grad am Tag; Anfang April ist es eher noch kühler als dieses Monatsmittel.',
   'Zu Ostern, 20. bis 28. März: rund 1.100 € teurer und kälter, siehe oben. In der zweiten Osterwoche (27. März bis 4. April) gab es keinen Direktflug; mit einem Umstieg und gut drei Stunden Aufenthalt kosten die Flüge dort 2.160 € ohne Aufgabegepäck.']}
 ]
 
