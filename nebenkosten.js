@@ -3,13 +3,14 @@
 // Hier stehen nur amtlich feste Beträge (Daryl, 31.12.2026). Geschätztes wie Essen oder Trinkgeld gehört nicht hinein;
 // der Vergleich nennt es nur als nicht enthalten. Eine Auslandskrankenversicherung haben alle Reisenden schon, der Reiserücktritt ist freiwillig.
 // Je Reise: visa.eur = Euro je Person (auch je Kind), umgerechnet und gerundet; text und src (Schlüssel in sources) erscheinen im Vergleich.
-const USD=1.0662,IDR=19899; // 1 € = 1,0662 US-Dollar (EZB, 29.12.2026, wie in flights.js) = 19.899 Rupiah (Banque de France, 11.12.2026, wie in diy.js)
+const USD=1.0597,IDR=19605; // 1 € = 1,0597 US-Dollar = 19.605 Rupiah (EZB, 30.12.2026, wie in flights.js und diy.js)
 const usd=n=>Math.round(n/USD),idr=n=>Math.round(n/IDR);
 module.exports={
  asOf:'31.12.2026',
- fx:'Umgerechnet mit 1 € = 1,0662 US-Dollar (EZB, 29.12.2026) = 19.899 Rupiah (Banque de France, 11.12.2026)',
+ fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar = 19.605 Rupiah (EZB, 30.12.2026)',
  sources:{
   aaLaos:['Auswärtiges Amt, Laos','https://www.auswaertiges-amt.de/de/service/laender/laos-node/laossicherheit/201048'],
+  aaThailand:['Auswärtiges Amt, Thailand','https://www.auswaertiges-amt.de/de/reiseundsicherheit/thailandsicherheit-201558'],
   aaVietnam:['Auswärtiges Amt, Vietnam','https://www.auswaertiges-amt.de/de/service/laender/vietnam-node/vietnamsicherheit/217274'],
   aaIndonesien:['Auswärtiges Amt, Indonesien','https://www.auswaertiges-amt.de/de/service/laender/indonesien-node/indonesiensicherheit-212396'],
   aaSingapur:['Auswärtiges Amt, Singapur','https://www.auswaertiges-amt.de/de/service/laender/singapur-node/singapursicherheit-225412'],
@@ -17,7 +18,7 @@ module.exports={
  },
  trips:{
   'laos-vietnam':{
-   visa:{eur:usd(50),text:'Laos: E-Visum für 50 US-Dollar je Person; für Kinder ist keine Ermäßigung genannt, das Kind ist voll gerechnet. Bei der Einreise am Flughafen kostet das Visum 40 US-Dollar. Vietnam: bis 45 Tage ohne Visum.',src:['aaLaos','aaVietnam']}},
+   visa:{eur:usd(50),text:'Laos: E-Visum für 50 US-Dollar je Person; für Kinder ist keine Ermäßigung genannt, das Kind ist voll gerechnet. Bei der Einreise am Flughafen kostet das Visum 40 US-Dollar. Vietnam: bis 45 Tage ohne Visum. Thailand, für die Nacht in Bangkok auf dem Hinweg: bis 30 Tage ohne Visum und ohne Gebühr; die kostenlose digitale Einreisekarte füllt ihr vorher online aus.',src:['aaLaos','aaVietnam','aaThailand']}},
   'bali':{
    visa:{eur:idr(500000)+idr(150000),text:'Indonesien: Visum bei der Einreise für 500.000 Rupiah und Touristenabgabe für Bali von 150.000 Rupiah, beides je Person. Ob Kinder weniger zahlen, steht dort nicht; das Kind ist voll gerechnet. Singapur: bis 90 Tage ohne Visum.',src:['aaIndonesien','aaSingapur']}},
   'japan-12-tage':{

@@ -1,6 +1,6 @@
 module.exports={
 variant:'A',
-slug:'laos-vietnam',url:'https://www.familien-reisen.com/privatreisen/laos-vietnam-for-family-individuell/',stand:'30.12.2026',
+slug:'laos-vietnam',url:'https://www.familien-reisen.com/privatreisen/laos-vietnam-for-family-individuell/',stand:'31.12.2026',
 title:'Laos & Vietnam Reiseverlauf',h1:'Laos & Vietnam for family',sub:'Der Reiseverlauf Tag für Tag, von Luang Prabang bis zur Halong-Bucht',
 facts:['14 Tage','Individualreise','ab 2 Jahren','2 Länder'],
 mapLabel:'Karte von Laos und Nordvietnam mit der Reiseroute',
