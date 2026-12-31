@@ -10,7 +10,8 @@ function metrics(T){
   const rows=T.prices?T.prices.rows:[]; // selbst gebuchte Reisen (own) haben keine Preistabelle
   const adult=rows.map(r=>num(r[1]));
   const family=rows.map(r=>2*num(r[1])+num(r[2]));
-  return {N,hotels:T.stays.length,changes:T.stays.length-1,hours:hs.reduce((a,b)=>a+b,0),longest,longestDay,
+  // hours zählt alles am Boden (Fahrzeug, Bahn, Boot); rail ist der Anteil davon in der Bahn (hRail je Tag)
+  return {N,hotels:T.stays.length,changes:T.stays.length-1,hours:hs.reduce((a,b)=>a+b,0),rail:days.reduce((a,d)=>a+(d.hRail||0),0),longest,longestDay,
     free:days.filter(d=>d.kind==='free').length,travel:days.filter(d=>d.kind==='travel').length,program:days.filter(d=>d.kind==='program').length,
     longDrives:hs.filter(h=>h>=3).length,ratings:T.stays.map(s=>(T.hotels||{})[s[3]]).filter(h=>h&&h.r).map(h=>h.r),adultMin:Math.min(...adult),adultMax:Math.max(...adult),familyMin:Math.min(...family),childCol:T.prices?T.prices.head[2]:''};
 }
@@ -31,13 +32,21 @@ function own(T){const o=T.own;if(!o)return null;
   const groups=o.groups.map(g=>({...g,sum:g.items.reduce((a,x)=>a+x[2],0)})),sub=groups.reduce((a,g)=>a+g.sum,0),buf=Math.round(sub*(o.buffer||0));
   return {groups,sub,buf,total:Math.round((sub+buf)/10)*10,est:groups.filter(g=>g.est).reduce((a,g)=>a+g.sum,0),list:groups.filter(g=>g.list&&!g.est).reduce((a,g)=>a+g.sum,0),party:Party.label(o.party.adults,o.party.ages)}}
 // same in flights.js: dieselben Flüge wie die genannte Reise
-const flightEntry=slug=>{const f=F.trips[slug];return f&&f.same?Object.assign({},F.trips[f.same],f):f};
+const flightEntry=slug=>{const f=F.trips[slug];if(!f||!f.same)return f;
+  const b=F.trips[f.same];if(!b||b.same)throw new Error('flights.js: same \''+f.same+'\' bei '+slug+' nennt keine Reise mit eigenen Flügen');
+  return Object.assign({},b,f)};
+// Liegt der erste Tag des Flugtermins in der Reisezeit der Preiszeile? Beide als 'TT.MM.–TT.MM.JJJJ'; anders geschriebene Zeilen bleiben ungeprüft
+const md=s=>{const m=/(\d{2})\.(\d{2})\./.exec(s);return m?+m[2]*100+ +m[1]:null};
+const inSeason=(dates,season)=>{const p=String(season).split('–'),a=md(p[0]),b=md(p[1]||''),d=md(dates);return a===null||b===null||d===null||(a<=b?d>=a&&d<=b:d>=a||d<=b)};
+const warned=new Set();
 function flights(T){const f=flightEntry(T.slug);if(!f)return null;
   let row,trip;
+  if(T.own&&T.basis&&F.trips[T.slug].same&&F.trips[T.slug].same!==T.basis)throw new Error('flights.js: same bei '+T.slug+' muss die Reise aus basis nennen ('+T.basis+')');
   if(T.own){ // Reisepreis ist die eigene Rechnung; sie gilt nur für ihre Gruppe
     const p=T.own.party;if(!(p.adults===F.party.adults&&String(p.ages)===String(F.party.ages)))throw new Error(T.slug+': own.party passt nicht zu party in flights.js');
     row=[T.own.dates||f.dates];trip=own(T).total}
   else{row=T.prices.rows[f.season];if(!row)throw new Error('flights.js: season '+f.season+' fehlt in '+T.slug);
+  if(!inSeason(f.dates,row[0]))throw new Error('flights.js: season '+f.season+' bei '+T.slug+' ist die Reisezeit '+row[0]+', der Flugtermin '+f.dates+' liegt nicht darin');
   const B=bands(T),low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi));
   trip=F.party.adults*num(row[1])+F.party.ages.reduce((s,a)=>s+num(row[(a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col)+1]),0)}
   const x=f.extra;if(x&&!F.sources[x.src])throw new Error('flights.js: src von extra fehlt oder unbekannt in '+T.slug);
@@ -45,6 +54,7 @@ function flights(T){const f=flightEntry(T.slug);if(!f)return null;
   // Weicht die Startgruppe von der Flugsuche ab, gilt der Preis je Sitz mal Zahl der Reisenden, wie in party.js (est = geschätzt); raw bleibt der Preis der Suche
   const s=F.searched,est=!(F.party.adults===s.adults&&F.party.ages.length===s.children&&F.party.ages.every(a=>a<=11)),seat=p=>est?Math.round(p/(s.adults+s.children)*(F.party.adults+F.party.ages.length)):p;
   const opt=o=>{if(!F.sources[o.src])throw new Error('flights.js: src fehlt oder unbekannt in '+T.slug);
+   for(const l of [o.out,o.back])if(l.via.length>1&&!warned.has(T.slug+l.route)){warned.add(T.slug+l.route);console.warn('Hinweis: flights.js, '+T.slug+', '+l.route+': '+l.via.length+' Zwischenstopps, vereinbart ist höchstens einer.')}
    return {raw:o.price+xp,price:seat(o.price+xp),total:trip+seat(o.price+xp),out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')].concat(xt)}};
   return {est,asOf:f.asOf||F.asOf,dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};

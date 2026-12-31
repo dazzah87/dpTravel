@@ -3,7 +3,7 @@
 // party: die Gruppe, für die recherchiert wurde. Für andere Gruppen zeigt der Vergleich keine Zahl, er rechnet nichts hoch.
 // Hotels: dasselbe Haus wie im Programm, sonst gleiche Sterneklasse und gleiche Lage (Strand bleibt Strand, Stadt bleibt Stadt).
 // Je Reise Gruppen von Posten. est:true heißt geschätzt (kein festes Angebot), src verweist auf sources.
-// Je Posten gilt der günstigste Preis aus LetsFG, Booking.com und Expedia; ein fünfter Wert im Posten nennt die Quelle, wenn sie von der Gruppe abweicht.
+// Je Posten gilt der günstigste Preis aus LetsFG, Booking.com und Expedia (Japan: nur Booking.com); ein fünfter Wert im Posten nennt die Quelle, wenn sie von der Gruppe abweicht.
 // buffer: Aufschlag auf die Summe für Buchungsgebühren, Kurse und Unvorhergesehenes.
 module.exports={
  asOf:'30.12.2026, Japan 31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,
@@ -82,9 +82,10 @@ module.exports={
     {label:'Führung, Eintritte und Essen',est:true,items:[
      ['Reiseleitung am ersten Tag','Abholung am Flughafen und Nachmittag in Asakusa',230],
      ['Eintritte laut Programm','Museen, Samurai-Park, Burg Himeji, Gärten, Aquarium, Aussichtsplattform',200],
-     ['Drei Abendessen','Tag 1, 4 und 9, wie beim Veranstalter',150]]}],
+     ['Drei Abendessen','Tag 1, 4 und 9, wie beim Veranstalter',150],
+     ['Frühstück an 11 Tagen','falls es nicht im Zimmerpreis steckt: Bäckerei, Café oder Supermarkt, rund 2.500 Yen am Tag für drei; im Hotel teurer',159]]}],
    notes:[
-    'Die Hotelpreise stammen von Booking.com für zwei Erwachsene und ein Kind; ob Frühstück enthalten ist, zeigt die Suche nicht. Beim Veranstalter ist es dabei. Gesucht für 21.03. bis 01.04.2027, also zur Kirschblüte und in den Osterferien: Dieselben Häuser kosteten im Juli zusammen 1.844 € statt 3.859 €.',
+    'Die Hotelpreise stammen von Booking.com für zwei Erwachsene und ein Kind; ob Frühstück enthalten ist, zeigt die Suche nicht. Beim Veranstalter ist es dabei; hier ist es deshalb als eigener, geschätzter Posten gerechnet. Gesucht für 21.03. bis 01.04.2027, also zur Kirschblüte und in den Osterferien: Dieselben Häuser kosteten im Juli zusammen 1.844 € statt 3.859 €.',
     'Bahn, Fahrer, Führung, Eintritte und Essen sind aus üblichen Preisen geschätzt, kein Posten davon ist ein festes Angebot.']}
  }
 };

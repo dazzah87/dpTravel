@@ -12,12 +12,21 @@ const T=require('./trips/'+name+'.js');
  if(T.own){const o=T.own;for(const k of ['asOf','party','groups','sources'])if(o[k]===undefined)err.push('own: Feld fehlt: '+k);
   for(const g of o.groups||[]){if(!g.label||!Array.isArray(g.items))err.push('own: Gruppe braucht label und items');
    for(const x of g.items||[]){if(typeof x[2]!=='number'||!(x[2]>0))err.push('own: Posten ohne Preis: '+x[0]);const k=x[4]||g.src;if(k&&!(o.sources||{})[k])err.push('own: unbekannte Quelle '+k+' bei '+x[0]);if(!k&&!g.est)err.push('own: Posten ohne Quelle muss in einer geschätzten Gruppe (est:true) stehen: '+x[0])}}}
+ // Eigener Entwurf: basis muss eine vorhandene Reise sein; boxes brauchen Überschrift und Zeilen, unbekannte Schlüssel sind meist Tippfehler
+ if(T.basis!==undefined&&!fs.existsSync(path.join(__dirname,'trips',T.basis+'.js')))err.push('basis: Reise trips/'+T.basis+'.js gibt es nicht');
+ (T.boxes||[]).forEach((b,i)=>{const w='boxes['+i+']: ';
+  if(typeof b.h!=='string'||!b.h)err.push(w+'h (Überschrift) fehlt');
+  if(!Array.isArray(b.items)||!b.items.length||b.items.some(x=>typeof x!=='string'))err.push(w+'items muss eine Liste von Texten sein');
+  if(b.src!==undefined&&!(Array.isArray(b.src)&&b.src.every(x=>Array.isArray(x)&&x.length===2&&/^https:\/\//.test(x[1]))))err.push(w+'src muss eine Liste aus [Text, https-Adresse] sein');
+  for(const k of Object.keys(b))if(!['h','items','ol','src'].includes(k))err.push(w+'unbekannter Schlüssel '+k+' (erlaubt: h, items, ol, src)')});
+ // Dieselbe Route selbst gebucht (diy.js) steht im Vergleichssatz eines eigenen Entwurfs: jeder Posten braucht einen Preis
+ if(T.basis){const d=require('./diy.js').trips[T.basis];for(const g of (d||{}).groups||[])for(const x of g.items||[])if(typeof x[2]!=='number'||!(x[2]>0))err.push('diy.js, '+T.basis+': Posten ohne Preis: '+x[0])}
  if(!err.length){const P=T.places,D=T.days,N=D.length-1,has=k=>typeof k!=='string'||k in P;
   if(!D[N]||!D[N].fin)err.push('Der letzte Eintrag in days muss die Gesamtansicht sein (fin:1)');
   if(!T.stays.length)err.push('stays ist leer');
   D.forEach((d,i)=>{const w='Tag '+(i+1)+': ';
    for(const k of ['t','w','land','li','mv','meal','view','mode'])if(d[k]===undefined)err.push(w+'Feld fehlt: '+k);
-   if(!d.fin){if(!(d.kind in M.KIND))err.push(w+'kind muss travel, program oder free sein');if(typeof d.h!=='number')err.push(w+'h (Transferstunden als Zahl) fehlt')}
+   if(!d.fin){if(!(d.kind in M.KIND))err.push(w+'kind muss travel, program oder free sein');if(typeof d.h!=='number')err.push(w+'h (Transferstunden als Zahl) fehlt');if(d.hRail!==undefined&&!(typeof d.hRail==='number'&&d.hRail>=0&&d.hRail<=d.h))err.push(w+'hRail (Anteil der Bahn) muss eine Zahl zwischen 0 und h sein')}
    if(!d.fin&&!(d.at in P))err.push(w+'unbekannter Ort in at: '+d.at);
    for(const k of d.on||[])if(!(k in P))err.push(w+'unbekannter Ort in on: '+k);
    for(const k of [...(d.route||[]),...(d.fly||[])])if(!has(k))err.push(w+'unbekannter Ort in der Route: '+k);
@@ -117,12 +126,16 @@ T.days.forEach(d=>{d.li=d.li.map(x=>d.fin?{t:x,k:'none'}:M.item(x,d.kind));
  for(const k of ['t','mv','meal','stay'])if(typeof d[k]==='string')d[k]=M.glue(d[k]);d.li.forEach(x=>{x.t=M.glue(x.t)})});
 const K=M.metrics(T),FLT=M.flights(T);
 const H=T.hotels||{};
+// Günstigster und schnellster Flug können derselbe sein; dann steht er auf der Seite nur einmal
+const FLSAME=!!FLT&&FLT.cheap.price===FLT.fast.price&&FLT.cheap.text.join()===FLT.fast.text.join();
+// Fußzeile: Google-Bewertungen nur nennen, wenn es welche gibt; sonst die Quelle der Sterne (starsSrc)
+const RATED=Object.values(H).some(h=>h.r)?'Hotelbewertungen: Google, Stand '+esc0(T.ratingsAsOf||T.stand)+'.':(T.starsSrc?'Hotelkategorie: '+esc0(T.starsSrc)+', Stand '+esc0(T.ratingsAsOf||T.stand)+'; ':'')+'Bewertungen bei Google sind noch nicht erfasst.';
 for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?M.glue('Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google'):''}
 const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><span>'+small+'</span></li>';
 const STATS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Transfer','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
  stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):'',
  T.flight?stat('Flug ab Deutschland, nicht im Preis',esc(T.flight.out)+' '+esc(T.flight.back),'wide'):'',
- FLT?stat('Flugpreis für '+esc(M.partyLabel)+' ab '+esc(M.F.from)+', '+esc(FLT.dates)+' (Stand '+esc(FLT.asOf)+')'+(FLT.est?', geschätzt: aus der Suche für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind je Sitz hochgerechnet':''),['cheap','fast'].map(k=>'<span class="fl"><strong>'+(k==='cheap'?'Günstigster Flug ':'Schnellster Flug ')+M.eur(FLT[k].price)+'</strong>, <b class="tot">mit Reise '+M.eur(FLT[k].total)+'</b><span class="legs">'+FLT[k].text.map(esc).join('<br>')+'</span></span>').join(''),'wide'):''].join('');
+ FLT?stat('Flugpreis für '+esc(M.partyLabel)+' ab '+esc(M.F.from)+', '+esc(FLT.dates)+' (Stand '+esc(FLT.asOf)+')'+(FLT.est?', geschätzt: aus der Suche für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind je Sitz hochgerechnet':''),(FLSAME?['cheap']:['cheap','fast']).map(k=>'<span class="fl"><strong>'+(FLSAME?'Günstigster und zugleich schnellster Flug ':k==='cheap'?'Günstigster Flug ':'Schnellster Flug ')+M.eur(FLT[k].price)+'</strong>, <b class="tot">mit Reise '+M.eur(FLT[k].total)+'</b><span class="legs">'+FLT[k].text.map(esc).join('<br>')+'</span></span>').join('')+(FLT.note?'<span class="fl"><span class="legs">'+esc(FLT.note)+'</span></span>':''),'wide'):''].join('');
 const lastN=T.days.length-1;
 const DAYROWS=T.days.filter(d=>!d.fin).map((d,i)=>{const n=i+1,s=T.stays.find(x=>x[1]<=n&&x[2]>=n);let stay='';
   if(s&&s[1]===n){const k=s[2]-s[1]+1;stay='<td class="inn"'+(k>1?' rowspan="'+k+'"':'')+'>'+(s[4]?'<a href="'+esc(s[4])+'" target="_blank" rel="noopener">'+esc(s[3])+'</a>':esc(s[3]))+'<span class="sub">'+k+(k===1?'\u00a0Nacht':'\u00a0Nächte')+(s[5]?', '+esc(s[5]):'')+'</span></td>'}
@@ -139,6 +152,7 @@ T.calc={P:Object.assign(M.priceData(T,''),{season:season0}),prices:PRC.rows.map(
  flight:FLT?{season:FLT.seasonIndex,dates:FLT.dates,from:M.F.from,cheap:FLT.cheap.price,fast:FLT.fast.price,adults:M.F.searched.adults,children:M.F.searched.children}:null}}
 // Selbst gebuchte Reise: statt Preisrechner die eigene Rechnung mit allen Posten; was geschätzt ist, steht dabei
 const OWN=M.own(T),link=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>';
+const NUMWORD=['null','einer','zwei','drei','vier','fünf','sechs','sieben','acht','neun','zehn'];
 function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.sources[k][1],o.sources[k][0]);
   const rows=OWN.groups.map(g=>'<tr class="grp"><th scope="colgroup" colspan="2">'+esc(g.label)+'<span class="badge">'+(g.est?'geschätzt':g.list?'Preisliste, Stand '+esc(o.asOf):'Angebot vom '+esc(o.asOf))+'</span></th></tr>'+
     g.items.map(x=>{const k=x[4]||g.src;return '<tr><td><div class="it"><span>'+esc(x[0])+'</span><span class="sub">'+esc(x[1])+(k?'. Quelle: '+src(k):'')+'</span></div></td><td>'+num(x[2])+'</td></tr>'}).join('')).join('');
@@ -147,8 +161,10 @@ function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.s
   let cmp='';
   if(T.basis){const B=require('./trips/'+T.basis+'.js'),bf=M.flights(B),D=require('./diy.js'),d=D.trips[T.basis];
     if(bf){cmp='Zum Vergleich: '+esc((B.variant?B.variant+': ':'')+B.h1)+' kostet beim Veranstalter für dieselbe Gruppe zum selben Termin '+M.eur(bf.trip);
-      if(d){const sub=d.groups.reduce((a,g)=>a+g.items.reduce((b,x)=>b+x[2],0),0);cmp+=', dieselbe Route mit fünf Hotels selbst gebucht rund '+M.eur(Math.round((sub+Math.round(sub*D.buffer))/10)*10)+' (eigene Recherche, Stand '+esc(D.asOf)+')'}
-      cmp='<p class="small">'+cmp+'.</p>'}}
+      if(d){const sub=d.groups.reduce((a,g)=>a+g.items.reduce((b,x)=>b+x[2],0),0);cmp+=', dieselbe Route mit '+(NUMWORD[B.stays.length]||B.stays.length)+' Unterkünften selbst gebucht rund '+M.eur(Math.round((sub+Math.round(sub*D.buffer))/10)*10)+' (eigene Recherche, Stand '+esc(D.asOf)+')'}
+      else console.warn('Hinweis: Für '+T.basis+' steht nichts in diy.js; im Vergleichssatz fehlt der Preis für dieselbe Route selbst gebucht.');
+      cmp='<p class="small">'+cmp+'.</p>'}
+    else console.warn('Hinweis: Für '+T.basis+' stehen keine Flüge in flights.js; der Vergleichssatz unter der Rechnung entfällt.')}
   return '<h2>Was kostet es für uns?</h2>\n    <p class="ownsum"><b>rund '+M.eur(OWN.total)+'</b><span class="small">für '+esc(OWN.party)+(o.dates?', '+esc(o.dates):'')+', selbst gebucht, ohne Flüge und optionale Ausflüge. Stand '+esc(o.asOf)+'</span></p>\n'+
     '    <p class="small">Davon '+M.eur(fixed)+' aus Angeboten für genau eure Nächte, '+(OWN.list?M.eur(OWN.list)+' aus Preislisten der Anbieter, ':'')+M.eur(OWN.est)+' geschätzt'+(OWN.buf?' und '+M.eur(OWN.buf)+' Aufschlag ('+Math.round(o.buffer*100)+'\u00a0%)':'')+'. Gebucht ist nichts.</p>\n'+
     '    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody>'+rows+
@@ -162,9 +178,9 @@ const d0=T.days[0],N=T.days.length-1,st=T.stays.find(x=>x[1]<=1&&x[2]>=1),n0=st?
 const rate0=st&&st[5]?' <span class="g">'+esc(st[5])+'</span>':'';
 const stay0=st?(st[4]?'<a href="'+esc(st[4])+'" target="_blank" rel="noopener">'+esc(st[3])+'</a>':esc(st[3]))+', '+(n0>1?'Nacht&nbsp;1&nbsp;von&nbsp;'+n0:'1&nbsp;Nacht')+rate0:'unterwegs';
 const p0=T.places[(d0.on&&d0.on[d0.on.length-1])||d0.at],c0=p0.real||p0.c;
-const data=Object.assign({},T);for(const k of ['included','notIncluded','prices','own','changes','boxes','basis','compare','search','riverNames','insetSpecs','facts','sub','h1','title','mapLabel','flight','tz','highlights','hotels','ratingsAsOf'])delete data[k];
+const data=Object.assign({},T);for(const k of ['included','notIncluded','prices','own','changes','boxes','basis','compare','search','riverNames','insetSpecs','facts','sub','h1','title','mapLabel','flight','tz','highlights','hotels','ratingsAsOf','starsSrc'])delete data[k];
 const map0={FONTS:require('./fonts.js').html,THEME:M.themeHtml,THEME_JS:M.themeJs,TITLE:esc(T.title),SEARCH:esc(T.search),N:N,H1:esc(T.h1),SUB:esc(T.sub),MAPLABEL:esc(T.mapLabel),
- D_LAND:esc(d0.land),D_WHERE:esc(d0.w),D_TITLE:esc(d0.t),D_LIST:liStatic(d0),D_TAGS:(d0.tags||[]).map(x=>'<li'+(x==='lange Fahrt'?' class="warn"':'')+'>'+esc(x)+'</li>').join(''),STATS,LEGEND:M.legend,DAYROWS,RATED:esc(T.ratingsAsOf||T.stand),CALC_FIELDS,CALC_TOTAL:M.eur(total0),CALC_NOTE:'ohne Flüge und optionale Ausflüge',D_STAY:stay0,GM_URL:'https://www.google.com/maps/search/?api=1&amp;query='+c0.map(v=>v.toFixed(4)).join(','),SOURCE:esc(new URL(T.url).hostname.replace(/^www\./,'')),D_MOVE:esc(d0.mv),D_MEAL:esc(d0.meal),
+ D_LAND:esc(d0.land),D_WHERE:esc(d0.w),D_TITLE:esc(d0.t),D_LIST:liStatic(d0),D_TAGS:(d0.tags||[]).map(x=>'<li'+(x==='lange Fahrt'?' class="warn"':'')+'>'+esc(x)+'</li>').join(''),STATS,LEGEND:M.legend,DAYROWS,RATED,CALC_FIELDS,CALC_TOTAL:M.eur(total0),CALC_NOTE:'ohne Flüge und optionale Ausflüge',D_STAY:stay0,GM_URL:'https://www.google.com/maps/search/?api=1&amp;query='+c0.map(v=>v.toFixed(4)).join(','),SOURCE:esc(new URL(T.url).hostname.replace(/^www\./,'')),D_MOVE:esc(d0.mv),D_MEAL:esc(d0.meal),
  INCLUDED:li(T.included),NOTINCLUDED:esc(T.notIncluded),
  P_HEAD:T.prices?T.prices.head.map(h=>'<th>'+esc(h)+'</th>').join(''):'',P_ROWS:T.prices?T.prices.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join(''):'',
  P_NOTE:T.prices?esc(T.prices.note):'',STAND:esc(T.stand),URL:esc(T.url),MAPSOURCE,
