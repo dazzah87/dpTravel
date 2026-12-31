@@ -38,11 +38,6 @@ module.exports={
   // same: dieselben Flüge wie die genannte Reise (eigener Entwurf zum selben Termin); eigene Angaben daneben (z. B. cheap) gehen vor
   'bali-entschleunigt':{same:'bali',
    note:'Dieselben Flüge wie bei B. Der schnellste Rückflug startet um 09:55; damit entfiele der letzte Vormittag am Strand.'},
-  'japan-entschleunigt':{same:'japan-12-tage',
-   note:'Der schnellste Flug ist derselbe wie bei C (7.272 € ohne Aufgabegepäck, mit Gepäck laut LetsFG ab 192 € mehr, eingerechnet); sein Rückflug startet um 11:55, damit entfiele der letzte Tag in Osaka. Der günstigste landet erst um 22:55 und passt hier, weil am ersten Tag nichts geplant ist; bei C ist er deshalb nicht gewählt. Aufgabegepäck ist bei ihm im Preis. Beide auf einem Ticket, je ein Umstieg.',
-   cheap:{price:5493,src:'letsfg',
-    out:{date:'20.03.',route:'BER → HND',airline:'Japan Airlines',dep:'21:40',arr:'22:55 (+1)',via:['Doha'],dur:'17:15'},
-    back:{date:'01.04.',route:'KIX → BER',airline:'Japan Airlines',dep:'22:15',arr:'08:05 (+1)',via:['Helsinki'],dur:'16:50'}}},
   // New York: eigenständiger Entwurf ohne Reise aus basis. Gesucht am 31.12.2026 bei LetsFG; Expedia lieferte an dem Tag keine Antwort.
   // Daryl, 31.12.2026: „Direktflug bevorzugt, maximal ein zwischenstopp. kein knappes umsteigen.“ Gesucht: Direktflüge mit 6 bis 7 Nächten zwischen 25.04. und 09.05.; der Preiskalender nannte 27.04.–03.05. als günstigstes Paar.
   // Preis: 1.482 € Grundtarif ohne Aufgabegepäck plus 513 € für zwei Koffer (Daryl, 31.12.2026: „2“ Koffer). Geschätzt: zwei Drittel der 769 €, die LetsFG als kleinsten Aufpreis für Tarife mit Aufgabegepäck für alle drei nennt. Günstigster und schnellster Flug sind hier derselbe.
