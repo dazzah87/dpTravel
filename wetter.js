@@ -22,6 +22,8 @@ module.exports={
   osa:['Wikipedia, Klimatabelle Osaka (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Osaka'],
   him:['Wikipedia, Klimatabelle Himeji (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Himeji'],
   hir:['Wikipedia, Klimatabelle Hiroshima (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Hiroshima'],
+  jmaTc:['Japan Meteorological Agency, Taifune je Monat (Mittel 1991–2020)','https://www.data.jma.go.jp/cpd/longfcst/en/tourist_tc.html'],
+  koyo:['Japan Guide, wann sich das Laub färbt','https://www.japan-guide.com/e/e2014_when.html'],
   aaJapan:['Auswärtiges Amt, Japan: Reise- und Sicherheitshinweise','https://www.auswaertiges-amt.de/de/reiseundsicherheit/japansicherheit-213032'],
   aaLaos:['Auswärtiges Amt, Laos: Reise- und Sicherheitshinweise','https://www.auswaertiges-amt.de/de/service/laender/laos-node/laossicherheit/201048'],
   aaVietnam:['Auswärtiges Amt, Vietnam: Reise- und Sicherheitshinweise','https://www.auswaertiges-amt.de/de/service/laender/vietnam-node/vietnamsicherheit/217274'],
@@ -63,6 +65,19 @@ module.exports={
     {n:'Osaka',days:'Tag 11 und 12',hi:14.2,lo:6.0,mm:103,rd:10,src:'osa'}],
    notes:[
     {t:'Die Werte sind Mittel für den ganzen März. Die Reise liegt am Monatsende und reicht bis zum 1. April, es dürfte also eher etwas wärmer sein. Am Kawaguchi-See friert es nachts noch, dort fällt im März im Mittel 20 cm Schnee.'},
-    {t:'Die Kirschblüte beginnt in Tokio, Kyoto, Osaka und Hiroshima meist in der letzten Märzwoche; das ist eigenes Wissen und von Jahr zu Jahr um bis zu zwei Wochen verschoben. Dann sind Sehenswürdigkeiten und Hotels besonders voll. Schiff und Seilbahn am Fuji sind laut Anbieter wetterabhängig.'}]}
+    {t:'Die Kirschblüte beginnt in Tokio, Kyoto, Osaka und Hiroshima meist in der letzten Märzwoche; das ist eigenes Wissen und von Jahr zu Jahr um bis zu zwei Wochen verschoben. Dann sind Sehenswürdigkeiten und Hotels besonders voll. Schiff und Seilbahn am Fuji sind laut Anbieter wetterabhängig.'}]},
+  // Eigener Entwurf mit eigenem Termin: eigener Monat und eigene Stationen; im Vergleich steht er als eigener Kasten neben der Reise aus basis
+  'japan-entschleunigt-herbst':{
+   month:'Oktober',season:'Herbst, mild, vor der Laubfärbung',
+   stations:[
+    {n:'Tokio',days:'Tag 1 bis 6',hi:22.0,lo:14.8,mm:235,rd:12,src:'tyo'},
+    {n:'Kawaguchi-See',days:'Tag 4, Ausflug',hi:18.3,lo:8.7,mm:230,rd:11,src:'kawa'},
+    {n:'Kyoto',days:'Tag 6 bis 10',hi:23.4,lo:14.4,mm:143,rd:9,src:'kyo'},
+    {n:'Himeji',days:'Tag 10, Halt',hi:23.1,lo:13.4,mm:109,rd:8,src:'him'},
+    {n:'Osaka',days:'Tag 10 bis 12',hi:23.7,lo:16.0,mm:136,rd:9,src:'osa'}],
+   notes:[
+    {t:'Die Werte sind Mittel für den ganzen Oktober. Der Monat ist in Tokio und am Kawaguchi-See regenreich; ein Teil davon kommt von Taifunen und ihren Ausläufern.'},
+    {t:'Taifune: Im Mittel der Jahre 1991 bis 2020 nähern sich im Oktober 1,7 Taifune Japan, 0,9 davon den Hauptinseln, 0,3 ziehen an Land. Im September sind es 3,3, 1,9 und 1,0.',src:'jmaTc'},
+    {t:'Das Herbstlaub färbt sich Mitte Oktober erst in den Bergen; Tokio und Kyoto sind in der zweiten Novemberhälfte so weit.',src:'koyo'}]}
  }
 };

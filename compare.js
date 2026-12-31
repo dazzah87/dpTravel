@@ -31,7 +31,13 @@ const wMon=trips.map(t=>hasW?W.trips[t.slug].month||W.month:''),wLen=wMon.map(m=
 if(hasW)trips.forEach((t,i)=>{if(!MONTHS.includes(wMon[i])){console.error('wetter.js: month fehlt oder ist kein Monatsname bei '+t.slug);process.exit(1)}
  const ms=FL[i]?[...String(FL[i].dates).matchAll(/\d{2}\.(\d{2})\./g)].map(m=>MONTHS[+m[1]-1]):[];
  if(ms.length&&!ms.includes(wMon[i])){console.error('wetter.js: month '+wMon[i]+' bei '+t.slug+' passt nicht zum Flugtermin '+FL[i].dates+' in flights.js. Eigenes month eintragen und die Werte für den Monat recherchieren.');process.exit(1)}});
-const wOne=wMon.every(m=>m===wMon[0]),wTitle=wOne?'im '+esc(wMon[0]):'im Reisemonat';
+// Eigene Entwürfe mit eigenem Termin (japan-entschleunigt-herbst) können in wetter.js einen eigenen Eintrag tragen: eigener Monat, eigene Stationen. Ohne Eintrag gelten Wetter und Monat der Reise aus basis
+const wO={};if(hasW)for(const o of owns){const w=W.trips[o.slug];if(!w)continue;const mon=w.month||W.month,f=M.flights(o);
+ if(!MONTHS.includes(mon)){console.error('wetter.js: month fehlt oder ist kein Monatsname bei '+o.slug);process.exit(1)}
+ const ms=f?[...String(f.dates).matchAll(/\d{2}\.(\d{2})\./g)].map(m=>MONTHS[+m[1]-1]):[];
+ if(ms.length&&!ms.includes(mon)){console.error('wetter.js: month '+mon+' bei '+o.slug+' passt nicht zum Flugtermin '+f.dates+' in flights.js. Eigenes month eintragen und die Werte für den Monat recherchieren.');process.exit(1)}
+ wO[o.slug]={w,mon,len:MDAYS[MONTHS.indexOf(mon)],days:rng(w.stations.map(x=>x.rd),''),mm:rng(w.stations.map(x=>x.mm),'\u00a0mm')}}
+const wOne=[...wMon,...Object.values(wO).map(x=>x.mon)].every(m=>m===wMon[0]),wTitle=wOne?'im '+esc(wMon[0]):'im Reisemonat';
 const nkData=t=>({visa:NK.trips[t.slug].visa.eur});
 const P0=M.F.party,Ps=trips.map((t,i)=>Object.assign(M.priceData(t,names[i]),hasNk?{extras:nkData(t)}:{})),V=M.Party.view(Ps,P0.adults,P0.ages);
 const pl='<span class="party">'+esc(V.party)+'</span>',dyn=(label,key)=>[label,V.rows[key],V.wins[key],key];
@@ -99,7 +105,7 @@ const rows=[
  R('Reisetage',c=>String(c.K.travel),c=>c.K.travel,true),
  R('Google-Bewertung der Unterkünfte',c=>c.K.ratings.length?String(Math.min(...c.K.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...c.K.ratings).toFixed(1)).replace('.',',')+'\u00a0von\u00a05':'keine Angabe'),
  R('Altersempfehlung',c=>esc(c.t.facts[2])),
- hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti;return wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)+(c.k==='o'?legs('Stationen von '+bv(c)):'')}),
+ hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti,x=c.k==='o'&&wO[c.t.slug];return x?x.days+' von '+x.len+(wOne?'':' im '+esc(x.mon))+', '+esc(x.w.season):wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)+(c.k==='o'?legs('Stationen von '+bv(c)):'')}),
  R('Zeitverschiebung',c=>esc(c.t.tz[0])+', '+esc(c.t.tz[1])),
  R('Flug ab Deutschland',c=>esc(c.t.flight.out)+' '+esc(c.t.flight.back)),
  R('Katalogpreis pro Erwachsenem',c=>c.k!=='a'?est('kein Katalogpreis'):c.K.adultMin===c.K.adultMax?M.eur(c.K.adultMin):M.eur(c.K.adultMin)+' bis '+M.eur(c.K.adultMax),c=>c.k==='a'?c.K.adultMin:null,true),
@@ -158,8 +164,9 @@ const nkBox=!hasNk?'':'<section class="box" id="neben"><h2>Einreise und Visa</h2
 const wLink=k=>'<a href="'+esc(W.sources[k][1])+'" target="_blank" rel="noopener">'+esc(W.sources[k][0])+'</a>';
 const wBox=!hasW?'':'<section class="box" id="wetter"><h2>Wetter '+wTitle+'</h2>'+
  '<p class="sub">Langjährige Mittelwerte je Station, keine Vorhersage. Ein Regentag heißt nicht Dauerregen; in den Tropen fällt Regen oft als kräftiger Schauer.</p><div class="dtrips">'+
- trips.map((t,i)=>{const w=W.trips[t.slug],ks=[...new Set(w.stations.map(s=>s.src))],est=w.stations.filter(s=>s.est);
-  return '<article class="dtrip" data-t="'+i+'"><h3>'+names[i]+'</h3><p class="wsum"><b>'+(wOne?'':esc(wMon[i])+': ')+esc(w.season)+'.</b> Je Station '+wDays[i]+' Regentage im Monat, '+wMm[i]+' Regen, tagsüber '+rng(w.stations.map(s=>Math.round(s.hi)),'\u00a0°C')+'.</p>'+
+ // je Reise ein Kasten (data-t), dahinter je eigenem Entwurf mit eigenem Eintrag in wetter.js einer (data-c = seine Spalte)
+ trips.flatMap((t,i)=>[{w:W.trips[t.slug],at:'data-t="'+i+'"',name:names[i],mon:wMon[i],days:wDays[i],mm:wMm[i]},...cols.map((c,ci)=>c.k==='o'&&c.ti===i&&wO[c.t.slug]?{...wO[c.t.slug],at:'data-c="'+ci+'"',name:c.name}:null).filter(Boolean)]).map(x=>{const w=x.w,ks=[...new Set(w.stations.map(s=>s.src))],est=w.stations.filter(s=>s.est);
+  return '<article class="dtrip" '+x.at+'><h3>'+x.name+'</h3><p class="wsum"><b>'+(wOne?'':esc(x.mon)+': ')+esc(w.season)+'.</b> Je Station '+x.days+' Regentage im Monat, '+x.mm+' Regen, tagsüber '+rng(w.stations.map(s=>Math.round(s.hi)),'\u00a0°C')+'.</p>'+
   '<table class="wt"><thead><tr><th scope="col">Station</th><th scope="col">Tag / Nacht</th><th scope="col">Regen</th><th scope="col">Regentage</th></tr></thead><tbody>'+
   w.stations.map(s=>'<tr><th scope="row">'+esc(s.n)+(s.est?'<sup>*</sup>':'')+'<span class="legs">'+esc(s.days)+'</span></th><td class="w">'+deg(s.hi)+' / '+deg(s.lo)+'\u00a0°C</td><td class="w">'+s.mm+'\u00a0mm</td><td class="w">'+s.rd+'</td></tr>').join('')+'</tbody></table>'+
   (est.length?'<p class="small">* Für diesen Ort gibt es keine eigene Messreihe. Die Werte stammen von: '+est.map(s=>esc(s.n)+': '+esc(s.near)).join('; ')+'.</p>':'')+

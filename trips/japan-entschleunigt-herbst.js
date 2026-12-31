@@ -1,0 +1,163 @@
+// Eigener Entwurf wie trips/japan-entschleunigt.js (C2, Ostern), aber für die Herbstferien in Berlin und Brandenburg (11.10.–23.10.2027): gleiche Route und Unterkünfte, Programm und Preise für Oktober geprüft.
+// Wetter für den Vergleich: eigener Eintrag in wetter.js. Flüge: eigener Eintrag in flights.js (kein same, anderer Termin als die Reise aus basis).
+// Aufbau wie trips/bali-entschleunigt.js (own, basis, changes, compare:false). boxes: weitere Kästen unter „Was anders ist“ (h = Überschrift, items = Zeilen, ol:true = nummeriert, src = Quellen).
+module.exports={
+variant:'C3',compare:false,basis:'japan-12-tage',
+slug:'japan-entschleunigt-herbst',url:'https://www.familien-reisen.com/privatreisen/japan-for-family-individuell/',stand:'31.12.2026',
+title:'Japan entschleunigt im Herbst Reiseverlauf',h1:'Japan entschleunigt im Herbst',sub:'Der entschleunigte Entwurf für die Herbstferien, 9. bis 22. Oktober 2027: fünf Nächte Tokio, vier Nächte Kyoto, zwei Nächte Osaka. Mild statt kühl, ohne Kirschblüte und noch vor dem Herbstlaub',
+facts:['12 Tage, Herbstferien','selbst gebucht','eigener Entwurf, kein Veranstalter','Tokio bis Osaka'],
+mapLabel:'Karte von Zentraljapan mit der Reiseroute von Tokio über Kyoto nach Osaka',
+search:'Animierte Präsentation eines eigenen, entschleunigten Entwurfs der 12-tägigen Familienreise durch Japan. Eine Karte zeichnet die Route Tag für Tag von Tokio über Kyoto bis Osaka, mit Ausflügen zum Fuji, nach Nara und Himeji; daneben stehen Ort, Programm, Unterkunft und Fahrzeit des Tages. Am Ende zeigt die Karte die ganze Route. Darunter die eigene Rechnung für den Oktober, was für und gegen die Reisezeit spricht, der Buchungsweg und die Pässe, die sich lohnen.',
+proj:{lon0:133.9,lat0:37,kx:145,ky:177},
+shapes:[
+ {k:'hills',items:[[35.36,138.73,34,26],[35.9,137.7,60,90],[36.3,138.6,70,50],[35.4,136.3,30,50],[34.2,135.9,50,60]]}
+],
+riverNames:[],finStops:['tokyo','kyoto','osaka'],
+labels:[['JAPAN',36.1,137.2],['Fuji',35.5,138.55,1],['Pazifik',33.9,138.2,1],['Japanisches Meer',36.6,135.6,1]],
+flight:{out:'Ab Berlin nach Tokio mit einem Umstieg ab rund 17 Std.;',back:'zurück ab Osaka (Kansai) mit Umstieg ab rund 17 Std.'},
+tz:['+7 Std.','nach der Zeitumstellung am 31.10. wieder +8'],
+highlights:['Sensō-ji in Asakusa','Ueno-Park mit Zoo','Fuji mit erstem Schnee über roten Kochia-Büschen','Fahrt im Shinkansen','Bambushain und Goldener Pavillon','Torii-Tunnel von Fushimi Inari','Hirsche im Nara-Park','Burg Himeji','Aquarium und Dotonbori in Osaka'],
+places:{
+ hnd:{n:'Flughafen Tokio-Haneda',c:[35.549,139.78],side:1},
+ tokyo:{n:'Tokio',c:[35.686,139.727],side:-1},
+ asakusa:{n:'Asakusa',c:[35.714,139.797],side:1,minor:1},
+ shibuya:{n:'Shibuya',c:[35.659,139.7],side:-1,minor:1},
+ odaiba:{n:'Odaiba',c:[35.627,139.776],side:1,minor:1},
+ kawaguchi:{n:'Kawaguchi-See',c:[35.5,138.77],side:-1},
+ kyoto:{n:'Kyoto',c:[35.007,135.752],side:1},
+ arashi:{n:'Arashiyama',c:[35.017,135.672],side:-1,minor:1},
+ fushimi:{n:'Fushimi Inari',c:[34.967,135.773],side:1,minor:1},
+ nara:{n:'Nara',c:[34.685,135.84],side:1,minor:1},
+ himeji:{n:'Himeji',c:[34.827,134.69],side:-1},
+ osaka:{n:'Osaka',c:[34.663,135.5],side:1},
+ kaiyukan:{n:'Aquarium Kaiyukan',c:[34.655,135.429],side:-1,minor:1},
+ kix:{n:'Flughafen Kansai',c:[34.435,135.243],side:-1}
+},
+days:[
+ {kind:'travel',h:0.75,tags:['Ankommen'],hl:'Ankommen ohne Programm',scene:'city',t:'Ankommen in Tokio',w:'Tokio',land:'Japan',at:'hnd',on:['hnd','tokyo'],icon:'🧳',mode:'Ankunft',view:[35.62,139.74,0.75],
+  route:['hnd','tokyo'],
+  li:['Kein Programm: Mit dem günstigsten Flug landet ihr erst um 23:55 am Sonntag, mit dem schnellsten schon um 07:00','So spät fährt kaum noch eine Bahn: mit dem Taxi ins Hotel, die Rezeption ist rund um die Uhr besetzt','Mit dem frühen Flug: Koffer abgeben, im Park Shinjuku Gyoen wach bleiben, früh schlafen'],mv:'Taxi ca. 30 Min. oder Bahn ca. 45 Min.',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Tempel', 'Park', 'Zoo'],hl:'Sensō-ji und der Ueno-Park',scene:'temple',t:'Asakusa und Ueno',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','asakusa'],icon:'⛩️',mode:'auf eigene Faust',view:[35.68,139.75,0.6],
+  li:['Ausschlafen nach der späten Ankunft, dann Asakusa: Donnertor, Ladengasse Nakamise und der Tempel Sensō-ji','Mit der U-Bahn zum Ueno-Park: Zoo oder Naturkundemuseum; Pandas gibt es im Zoo seit Januar 2026 nicht mehr','Der Montag, 11. Oktober, ist in Japan Feiertag (Tag des Sports): Es wird voller als sonst. Zoo und Museen haben an Feiertagen üblicherweise auch montags offen und schließen dafür am Dienstag; das bitte vorher prüfen','Optional: Aussicht vom Tokyo Skytree'],mv:'U-Bahn, je Strecke 15 bis 25 Min.',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Schrein', 'Stadt', 'Garten'],hl:'Die Kreuzung von Shibuya',scene:'city',t:'Meiji-Schrein, Harajuku und Shibuya',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','shibuya'],icon:'🏙️',mode:'auf eigene Faust',view:[35.68,139.75,0.6],
+  li:['Durch den Wald zum Meiji-Schrein','Takeshita-Straße in Harajuku: Crêpes, bunte Läden','Zu Fuß weiter zur großen Kreuzung von Shibuya','Auf dem Rückweg in den Garten Shinjuku Gyoen, zehn Minuten vom Hotel'],mv:'U-Bahn und zu Fuß',meal:'nach eigener Wahl'},
+ {kind:'program',h:4,tags:['Fuji', 'See', 'Zug'],hl:'Der Fuji über dem Kawaguchi-See',scene:'bay',t:'Tagesausflug zum Fuji',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','kawaguchi'],icon:'🗻',mode:'Tagesausflug mit dem Zug',view:[35.6,139.25,1.5],
+  route:['tokyo','kawaguchi','tokyo'],legs:['rail','rail'],
+  li:['Direktzug „Fuji Excursion“ ab Shinjuku um 8:30 oder 9:30, zurück um 15:00 oder 17:00; die Zeiten stammen aus dem Fahrplan von 2026','Seeufer, Seilbahn zum Aussichtspunkt, Ausflugsschiff','Oishi-Park am Nordufer: Die Kochia-Büsche sind Mitte bis Ende Oktober rot, dahinter der Fuji. Das Laub der Ahornbäume färbt sich erst im November','Optional: Chureito-Pagode, rund 400 Stufen','Nur bei klarer Sicht fahren: Der Tag lässt sich mit Tag 3 oder 5 tauschen, die Plätze sind dann neu zu buchen. Jacke mitnehmen, am See sind es 18 Grad am Tag und 9 in der Nacht'],mv:'Zug je Strecke knapp 2 Std.',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Museum', 'Manga', 'frei'],hl:'Ein Tag nach Wunsch des Kindes',scene:'city',t:'Odaiba oder Ghibli',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','odaiba'],icon:'🎡',mode:'auf eigene Faust',view:[35.68,139.75,0.6],
+  li:['Digitales Kunstmuseum teamLab und die Uferpromenade von Odaiba','Oder: Ghibli-Museum in Mitaka, Karten nur im Vorverkauf','Akihabara mit Spielhallen für den späten Nachmittag','Puffer für alles, was an den ersten Tagen liegen blieb, und Ausweichtag bei Regen: teamLab, Museen und Spielhallen sind drinnen'],mv:'Bahn, je Strecke 20 bis 40 Min.',meal:'nach eigener Wahl'},
+ {kind:'travel',h:2.75,tags:['Shinkansen', 'Gion'],hl:'Im Shinkansen nach Kyoto',scene:'train',t:'Mit dem Shinkansen nach Kyoto',w:'Tokio → Kyoto',land:'Japan',at:'tokyo',on:['tokyo','kyoto'],icon:'🚄',mode:'Shinkansen',view:[35.2,137.7,4.6],
+  route:['tokyo','kyoto'],legs:['rail'],
+  li:['Shinkansen „Nozomi“ ab Bahnhof Tokio, rund 2 Std. 15 Min., rechts sitzen für den Blick auf den Fuji','Koffer ins Apartment, die Küche für das erste Abendessen nutzen','Am späten Nachmittag durch Gion und die Gasse Hanamikoji'],mv:'U-Bahn und Shinkansen, zusammen ca. 2 Std. 45 Min.',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Bambus', 'Tempel', 'Garten'],hl:'Der Bambushain von Arashiyama',scene:'temple',t:'Arashiyama und der Goldene Pavillon',w:'Kyoto',land:'Japan',at:'kyoto',on:['kyoto','arashi'],icon:'🎋',mode:'auf eigene Faust',view:[35.0,135.74,0.5],
+  li:['Früh nach Arashiyama: Bambushain vor 9 Uhr, danach der Garten des Tenryū-ji. Es ist Samstag, später am Tag wird es dort sehr voll','Mittags am Fluss, Boot oder Affenpark','Nachmittags mit dem Bus zum Goldenen Pavillon Kinkaku-ji','Optional: Steingarten Ryōan-ji gleich nebenan'],mv:'Bahn 15 Min., Bus 30 bis 40 Min.',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Tempel', 'Altstadt', 'frei'],hl:'Die Holzterrasse von Kiyomizu-dera',scene:'temple',t:'Kiyomizu-dera und der Philosophenweg',w:'Kyoto',land:'Japan',at:'kyoto',on:['kyoto'],icon:'⛩️',mode:'auf eigene Faust',view:[35.0,135.74,0.5],
+  li:['Vormittags Kiyomizu-dera und die Gassen Ninen-zaka und Sannen-zaka','Nachmittags Philosophenweg, im Oktober noch grün; das Herbstlaub kommt in Kyoto erst in der zweiten Novemberhälfte','Ein halber Tag bleibt frei: Spielplatz, Nishiki-Markt oder Nintendo-Museum in Uji (Karten per Verlosung)'],mv:'Bus und zu Fuß',meal:'nach eigener Wahl'},
+ {kind:'program',h:2,tags:['Schrein', 'Hirsche'],hl:'Hirsche im Nara-Park',scene:'temple',t:'Fushimi Inari und Nara',w:'Kyoto',land:'Japan',at:'kyoto',on:['kyoto','fushimi','nara'],icon:'🦌',mode:'Tagesausflug mit der Bahn',view:[34.84,135.8,0.8],
+  route:['kyoto','fushimi','nara','kyoto'],legs:['rail','rail','rail'],
+  li:['Morgens die roten Torii von Fushimi Inari, soweit die Beine tragen','Mit derselben Bahnlinie weiter nach Nara','Hirsche füttern im Nara-Park, Großer Buddha im Tōdai-ji','Am Abend die Koffer für Osaka abgeben (Gepäckversand)'],mv:'Bahn, zusammen ca. 2 Std.',meal:'nach eigener Wahl'},
+ {kind:'travel',h:2.75,tags:['Burg', 'Zug'],hl:'Die weiße Burg von Himeji',scene:'temple',t:'Über Himeji nach Osaka',w:'Kyoto → Osaka',land:'Japan',at:'kyoto',on:['kyoto','himeji','osaka'],icon:'🏯',mode:'Bahn mit Halt in Himeji',view:[34.85,135.2,1.9],
+  route:['kyoto','himeji','osaka'],legs:['rail','rail'],
+  li:['Mit dem Schnellzug nach Himeji, nur mit Tagesrucksack','Burg Himeji und der Garten Kōko-en','Am Nachmittag weiter nach Osaka, die Koffer warten im Hotel','Abends Lichter und Straßenküche in Dotonbori, zehn Minuten zu Fuß'],mv:'Bahn 1 Std. 35 Min. und 1 Std., dazu Wege',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Aquarium', 'Riesenrad', 'Hafen'],hl:'Walhaie im Aquarium Kaiyukan',scene:'bay',t:'Aquarium und Hafen',w:'Osaka',land:'Japan',at:'osaka',on:['osaka','kaiyukan'],icon:'🐋',mode:'auf eigene Faust',view:[34.66,135.47,0.5],
+  li:['Aquarium Kaiyukan, Karten mit Zeitfenster vorab','Riesenrad am Hafen gleich daneben','Optional: Cup-Noodles-Museum in Ikeda, eigene Nudelsuppe gestalten','Abends Okonomiyaki oder Takoyaki in Namba'],mv:'U-Bahn je Strecke ca. 25 Min.',meal:'nach eigener Wahl'},
+ {kind:'travel',h:0.75,tags:['Burg', 'Heimflug'],hl:'Letzter Tag mit Zeit bis zum Abend',scene:'city',t:'Burg Osaka und Heimflug',w:'Osaka',land:'Japan',at:'osaka',on:['osaka','kix'],icon:'✈️',mode:'Bahn zum Flughafen',view:[34.56,135.4,0.75],
+  route:['osaka','kix'],legs:['rail'],
+  li:['Koffer im Hotel lassen, Burg Osaka mit Park','Mit dem günstigsten Flug (18:55) fahrt ihr gegen 15 Uhr zum Flughafen','Mit dem schnellsten Flug (22:15) bleibt Zeit bis zum frühen Abend','Der Zug zum Flughafen fährt am Hotel ab'],mv:'Nankai-Bahn ab Namba ca. 45 Min.',meal:'nach eigener Wahl'},
+ {fin:1,t:'Von Tokio bis Osaka',w:'Die ganze Reise',land:'Japan',on:[],icon:'',mode:'Ganze Route',view:[35.1,137.3,5.9],
+  li:['Tokio: 5 Nächte','Kyoto: 4 Nächte','Osaka: 2 Nächte'],stay:'11 Nächte in 3 Unterkünften',mv:'Shinkansen, Bahn und U-Bahn',meal:'nach eigener Wahl, Küche in Kyoto und Osaka'}
+],
+stays:[['Tokyu Stay Yotsuya',1,5,'Tokyu Stay Yotsuya'],['MIMARU Kyoto',6,9,'MIMARU Kyoto Nijo Castle'],['Fraser Residence',10,11,'Fraser Residence Nankai Osaka']],
+ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
+// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. Bewertungen bei Google (r, n) fehlen noch; bei Booking.com: Tokyu Stay 8,1, MIMARU 9,1, Fraser 9,2 von 10.
+hotels:{
+ 'Tokyu Stay Yotsuya':{s:3},
+ 'MIMARU Kyoto Nijo Castle':{s:4,sOwn:1},
+ 'Fraser Residence Nankai Osaka':{s:4}
+},
+lastNight:'Heimflug ab Osaka',finTonight:'11 Nächte in <b>3 Unterkünften</b>',finOf:'Tage, 3 Unterkünfte',
+included:['11 Übernachtungen in drei Unterkünften, zwei davon Apartments mit Küche','Shinkansen von Tokio nach Kyoto mit reservierten Plätzen','Direktzug zum Fuji und zurück','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Kyoto nach Osaka','Eintritte für die genannten Ziele','Frühstück aus Bäckerei, Café oder Supermarkt','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
+notIncluded:'An- und Abreise, Mittag- und Abendessen, Reiseleitung, Übernachtungssteuern der Städte (wenige Euro je Nacht), Versicherung. Anders als beim Veranstalter gibt es keinen Ansprechpartner vor Ort, keine Führung am ersten Tag und keine Absicherung als Pauschalreise.',
+own:{
+ asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'10.10.–21.10.2027',
+ sources:{
+  booking:['Booking.com, Suche für 2 Erwachsene und 1 Kind','https://www.booking.com/'],
+  fujiex:['Ekitan, Fuji Excursion: Fahrplan und Preise (Stand 14.03.2026)','https://ekitan.com/en/article/fujikaiyu'],
+  fares:['Hidden Japan Gems, Einzelpreise im Shinkansen 2026','https://hiddenjapan-gems.com/jr-pass-vs-individual-tickets-2026/'],
+  kansai:['JR West, Kansai Area Pass','https://www.westjr.co.jp/global/en/ticket/pass/kansai/']
+ },
+ groups:[
+  {label:'Unterkünfte, 11 Nächte',src:'booking',items:[
+   ['Tokio, 5 Nächte','10. bis 15.10., Tokyu Stay Yotsuya, 3 Sterne, zwischen Shinjuku und Kaiserpalast, Rezeption rund um die Uhr; die Kette hat üblicherweise Waschmaschine und Kochnische im Zimmer, das bitte bei der Buchung prüfen. Mitsui Garden Hotel Ueno kostet 2.140 €, das Apartmenthotel MIMARU Tokyo Ueno East 2.487 €',1540],
+   ['Kyoto, 4 Nächte','15. bis 19.10., MIMARU Kyoto Nijo Castle, Apartment mit Küche und Essplatz. Für das Hotel Keio Prelia aus dem Angebot des Veranstalters lieferte die Suche für diese Nächte kein Ergebnis',998],
+   ['Osaka, 2 Nächte','19. bis 21.10., Fraser Residence Nankai Osaka, Apartment am Bahnhof Namba, von dort fährt der Zug zum Flughafen; Cross Hotel aus dem Angebot kostet 494 €',279]]},
+  {label:'Bahn mit festem Preis',list:true,items:[
+   ['Shinkansen Tokio nach Kyoto','Nozomi, reservierte Plätze, 14.170 Yen je Erwachsenem, Kind die Hälfte',204,null,'fares'],
+   ['Fuji Excursion hin und zurück','Shinjuku bis Kawaguchi-See, 4.200 Yen je Strecke und Erwachsenem; Kind mit der Hälfte gerechnet, die Quelle nennt keinen Kinderpreis',121,null,'fujiex'],
+   ['Kansai Area Pass, 1 Tag','für Kyoto, Himeji und Osaka an Tag 10; 2.800 Yen je Erwachsenem, 1.400 für das Kind. Einzeln kosten die Fahrten rund 3.800 Yen',40,null,'kansai']]},
+  {label:'Nahverkehr und Gepäck',est:true,items:[
+   ['Taxi vom Flughafen Haneda','nach der Landung um 23:55, mit Nachtzuschlag',60],
+   ['U-Bahn und Bahn in Tokio','Tokyo Subway Ticket für 72 Stunden (2.000 Yen, Kind 1.000) und Guthaben auf der Suica-Karte',64],
+   ['Bahn nach Nara und zurück','Linie JR Nara über Fushimi Inari, 720 Yen je Strecke',21],
+   ['Busse und U-Bahn in Kyoto','zwei Tagespässe zu 1.100 Yen, sonst zu Fuß',32],
+   ['U-Bahn in Osaka und Bahn zum Flughafen','Nankai ab Namba rund 970 Yen je Erwachsenem',31],
+   ['Gepäckversand Kyoto nach Osaka','zwei Koffer, über die Rezeption aufgegeben',29]]},
+  {label:'Eintritte und Frühstück',est:true,items:[
+   ['Eintritte','teamLab, Seilbahn und Schiff am Kawaguchi-See, Tempel in Kyoto, Burg Himeji (für Gäste aus dem Ausland 2.500 Yen, Kinder frei), Aquarium, Riesenrad, Burg Osaka',260],
+   ['Frühstück an 11 Tagen','Bäckerei, Café oder Supermarkt, rund 2.500 Yen am Tag für drei; beim Veranstalter ist Frühstück enthalten',159]]}],
+ fx:'Umgerechnet mit 1 € = 173,21 Yen (EZB, 24.12.2026)',
+ notes:[
+  'Hotelpreise: Angebote von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, abgerufen am 31.12.2026, gut neun Monate vor der Reise. Sie ändern sich täglich; ob sie stornierbar sind, zeigt die Suche nicht. Zum Vergleich: Dieselben drei Häuser kosten zum Ostertermin 3.539 € statt 2.817 €; Tokio ist im Oktober etwas teurer, Kyoto und Osaka deutlich günstiger.',
+  'Die Übernachtungssteuern der Städte sind in den Hotelpreisen nicht enthalten und stehen nicht in der Rechnung.',
+  'Bahnpreise mit festem Preis stammen aus den genannten Quellen und sind nicht für euren Termin zugesagt; Fahrpläne und Preise für Oktober 2027 stehen noch nicht fest. Kinder von 6 bis 11 Jahren zahlen in Japan die Hälfte.',
+  'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe.',
+  'Ferienwohnungen über Airbnb konnte ich nicht mit Preisen abrufen. Seit dem Gesetz von 2018 brauchen sie eine Registrierung, das Angebot ist kleiner als bei eurer Reise 2017. Die Apartmenthotels hier bieten dasselbe (Küche, Waschmaschine, Platz) mit Rezeption und Gepäckaufbewahrung.']},
+changes:[
+ 'Gegenüber C2 (Ostern): dieselbe Route, dieselben drei Unterkünfte, dieselben Fahrten. Neu sind der Termin (Abflug Samstag, 9. Oktober, Rückkehr Freitag, 22. Oktober 2027), Flüge und Hotelpreise für diese Tage und das, was die Jahreszeit ändert: keine Kirschblüte, dafür mildes Wetter und rote Kochia am Fuji.',
+ 'Der Termin nutzt das Wochenende vor den Ferien (11.10.–23.10.2027) für den Hinflug. Nach der Rückkehr am Freitag bleibt ein Wochenende gegen den Jetlag, die Schule beginnt am Montag, 25. Oktober.',
+ 'Drei Unterkünfte statt sechs: Kawaguchi-See, Himeji und Hiroshima entfallen als Übernachtungsorte. Dafür fünf Nächte in Tokio, vier in Kyoto, zwei in Osaka.',
+ 'Der Fuji bleibt als Tagesausflug mit dem Direktzug ab Tokio. Die Nacht im Hotel mit Thermalbad am See entfällt, und mit ihr der Fahrer.',
+ 'Himeji bleibt als Halt auf dem Weg von Kyoto nach Osaka; die Koffer reisen per Gepäckversand voraus.',
+ 'Hiroshima und Miyajima entfallen. Das spart zwei Hotelwechsel und rund vier Stunden Bahnfahrt. Wer sie nicht missen will: siehe „Varianten“ unten.',
+ 'Yokohama und das Edo-Tokyo-Museum entfallen, dafür kommen die Ziele aus eurer Reise von 2017 hinein: Ueno-Park, Meiji-Schrein, Shibuya, Bambushain, Fushimi Inari und Nara.',
+ 'Keine Reiseleitung am ersten Tag und keine Hilfe per WhatsApp. Frühstück und die drei Abendessen des Veranstalters sind nicht dabei; das Frühstück ist in der Rechnung geschätzt.',
+ 'Der günstigste Flug landet erst um 23:55. Das passt, weil am ersten Tag nichts geplant ist; der zweite Tag beginnt dafür später.',
+ 'Tagesausflüge zählen hier als Fahrzeit mit (Fuji 4 Std., Nara 2 Std.).'],
+boxes:[
+ {h:'Ist der Oktober eine gute Zeit?',items:[
+  'Ja. Für diese Route mit einem sechsjährigen Kind ist Mitte Oktober eine der angenehmeren Zeiten: tagsüber 22 bis 24 Grad in Tokio, Kyoto und Osaka, nachts 14 bis 16. Ende März sind es 14 und 5 Grad. Die Werte sind Mittel für den ganzen Monat, keine Vorhersage.',
+  'Der Preis dafür ist Regen. In Tokio fallen im Oktober im Mittel 235 mm an rund 12 Tagen, doppelt so viel wie im März; in Kyoto 143 mm, in Osaka 136 mm. Der Entwurf hat deshalb in jeder Stadt etwas für drinnen (teamLab, Museen, Aquarium) und einen freien Tag in Tokio zum Tauschen.',
+  'Taifune: Die Hauptzeit ist August und September. Im Oktober nähern sich im Mittel der Jahre 1991 bis 2020 noch 1,7 Taifune Japan, 0,9 davon den Hauptinseln, und 0,3 ziehen an Land (September: 3,3, 1,9 und 1,0). Das Risiko ist also klein, aber nicht null. Trifft einer die Route, stehen Züge und Flüge erfahrungsgemäß ein bis zwei Tage still; das ist eigenes Wissen, keine Zahl aus der Statistik. Deshalb Hotels stornierbar buchen und den Fuji-Tag beweglich halten.',
+  'Herbstlaub: dafür seid ihr zu früh. Mitte Oktober färben sich die Berge, Tokio und Kyoto sind erst in der zweiten Novemberhälfte so weit. Am Kawaguchi-See sind Mitte bis Ende Oktober die Kochia-Büsche im Oishi-Park rot; das Laubfest dort lag 2026 auf dem 7. bis 29. November.',
+  'Feiertage in Japan: Montag, 11. Oktober 2027, ist der Tag des Sports, das Wochenende davor ist ein langes. Das trifft nur euren ersten vollen Tag in Tokio. Danach kommt bis zum 3. November kein Feiertag; die Golden Week (Ende April, Anfang Mai) und die Feiertage im September liegen weit weg.',
+  'Feste in Kyoto: Der historische Umzug Jidai Matsuri und das Feuerfest von Kurama sind jedes Jahr am 22. Oktober, einen Tag nach eurem Rückflug. Wer sie sehen will: siehe „Varianten“. Saisonale Schließungen habe ich für die Ziele im Plan nicht gefunden. Es fehlen die Kirschblüte und die Abendbeleuchtungen der Tempel im Laub (2026 ab dem 24. Oktober).',
+  'Die Tage sind kürzer als im Sommer: In Tokio geht die Sonne Mitte Oktober gegen 17 Uhr unter (eigenes Wissen). Früh losgehen lohnt sich, auch wegen des Jetlags.',
+  'Günstiger als Ostern ist es auch: Die Flüge kosten 3.288 € statt 5.493 €, die drei Unterkünfte 2.817 € statt 3.539 €. Beides sind Preise von heute für einen Termin in gut neun Monaten.'],
+  src:[['Japan Meteorological Agency, Taifune je Monat, Mittel 1991–2020','https://www.data.jma.go.jp/cpd/longfcst/en/tourist_tc.html'],['Wikipedia, Klimatabelle Tokio (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Tokyo'],['Wikipedia, Klimatabelle Kyoto','https://en.wikipedia.org/wiki/Kyoto'],['Wikipedia, Klimatabelle Osaka','https://en.wikipedia.org/wiki/Osaka'],['Japan Guide, wann sich das Laub färbt','https://www.japan-guide.com/e/e2014_when.html'],['Matcha, Kawaguchi-See im Oktober und November','https://locally.matcha-jp.com/en/12480'],['Office Holidays, Feiertage in Japan 2027','https://www.officeholidays.com/countries/japan/2027'],['Inside Kyoto, Veranstaltungen im Oktober','https://www.insidekyoto.com/kyoto-events-october'],['Kalenderpedia, Herbstferien 2027','https://www.kalenderpedia.de/ferien/herbstferien-2027.html']]},
+ {h:'So würde ich buchen',ol:true,items:[
+  'Jetzt möglich: Flüge. Hin nach Tokio, zurück ab Osaka auf einem Ticket (Gabelflug), das spart die Rückfahrt nach Tokio. Die Flüge für Oktober 2027 sind schon im Verkauf; ob der Preis bis zum Sommer fällt oder steigt, lässt sich nicht sagen.',
+  'Gleich danach: die drei Unterkünfte, mit kostenloser Stornierung. So weit im Voraus ist die Auswahl groß; stornierbar gebucht könnt ihr später wechseln, auch falls ein Taifun den Plan verschiebt.',
+  'Vier Wochen vorher: Shinkansen Tokio nach Kyoto in der App „Smart EX“ (Verkauf ab einem Monat vor der Fahrt, Kreditkarte, Ticket als QR-Code). Große Koffer brauchen dort einen Platz mit Gepäckfach, der kostet nichts extra.',
+  'Vier Wochen vorher, 10 Uhr japanischer Zeit: Plätze im „Fuji Excursion“ bei JR East („Eki-net“). Der Zug ist oft schnell ausgebucht. Ausweichen: Fernbus ab Shinjuku, etwa gleich lang und billiger.',
+  'Am 10. September: Karten für das Ghibli-Museum im Oktober, falls gewünscht. teamLab und das Aquarium Kaiyukan mit Zeitfenster einige Wochen vorher online.',
+  'Vor dem Abflug: Suica-Karte in die Wallet des iPhones laden (geht ohne Japan-Konto), für das Kind bei der Ankunft eine „Welcome Suica“ für Kinder am Flughafen holen, damit der halbe Preis abgebucht wird. Bei Ankunft um Mitternacht ist der Schalter womöglich zu; dann am nächsten Tag an einem großen Bahnhof.',
+  'In der Woche vor dem Abflug: die Taifunwarnungen des japanischen Wetterdienstes ansehen. Vor Ort: Kansai Area Pass online oder am Bahnhof Kyoto mit Reisepass, Gepäckversand am Vorabend an der Rezeption in Kyoto.']},
+ {h:'Pässe und Kombitickets: was sich lohnt',items:[
+  'Die Preise sind die von heute. Für Oktober 2027 hat noch kein Anbieter Preise genannt; die Rechnung nimmt an, dass sie bleiben.',
+  'Japan Rail Pass: lohnt nicht. Er kostet seit 1. Oktober 2026 für 7 Tage 53.000 Yen je Erwachsenem; eure Fernstrecke Tokio nach Kyoto kostet einzeln 14.170 Yen.',
+  'Kansai Area Pass (nur für Gäste aus dem Ausland): lohnt an Tag 10 knapp, 2.800 statt rund 3.800 Yen. Er gilt nicht im Shinkansen, aber im Schnellzug nach Himeji und im Flughafenzug Haruka. Dabei sind Gutscheine für U-Bahn und Privatbahnen in Kyoto.',
+  'Tokyo Subway Ticket (für Gäste von außerhalb der Region Tokio; 24, 48 oder 72 Stunden für 1.000, 1.500 oder 2.000 Yen, Kinder die Hälfte): lohnt ab etwa vier Fahrten am Tag. Es gilt in allen U-Bahnen, nicht in den Zügen von JR. Für Tag 2 bis 4 passt die Karte für 72 Stunden nur, wenn ihr am Fuji-Tag darauf verzichten könnt; sonst 48 Stunden für Tag 2 und 3.',
+  'Haruka-Ticket mit Rabatt für Gäste aus dem Ausland: vom Flughafen Kansai nach Kyoto 2.700 Yen. Für euch nur nützlich, wenn ihr die Reise umdreht oder in Kyoto statt Osaka endet.',
+  'Osaka Amazing Pass (1 Tag 3.500 Yen, rund 40 Ziele und alle U-Bahnen): lohnt an einem Tag mit Burg, Umeda Sky Building und Riesenrad. Eine Kinderkarte gibt es nicht. Der Verkauf ist bisher nur bis 31. März 2027 angekündigt; ob es den Pass im Oktober 2027 gibt, steht noch nicht fest.',
+  'Smart EX: Wer drei Wochen oder früher bucht, bekommt auf manchen Zügen Frühbucherpreise. Wie hoch der Nachlass für euren Tag ist, zeigt erst die App.'],
+  src:[['Japan National Tourism Organization, Preise des Japan Rail Pass ab Oktober 2026','https://www.japan.travel/en/ca/news/price-increases-are-coming-to-the-nationwide-japan-rail-pass-2026/'],['JR West, Kansai Area Pass','https://www.westjr.co.jp/global/en/ticket/pass/kansai/'],['Tokyo Metro, Tokyo Subway Ticket','https://www.tokyometro.jp/en/ticket/value/travel/'],['Japan Guide, Pässe von JR West und Haruka-Ticket','https://www.japan-guide.com/e/e2361_jrwest.html'],['Osaka Amazing Pass','https://osaka-amazing-pass.com/en/info.html'],['Ekitan, Fuji Excursion','https://ekitan.com/en/article/fujikaiyu']]},
+ {h:'Varianten',items:[
+  'Zwei Tage später: Abflug am Montag, 11. Oktober, Rückflug am Samstag, 23. Oktober, Ankunft am Sonntag vor Schulbeginn. Dann fällt der japanische Feiertag weg, und der Umzug Jidai Matsuri in Kyoto am 22. Oktober liegt an eurem freien Tag in Osaka, 30 Minuten mit der Bahn entfernt. Dafür bleibt nach der Rückkehr kein Tag gegen den Jetlag. Preise für diese Tage habe ich nicht gesucht.',
+  'Mit Hiroshima und Miyajima: eine Nacht weniger in Tokio, dafür nach Kyoto zwei Nächte Hiroshima. Dann lohnt der Kansai-Hiroshima Area Pass: 5 Tage für 17.000 Yen je Erwachsenem, 8.500 für das Kind, mit Shinkansen zwischen Osaka und Hiroshima, Fähre nach Miyajima und Flughafenzug. Kyoto nach Hiroshima kostet einzeln schon 11.420 Yen je Strecke.',
+  'Hakone statt Kawaguchi-See: mit dem Hakone Freepass ab Shinjuku (2 Tage, 7.100 Yen, Kind 1.600) eine Runde mit Bergbahn, Seilbahn und Schiff. Mehr Abwechslung für das Kind, aber der Fuji ist seltener zu sehen. Mit einer Nacht im Ryokan mit eigenem Thermalbad wäre es das, was ihr 2017 gemacht habt.',
+  'Nur zwei Unterkünfte: sechs Nächte Kyoto, Osaka als Tagesausflug (30 Min. mit der Bahn). Noch ein Umzug weniger, dafür am letzten Tag 80 Min. zum Flughafen.',
+  'Derselbe Entwurf zu Ostern: Seite „Japan entschleunigt“ (C2), 20. März bis 2. April 2027, mit Kirschblüte, kühler und teurer.'],
+  src:[['JR West, Kansai-Hiroshima Area Pass','https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/'],['Hakone Navi, Hakone Freepass','https://www.hakonenavi.jp/international/en/discount_passes/free_pass']]}
+]
+
+};
