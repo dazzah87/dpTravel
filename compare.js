@@ -42,7 +42,8 @@ const wO={};if(hasW)for(const o of [...owns,...solos]){const w=W.trips[o.slug];i
  if(ms.length&&!ms.includes(mon)){console.error('wetter.js: month '+mon+' bei '+o.slug+' passt nicht zum Flugtermin '+f.dates+' in flights.js. Eigenes month eintragen und die Werte für den Monat recherchieren.');process.exit(1)}
  wO[o.slug]={w,mon,len:MDAYS[MONTHS.indexOf(mon)],days:rng(w.stations.map(x=>x.rd),''),mm:rng(w.stations.map(x=>x.mm),'\u00a0mm')}}
 const wOne=[...wMon,...Object.values(wO).map(x=>x.mon)].every(m=>m===wMon[0]),wTitle=wOne?'im '+esc(wMon[0]):'im Reisemonat';
-const nkData=t=>({visa:NK.trips[t.slug].visa.eur});
+// what: wofür die Gebühr ist, steht in jeder Spalte ausgeschrieben, weil jede andere Spalte ausgeblendet sein kann (Daryl, 31.12.2026)
+const nkData=t=>({visa:NK.trips[t.slug].visa.eur,what:M.esc(NK.trips[t.slug].visa.what||'')});
 const P0=M.F.party,Ps=trips.map((t,i)=>Object.assign(M.priceData(t,names[i]),hasNk?{extras:nkData(t)}:{})),V=M.Party.view(Ps,P0.adults,P0.ages);
 const pl='<span class="party">'+esc(V.party)+'</span>',dyn=(label,key)=>[label,V.rows[key],V.wins[key],key];
 // Selbst gebucht: eigene Recherche aus diy.js, je Reise Posten, Summe und Puffer; nur mit Flugdaten, weil die Spalte bei den Preisen zum Flugtermin steht
@@ -98,9 +99,10 @@ const pCell=(c,key)=>{if(key==='dates')return c.fl?esc(c.fl.dates):c.solo&&c.t.o
  switch(key){
   case 'hotels':return d?fixed('darin '+dHotels(c.d)+swap(c)):hList(c.t);
   case 'trip':return fixed('rund '+M.eur(x.trip)+est(d?'geschätzt, ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>':'eigene Rechnung'+(c.O.est?', darin '+M.eur(c.O.est)+' geschätzt':'')+'. Alle Posten auf der Seite „'+esc(c.t.h1)+'“'));
-  case 'cheap':case 'fast':if(!c.fl)return 'keine Flüge'+legs(esc(c.t.own.travel)+', im Reisepreis enthalten');return fixed(M.eur(x[key])+legs(d||c.same[key]?'dieselben Flüge wie '+bv(c):c.fl[key].text.map(esc).join('<br>')));
+  case 'cheap':case 'fast':if(!c.fl)return 'keine Flüge'+legs(esc(c.t.own.travel)+', im Reisepreis enthalten');return fixed(M.eur(x[key])+legs(d?'dieselben Flüge wie '+bv(c):c.fl[key].text.map(esc).join('<br>')));
   case 'cheapTotal':return fixed('rund '+M.eur(x.cheapTotal)+(d?dSave(c.d,c.ti):'')+rough);
-  case 'extras':return fixed(M.eur(x.extras)+(c.solo?(c.nk?'':legs('keine Gebühren recherchiert, Reise innerhalb der EU')):legs('dieselben Gebühren wie '+bv(c))));
+  case 'extras':{const v=c.solo?(c.nk||{}).visa:NK.trips[trips[c.ti].slug].visa,n=D.party.adults+D.party.ages.length;
+   return fixed(M.eur(x.extras)+legs(!v?'Reise innerhalb der EU, keine Einreisegebühr':(v.eur?n+' × '+M.eur(v.eur)+(v.what?', ':''):'')+esc(v.what||'')))}
   default:return x[key]==null?'entfällt, keine Flüge':fixed('rund '+M.eur(x[key])+rough)}};
 // Zeile der Tabelle: label, cell je Spalte, val = Zahl für „im Vorteil“ (ohne val kein Vorteil), low = weniger ist besser, key = Zeile, die mit der Reisegruppe rechnet
 const R=(label,cell,val,low)=>({label,cell,val,low});
@@ -116,9 +118,9 @@ const rows=[
  R('Reisetage',c=>String(c.K.travel),c=>c.K.travel,true),
  R('Google-Bewertung der Unterkünfte',c=>c.K.ratings.length?String(Math.min(...c.K.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...c.K.ratings).toFixed(1)).replace('.',',')+'\u00a0von\u00a05':'keine Angabe'),
  R('Altersempfehlung',c=>esc(c.t.facts[2])),
- hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti,x=c.k==='o'&&wO[c.t.slug];return c.solo&&!x?'nicht recherchiert':x?x.days+' von '+x.len+(wOne?'':' im '+esc(x.mon))+', '+esc(x.w.season):wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)+(c.k==='o'?legs('Stationen von '+bv(c)):'')}),
+ hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti,x=c.k==='o'&&wO[c.t.slug];return c.solo&&!x?'nicht recherchiert':x?x.days+' von '+x.len+(wOne?'':' im '+esc(x.mon))+', '+esc(x.w.season):wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)}),
  R('Zeitverschiebung',c=>c.t.tz?esc(c.t.tz[0])+', '+esc(c.t.tz[1]):'keine'),
- R('Flug ab Deutschland',c=>c.t.flight?esc(c.t.flight.out)+' '+esc(c.t.flight.back):c.t.arrival?'kein Flug: '+esc(c.t.arrival.text):'keine Angabe'),
+ R('Flug ab Deutschland',c=>c.t.flight?esc(c.t.flight.out)+' '+esc(c.t.flight.back):c.t.arrival?'Kein Flug. '+esc(c.t.arrival.h)+legs(esc(c.t.arrival.text)):'keine Angabe'),
  R('Katalogpreis pro Erwachsenem',c=>c.k!=='a'?est('kein Katalogpreis'):c.K.adultMin===c.K.adultMax?M.eur(c.K.adultMin):M.eur(c.K.adultMin)+' bis '+M.eur(c.K.adultMax),c=>c.k==='a'?c.K.adultMin:null,true),
  Object.assign(R('Reisepreis zur günstigsten Reisezeit, '+pl,c=>c.k==='a'?V.rows.family[c.ti]:est('nur zum Termin gerechnet')),{key:'family'})
 ].filter(Boolean);
