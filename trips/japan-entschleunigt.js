@@ -75,7 +75,7 @@ hotels:{
  'Fraser Residence Nankai Osaka':{s:4,r:4.5,n:1041}
 },
 lastNight:'Heimflug ab Osaka',finTonight:'11 Nächte in <b>3 Unterkünften</b>',finOf:'Tage, 3 Unterkünfte',
-included:['11 Übernachtungen in drei Unterkünften, zwei davon Apartments mit Küche','Shinkansen von Tokio nach Kyoto mit reservierten Plätzen','Direktzug zum Fuji und zurück','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Kyoto nach Osaka','Eintritte für die genannten Ziele','Frühstück aus Bäckerei, Café oder Supermarkt','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
+included:['11 Übernachtungen ohne Frühstück in drei Unterkünften, zwei davon Apartments mit Küche','Shinkansen von Tokio nach Kyoto mit reservierten Plätzen','Direktzug zum Fuji und zurück','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Kyoto nach Osaka','Eintritte für die genannten Ziele','Frühstück aus Bäckerei, Café oder Supermarkt','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
 // endNotIncluded: was im Endpreis der Seite sicher fehlt, aber keinen festen Betrag hat; steht dort vor der allgemeinen Liste
 endNotIncluded:'Übernachtungssteuern der Städte (wenige Euro je Nacht)',
 notIncluded:'An- und Abreise, Mittag- und Abendessen, Reiseleitung, Übernachtungssteuern der Städte (wenige Euro je Nacht), Versicherung. Anders als beim Veranstalter gibt es keinen Ansprechpartner vor Ort, keine Führung am ersten Tag und keine Absicherung als Pauschalreise.',
@@ -88,7 +88,7 @@ own:{
   kansai:['JR West, Kansai Area Pass','https://www.westjr.co.jp/global/en/ticket/pass/kansai/']
  },
  groups:[
-  {label:'Unterkünfte, 11 Nächte',src:'booking',items:[
+  {label:'Unterkünfte, 11 Nächte, ohne Frühstück',src:'booking',items:[
    ['Tokio, 5 Nächte','Tokyu Stay Yotsuya, 3 Sterne, zwischen Shinjuku und Kaiserpalast; die Kette hat üblicherweise Waschmaschine und Kochnische im Zimmer, das bitte bei der Buchung prüfen. Mitsui Garden Hotel Ueno kostet 2.265 €, das Apartmenthotel MIMARU 3.071 €',1352],
    ['Kyoto, 4 Nächte','MIMARU Kyoto Nijo Castle, Apartment mit Küche und Essplatz; das Hotel Keio Prelia aus dem Angebot kostet 1.642 €',1746],
    ['Osaka, 2 Nächte','Fraser Residence Nankai Osaka, Apartment am Bahnhof Namba, von dort fährt der Zug zum Flughafen; Cross Hotel aus dem Angebot kostet 1.181 €',441]]},
@@ -108,7 +108,7 @@ own:{
    ['Frühstück an 11 Tagen','Bäckerei, Café oder Supermarkt, rund 2.500 Yen am Tag für drei; beim Veranstalter ist Frühstück enthalten',159]]}],
  fx:'Umgerechnet mit 1 € = 173,21 Yen (EZB, 24.12.2026)',
  notes:[
-  'Hotelpreise: Angebote für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, zur Kirschblüte und in den Osterferien. Sie ändern sich täglich; ob sie stornierbar sind, zeigt die Suche nicht.',
+  'Hotelpreise: Angebote für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, zur Kirschblüte und in den Osterferien. Alle drei sind Raten ohne Frühstück, in der Zimmerliste von Booking.com am 31.12.2026 geprüft; eine Rate mit Frühstück bietet Booking.com für diese Nächte in keinem der drei Häuser an. Die Preise ändern sich täglich. Tokio und Kyoto sind die günstigsten Raten mit besonderen Stornobedingungen, kostenlos stornierbar kosten sie 1.420 € und 1.881 €; Osaka ist bis 26.03. kostenlos stornierbar.',
   'Bahnpreise mit festem Preis stammen aus den genannten Quellen und sind nicht für euren Termin zugesagt. Kinder von 6 bis 11 Jahren zahlen in Japan die Hälfte.',
   'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe.',
   'Ferienwohnungen über Airbnb konnte ich nicht mit Preisen abrufen. Seit dem Gesetz von 2018 brauchen sie eine Registrierung, das Angebot ist kleiner als bei eurer Reise 2017. Die Apartmenthotels hier bieten dasselbe (Küche, Waschmaschine, Platz) mit Rezeption und Gepäckaufbewahrung.']},
