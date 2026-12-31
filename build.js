@@ -148,7 +148,7 @@ const season0=FLT&&PRC.rows[FLT.seasonIndex]?FLT.seasonIndex:0;
 CALC_FIELDS='<label>Reisezeit<select id="calcSeason">'+PRC.rows.map((r,i)=>'<option value="'+i+'"'+(i===season0?' selected':'')+'>'+esc(r[0])+'</option>').join('')+'</select></label>'+
  PRC.head.slice(1).map((h,i)=>'<label>'+esc(h)+'<input type="number" id="calcN'+i+'" min="0" max="9" step="1" inputmode="numeric" value="'+defaults[i]+'"></label>').join('');
 total0=defaults.reduce((a,n,i)=>a+n*M.num(PRC.rows[season0][i+1]),0);
-T.calc={P:Object.assign(M.priceData(T,''),{season:season0}),prices:PRC.rows.map(r=>r.slice(1).map(M.num)),seasons:PRC.rows.map(r=>r[0]),bands:M.bands(T),
+T.calc={start:{n:defaults,adults:M.F.party.adults,ages:M.F.party.ages},P:Object.assign(M.priceData(T,''),{season:season0},(M.NK.trips[T.slug]?{extras:{visa:M.NK.trips[T.slug].visa.eur}}:{})),prices:PRC.rows.map(r=>r.slice(1).map(M.num)),seasons:PRC.rows.map(r=>r[0]),bands:M.bands(T),
  flight:FLT?{season:FLT.seasonIndex,dates:FLT.dates,from:M.F.from,cheap:FLT.cheap.price,fast:FLT.fast.price,adults:M.F.searched.adults,children:M.F.searched.children}:null}}
 // Selbst gebuchte Reise: statt Preisrechner die eigene Rechnung mit allen Posten; was geschätzt ist, steht dabei
 const OWN=M.own(T),link=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>';
@@ -173,6 +173,22 @@ function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.s
     '<tr class="tot"><td>Zwischensumme</td><td>'+num(OWN.sub)+'</td></tr>'+(OWN.buf?'<tr><td><div class="it"><span>Aufschlag '+Math.round(o.buffer*100)+'\u00a0%</span><span class="sub">Buchungsgebühren, Wechselkurse, Unvorhergesehenes</span></div></td><td>'+num(OWN.buf)+'</td></tr>':'')+
     '<tr class="tot"><td>Gesamt, auf 10\u00a0€ gerundet</td><td>'+num(OWN.total)+'</td></tr></tbody></table></div>\n'+
     (o.notes||[]).map(n=>'    <p class="small">'+esc(n)+'</p>\n').join('')+'    '+cmp}
+// Endpreis mit allem, was sich sicher beziffern lässt: Reise, günstigste Flüge, Einreise und Visa. Dieselben Zahlen wie im Vergleich.
+// Bei Reisen mit Preisrechner rechnet engine.js die Felder mit id für eine andere Reisegruppe neu.
+function endBox(){const E=M.endpreis(T);if(!E)return '';
+  const num=n=>n.toLocaleString('de-DE'),f=E.f,fx=(M.F.trips[T.slug]&&M.F.trips[T.slug].extra)||(M.F.trips[T.basis]||{}).extra,nk=E.nk,src=k=>link(M.NK.sources[k][1],M.NK.sources[k][0]);
+  const row=(a,b,v,id,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td><div class="it"><span>'+a+'</span>'+(b?'<span class="sub">'+b+'</span>':'')+'</div></td><td'+(id?' id="'+id+'"':'')+'>'+num(v)+'</td></tr>';
+  return '\n<section class="box cost" aria-label="Endpreis">\n    <h2>Endpreis für uns</h2>\n'+
+   '    <p class="ownsum"><b id="endTotal">'+(E.est?'rund ':'')+M.eur(E.total)+'</b><span class="small"><span id="endWho">für '+esc(M.partyLabel)+'</span>, '+esc(f.dates)+', mit '+(FLSAME?'':'den günstigsten ')+'Flügen ab '+esc(M.F.from)+(nk?', Einreise und Visa':'')+'. Stand '+esc(M.F.asOf)+'</span></p>\n'+
+   '    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody>'+
+   (OWN?row('Reise, selbst gebucht','eigene Rechnung unten, teils geschätzt',E.trip):row('Reise beim Veranstalter','Reisezeit '+esc(f.season)+', ohne optionale Ausflüge',E.trip,'endTrip'))+
+   row(FLSAME?'Flüge':'Flüge, günstigste',(FLSAME?'günstigster und zugleich schnellster Flug, ':'')+esc(f.cheap.out.route+' und '+f.cheap.back.route)+(fx?', dazu '+esc(fx.label):'')+', mit Aufgabegepäck',E.cheap,'endFl')+
+   row('Reise und Flüge',nk?'der Endpreis im Vergleich':'',E.sum,'endSum','tot')+
+   (nk?row('Einreise und Visa','<span id="endXn">'+(E.extras?E.n+' × '+M.eur(nk.visa.eur)+', ':'')+'</span>'+(E.extras?'amtliche Gebühren':'keine Gebühren')+'. '+(nk.visa.src.length>1?'Quellen':'Quelle')+': '+nk.visa.src.map(src).join(', '),E.extras,'endX')+
+    row('Endpreis mit Einreise und Visa','',E.total,'endAll','tot'):'')+'</tbody></table></div>\n'+
+   (FLSAME?'':'    <p class="small">Mit den schnellsten Flügen statt der günstigsten: <span id="endFast">'+(E.est?'rund ':'')+M.eur(E.fastTotal)+'</span>. Beide Flüge stehen oben bei den Kennzahlen.</p>\n')+
+   (nk?'    <p class="small">'+esc(nk.visa.text+(!OWN&&nk.visa.agency?' '+nk.visa.agency:''))+(E.extras?' '+esc(M.NK.fx)+'; der Betrag in Euro schwankt mit dem Kurs.':'')+'</p>\n':'    <p class="small">Gebühren für Einreise und Visa sind für diese Reise nicht recherchiert.</p>\n')+
+   '    <p class="small">Nicht enthalten, weil sich dafür kein sicherer Betrag nennen lässt: '+(T.endNotIncluded?esc(T.endNotIncluded)+', ':'')+'Mahlzeiten außerhalb des Programms, Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet.</p>\n</section>'}
 const PRICE_TPL='<h2>Was kostet es für uns?</h2>\n    <div class="calc" id="calc" role="group" aria-label="Preisrechner">\n      <div class="fields">{{CALC_FIELDS}}</div>\n      <p class="sum"><output id="calcTotal" for="calcSeason">{{CALC_TOTAL}}</output><span class="small" id="calcNote">{{CALC_NOTE}}</span></p>\n      <p class="small" id="calcFlight" hidden></p>\n    </div>\n    <details id="priceTable">\n      <summary>Alle Preise pro Person in Euro</summary>\n      <div class="tablewrap">\n        <table>\n          <thead><tr>{{P_HEAD}}</tr></thead>\n          <tbody>{{P_ROWS}}</tbody>\n        </table>\n      </div>\n    </details>\n    <p class="small">{{P_NOTE}}</p>';
 const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
 const liStatic=d=>d.li.map(M.liHtml).join('');
@@ -180,7 +196,7 @@ const d0=T.days[0],N=T.days.length-1,st=T.stays.find(x=>x[1]<=1&&x[2]>=1),n0=st?
 const rate0=st&&st[5]?' <span class="g">'+esc(st[5])+'</span>':'';
 const stay0=st?(st[4]?'<a href="'+esc(st[4])+'" target="_blank" rel="noopener">'+esc(st[3])+'</a>':esc(st[3]))+', '+(n0>1?'Nacht&nbsp;1&nbsp;von&nbsp;'+n0:'1&nbsp;Nacht')+rate0:'unterwegs';
 const p0=T.places[(d0.on&&d0.on[d0.on.length-1])||d0.at],c0=p0.real||p0.c;
-const data=Object.assign({},T);for(const k of ['included','notIncluded','prices','own','changes','boxes','basis','compare','search','riverNames','insetSpecs','facts','sub','h1','title','mapLabel','flight','tz','highlights','hotels','ratingsAsOf','starsSrc'])delete data[k];
+const data=Object.assign({},T);for(const k of ['included','notIncluded','prices','own','changes','boxes','basis','compare','endNotIncluded','search','riverNames','insetSpecs','facts','sub','h1','title','mapLabel','flight','tz','highlights','hotels','ratingsAsOf','starsSrc'])delete data[k];
 const map0={FONTS:require('./fonts.js').html,THEME:M.themeHtml,THEME_JS:M.themeJs,TITLE:esc(T.title),SEARCH:esc(T.search),N:N,H1:esc(T.h1),SUB:esc(T.sub),MAPLABEL:esc(T.mapLabel),
  D_LAND:esc(d0.land),D_WHERE:esc(d0.w),D_TITLE:esc(d0.t),D_LIST:liStatic(d0),D_TAGS:(d0.tags||[]).map(x=>'<li'+(x==='lange Fahrt'?' class="warn"':'')+'>'+esc(x)+'</li>').join(''),STATS,LEGEND:M.legend,DAYROWS,RATED,CALC_FIELDS,CALC_TOTAL:M.eur(total0),CALC_NOTE:'ohne Flüge und optionale Ausflüge',D_STAY:stay0,GM_URL:'https://www.google.com/maps/search/?api=1&amp;query='+c0.map(v=>v.toFixed(4)).join(','),SOURCE:esc(new URL(T.url).hostname.replace(/^www\./,'')),D_MOVE:esc(d0.mv),D_MEAL:esc(d0.meal),
  INCLUDED:li(T.included),NOTINCLUDED:esc(T.notIncluded),
@@ -189,7 +205,7 @@ const map0={FONTS:require('./fonts.js').html,THEME:M.themeHtml,THEME_JS:M.themeJ
  DATA:JSON.stringify(data).replace(/</g,'\\u003c'),ENGINE:fs.readFileSync(path.join(__dirname,'party.js'),'utf8')+fs.readFileSync(path.join(__dirname,'engine.js'),'utf8')};
 const fill=(s,map)=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in map))throw new Error('missing '+k);return map[k]});
 const SRC=esc(new URL(T.url).hostname.replace(/^www\./,''));
-const map=Object.assign({},map0,{PRICEBOX:OWN?'':'\n  <div class="box">\n    '+fill(PRICE_TPL,map0)+'\n  </div>',OWNCOST:OWN?'\n<section class="box cost" aria-label="Kosten">\n    '+ownBox()+'\n</section>':'',INC_TITLE:OWN?'In der Rechnung enthalten':'Im Preis enthalten',
+const map=Object.assign({},map0,{ENDBOX:endBox(),PRICEBOX:OWN?'':'\n  <div class="box">\n    '+fill(PRICE_TPL,map0)+'\n  </div>',OWNCOST:OWN?'\n<section class="box cost" aria-label="Kosten">\n    '+ownBox()+'\n</section>':'',INC_TITLE:OWN?'In der Rechnung enthalten':'Im Preis enthalten',
  CHANGES:(T.changes?'\n  <div class="box">\n    <h2>Was anders ist als beim Veranstalter</h2>\n    <ul>'+li(T.changes)+'</ul>\n  </div>':'')+
   // boxes: weitere Kästen eines eigenen Entwurfs (Buchungsweg, Pässe, Varianten)
   (T.boxes||[]).map(b=>'\n  <div class="box">\n    <h2>'+esc(b.h)+'</h2>\n    <'+(b.ol?'ol':'ul')+'>'+li(b.items)+'</'+(b.ol?'ol':'ul')+'>'+(b.src?'\n    <p class="small">Quellen: '+b.src.map(x=>link(x[1],x[0])).join('; ')+'</p>':'')+'\n  </div>').join(''),

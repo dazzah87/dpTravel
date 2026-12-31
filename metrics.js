@@ -61,6 +61,13 @@ function flights(T){const f=flightEntry(T.slug);if(!f)return null;
    for(const l of [o.out,o.back])if(l.via.length>1&&!warned.has(T.slug+l.route)){warned.add(T.slug+l.route);console.warn('Hinweis: flights.js, '+T.slug+', '+l.route+': '+l.via.length+' Zwischenstopps, vereinbart ist höchstens einer.')}
    return {raw:o.price+xp,price:seat(o.price+xp),total:trip+seat(o.price+xp),out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')].concat(xt)}};
   return {est,dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
+// Endpreis für die Startgruppe: Reise, günstigste Flüge, Einreise und Visa (nebenkosten.js). Dieselben Zahlen wie im Vergleich.
+// Ein eigener Entwurf zahlt die Gebühren der Reise aus basis. nk fehlt, wenn für die Reise nichts in nebenkosten.js steht.
+const NK=require('./nebenkosten.js');
+function endpreis(T){const f=flights(T);if(!f)return null;
+  const nk=NK.trips[T.own&&T.basis?T.basis:T.slug]||null,n=F.party.adults+F.party.ages.length,x=nk?nk.visa.eur*n:0;
+  const est=f.est||(T.own?true:Party.quote(priceData(T,''),F.party.adults,F.party.ages).est);
+  return {f,nk,n,est,trip:f.trip,cheap:f.cheap.price,sum:f.cheap.total,extras:x,total:f.cheap.total+x,fastTotal:f.fast.total+x}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>glue(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Balken je Tag: Höhe = Transferstunden, Farbe = Tagestyp
@@ -93,4 +100,4 @@ const themeJs=`
 // Woran build.js erkennt, ob die in data/osm/ abgelegte Strecke eines Tages noch zur Reisedatei passt
 const routeKey=(T,d)=>{const c=x=>{const p=typeof x==='string'?(T.places[x].real||T.places[x].c):x;return p.map(v=>v.toFixed(4)).join(',')};
  return d.route.map(c).join(';')+'|'+d.route.slice(1).map((_,i)=>(d.legs||[])[i]||'road').join(',')};
-module.exports={own,tripAt,routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};
+module.exports={own,endpreis,NK,tripAt,routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};

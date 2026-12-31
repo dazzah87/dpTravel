@@ -77,6 +77,8 @@ hotels:{
 },
 lastNight:'Heimflug ab Osaka',finTonight:'11 Nächte in <b>3 Unterkünften</b>',finOf:'Tage, 3 Unterkünfte',
 included:['11 Übernachtungen in drei Unterkünften, zwei davon Apartments mit Küche','Shinkansen von Tokio nach Kyoto mit reservierten Plätzen','Direktzug zum Fuji und zurück','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Kyoto nach Osaka','Eintritte für die genannten Ziele','Frühstück aus Bäckerei, Café oder Supermarkt','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
+// endNotIncluded: was im Endpreis der Seite sicher fehlt, aber keinen festen Betrag hat; steht dort vor der allgemeinen Liste
+endNotIncluded:'Übernachtungssteuern der Städte (wenige Euro je Nacht)',
 notIncluded:'An- und Abreise, Mittag- und Abendessen, Reiseleitung, Übernachtungssteuern der Städte (wenige Euro je Nacht), Versicherung. Anders als beim Veranstalter gibt es keinen Ansprechpartner vor Ort, keine Führung am ersten Tag und keine Absicherung als Pauschalreise.',
 own:{
  asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'10.10.–21.10.2027',

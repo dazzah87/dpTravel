@@ -227,6 +227,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .own tr.grp th{padding-top:16px;font-weight:700;color:var(--ink)}
 .own tr.grp .badge{margin-left:6px;font-weight:600}
 .own tr.tot>*{border-top:2px solid var(--ink);font-weight:700}
+.own tr.tot .sub{font-weight:400}
 .overview{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .overview h2{font-size:1.3rem}
 .overview td,.overview th{text-align:left;white-space:normal;vertical-align:top}
@@ -344,6 +345,14 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   </table></div>
 </section>
 <ul class="stats" aria-label="Reise auf einen Blick"><li><b>12 Tage</b><span>selbst gebucht, eigener Entwurf, kein Veranstalter</span></li><li><b>2 Hotelwechsel</b><span>3 Unterkünfte</span></li><li><b>13 Std. Transfer</b><span>längste Etappe 4 Std. an Tag 4</span></li><li><b>6 freie Tage</b><span>2 Programmtage, 4 Reisetage</span></li><li><b>+8 Std.</b><span>Zeitverschiebung, in der Sommerzeit +7</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Ab Berlin nach Tokio mit einem Umstieg ab rund 16 Std.; zurück ab Osaka (Kansai) mit Umstieg ab rund 17 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 20.03.–02.04.2027 (Stand 31.12.2026)</b><span><span class="fl"><strong>Günstigster Flug 5.493 €</strong>, <b class="tot">mit Reise 10.513 €</b><span class="legs">Hin 20.03. BER → HND, Japan Airlines, 21:40 bis 22:55 (+1), 1 Stopp (Doha), 17 Std. 15 Min.<br>Zurück 01.04. KIX → BER, Japan Airlines, 22:15 bis 08:05 (+1), 1 Stopp (Helsinki), 16 Std. 50 Min.<br>Preis von LetsFG</span></span><span class="fl"><strong>Schnellster Flug 7.464 €</strong>, <b class="tot">mit Reise 12.484 €</b><span class="legs">Hin 20.03. BER → HND, Air France, 06:50 bis 06:50 (+1), 1 Stopp (Paris), 16 Std.<br>Zurück 01.04. KIX → BER, KLM, 11:55 bis 22:15, 1 Stopp (Amsterdam), 17 Std. 20 Min.<br>Preis von LetsFG</span></span><span class="fl"><span class="legs">Der schnellste Flug ist derselbe wie bei C (7.272 € ohne Aufgabegepäck, mit Gepäck laut LetsFG ab 192 € mehr, eingerechnet); sein Rückflug startet um 11:55, damit entfiele der letzte Tag in Osaka. Der günstigste landet erst um 22:55 und passt hier, weil am ersten Tag nichts geplant ist; bei C ist er deshalb nicht gewählt. Aufgabegepäck ist bei ihm im Preis. Beide auf einem Ticket, je ein Umstieg.</span></span></span></li></ul>
+<section class="box cost" aria-label="Endpreis">
+    <h2>Endpreis für uns</h2>
+    <p class="ownsum"><b id="endTotal">rund 10.513 €</b><span class="small"><span id="endWho">für 2 Erwachsene + 1 Kind (6 J.)</span>, 20.03.–02.04.2027, mit den günstigsten Flügen ab Berlin (BER), Einreise und Visa. Stand 31.12.2026</span></p>
+    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody><tr><td><div class="it"><span>Reise, selbst gebucht</span><span class="sub">eigene Rechnung unten, teils geschätzt</span></div></td><td>5.020</td></tr><tr><td><div class="it"><span>Flüge, günstigste</span><span class="sub">BER → HND und KIX → BER, mit Aufgabegepäck</span></div></td><td id="endFl">5.493</td></tr><tr class="tot"><td><div class="it"><span>Reise und Flüge</span><span class="sub">der Endpreis im Vergleich</span></div></td><td id="endSum">10.513</td></tr><tr><td><div class="it"><span>Einreise und Visa</span><span class="sub"><span id="endXn"></span>keine Gebühren. Quelle: <a href="https://www.auswaertiges-amt.de/de/reiseundsicherheit/japansicherheit-213032" target="_blank" rel="noopener">Auswärtiges Amt, Japan</a></span></div></td><td id="endX">0</td></tr><tr class="tot"><td><div class="it"><span>Endpreis mit Einreise und Visa</span></div></td><td id="endAll">10.513</td></tr></tbody></table></div>
+    <p class="small">Mit den schnellsten Flügen statt der günstigsten: <span id="endFast">rund 12.484 €</span>. Beide Flüge stehen oben bei den Kennzahlen.</p>
+    <p class="small">Japan: bis 90 Tage ohne Visum, Gebühren für die Einreise nennt das Auswärtige Amt nicht.</p>
+    <p class="small">Nicht enthalten, weil sich dafür kein sicherer Betrag nennen lässt: Übernachtungssteuern der Städte (wenige Euro je Nacht), Mahlzeiten außerhalb des Programms, Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet.</p>
+</section>
 <section class="more">
   <div class="box">
     <h2>Was anders ist als beim Veranstalter</h2>
@@ -696,11 +705,22 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  try{const st=JSON.parse(localStorage.getItem('dptravel-party'));if(st&&Array.isArray(st.ages)){const low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi)),n=Array(cols).fill(0),ages=st.ages.map(Number);
   ages.forEach(a=>{n[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++});const adults=Math.max(0,Math.min(9-n[0],Math.round(+st.adults||0)));n[0]+=adults;
   n.forEach((v,i)=>{$('calcN'+i).value=v});carried={n,adults,ages}}}catch{}
+ // Ohne übernommene Gruppe gilt die Startgruppe mit dem Alter der Kinder
+ if(!carried)carried=T.calc.start;
+ // Endpreis über dem Rechner: dieselbe Gruppe, aber immer die Reisezeit des Flugtermins
+ const num=v=>v.toLocaleString('de-DE'),end=(people,adults,ages,same)=>{if(!F||!$('endTotal'))return;
+  const q=people?Party.quote(Object.assign({},P,{season:F.season}),adults,ages):{ok:false,why:'Bitte Personen eintragen'},set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  $('endWho').textContent=!people?q.why:!q.ok?'für '+people+(people===1?' Person':' Personen')+': '+q.why:'für '+(same?Party.label(adults,ages):people+(people===1?' Person':' Personen'));
+  if(!q.ok){for(const id of ['endTotal','endTrip','endFl','endSum','endX','endAll','endFast'])set(id,'–');return}
+  const r=q.est||q.flEst?'rund ':'',x=q.extras||0;
+  set('endTotal',r+eur(q.trip+q.cheap+x));set('endTrip',num(q.trip));set('endFl',num(q.cheap));set('endSum',num(q.trip+q.cheap));set('endX',num(x));set('endAll',num(q.trip+q.cheap+x));
+  set('endXn',x?people+' × '+eur(P.extras.visa)+', ':'');set('endFast',r+eur(q.trip+q.fast+x))};
  const cnt=i=>Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));
  // Gerechnet wird mit party.js wie im Vergleich. Die Felder nennen nur die Altersstufe: ohne übernommenes Alter zählt das jüngste der Stufe.
  const upd=()=>{const si=P.rows[+$('calcSeason').value]?+$('calcSeason').value:0,n=Array.from({length:cols},(_,i)=>cnt(i)),people=n.reduce((a,v)=>a+v,0);
   const same=carried&&carried.n.every((v,i)=>v===n[i]),adults=same?carried.adults:n[0],ages=same?carried.ages:[].concat(...B.map(b=>Array(n[b.col]).fill(b.lo)));
   const q=Party.quote(Object.assign({},P,{season:si}),adults,ages),fl=$('calcFlight');
+  end(people,adults,ages,same);
   if(!people||!q.ok){$('calcTotal').textContent=people?'–':eur(0);$('calcNote').textContent=people?q.why:'Bitte Personen eintragen';if(fl)fl.hidden=true;return}
   $('calcTotal').textContent=(q.est?'rund ':'')+eur(q.trip);
   $('calcNote').textContent='für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge.'+(q.notes.length?(q.est?' Geschätzt: ':' Hinweis: ')+q.notes.join('; ')+'.':'');
