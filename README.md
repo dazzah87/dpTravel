@@ -84,4 +84,4 @@ Der Code liegt in Git, das Repository auf GitHub unter `dazzah87/dpTravel`. `nod
 Das Design-Skill [Impeccable](https://github.com/pbakaus/impeccable) (Version 4.13.22, Apache 2.0) liegt für Claude Code unter `.claude/skills/impeccable`. In Claude Code zeigt `/impeccable` die Befehle, zum Beispiel `/impeccable critique` oder `/impeccable polish`.
 
 - Einmal je Projekt: `/impeccable init` schreibt `PRODUCT.md`, `/impeccable document` schreibt `DESIGN.md`. Beide gehören ins Repository.
-- Der Design-Hook und die Subagenten fehlen bei dieser Kopie. `npx impeccable install` im Projektordner ergänzt sie, `npx impeccable update` aktualisiert das Skill.
+- Der Design-Hook ist in `.claude/settings.json` eingerichtet. Die Subagenten fehlen bei dieser Kopie; `npx impeccable install` im Projektordner ergänzt sie, `npx impeccable update` aktualisiert das Skill.
