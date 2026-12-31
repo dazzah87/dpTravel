@@ -177,15 +177,15 @@ function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.s
     '    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody>'+rows+
     '<tr class="tot"><td>Zwischensumme</td><td>'+num(OWN.sub)+'</td></tr>'+(OWN.buf?'<tr><td><div class="it"><span>Aufschlag '+Math.round(o.buffer*100)+'\u00a0%</span><span class="sub">'+esc(o.bufferNote||'Buchungsgebühren, Wechselkurse, Unvorhergesehenes')+'</span></div></td><td>'+num(OWN.buf)+'</td></tr>':'')+
     '<tr class="tot"><td>Gesamt, auf 10\u00a0€ gerundet</td><td>'+num(OWN.total)+'</td></tr></tbody></table></div>\n'+
-    (o.notes||[]).map(n=>'    <p class="small">'+esc(n)+'</p>\n').join('')+'    '+cmp}
+    (o.notes||[]).map(n=>'    <p class="small">'+esc(n)+'</p>\n').join('')+(o.travel?yearNote():'')+'    '+cmp}
 // Endpreis mit allem, was sich sicher beziffern lässt: Reise, günstigste Flüge, Einreise und Visa. Dieselben Zahlen wie im Vergleich.
 // Bei Reisen mit Preisrechner rechnet engine.js die Felder mit id für eine andere Reisegruppe neu.
 // Reisejahr (jahr.js): gehört die Reise dazu, nennt die Seite die anderen Reisen des Jahres und die Summe aller Endpreise mit Einreise und Visa
-function yearNote(E){const Y=M.year();if(!Y||!Y.items.some(x=>x.slug===T.slug))return '';
+function yearNote(){const Y=M.year();if(!Y||!Y.items.some(x=>x.slug===T.slug))return '';
   const o=Y.items.filter(x=>x.slug!==T.slug);if(!o.length)return '';
-  return '    <p class="small"><b>'+esc(Y.label)+':</b> Dazu '+(o.length>1?'kommen':'kommt')+' '+o.map(x=>esc(x.name)+' mit rund '+M.eur(x.total)+' ('+esc(x.dates)+(x.note?', '+esc(x.note):'')+')').join(', ').replace(/, (?=[^,]*$)/,o.length>1?' und ':', ')+'. Zusammen mit dieser Reise sind das <b>rund '+M.eur(Y.total)+'</b> für '+esc(M.partyLabel)+', jeweils mit den günstigsten Flügen, Einreise und Visa'+(o.some(x=>x.travel)?' oder dem Nachtzug':'')+'.'+(Y.open?' '+esc(Y.open)+'.':'')+'</p>\n'}
+  return '    <p class="small"><b>'+esc(Y.label)+':</b> Dazu '+(o.length>1?'kommen':'kommt')+' '+M.Party.list(o.map(x=>esc(x.name)+' mit rund '+M.eur(x.total)+' ('+esc(x.dates)+(x.note?', '+esc(x.note):'')+')'))+'. Zusammen mit dieser Reise sind das <b>rund '+M.eur(Y.total)+'</b> für '+esc(M.partyLabel)+', jeweils mit den günstigsten Flügen, Einreise und Visa'+(o.some(x=>x.travel)?' oder dem Nachtzug':'')+'.'+(Y.open?' '+esc(Y.open)+'.':'')+'</p>\n'}
 function endBox(){const E=M.endpreis(T);if(!E)return '';
-  const num=n=>n.toLocaleString('de-DE'),f=E.f,fx=(M.F.trips[T.slug]&&M.F.trips[T.slug].extra)||(M.F.trips[T.basis]||{}).extra,nk=E.nk,src=k=>link(M.NK.sources[k][1],M.NK.sources[k][0]);
+  const num=n=>n.toLocaleString('de-DE'),f=E.f,fx=f.extra,nk=E.nk,src=k=>link(M.NK.sources[k][1],M.NK.sources[k][0]);
   const row=(a,b,v,id,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td><div class="it"><span>'+a+'</span>'+(b?'<span class="sub">'+b+'</span>':'')+'</div></td><td'+(id?' id="'+id+'"':'')+'>'+num(v)+'</td></tr>';
   return '\n<section class="box cost" aria-label="Endpreis">\n    <h2>Endpreis für uns</h2>\n'+
    '    <p class="ownsum"><b id="endTotal">'+(E.est?'rund ':'')+M.eur(E.total)+'</b><span class="small"><span id="endWho">für '+esc(M.partyLabel)+'</span>, '+esc(f.dates)+', mit '+(FLSAME?'':'den günstigsten ')+'Flügen ab '+esc(M.F.from)+(nk?', Einreise und Visa':'')+'. Stand '+esc(M.F.asOf)+'</span></p>\n'+
@@ -197,7 +197,7 @@ function endBox(){const E=M.endpreis(T);if(!E)return '';
     row('Endpreis mit Einreise und Visa','',E.total,'endAll','tot'):'')+'</tbody></table></div>\n'+
    (FLSAME?'':'    <p class="small">Mit den schnellsten Flügen statt der günstigsten: <span id="endFast">'+(E.est?'rund ':'')+M.eur(E.fastTotal)+'</span>. Beide Flüge stehen oben bei den Kennzahlen.</p>\n')+
    (nk?'    <p class="small">'+esc(nk.visa.text+(!OWN&&nk.visa.agency?' '+nk.visa.agency:''))+(E.extras?' '+esc(nk.visa.fx||M.NK.fx)+'; der Betrag in Euro schwankt mit dem Kurs.':'')+'</p>\n':'    <p class="small">Gebühren für Einreise und Visa sind für diese Reise nicht recherchiert.</p>\n')+
-   yearNote(E)+
+   yearNote()+
    '    <p class="small">Nicht enthalten, weil sich dafür kein sicherer Betrag nennen lässt: '+(T.endNotIncluded?esc(T.endNotIncluded)+', ':'')+(/Essen|Mahlzeit/.test(T.endNotIncluded||'')?'':'Mahlzeiten außerhalb des Programms, ')+'Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet.</p>\n</section>'}
 const PRICE_TPL='<h2>Was kostet es für uns?</h2>\n    <div class="calc" id="calc" role="group" aria-label="Preisrechner">\n      <div class="fields">{{CALC_FIELDS}}</div>\n      <p class="sum"><output id="calcTotal" for="calcSeason">{{CALC_TOTAL}}</output><span class="small" id="calcNote">{{CALC_NOTE}}</span></p>\n      <p class="small" id="calcFlight" hidden></p>\n    </div>\n    <details id="priceTable">\n      <summary>Alle Preise pro Person in Euro</summary>\n      <div class="tablewrap">\n        <table>\n          <thead><tr>{{P_HEAD}}</tr></thead>\n          <tbody>{{P_ROWS}}</tbody>\n        </table>\n      </div>\n    </details>\n    <p class="small">{{P_NOTE}}</p>';
 const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');

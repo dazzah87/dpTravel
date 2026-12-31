@@ -355,6 +355,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
     <p class="small">Hotelpreis: Angebot von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, abgerufen am 31.12.2026. Er ändert sich täglich; ob er stornierbar ist und welche Betten im Zimmer stehen, zeigt die Suche nicht.</p>
     <p class="small">Eintritte mit festem Preis stammen aus den Preislisten für 2027 oder dem Stand von heute und sind nicht für euren Tag zugesagt.</p>
     <p class="small">Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe.</p>
+    <p class="small"><b>Reisejahr 2027:</b> Dazu kommen D: New York im Frühjahr mit rund 6.419 € (27.04.–04.05.2027) und C3: Japan entschleunigt im Herbst mit rund 6.708 € (09.10.–22.10.2027). Zusammen mit dieser Reise sind das <b>rund 14.917 €</b> für 2 Erwachsene + 1 Kind (6 J.), jeweils mit den günstigsten Flügen, Einreise und Visa.</p>
     
 </section>
 <section class="more">
@@ -437,7 +438,7 @@ function view(Ps,adults,ages){
   say('family','Günstiger ohne Flug, günstigste Reisezeit');
   if(hasFl){say('cheapTotal','Günstiger mit dem günstigsten Flug');say('fastTotal','Günstiger mit dem schnellsten Flug')}
   if(defs.withExtras)say('withExtras','Günstiger mit dem günstigsten Flug, Einreise und Visa');
-  const s=Ps[0].searched,notes=Q.map((q,i)=>q.notes.length?Ps[i].name+': '+q.notes.join('; ')+'.':'').filter(Boolean);
+  const s=(Ps[0]||{}).searched,notes=Q.map((q,i)=>q.notes.length?Ps[i].name+': '+q.notes.join('; ')+'.':'').filter(Boolean);
   if(hasFl&&Q.some(q=>q.ok&&q.flEst))notes.push('Flugpreise hochgerechnet: Gesucht wurde für '+s.adults+' Erwachsene + '+s.children+' Kind (2 bis 11 Jahre), daraus der Preis je Sitz mal Zahl der Reisenden. Der echte Preis für diese Gruppe kann abweichen.');
   return {party:label(adults,ages),rows,wins,vals,verdict,notes:notes.join(' ')}}
 const api={eur,label,list,quote,view};

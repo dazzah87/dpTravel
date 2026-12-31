@@ -71,7 +71,9 @@ const dSave=(d,i)=>{const f=FL[i].cheap.raw,v=d?d.agency+f-r10(d.total+f):0;retu
 // Spalten: je Reise die Fassung des Veranstalters (A), dieselbe Route selbst gebucht aus diy.js (A1) und eigene Entwürfe, die auf ihr beruhen (A2 ...).
 // val: feste Beträge der eigenen Fassungen, sie gelten nur für die Gruppe aus diy.js. base: Spalte der Reise; df: Spalte mit denselben Flügen (-1 = eigene Flüge)
 const short=t=>esc(t.title.replace(/\s*Reiseverlauf$/,'')),cols=[];
-for(const o of hasFl?solos:[]){const tr=o.own.travel,f=tr?null:M.flights(o),O=M.own(o);if(!f&&!tr){console.warn('Hinweis: '+o.slug+' hat keine Flüge in flights.js und fehlt deshalb im Vergleich.');continue}
+// Fehlen einer Veranstalterreise die Flüge (hasFl), zeigt der Vergleich keine Flugpreise; Spalten, die an Flügen hängen, entfallen dann mit Hinweis. Eine Reise mit own.travel bleibt
+if(!hasFl)console.warn('Hinweis: In flights.js fehlen Flüge für '+trips.filter((t,i)=>!FL[i]).map(t=>t.slug).join(', ')+'. Der Vergleich zeigt deshalb keine Flugpreise'+((x=>x.length?' und lässt diese Spalten weg: '+x.join(', '):''))([...solos.filter(o=>!o.own.travel),...owns].map(o=>o.slug))+'.');
+for(const o of solos){const tr=o.own.travel,f=tr?null:M.flights(o),O=M.own(o);if(!tr&&!hasFl)continue;if(!f&&!tr){console.warn('Hinweis: '+o.slug+' hat keine Flüge in flights.js und fehlt deshalb im Vergleich.');continue}
  if(!(o.own.party.adults===D.party.adults&&String(o.own.party.ages)===String(D.party.ages))){console.error(o.slug+': own.party passt nicht zu party in diy.js. Beides auf dieselbe Gruppe bringen.');process.exit(1)}
  // own.travel (Paris im Nachtzug): Die Anreise steckt in der Rechnung, Flüge gibt es nicht; ohne Eintrag in nebenkosten.js fallen keine Gebühren an
  const nk=NK.trips[o.slug];if(hasNk&&!nk&&!tr){console.error('nebenkosten.js: Eintrag fehlt für '+o.slug);process.exit(1)}
@@ -369,7 +371,7 @@ ${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepä
 </section>
 ${yearBox}
 <section class="box"><h2>Die Reise im Vergleich</h2><div class="tablewrap">${table}</div>
-<p class="small">Transferzeit: Summe der Zeiten in Fahrzeug, Bahn und Boot von Ort zu Ort und bei Ausflügen, ohne Flüge und ohne Wege innerhalb einer Stadt. Wo der Anbieter keine Zeit nennt, ist sie geschätzt; das steht dann am Tag auf der Seite der Reise. Die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(trips[0].ratingsAsOf||trips[0].stand)}.</p>
+<p class="small">Transferzeit: Summe der Zeiten in Fahrzeug, Bahn und Boot von Ort zu Ort und bei Ausflügen, ohne Flüge und ohne Wege innerhalb einer Stadt. Wo der Anbieter keine Zeit nennt, ist sie geschätzt; das steht dann am Tag auf der Seite der Reise. Die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, Stand ${esc(((t)=>t.ratingsAsOf||t.stand||'')(trips[0]||solos[0]||{}))}.</p>
 </section>
 ${verdict.length?'<section class="box" id="verdict"><h2>Was die Zahlen sagen</h2><ul class="verdict">'+verdict.join('')+'</ul></section>':''}
 ${nkBox}

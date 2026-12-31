@@ -394,7 +394,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
     <p class="small">Bahnpreise mit festem Preis stammen aus den genannten Quellen und sind nicht für euren Termin zugesagt; Fahrpläne und Preise für Oktober 2027 stehen noch nicht fest. Kinder von 6 bis 11 Jahren zahlen in Japan die Hälfte.</p>
     <p class="small">Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe.</p>
     <p class="small">Ferienwohnungen über Airbnb konnte ich nicht mit Preisen abrufen. Seit dem Gesetz von 2018 brauchen sie eine Registrierung, das Angebot ist kleiner als bei eurer Reise 2017. Die Apartmenthotels hier bieten dasselbe (Küche, Waschmaschine, Platz) mit Rezeption und Gepäckaufbewahrung.</p>
-    <p class="small">Zum Vergleich: C: Japan for family, 12 Tage kostet beim Veranstalter für dieselbe Gruppe zu eurem Termin laut Preistabelle 8.895 €, dieselbe Route mit sechs Unterkünften selbst gebucht zum Termin 20.03.–02.04.2027 rund 6.130 € (eigene Recherche, Stand 31.12.2026).</p>
+    <p class="small">Zum Vergleich: C: Japan for family, 12 Tage kostet beim Veranstalter für dieselbe Gruppe zu eurem Termin laut Preistabelle 8.895 €, dieselbe Route mit sechs Unterkünften selbst gebucht zum Termin 20.03.–01.04.2027 rund 6.130 € (eigene Recherche, Stand 31.12.2026).</p>
 </section>
 <p class="small foot">Eigener Entwurf nach der Reise <a href="https://www.familien-reisen.com/privatreisen/japan-for-family-individuell/" target="_blank" rel="noopener">Japan for family, 12 Tage</a> von <span class="nw">familien-reisen.com</span>, kein Angebot eines Veranstalters. Stand 31.12.2026. Hotelbewertungen: Google, Stand 31.12.2026. Karte: Natural Earth.</p>
 </main>
@@ -451,7 +451,7 @@ function view(Ps,adults,ages){
   say('family','Günstiger ohne Flug, günstigste Reisezeit');
   if(hasFl){say('cheapTotal','Günstiger mit dem günstigsten Flug');say('fastTotal','Günstiger mit dem schnellsten Flug')}
   if(defs.withExtras)say('withExtras','Günstiger mit dem günstigsten Flug, Einreise und Visa');
-  const s=Ps[0].searched,notes=Q.map((q,i)=>q.notes.length?Ps[i].name+': '+q.notes.join('; ')+'.':'').filter(Boolean);
+  const s=(Ps[0]||{}).searched,notes=Q.map((q,i)=>q.notes.length?Ps[i].name+': '+q.notes.join('; ')+'.':'').filter(Boolean);
   if(hasFl&&Q.some(q=>q.ok&&q.flEst))notes.push('Flugpreise hochgerechnet: Gesucht wurde für '+s.adults+' Erwachsene + '+s.children+' Kind (2 bis 11 Jahre), daraus der Preis je Sitz mal Zahl der Reisenden. Der echte Preis für diese Gruppe kann abweichen.');
   return {party:label(adults,ages),rows,wins,vals,verdict,notes:notes.join(' ')}}
 const api={eur,label,list,quote,view};
