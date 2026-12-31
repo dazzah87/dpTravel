@@ -531,7 +531,7 @@
       },
       {
         "name": "The Rollen Rule",
-        "body": "Farben werden nur über die Variablen `--bg`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--route`, `--land`, `--sea`, `--river`, `--hill` gesetzt. Jede Variable hat einen hellen und einen dunklen Wert, feste Farbwerte im CSS brechen das dunkle Design.",
+        "body": "Farben werden nur über die Variablen `--bg`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--route`, `--land`, `--sea`, `--river`, `--hill`, `--gain` gesetzt. `--gain` ist das Grün der Ersparnis-Marke im Vergleich (Grün `#1f8a4c`, zu 20 % mit `--ink` gemischt, damit es dem hellen und dunklen Schema folgt) und steht nur dort. Jede Variable hat einen hellen und einen dunklen Wert, feste Farbwerte im CSS brechen das dunkle Design.",
         "section": "colors"
       },
       {

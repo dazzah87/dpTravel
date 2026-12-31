@@ -12,7 +12,7 @@
 <style>/* Layout: Kopfzeile, Bühne aus Karte (links) und Tageskarte (rechts), darunter Zeitleiste mit Hotelnächten, dann Leistungen und Preise */
 :root{color-scheme:light dark;
 --bg:#eef2ec;--land:#dde7d6;--sea:#b6d6da;--river:#7fb6c4;--ink:#16302b;--muted:#4f635d;--accent:#e08a1e;--route:#c2410c;--card:#fbfcf9;--line:#c7d3c6;--hill:#c9d8c2;
---display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+--gain:color-mix(in srgb,#1f8a4c 80%,var(--ink));--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 /* Bewegungswerte aus den transitions.dev-Rezepten */
 --ease-out:cubic-bezier(0.22,1,0.36,1);--page-slide-dur:250ms;--page-slide-distance:8px;--page-blur:3px;
 --text-swap-dur:150ms;--text-swap-translate-y:4px;--text-swap-blur:2px;--text-swap-ease:ease-in-out;
@@ -33,6 +33,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0
 ::selection{background:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink)}
 p,li,dd,dt,td{text-wrap:pretty}
 .wrap{container-type:inline-size;max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
+main{display:contents}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--route);outline-offset:2px}
@@ -55,8 +56,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .river.thin{stroke-width:calc(2px*var(--s));opacity:.75}
 .ghost{fill:none;stroke:var(--route);opacity:.4;stroke-width:calc(2px*var(--s));stroke-linecap:round;stroke-dasharray:calc(1px*var(--s)) calc(7px*var(--s))}
 .river{fill:none;stroke:var(--river);stroke-width:calc(3.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
-.geo{font-family:var(--display);font-weight:700;letter-spacing:.22em;fill:var(--muted);opacity:.45;font-size:calc(17px*var(--s));text-anchor:middle}
-.geo.small{font-size:calc(11.5px*var(--s));letter-spacing:.1em;font-style:italic;opacity:.7}
+.geo{font-family:var(--display);font-weight:700;letter-spacing:.22em;fill:var(--muted);opacity:.85;font-size:calc(17px*var(--s));text-anchor:middle}
+.geo.small{font-size:calc(14px*var(--s));letter-spacing:.06em;font-style:italic;fill:var(--ink);opacity:.8}
 .geo.inset{text-anchor:start}
 .seg{fill:none;stroke:var(--route);stroke-width:calc(4.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
 .seg.done{opacity:.6;stroke-width:calc(3px*var(--s))}
@@ -166,7 +167,7 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 @container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px}}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.box h3{font-size:1.3rem}
+.box h2{font-size:1.3rem}
 .box ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
@@ -214,7 +215,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .calc output{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
 .calc .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .overview{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.overview h3{font-size:1.3rem}
+.overview h2{font-size:1.3rem}
 .overview td,.overview th{text-align:left;white-space:normal;vertical-align:top}
 .overview td:first-child{font-weight:700;white-space:nowrap}
 .overview a,.meta a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
@@ -234,7 +235,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .player{display:flex;flex-direction:column;gap:10px}
 .ctrl .legend{margin-left:auto}
 .player .line button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;height:62px;padding:4px 5px 5px}
-.line button .bh{position:relative;display:block;height:calc(4px + var(--h)*28px);border-radius:3px;background:var(--k)}
+.line button .bh{position:relative;display:block;height:calc(4px + var(--h)*28px);border-radius:3px;background:var(--k);outline:1.5px solid var(--card)}
 .player .line button i{text-align:center}
 .overview b.ort{display:block}
 .overview td.inn a{display:inline-block;padding:5px 0}
@@ -280,6 +281,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   </div>
   <button type="button" class="settings" role="switch" aria-checked="false" aria-label="Dunkle Darstellung"><span>Hell</span><span>Dunkel</span></button>
 </header>
+<main>
 <section class="stage" aria-label="Animierter Reiseverlauf">
   <div class="mapbox">
     <svg id="map" viewBox="0 0 960 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karte von Bali mit Ausschnitt für Singapur und der Reiseroute">
@@ -311,8 +313,8 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 <section class="player" aria-label="Steuerung und Zeitleiste">
   <div class="ctrl">
     <button class="play" id="play" type="button">Abspielen</button>
-    <button id="prev" type="button" aria-label="Vorheriger Tag">Zurück</button>
-    <button id="next" type="button" aria-label="Nächster Tag">Weiter</button>
+    <button id="prev" type="button" aria-label="Zurück, vorheriger Tag">Zurück</button>
+    <button id="next" type="button" aria-label="Weiter, nächster Tag">Weiter</button>
     <button id="all" type="button" aria-pressed="false">Ganze Route</button>
     <ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Transferzeit</li></ul>
   </div>
@@ -320,16 +322,16 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   <div class="line" id="stays" aria-hidden="true"></div>
 </section>
 <section class="overview" aria-label="Alle Tage">
-  <h3>Alle Tage und Unterkünfte</h3>
+  <h2>Alle Tage und Unterkünfte</h2>
   <div class="tablewrap"><table>
     <thead><tr><th scope="col">Tag</th><th scope="col">Ort und Programm</th><th scope="col">Unterkunft</th><th scope="col">Unterwegs</th></tr></thead>
-    <tbody><tr><td><span class="k k-travel"></span>1</td><td><b class="ort">Singapur</b><span class="sub">Ankommen in der Gartenstadt</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Parkroyal%20Collection%20Marina%20Bay&amp;query_place_id=ChIJi3Yo3omn2EcRlEZHa2dwQfQ" target="_blank" rel="noopener">Parkroyal Collection Marina Bay</a><span class="sub">2 Nächte, Bewertung 4,5 von 5 bei Google</span></td><td>Transfer ca. 20 Min.</td></tr><tr><td><span class="k k-free"></span>2</td><td><b class="ort">Singapur</b><span class="sub">Ein freier Tag in der Stadt</span></td><td>auf eigene Faust</td></tr><tr><td><span class="k k-travel"></span>3</td><td><b class="ort">Singapur → Munduk</b><span class="sub">Flug nach Bali und hinauf in die Berge</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Munduk%20Moding%20Plantation&amp;query_place_id=ChIJYzNOU-qF0S0Rg1Ffx-KJ4ws" target="_blank" rel="noopener">Munduk Moding Plantation</a><span class="sub">2 Nächte, Bewertung 4,9 von 5 bei Google</span></td><td>Flug, dann Transfer ca. 3 Std.</td></tr><tr><td><span class="k k-free"></span>4</td><td><b class="ort">Munduk</b><span class="sub">Ein freier Tag im Hochland</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>5</td><td><b class="ort">Munduk → Ubud</b><span class="sub">Reisterrassen und Tempel</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alaya%20Resort%20Ubud&amp;query_place_id=ChIJx5WjNWw90i0RZ5aKdoXPUzE" target="_blank" rel="noopener">Alaya Resort Ubud</a><span class="sub">3 Nächte, Bewertung 4,7 von 5 bei Google</span></td><td>Transfer ca. 2 Std.</td></tr><tr><td><span class="k k-program"></span>6</td><td><b class="ort">Ubud</b><span class="sub">Natur und Dorfleben</span></td><td>kurze Transfers</td></tr><tr><td><span class="k k-free"></span>7</td><td><b class="ort">Ubud</b><span class="sub">Ein freier Tag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>8</td><td><b class="ort">Ubud → Nusa Lembongan</b><span class="sub">Mit dem Schnellboot auf die Insel</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Indiana%20Kenanga&amp;query_place_id=ChIJOxNgZgtt0i0RAOajrmmedKs" target="_blank" rel="noopener">Indiana Kenanga</a><span class="sub">3 Nächte, Bewertung 4,5 von 5 bei Google</span></td><td>Transfer und Boot, zusammen ca. 3,5 Std.</td></tr><tr><td><span class="k k-program"></span>9</td><td><b class="ort">Nusa Lembongan</b><span class="sub">Ausflug nach Nusa Penida</span></td><td>Boot und Fahrzeug</td></tr><tr><td><span class="k k-free"></span>10</td><td><b class="ort">Nusa Lembongan</b><span class="sub">Ein freier Inseltag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>11</td><td><b class="ort">Nusa Lembongan → Sanur</b><span class="sub">Zurück nach Bali und Foodie-Tour</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tandjung%20Sari&amp;query_place_id=ChIJE1FtcMtB0i0RfMFyoRR-wOM" target="_blank" rel="noopener">Tandjung Sari</a><span class="sub">2 Nächte, Bewertung 4,7 von 5 bei Google</span></td><td>Fähre, dann Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-free"></span>12</td><td><b class="ort">Sanur</b><span class="sub">Ein Strandtag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>13</td><td><b class="ort">Sanur → Flughafen Denpasar</b><span class="sub">Heimflug oder Verlängerung</span></td><td class="inn">Heimflug oder Verlängerung</td><td>Transfer ca. 30 Min. bis 1 Std.</td></tr></tbody>
+    <tbody><tr><td><span class="k k-travel"></span>1<span class="sr">, Reisetag</span></td><td><b class="ort">Singapur</b><span class="sub">Ankommen in der Gartenstadt</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Parkroyal%20Collection%20Marina%20Bay&amp;query_place_id=ChIJi3Yo3omn2EcRlEZHa2dwQfQ" target="_blank" rel="noopener">Parkroyal Collection Marina Bay</a><span class="sub">2 Nächte, Bewertung 4,5 von 5 bei Google</span></td><td>Transfer ca. 20 Min.</td></tr><tr><td><span class="k k-free"></span>2<span class="sr">, Frei</span></td><td><b class="ort">Singapur</b><span class="sub">Ein freier Tag in der Stadt</span></td><td>auf eigene Faust</td></tr><tr><td><span class="k k-travel"></span>3<span class="sr">, Reisetag</span></td><td><b class="ort">Singapur → Munduk</b><span class="sub">Flug nach Bali und hinauf in die Berge</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Munduk%20Moding%20Plantation&amp;query_place_id=ChIJYzNOU-qF0S0Rg1Ffx-KJ4ws" target="_blank" rel="noopener">Munduk Moding Plantation</a><span class="sub">2 Nächte, Bewertung 4,9 von 5 bei Google</span></td><td>Flug, dann Transfer ca. 3 Std.</td></tr><tr><td><span class="k k-free"></span>4<span class="sr">, Frei</span></td><td><b class="ort">Munduk</b><span class="sub">Ein freier Tag im Hochland</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>5<span class="sr">, Reisetag</span></td><td><b class="ort">Munduk → Ubud</b><span class="sub">Reisterrassen und Tempel</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Alaya%20Resort%20Ubud&amp;query_place_id=ChIJx5WjNWw90i0RZ5aKdoXPUzE" target="_blank" rel="noopener">Alaya Resort Ubud</a><span class="sub">3 Nächte, Bewertung 4,7 von 5 bei Google</span></td><td>Transfer ca. 2 Std.</td></tr><tr><td><span class="k k-program"></span>6<span class="sr">, Programm</span></td><td><b class="ort">Ubud</b><span class="sub">Natur und Dorfleben</span></td><td>kurze Transfers</td></tr><tr><td><span class="k k-free"></span>7<span class="sr">, Frei</span></td><td><b class="ort">Ubud</b><span class="sub">Ein freier Tag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>8<span class="sr">, Reisetag</span></td><td><b class="ort">Ubud → Nusa Lembongan</b><span class="sub">Mit dem Schnellboot auf die Insel</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Indiana%20Kenanga&amp;query_place_id=ChIJOxNgZgtt0i0RAOajrmmedKs" target="_blank" rel="noopener">Indiana Kenanga</a><span class="sub">3 Nächte, Bewertung 4,5 von 5 bei Google</span></td><td>Transfer und Boot, zusammen ca. 3,5 Std.</td></tr><tr><td><span class="k k-program"></span>9<span class="sr">, Programm</span></td><td><b class="ort">Nusa Lembongan</b><span class="sub">Ausflug nach Nusa Penida</span></td><td>Boot und Fahrzeug</td></tr><tr><td><span class="k k-free"></span>10<span class="sr">, Frei</span></td><td><b class="ort">Nusa Lembongan</b><span class="sub">Ein freier Inseltag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>11<span class="sr">, Reisetag</span></td><td><b class="ort">Nusa Lembongan → Sanur</b><span class="sub">Zurück nach Bali und Foodie-Tour</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Tandjung%20Sari&amp;query_place_id=ChIJE1FtcMtB0i0RfMFyoRR-wOM" target="_blank" rel="noopener">Tandjung Sari</a><span class="sub">2 Nächte, Bewertung 4,7 von 5 bei Google</span></td><td>Fähre, dann Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-free"></span>12<span class="sr">, Frei</span></td><td><b class="ort">Sanur</b><span class="sub">Ein Strandtag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>13<span class="sr">, Reisetag</span></td><td><b class="ort">Sanur → Flughafen Denpasar</b><span class="sub">Heimflug oder Verlängerung</span></td><td class="inn">Heimflug oder Verlängerung</td><td>Transfer ca. 30 Min. bis 1 Std.</td></tr></tbody>
   </table></div>
 </section>
 <ul class="stats" aria-label="Reise auf einen Blick"><li><b>13 Tage</b><span>Individualreise, empfohlen ab 4 Jahren</span></li><li><b>4 Hotelwechsel</b><span>5 Unterkünfte</span></li><li><b>10,5 Std. Transfer</b><span>längste Etappe 3,5 Std. an Tag 8</span></li><li><b>5 freie Tage</b><span>2 Programmtage, 6 Reisetage</span></li><li><b>+7 Std.</b><span>Zeitverschiebung, in der Sommerzeit +6</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Ab Berlin nach Singapur mit einem Umstieg ab rund 15 Std.; zurück ab Denpasar mit Umstieg ab rund 17 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 10.07.–24.07.2027 (Stand 30.12.2026)</b><span><span class="fl"><strong>Günstigster Flug 4.430 €</strong>, <b class="tot">mit Reise 12.877 €</b><span class="legs">Hin 10.07. BER → SIN, Qatar Airways, 09:40 bis 08:50 (+1), 1 Stopp (Doha), 17 Std. 10 Min.<br>Zurück 23.07. DPS → BER, Emirates, Lufthansa, 19:45 bis 12:55 (+1), 2 Stopps (Dubai, Frankfurt), 23 Std. 10 Min.<br>Preis von Expedia, gerundet<br>Dazu Flug Singapur – Denpasar 450 €: 13.07. SIN → DPS, TransNusa, 10:55 bis 13:30, nonstop, inkl. Aufgabegepäck, Preis von LetsFG</span></span><span class="fl"><strong>Schnellster Flug 6.915 €</strong>, <b class="tot">mit Reise 15.362 €</b><span class="legs">Hin 10.07. BER → SIN, Lufthansa, 19:50 bis 16:35 (+1), 1 Stopp (München), 14 Std. 45 Min.<br>Zurück 23.07. DPS → BER, Qatar Airways, 09:55 bis 20:35, 1 Stopp (Doha), 16 Std. 40 Min.<br>Preis von LetsFG<br>Dazu Flug Singapur – Denpasar 450 €: 13.07. SIN → DPS, TransNusa, 10:55 bis 13:30, nonstop, inkl. Aufgabegepäck, Preis von LetsFG</span></span></span></li></ul>
 <section class="more">
   <div class="box">
-    <h3>Was kostet es für uns?</h3>
+    <h2>Was kostet es für uns?</h2>
     <div class="calc" id="calc" role="group" aria-label="Preisrechner">
       <div class="fields"><label>Reisezeit<select id="calcSeason"><option value="0">15.12.2026–10.01.2027</option><option value="1">11.01.–31.01.2027</option><option value="2">01.04.–30.06.2027</option><option value="3" selected>01.07.–31.08.2027</option><option value="4">01.09.–31.10.2027</option><option value="5">01.11.–14.12.2027</option><option value="6">15.12.2027–10.01.2028</option></select></label><label>Erwachsene<input type="number" id="calcN0" min="0" max="9" step="1" inputmode="numeric" value="2"></label><label>Kind 4–11 J.<input type="number" id="calcN1" min="0" max="9" step="1" inputmode="numeric" value="1"></label></div>
       <p class="sum"><output id="calcTotal" for="calcSeason">8.447 €</output><span class="small" id="calcNote">ohne Flüge und optionale Ausflüge</span></p>
@@ -347,12 +349,13 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
     <p class="small">Kinderpreis im Zimmer mit zwei Vollzahlern, saisonale Zuschläge möglich.</p>
   </div>
   <div class="box">
-    <h3>Im Preis enthalten</h3>
+    <h2>Im Preis enthalten</h2>
     <ul><li>12 Übernachtungen in ausgewählten Hotels</li><li>Frühstück täglich ab Tag 2, weitere Mahlzeiten laut Programm</li><li>Ausflüge und Besichtigungen laut Programm inklusive Eintritt</li><li>Foodie-Tour in Denpasar</li><li>Englischsprachige lokale Fahrer, bei Ausflügen teils Reiseleitung</li><li>Alle Transfers laut Programm</li></ul>
     <p class="small">Nicht enthalten: An- und Abreise, Flug Singapur – Denpasar, optionale Ausflüge, Einreise- und Visagebühr, Versicherung, Trinkgelder.</p>
   </div>
 </section>
 <p class="small foot">Reisedaten: <a href="https://www.familien-reisen.com/privatreisen/bali-for-family-deluxe/" target="_blank" rel="noopener">familien-reisen.com</a>, Stand 30.12.2026. Hotelbewertungen: Google, Stand 30.12.2026. Karte: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Stand 30.12.2026. Straßen zeigen die schnellste Strecke laut OSRM, die tatsächliche Fahrt kann abweichen.</p>
+</main>
 </div>
 
 <script>
@@ -510,7 +513,8 @@ const real=k=>(PL[k].real||PL[k].c).map(v=>v.toFixed(4)).join(',');
 
 // Zeitleiste
 const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
-for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.title=DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
+const KINDNAME={travel:'Reisetag',program:'Programm',free:'Frei'};
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+', '+KINDNAME[DAYS[i].kind]+': '+DAYS[i].w+', '+DAYS[i].t);b.title=KINDNAME[DAYS[i].kind]+': '+DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
 btns.forEach((b,i)=>b.classList.add('k-'+DAYS[i].kind));
 const stayEls=STAYS.map(s=>{const e=document.createElement('div');e.className='stay';e.textContent=s[0];e.title=s[3];e.style.gridColumn=s[1]+' / '+(s[2]+1);$('stays').appendChild(e);return e});
 

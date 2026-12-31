@@ -178,7 +178,7 @@ Eine Kartenpalette: grünliches Papier, dunkle Tannentinte, und zwei warme Töne
 ### Named Rules
 **The Routen Rule.** Routenrot gehört dem Weg. Es färbt nie eine Fläche außerhalb der Karte, nur Linien, Ziffern, Rahmen und Links.
 
-**The Rollen Rule.** Farben werden nur über die Variablen `--bg`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--route`, `--land`, `--sea`, `--river`, `--hill` gesetzt. Jede Variable hat einen hellen und einen dunklen Wert, feste Farbwerte im CSS brechen das dunkle Design.
+**The Rollen Rule.** Farben werden nur über die Variablen `--bg`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--route`, `--land`, `--sea`, `--river`, `--hill`, `--gain` gesetzt. `--gain` ist das Grün der Ersparnis-Marke im Vergleich (Grün `#1f8a4c`, zu 20 % mit `--ink` gemischt, damit es dem hellen und dunklen Schema folgt) und steht nur dort. Jede Variable hat einen hellen und einen dunklen Wert, feste Farbwerte im CSS brechen das dunkle Design.
 
 **The Balken Rule.** Die drei Tagesarten haben feste Farben: Reisetag Routenrot, Programm Bernstein, frei Fluss. Diese Zuordnung gilt in Zeitleiste, Balkenbild, Tabelle und Legende gleich.
 
@@ -272,7 +272,7 @@ Volle Breite, Zeilen durch die Faltlinie getrennt, Innenabstand 11px 10px, Köpf
 Die Spalte „Selbst gebucht“ im Vergleich ist die einzige getönte Fläche einer Tabelle: 14 % Bernstein im Kartenblatt, oben 10px gerundet, die Trennlinien mit Bernstein gemischt. Sie zeigt eigene Recherche statt Angaben des Veranstalters und hebt sich deshalb ab, wie mit dem Textmarker auf der Karte angestrichen. Der Kasten mit den Posten darunter trägt dieselbe Markierung nur als Unterstreichung in der Überschrift. Schmal wird jede Zelle der Spalte zu einem getönten Block unter der Zeile. Geschätzte Beträge tragen immer das kursive „geschätzt“. Die Spalte steht nur in der Preistabelle („Was es kostet“) und folgt deren Zeilen: Der selbst gebuchte Preis steht in derselben Zeile und für denselben Termin wie der Veranstalterpreis, je Reise eine Zeile mit Name links und Betrag rechts. Spalte und Kasten bleiben knapp: im Kasten je Reise die Gruppensummen; Hotels, Einzelposten, Quellen und Hinweise liegen eingeklappt hinter „Hotels und alle Posten“.
 
 ### Eingaben
-Felder des Preisrechners und der Reisegruppe: Papiergrün als Grund, Faltlinie, 8px Rundung, mindestens 40px hoch, Beschriftung darüber als Label. Auswahlfelder tragen statt des Browserpfeils einen eigenen kleinen Pfeil in Moosgrau. Neben der Reisegruppe im Vergleich sitzt ein runder Info-Knopf (40px, Faltlinie, Moosgrau); er fährt den Hinweis zur Reisegruppe in 250ms aus und nach 5 Sekunden wieder ein.
+Felder des Preisrechners und der Reisegruppe: Papiergrün als Grund, Faltlinie, 8px Rundung, mindestens 40px hoch, Beschriftung darüber als Label. Auswahlfelder tragen statt des Browserpfeils einen eigenen kleinen Pfeil in Moosgrau. Neben der Reisegruppe im Vergleich sitzt ein runder Info-Knopf (40px, Faltlinie, Moosgrau); er fährt den Hinweis zur Reisegruppe in 250ms aus und nach 5 Sekunden wieder ein; solange Maus oder Tastaturfokus auf Knopf oder Text liegen, bleibt er stehen.
 
 ### Bewegung
 Alle Übergänge nutzen `cubic-bezier(0.22,1,0.36,1)` und dauern zwischen 80ms und 500ms. Bei „Bewegung reduzieren“ entfallen alle Animationen und Übergänge.

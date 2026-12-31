@@ -126,7 +126,13 @@ const partyJs=`
  who.addEventListener('change',ev=>{const t=ev.target;if(t.id==='whoAdults')t.value=clamp(t.value,1,6,2);if(t.id==='whoKids')t.value=clamp(t.value,0,5,0)});
  // Hinweis fährt auf Knopfdruck aus und nach 5 Sekunden von selbst wieder ein
  const ib=document.getElementById('whoInfo'),ih=document.getElementById('whoHint');let it=0;
- const hint=o=>{clearTimeout(it);ih.classList.toggle('open',o);ib.setAttribute('aria-expanded',o);if(o)it=setTimeout(()=>hint(false),5000)};
+ // Solange die Maus auf Knopf oder Text liegt oder der Knopf den Tastaturfokus hat, bleibt der Hinweis stehen; danach laufen die 5 Sekunden neu.
+ // Die Maus zählt über pointerenter, nicht über :hover, weil :hover nach einem Fingertipp hängen bleibt.
+ const over=new Set(),held=()=>over.size>0||ib.matches(':focus-visible');
+ const arm=()=>{clearTimeout(it);if(ih.classList.contains('open')&&!held())it=setTimeout(()=>hint(false),5000)};
+ const hint=o=>{ih.classList.toggle('open',o);ib.setAttribute('aria-expanded',o);arm()};
+ [ib,ih].forEach(e=>{e.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse'){over.add(e);arm()}});e.addEventListener('pointerleave',()=>{over.delete(e);arm()})});
+ ib.addEventListener('focus',arm);ib.addEventListener('blur',()=>setTimeout(arm,0));
  ib.addEventListener('click',()=>hint(!ih.classList.contains('open')));
  // Ein Mausklick soll keinen Fokusrahmen hinterlassen; per Tastatur bleibt er sichtbar
  ib.addEventListener('mousedown',ev=>ev.preventDefault());
@@ -187,7 +193,7 @@ td.diy{border-bottom-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .tag a{color:inherit;text-underline-offset:3px;display:inline-block;padding:4px 0}.src{display:none}.src .nb{display:block}.src a{display:inline-block;padding:4px 0}
 .tag{display:block;font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}
 /* Ersparnis: Grün aus einem festen Ton, mit --ink gemischt, damit es in Hell und Dunkel zur Seite passt */
-.save{--gain:color-mix(in srgb,#1f8a4c 80%,var(--ink));margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--gain);color:var(--card);border-radius:999px;padding:3px 13px 3px 10px;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}tr.end .dl:has(.save){margin-bottom:9px}
+.save{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--gain);color:var(--card);border-radius:999px;padding:3px 13px 3px 10px;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}tr.end .dl:has(.save){margin-bottom:9px}
 .dl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.dl b{white-space:nowrap}.diy .est{display:block;margin-top:3px}.diy a{color:inherit}
 .dsum{display:flex;flex-direction:column;gap:10px}.dsum p,.dsum dl,.dsum dd{margin:0}.dsum .dh{font-family:var(--display);font-weight:700;margin-top:6px}
 dl.dsum,.dsum dl{display:flex;flex-direction:column;gap:5px}dl.dsum{margin:0}.dbig{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.dless{font-size:.875rem;color:var(--muted)}.dmore{display:flex;flex-direction:column;gap:12px}.dmore summary{font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px}.dmore summary::before{content:"+";display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:1px solid var(--line);border-radius:6px;font-weight:700}.dmore[open] summary::before{content:"\\2212"}.dmore summary::-webkit-details-marker{display:none}.dmore .dgroup{margin-top:10px}.dmore .notes{margin:12px 0 0}
@@ -207,6 +213,7 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 <body>
 <div class="wrap">
 <header class="head"><div><h1>Reisevergleich</h1><p>${trips.length===2?'Zwei':trips.length} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}</p></div>${M.themeHtml}</header>
+<main>
 <section class="box"><h2>Was es kostet</h2>${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb">'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>
 <p class="small">${notIn}</p>
 ${hasFl?'<p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(M.F.asOf)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit.</p><ul class="small notes">'+trips.map((t,i)=>'<li><b>'+names[i]+':</b> '+esc(FL[i].note)+'</li>').join('')+'</ul>':''}
@@ -219,6 +226,7 @@ ${verdict.length?'<section class="box"><h2>Was die Zahlen sagen</h2><ul class="v
 ${diyBox}
 <section class="pair">${cards}</section>
 ${M.legend}
+</main>
 </div>
 <script>${M.themeJs}</script>
 <script>${fs.readFileSync(path.join(__dirname,'party.js'),'utf8')}${partyJs}</script>
