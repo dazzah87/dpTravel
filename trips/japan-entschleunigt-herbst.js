@@ -68,11 +68,12 @@ days:[
  {fin:1,t:'Von Tokio bis Osaka',w:'Die ganze Reise',land:'Japan',on:[],icon:'',mode:'Ganze Route',view:[35.1,137.3,5.9],
   li:['Tokio: 5 Nächte','Kyoto: 4 Nächte','Osaka: 2 Nächte'],stay:'11 Nächte in 3 Unterkünften',mv:'Shinkansen, Bahn und U-Bahn',meal:'nach eigener Wahl, Küche in Kyoto und Osaka'}
 ],
-stays:[['Tokyu Stay Yotsuya',1,5,'Tokyu Stay Yotsuya'],['MIMARU Kyoto',6,9,'MIMARU Kyoto Nijo Castle'],['Fraser Residence',10,11,'Fraser Residence Nankai Osaka']],
+stays:[['Toshi Center Hotel',1,5,'Toshi Center Hotel'],['MIMARU Kyoto',6,9,'MIMARU Kyoto Nijo Castle'],['Fraser Residence',10,11,'Fraser Residence Nankai Osaka']],
 ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
-// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. r, n: Bewertung und Zahl der Bewertungen bei Google Maps, abgelesen am 31.12.2026 (ohne Place-ID, der Link sucht nach dem Namen). Bei Booking.com: Tokyu Stay 8,1, MIMARU 9,1, Fraser 9,2 von 10.
+// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. r, n: Bewertung und Zahl der Bewertungen bei Google Maps, abgelesen am 31.12.2026 (ohne Place-ID, der Link sucht nach dem Namen). Bei Booking.com: MIMARU 9,1, Fraser 9,2 von 10.
+// Toshi Center Hotel (Daryl, 31.12.2026: Tokio tauschen, um zu sparen): b, bn = Bewertung von 10 und Zahl der Bewertungen bei Booking.com, die Bewertung bei Google ist nicht abgelesen. Vorher Tokyu Stay Yotsuya für 1.540 €.
 hotels:{
- 'Tokyu Stay Yotsuya':{s:3,r:4.4,n:1023},
+ 'Toshi Center Hotel':{s:4,b:8.6,bn:6148},
  'MIMARU Kyoto Nijo Castle':{s:4,sOwn:1,r:4.8,n:784},
  'Fraser Residence Nankai Osaka':{s:4,r:4.5,n:1041}
 },
@@ -91,7 +92,7 @@ own:{
  },
  groups:[
   {label:'Unterkünfte, 11 Nächte, ohne Frühstück',src:'booking',items:[
-   ['Tokio, 5 Nächte','10. bis 15.10., Tokyu Stay Yotsuya, 3 Sterne, zwischen Shinjuku und Kaiserpalast, Rezeption rund um die Uhr; die Kette hat üblicherweise Waschmaschine und Kochnische im Zimmer, das bitte bei der Buchung prüfen. Mitsui Garden Hotel Ueno kostet 2.140 €, das Apartmenthotel MIMARU Tokyo Ueno East 2.487 €',1540],
+   ['Tokio, 5 Nächte','10. bis 15.10., Toshi Center Hotel, 4 Sterne, bei Booking.com 8,6 von 10 aus 6.148 Bewertungen, drei Minuten vom U-Bahnhof Nagatacho, zehn Minuten zu Fuß zum Kaiserpalast, Rezeption rund um die Uhr. Zweibettzimmer für Nichtraucher mit 23 m², Rate ohne Erstattung; kostenlos stornierbar bis 07.10. kostet es 1.142 €. Keine Kochnische und keine Waschmaschine im Zimmer, dafür Waschmaschinen im Haus. Wie das dritte Bett aussieht, zeigt die Zimmerliste nicht; das bitte vor der Buchung prüfen. Gewählt, um zu sparen: Das Apartmenthotel Tokyu Stay Yotsuya mit Waschmaschine und Kochnische im Zimmer kostet 1.540 €, Mitsui Garden Hotel Ueno 2.140 €, das Apartmenthotel MIMARU Tokyo Ueno East 2.487 €',914],
    ['Kyoto, 4 Nächte','15. bis 19.10., MIMARU Kyoto Nijo Castle, Apartment mit Küche und Essplatz. Für das Hotel Keio Prelia aus dem Angebot des Veranstalters lieferte die Suche für diese Nächte kein Ergebnis',998],
    ['Osaka, 2 Nächte','19. bis 21.10., Fraser Residence Nankai Osaka, Apartment am Bahnhof Namba, von dort fährt der Zug zum Flughafen; Cross Hotel aus dem Angebot kostet 494 €',279]]},
   {label:'Bahn mit festem Preis',list:true,items:[
@@ -110,7 +111,7 @@ own:{
    ['Eintritte','teamLab, Seilbahn und Schiff am Kawaguchi-See, Tempel in Kyoto, Burg Himeji (für Gäste aus dem Ausland 2.500 Yen, Kinder frei), Aquarium, Riesenrad, Burg Osaka',260]]}],
  fx:'Umgerechnet mit 1 € = 173,21 Yen (EZB, 24.12.2026)',
  notes:[
-  'Hotelpreise: Angebote von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, abgerufen am 31.12.2026, gut neun Monate vor der Reise. Alle drei sind Raten ohne Frühstück, in der Zimmerliste von Booking.com am 31.12.2026 geprüft; in Osaka gibt es Frühstück nur gegen Aufpreis, in Tokio und Kyoto bietet Booking.com keine Rate mit Frühstück an. Die Preise ändern sich täglich. Tokio und Kyoto sind die günstigsten Raten mit besonderen Stornobedingungen, kostenlos stornierbar kosten sie 1.618 € und 1.078 €; Osaka ist bis 15.10. kostenlos stornierbar. Zum Vergleich: Dieselben drei Häuser kosten zum Ostertermin 3.539 € statt 2.817 €; Tokio ist im Oktober etwas teurer, Kyoto und Osaka deutlich günstiger.',
+  'Hotelpreise: Angebote von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, abgerufen am 31.12.2026, gut neun Monate vor der Reise. Alle drei sind Raten ohne Frühstück, in der Zimmerliste von Booking.com am 31.12.2026 geprüft; in Tokio und Osaka gibt es Frühstück nur gegen Aufpreis, in Kyoto bietet Booking.com keine Rate mit Frühstück an. Die Preise ändern sich täglich. Tokio ist eine Rate ohne Erstattung, Kyoto die günstigste Rate mit besonderen Stornobedingungen; kostenlos stornierbar kosten sie 1.142 € und 1.078 €. Osaka ist bis 15.10. kostenlos stornierbar. Zum Vergleich: Im Entwurf für Ostern kosten die drei Unterkünfte 3.539 €, dort mit dem Apartmenthotel Tokyu Stay Yotsuya in Tokio; mit ihm wären es im Oktober 2.817 € statt 2.191 €.',
   'Die Übernachtungssteuern der Städte sind in den Hotelpreisen nicht enthalten und stehen nicht in der Rechnung.',
   'Bahnpreise mit festem Preis stammen aus den genannten Quellen und sind nicht für euren Termin zugesagt; Fahrpläne und Preise für Oktober 2027 stehen noch nicht fest. Kinder von 6 bis 11 Jahren zahlen in Japan die Hälfte.',
   'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe.',
@@ -136,7 +137,7 @@ boxes:[
   'Feiertage in Japan: Montag, 11. Oktober 2027, ist der Tag des Sports, das Wochenende davor ist ein langes. Das trifft nur euren ersten vollen Tag in Tokio. Danach kommt bis zum 3. November kein Feiertag; die Golden Week (Ende April, Anfang Mai) und die Feiertage im September liegen weit weg.',
   'Feste in Kyoto: Der historische Umzug Jidai Matsuri und das Feuerfest von Kurama sind jedes Jahr am 22. Oktober, einen Tag nach eurem Rückflug. Wer sie sehen will: siehe „Varianten“. Saisonale Schließungen habe ich für die Ziele im Plan nicht gefunden. Es fehlen die Kirschblüte und die Abendbeleuchtungen der Tempel im Laub (2026 ab dem 24. Oktober).',
   'Die Tage sind kürzer als im Sommer: In Tokio geht die Sonne Mitte Oktober gegen 17 Uhr unter (eigenes Wissen). Früh losgehen lohnt sich, auch wegen des Jetlags.',
-  'Günstiger als Ostern ist es auch: Die Flüge kosten 3.288 € statt 5.493 €, die drei Unterkünfte 2.817 € statt 3.539 €. Beides sind Preise von heute für einen Termin in gut neun Monaten.'],
+  'Günstiger als Ostern ist es auch: Die Flüge kosten 3.288 € statt 5.493 €, die drei Unterkünfte 2.191 € statt 3.539 €, in Tokio jetzt mit einem günstigeren Hotel. Beides sind Preise von heute für einen Termin in gut neun Monaten.'],
   src:[['Japan Meteorological Agency, Taifune je Monat, Mittel 1991–2020','https://www.data.jma.go.jp/cpd/longfcst/en/tourist_tc.html'],['Wikipedia, Klimatabelle Tokio (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Tokyo'],['Wikipedia, Klimatabelle Kyoto','https://en.wikipedia.org/wiki/Kyoto'],['Wikipedia, Klimatabelle Osaka','https://en.wikipedia.org/wiki/Osaka'],['Japan Guide, wann sich das Laub färbt','https://www.japan-guide.com/e/e2014_when.html'],['Matcha, Kawaguchi-See im Oktober und November','https://locally.matcha-jp.com/en/12480'],['Office Holidays, Feiertage in Japan 2027','https://www.officeholidays.com/countries/japan/2027'],['Inside Kyoto, Veranstaltungen im Oktober','https://www.insidekyoto.com/kyoto-events-october'],['Kalenderpedia, Herbstferien 2027','https://www.kalenderpedia.de/ferien/herbstferien-2027.html']]},
  {h:'So würde ich buchen',ol:true,items:[
   'Jetzt möglich: Flüge. Hin nach Tokio, zurück ab Osaka auf einem Ticket (Gabelflug), das spart die Rückfahrt nach Tokio. Die Flüge für Oktober 2027 sind schon im Verkauf; ob der Preis bis zum Sommer fällt oder steigt, lässt sich nicht sagen.',
