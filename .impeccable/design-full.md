@@ -217,10 +217,10 @@ Die Bühne teilt sich in Karte und Tageskarte im Verhältnis 1.55 zu 1, mit 16px
 
 Umbrüche hängen an der Breite des Containers, nicht des Fensters (Container Queries auf `.wrap`):
 - bis 800px: Karte und Tageskarte untereinander.
-- bis 620px: Zeitleiste in Siebenerreihen, die Reihe der Unterkünfte entfällt, die Tagestabelle wird zur Liste, „Abspielen“ nimmt die ganze Breite und die drei anderen Schaltflächen teilen sich die Zeile darunter, die Übersichtskarte ist 72px breit.
+- bis 620px: Zeitleiste in Siebenerreihen, die Reihe der Unterkünfte entfällt, die Tagestabelle wird zur Liste, „Abspielen“ nimmt die ganze Breite und die drei anderen Schaltflächen teilen sich die Zeile darunter, die Übersichtskarte ist 72px breit und sitzt oben rechts, damit sie die Beschriftung eines Kartenausschnitts unten nicht verdeckt, die Kennzahlen stehen untereinander.
 - bis 460px: Tabellen in 0.875rem mit engerem Innenabstand, Karten mit 16px Innenabstand.
 
-Raster ohne feste Spaltenzahl füllen sich selbst: Kennzahlen ab 150px, Kacheln ab 132px, Kartenpaare ab 300px Spaltenbreite. Der Abstand in Rastern ist 16px, zwischen Bedienelementen 10px, innerhalb der Zeitleiste 4px.
+Raster ohne feste Spaltenzahl füllen sich selbst: Kacheln ab 132px, Kartenpaare ab 300px Spaltenbreite. Die Kästen unter den Kennzahlen (`.more`) brechen ab 300px um, die letzte Reihe füllt die Breite. Kennzahlen sind so breit wie ihre große Zahl, die in einer Zeile bleibt; die Erläuterung bricht darunter um. Die Rechnung eines eigenen Entwurfs (`.cost`) steht über die volle Breite, ab 801px als Posten, Erläuterung (höchstens 75ch) und Betrag nebeneinander. Im Preisrechner steht die Reisezeit in einer eigenen Zeile über den Personen. Der Abstand in Rastern ist 16px, zwischen Bedienelementen 10px, innerhalb der Zeitleiste 4px.
 
 Für den Druck gibt es eine eigene Ansicht: immer hell, ohne Steuerung, Rechner und Tageskarte, Karten brechen nicht um.
 
