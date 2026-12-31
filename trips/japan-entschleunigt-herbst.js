@@ -70,10 +70,10 @@ days:[
 ],
 stays:[['Toshi Center Hotel',1,5,'Toshi Center Hotel'],['MIMARU Kyoto',6,9,'MIMARU Kyoto Nijo Castle'],['Fraser Residence',10,11,'Fraser Residence Nankai Osaka']],
 ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
-// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. r, n: Bewertung und Zahl der Bewertungen bei Google Maps, abgelesen am 31.12.2026 (ohne Place-ID, der Link sucht nach dem Namen). Bei Booking.com: MIMARU 9,1, Fraser 9,2 von 10.
-// Toshi Center Hotel (Daryl, 31.12.2026: Tokio tauschen, um zu sparen): b, bn = Bewertung von 10 und Zahl der Bewertungen bei Booking.com, die Bewertung bei Google ist nicht abgelesen. Vorher Tokyu Stay Yotsuya für 1.540 €.
+// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. r, n: Bewertung und Zahl der Bewertungen bei Google Maps, abgelesen am 31.12.2026 (ohne Place-ID, der Link sucht nach dem Namen). Bei Booking.com: Toshi Center 8,6 (6.148 Bewertungen), MIMARU 9,1, Fraser 9,2 von 10.
+// Toshi Center Hotel (Daryl, 31.12.2026: Tokio tauschen, um zu sparen): bei Google 4,0 aus 3.098 Bewertungen, am 31.12.2026 in Google Maps abgelesen. Vorher Tokyu Stay Yotsuya für 1.540 € (Google 4,4).
 hotels:{
- 'Toshi Center Hotel':{s:4,b:8.6,bn:6148},
+ 'Toshi Center Hotel':{s:4,r:4.0,n:3098},
  'MIMARU Kyoto Nijo Castle':{s:4,sOwn:1,r:4.8,n:784},
  'Fraser Residence Nankai Osaka':{s:4,r:4.5,n:1041}
 },
@@ -92,7 +92,7 @@ own:{
  },
  groups:[
   {label:'Unterkünfte, 11 Nächte, ohne Frühstück',src:'booking',items:[
-   ['Tokio, 5 Nächte','10. bis 15.10., Toshi Center Hotel, 4 Sterne, bei Booking.com 8,6 von 10 aus 6.148 Bewertungen, drei Minuten vom U-Bahnhof Nagatacho, zehn Minuten zu Fuß zum Kaiserpalast, Rezeption rund um die Uhr. Zweibettzimmer für Nichtraucher mit 23 m², Rate ohne Erstattung; kostenlos stornierbar bis 07.10. kostet es 1.142 €. Keine Kochnische und keine Waschmaschine im Zimmer, dafür Waschmaschinen im Haus. Wie das dritte Bett aussieht, zeigt die Zimmerliste nicht; das bitte vor der Buchung prüfen. Gewählt, um zu sparen: Das Apartmenthotel Tokyu Stay Yotsuya mit Waschmaschine und Kochnische im Zimmer kostet 1.540 €, Mitsui Garden Hotel Ueno 2.140 €, das Apartmenthotel MIMARU Tokyo Ueno East 2.487 €',914],
+   ['Tokio, 5 Nächte','10. bis 15.10., Toshi Center Hotel, 4 Sterne, bei Google 4,0 von 5 aus 3.098 Bewertungen, bei Booking.com 8,6 von 10 aus 6.148, drei Minuten vom U-Bahnhof Nagatacho, zehn Minuten zu Fuß zum Kaiserpalast, Rezeption rund um die Uhr. Zweibettzimmer für Nichtraucher mit 23 m² und drei Einzelbetten, für zwei Erwachsene und ein Kind, Rate ohne Erstattung; kostenlos stornierbar bis 07.10. kostet es 1.142 €. Keine Kochnische und keine Waschmaschine im Zimmer, dafür Waschmaschinen im Haus. Gewählt, um zu sparen: Das Apartmenthotel Tokyu Stay Yotsuya mit Waschmaschine und Kochnische im Zimmer kostet 1.540 € und ist bei Google mit 4,4 besser bewertet, Mitsui Garden Hotel Ueno 2.140 €, das Apartmenthotel MIMARU Tokyo Ueno East 2.487 €',914],
    ['Kyoto, 4 Nächte','15. bis 19.10., MIMARU Kyoto Nijo Castle, Apartment mit Küche und Essplatz. Für das Hotel Keio Prelia aus dem Angebot des Veranstalters lieferte die Suche für diese Nächte kein Ergebnis',998],
    ['Osaka, 2 Nächte','19. bis 21.10., Fraser Residence Nankai Osaka, Apartment am Bahnhof Namba, von dort fährt der Zug zum Flughafen; Cross Hotel aus dem Angebot kostet 494 €',279]]},
   {label:'Bahn mit festem Preis',list:true,items:[
