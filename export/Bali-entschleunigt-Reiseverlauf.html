@@ -227,6 +227,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .own tr.grp th{padding-top:16px;font-weight:700;color:var(--ink)}
 .own tr.grp .badge{margin-left:6px;font-weight:600}
 .own tr.tot>*{border-top:2px solid var(--ink);font-weight:700}
+.own tr.tot .sub{font-weight:400}
 .overview{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .overview h2{font-size:1.3rem}
 .overview td,.overview th{text-align:left;white-space:normal;vertical-align:top}
@@ -344,6 +345,14 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   </table></div>
 </section>
 <ul class="stats" aria-label="Reise auf einen Blick"><li><b>13 Tage</b><span>selbst gebucht, eigener Entwurf, kein Veranstalter</span></li><li><b>2 Hotelwechsel</b><span>3 Unterkünfte</span></li><li><b>8 Std. Transfer</b><span>längste Etappe 3 Std. an Tag 7</span></li><li><b>5 freie Tage</b><span>4 Programmtage, 4 Reisetage</span></li><li><b>+7 Std.</b><span>Zeitverschiebung, in der Sommerzeit +6</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Ab Berlin nach Singapur mit einem Umstieg ab rund 15 Std.; zurück ab Denpasar mit Umstieg ab rund 17 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 10.07.–24.07.2027 (Stand 31.12.2026)</b><span><span class="fl"><strong>Günstigster Flug 4.701 €</strong>, <b class="tot">mit Reise 8.511 €</b><span class="legs">Hin 10.07. BER → SIN, Qatar Airways, 09:40 bis 08:50 (+1), 1 Stopp (Doha), 17 Std. 10 Min.<br>Zurück 23.07. DPS → BER, Qatar Airways, 19:20 bis 14:00 (+1), 1 Stopp (Doha), 24 Std. 40 Min.<br>Preis von Expedia, gerundet<br>Dazu Flug Singapur – Denpasar 621 €: 13.07. SIN → DPS, Garuda Indonesia, 09:40 bis 12:35, nonstop, inkl. Aufgabegepäck, Preis von LetsFG</span></span><span class="fl"><strong>Schnellster Flug 7.068 €</strong>, <b class="tot">mit Reise 10.878 €</b><span class="legs">Hin 10.07. BER → SIN, Lufthansa, 19:50 bis 16:35 (+1), 1 Stopp (München), 14 Std. 45 Min.<br>Zurück 23.07. DPS → BER, Qatar Airways, 09:55 bis 20:35, 1 Stopp (Doha), 16 Std. 40 Min.<br>Preis von LetsFG<br>Dazu Flug Singapur – Denpasar 621 €: 13.07. SIN → DPS, Garuda Indonesia, 09:40 bis 12:35, nonstop, inkl. Aufgabegepäck, Preis von LetsFG</span></span><span class="fl"><span class="legs">Dieselben Flüge wie bei B. Der schnellste Rückflug startet um 09:55; damit entfiele der letzte Vormittag am Strand.</span></span></span></li></ul>
+<section class="box cost" aria-label="Endpreis">
+    <h2>Endpreis für uns</h2>
+    <p class="ownsum"><b id="endTotal">rund 8.613 €</b><span class="small"><span id="endWho">für 2 Erwachsene + 1 Kind (6 J.)</span>, 10.07.–24.07.2027, mit den günstigsten Flügen ab Berlin (BER), Einreise und Visa. Stand 31.12.2026</span></p>
+    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody><tr><td><div class="it"><span>Reise, selbst gebucht</span><span class="sub">eigene Rechnung unten, teils geschätzt</span></div></td><td>3.810</td></tr><tr><td><div class="it"><span>Flüge, günstigste</span><span class="sub">BER → SIN und DPS → BER, dazu Flug Singapur – Denpasar, mit Aufgabegepäck</span></div></td><td id="endFl">4.701</td></tr><tr class="tot"><td><div class="it"><span>Reise und Flüge</span><span class="sub">der Endpreis im Vergleich</span></div></td><td id="endSum">8.511</td></tr><tr><td><div class="it"><span>Einreise und Visa</span><span class="sub"><span id="endXn">3 × 34 €, </span>amtliche Gebühren. Quellen: <a href="https://www.auswaertiges-amt.de/de/service/laender/indonesien-node/indonesiensicherheit-212396" target="_blank" rel="noopener">Auswärtiges Amt, Indonesien</a>, <a href="https://www.auswaertiges-amt.de/de/service/laender/singapur-node/singapursicherheit-225412" target="_blank" rel="noopener">Auswärtiges Amt, Singapur</a></span></div></td><td id="endX">102</td></tr><tr class="tot"><td><div class="it"><span>Endpreis mit Einreise und Visa</span></div></td><td id="endAll">8.613</td></tr></tbody></table></div>
+    <p class="small">Mit den schnellsten Flügen statt der günstigsten: <span id="endFast">rund 10.980 €</span>. Beide Flüge stehen oben bei den Kennzahlen.</p>
+    <p class="small">Indonesien: Visum bei der Einreise für 500.000 Rupiah und Touristenabgabe für Bali von 150.000 Rupiah, beides je Person. Ob Kinder weniger zahlen, steht dort nicht; das Kind ist voll gerechnet. Singapur: bis 90 Tage ohne Visum. Umgerechnet mit 1 € = 1,0597 US-Dollar = 19.605 Rupiah (EZB, 30.12.2026); der Betrag in Euro schwankt mit dem Kurs.</p>
+    <p class="small">Nicht enthalten, weil sich dafür kein sicherer Betrag nennen lässt: Mahlzeiten außerhalb des Programms, Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet.</p>
+</section>
 <section class="more">
   <div class="box">
     <h2>Was anders ist als beim Veranstalter</h2>
@@ -682,11 +691,22 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  try{const st=JSON.parse(localStorage.getItem('dptravel-party'));if(st&&Array.isArray(st.ages)){const low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi)),n=Array(cols).fill(0),ages=st.ages.map(Number);
   ages.forEach(a=>{n[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++});const adults=Math.max(0,Math.min(9-n[0],Math.round(+st.adults||0)));n[0]+=adults;
   n.forEach((v,i)=>{$('calcN'+i).value=v});carried={n,adults,ages}}}catch{}
+ // Ohne übernommene Gruppe gilt die Startgruppe mit dem Alter der Kinder
+ if(!carried)carried=T.calc.start;
+ // Endpreis über dem Rechner: dieselbe Gruppe, aber immer die Reisezeit des Flugtermins
+ const num=v=>v.toLocaleString('de-DE'),end=(people,adults,ages,same)=>{if(!F||!$('endTotal'))return;
+  const q=people?Party.quote(Object.assign({},P,{season:F.season}),adults,ages):{ok:false,why:'Bitte Personen eintragen'},set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  $('endWho').textContent=!people?q.why:!q.ok?'für '+people+(people===1?' Person':' Personen')+': '+q.why:'für '+(same?Party.label(adults,ages):people+(people===1?' Person':' Personen'));
+  if(!q.ok){for(const id of ['endTotal','endTrip','endFl','endSum','endX','endAll','endFast'])set(id,'–');return}
+  const r=q.est||q.flEst?'rund ':'',x=q.extras||0;
+  set('endTotal',r+eur(q.trip+q.cheap+x));set('endTrip',num(q.trip));set('endFl',num(q.cheap));set('endSum',num(q.trip+q.cheap));set('endX',num(x));set('endAll',num(q.trip+q.cheap+x));
+  set('endXn',x?people+' × '+eur(P.extras.visa)+', ':'');set('endFast',r+eur(q.trip+q.fast+x))};
  const cnt=i=>Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));
  // Gerechnet wird mit party.js wie im Vergleich. Die Felder nennen nur die Altersstufe: ohne übernommenes Alter zählt das jüngste der Stufe.
  const upd=()=>{const si=P.rows[+$('calcSeason').value]?+$('calcSeason').value:0,n=Array.from({length:cols},(_,i)=>cnt(i)),people=n.reduce((a,v)=>a+v,0);
   const same=carried&&carried.n.every((v,i)=>v===n[i]),adults=same?carried.adults:n[0],ages=same?carried.ages:[].concat(...B.map(b=>Array(n[b.col]).fill(b.lo)));
   const q=Party.quote(Object.assign({},P,{season:si}),adults,ages),fl=$('calcFlight');
+  end(people,adults,ages,same);
   if(!people||!q.ok){$('calcTotal').textContent=people?'–':eur(0);$('calcNote').textContent=people?q.why:'Bitte Personen eintragen';if(fl)fl.hidden=true;return}
   $('calcTotal').textContent=(q.est?'rund ':'')+eur(q.trip);
   $('calcNote').textContent='für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge.'+(q.notes.length?(q.est?' Geschätzt: ':' Hinweis: ')+q.notes.join('; ')+'.':'');

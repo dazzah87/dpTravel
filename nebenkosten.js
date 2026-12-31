@@ -2,7 +2,8 @@
 // Der Vergleich zeigt sie als eigene Zeile unter dem Endpreis; der Endpreis selbst bleibt Reisepreis plus Flüge.
 // Hier stehen nur amtlich feste Beträge (Daryl, 31.12.2026). Geschätztes wie Essen oder Trinkgeld gehört nicht hinein;
 // der Vergleich nennt es nur als nicht enthalten. Eine Auslandskrankenversicherung haben alle Reisenden schon, der Reiserücktritt ist freiwillig.
-// Je Reise: visa.eur = Euro je Person (auch je Kind), umgerechnet und gerundet; text und src (Schlüssel in sources) erscheinen im Vergleich.
+// Je Reise: visa.eur = Euro je Person (auch je Kind), umgerechnet und gerundet; text und src (Schlüssel in sources) erscheinen im Vergleich und im Endpreis der Einzelseite.
+// agency: Zusatz, der nur für die Reise des Veranstalters gilt; eigene Entwürfe mit dieser Reise als basis zeigen ihn nicht.
 const USD=1.0597,IDR=19605; // 1 € = 1,0597 US-Dollar = 19.605 Rupiah (EZB, 30.12.2026, wie in flights.js und diy.js)
 const usd=n=>Math.round(n/USD),idr=n=>Math.round(n/IDR);
 module.exports={
@@ -22,6 +23,6 @@ module.exports={
   'bali':{
    visa:{eur:idr(500000)+idr(150000),text:'Indonesien: Visum bei der Einreise für 500.000 Rupiah und Touristenabgabe für Bali von 150.000 Rupiah, beides je Person. Ob Kinder weniger zahlen, steht dort nicht; das Kind ist voll gerechnet. Singapur: bis 90 Tage ohne Visum.',src:['aaIndonesien','aaSingapur']}},
   'japan-12-tage':{
-   visa:{eur:0,text:'Japan: bis 90 Tage ohne Visum, Gebühren für die Einreise nennt das Auswärtige Amt nicht. Ob Übernachtungssteuern im Reisepreis stecken, sagt der Anbieter bei dieser Reise nicht; sie hängen vom Zimmerpreis ab und stehen deshalb nicht in der Rechnung.',src:['aaJapan']}}
+   visa:{eur:0,text:'Japan: bis 90 Tage ohne Visum, Gebühren für die Einreise nennt das Auswärtige Amt nicht.',agency:'Ob Übernachtungssteuern im Reisepreis stecken, sagt der Anbieter bei dieser Reise nicht; sie hängen vom Zimmerpreis ab und stehen deshalb nicht in der Rechnung.',src:['aaJapan']}}
  }
 };

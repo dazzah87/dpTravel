@@ -253,11 +253,22 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  try{const st=JSON.parse(localStorage.getItem('dptravel-party'));if(st&&Array.isArray(st.ages)){const low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi)),n=Array(cols).fill(0),ages=st.ages.map(Number);
   ages.forEach(a=>{n[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++});const adults=Math.max(0,Math.min(9-n[0],Math.round(+st.adults||0)));n[0]+=adults;
   n.forEach((v,i)=>{$('calcN'+i).value=v});carried={n,adults,ages}}}catch{}
+ // Ohne übernommene Gruppe gilt die Startgruppe mit dem Alter der Kinder
+ if(!carried)carried=T.calc.start;
+ // Endpreis über dem Rechner: dieselbe Gruppe, aber immer die Reisezeit des Flugtermins
+ const num=v=>v.toLocaleString('de-DE'),end=(people,adults,ages,same)=>{if(!F||!$('endTotal'))return;
+  const q=people?Party.quote(Object.assign({},P,{season:F.season}),adults,ages):{ok:false,why:'Bitte Personen eintragen'},set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
+  $('endWho').textContent=!people?q.why:!q.ok?'für '+people+(people===1?' Person':' Personen')+': '+q.why:'für '+(same?Party.label(adults,ages):people+(people===1?' Person':' Personen'));
+  if(!q.ok){for(const id of ['endTotal','endTrip','endFl','endSum','endX','endAll','endFast'])set(id,'–');return}
+  const r=q.est||q.flEst?'rund ':'',x=q.extras||0;
+  set('endTotal',r+eur(q.trip+q.cheap+x));set('endTrip',num(q.trip));set('endFl',num(q.cheap));set('endSum',num(q.trip+q.cheap));set('endX',num(x));set('endAll',num(q.trip+q.cheap+x));
+  set('endXn',x?people+' × '+eur(P.extras.visa)+', ':'');set('endFast',r+eur(q.trip+q.fast+x))};
  const cnt=i=>Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));
  // Gerechnet wird mit party.js wie im Vergleich. Die Felder nennen nur die Altersstufe: ohne übernommenes Alter zählt das jüngste der Stufe.
  const upd=()=>{const si=P.rows[+$('calcSeason').value]?+$('calcSeason').value:0,n=Array.from({length:cols},(_,i)=>cnt(i)),people=n.reduce((a,v)=>a+v,0);
   const same=carried&&carried.n.every((v,i)=>v===n[i]),adults=same?carried.adults:n[0],ages=same?carried.ages:[].concat(...B.map(b=>Array(n[b.col]).fill(b.lo)));
   const q=Party.quote(Object.assign({},P,{season:si}),adults,ages),fl=$('calcFlight');
+  end(people,adults,ages,same);
   if(!people||!q.ok){$('calcTotal').textContent=people?'–':eur(0);$('calcNote').textContent=people?q.why:'Bitte Personen eintragen';if(fl)fl.hidden=true;return}
   $('calcTotal').textContent=(q.est?'rund ':'')+eur(q.trip);
   $('calcNote').textContent='für '+people+(people===1?' Person':' Personen')+', ohne Flüge und optionale Ausflüge.'+(q.notes.length?(q.est?' Geschätzt: ':' Hinweis: ')+q.notes.join('; ')+'.':'');
