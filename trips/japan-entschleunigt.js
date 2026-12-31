@@ -37,7 +37,7 @@ days:[
   route:['hnd','tokyo'],
   li:['Kein Programm: Mit dem günstigsten Flug landet ihr erst um 22:55, mit dem schnellsten schon um 06:50','Spät abends mit dem Taxi ins Hotel, tagsüber mit der Bahn','Mit dem frühen Flug: Koffer abgeben, im Park Shinjuku Gyoen wach bleiben, früh schlafen'],mv:'Taxi ca. 30 Min. oder Bahn ca. 45 Min.',meal:'nach eigener Wahl'},
  {kind:'free',h:0,tags:['Tempel', 'Kirschblüte', 'Park'],hl:'Sensō-ji und Kirschblüte im Ueno-Park',scene:'temple',t:'Asakusa und Ueno',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','asakusa'],icon:'🌸',mode:'auf eigene Faust',view:[35.68,139.75,0.6],
-  li:['Asakusa: Donnertor, Ladengasse Nakamise und der Tempel Sensō-ji, am besten vor 9 Uhr','Mit der U-Bahn zum Ueno-Park: Kirschbäume, Zoo mit Pandas oder Naturkundemuseum','Nachmittags frei, der Jetlag bestimmt das Tempo','Optional: Aussicht vom Tokyo Skytree'],mv:'U-Bahn, je Strecke 15 bis 25 Min.',meal:'nach eigener Wahl'},
+  li:['Asakusa: Donnertor, Ladengasse Nakamise und der Tempel Sensō-ji, am besten vor 9 Uhr','Mit der U-Bahn zum Ueno-Park: Kirschbäume, Zoo oder Naturkundemuseum; Pandas gibt es im Zoo seit Januar 2026 nicht mehr','Nachmittags frei, der Jetlag bestimmt das Tempo','Optional: Aussicht vom Tokyo Skytree'],mv:'U-Bahn, je Strecke 15 bis 25 Min.',meal:'nach eigener Wahl'},
  {kind:'free',h:0,tags:['Schrein', 'Stadt', 'Garten'],hl:'Die Kreuzung von Shibuya',scene:'city',t:'Meiji-Schrein, Harajuku und Shibuya',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','shibuya'],icon:'🏙️',mode:'auf eigene Faust',view:[35.68,139.75,0.6],
   li:['Durch den Wald zum Meiji-Schrein','Takeshita-Straße in Harajuku: Crêpes, bunte Läden','Zu Fuß weiter zur großen Kreuzung von Shibuya','Auf dem Rückweg in den Garten Shinjuku Gyoen, zehn Minuten vom Hotel'],mv:'U-Bahn und zu Fuß',meal:'nach eigener Wahl'},
  {kind:'program',h:4,tags:['Fuji', 'See', 'Zug'],hl:'Der Fuji über dem Kawaguchi-See',scene:'bay',t:'Tagesausflug zum Fuji',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','kawaguchi'],icon:'🗻',mode:'Tagesausflug mit dem Zug',view:[35.6,139.25,1.5],
@@ -67,8 +67,8 @@ days:[
   li:['Tokio: 5 Nächte','Kyoto: 4 Nächte','Osaka: 2 Nächte'],stay:'11 Nächte in 3 Unterkünften',mv:'Shinkansen, Bahn und U-Bahn',meal:'nach eigener Wahl, Küche in Kyoto und Osaka'}
 ],
 stays:[['Tokyu Stay Yotsuya',1,5,'Tokyu Stay Yotsuya'],['MIMARU Kyoto',6,9,'MIMARU Kyoto Nijo Castle'],['Fraser Residence',10,11,'Fraser Residence Nankai Osaka']],
-ratingsAsOf:'31.12.2026',
-// s: Hotelkategorie in Sternen laut Booking.com (Stand ratingsAsOf). Bewertungen bei Google (r, n) fehlen noch; bei Booking.com: Tokyu Stay 8,1, MIMARU 9,1, Fraser 9,2 von 10.
+ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
+// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. Bewertungen bei Google (r, n) fehlen noch; bei Booking.com: Tokyu Stay 8,1, MIMARU 9,1, Fraser 9,2 von 10.
 hotels:{
  'Tokyu Stay Yotsuya':{s:3},
  'MIMARU Kyoto Nijo Castle':{s:4,sOwn:1},
@@ -117,7 +117,7 @@ changes:[
  'Hiroshima und Miyajima entfallen. Das spart zwei Hotelwechsel und rund vier Stunden Bahnfahrt. Wer sie nicht missen will: siehe „Varianten“ unten.',
  'Yokohama und das Edo-Tokyo-Museum entfallen, dafür kommen die Ziele aus eurer Reise von 2017 hinein: Ueno-Park, Meiji-Schrein, Shibuya, Bambushain, Fushimi Inari und Nara.',
  'Keine Reiseleitung am ersten Tag und keine Hilfe per WhatsApp. Frühstück und die drei Abendessen des Veranstalters sind nicht dabei; das Frühstück ist in der Rechnung geschätzt.',
- 'Der günstigste Flug passt hier: Er landet erst um 22:55, aber am ersten Tag ist nichts geplant. Beim Veranstalter fielen damit Begrüßung und Abendessen weg.',
+ 'Der günstigste Flug passt hier: Er landet erst um 22:55, aber am ersten Tag ist nichts geplant. Beim Veranstalter fielen damit Begrüßung und Abendessen weg; dort ist deshalb ein teurerer Flug gerechnet.',
  'Tagesausflüge zählen hier als Fahrzeit mit (Fuji 4 Std., Nara 2 Std.).'],
 boxes:[
  {h:'So würde ich buchen',ol:true,items:[
@@ -134,12 +134,13 @@ boxes:[
   'Tokyo Subway Ticket (für Gäste von außerhalb der Region Tokio; 24, 48 oder 72 Stunden für 1.000, 1.500 oder 2.000 Yen, Kinder die Hälfte): lohnt ab etwa vier Fahrten am Tag. Es gilt in allen U-Bahnen, nicht in den Zügen von JR. Für Tag 2 bis 4 passt die Karte für 72 Stunden nur, wenn ihr am Fuji-Tag darauf verzichten könnt; sonst 48 Stunden für Tag 2 und 3.',
   'Haruka-Ticket mit Rabatt für Gäste aus dem Ausland: vom Flughafen Kansai nach Kyoto 2.700 Yen. Für euch nur nützlich, wenn ihr die Reise umdreht oder in Kyoto statt Osaka endet.',
   'Osaka Amazing Pass (1 Tag 3.500 Yen, rund 40 Ziele und alle U-Bahnen): lohnt an einem Tag mit Burg, Umeda Sky Building und Riesenrad. Eine Kinderkarte gibt es nicht, und der Verkauf ist bisher nur bis 31. März 2027 angekündigt. Ob das Aquarium dabei ist, konnte ich nicht prüfen; früher war es das nicht.',
-  'Smart EX: Wer drei Wochen oder früher bucht, bekommt auf manchen Zügen Frühbucherpreise. Wie hoch der Nachlass für euren Tag ist, zeigt erst die App.']},
+  'Smart EX: Wer drei Wochen oder früher bucht, bekommt auf manchen Zügen Frühbucherpreise. Wie hoch der Nachlass für euren Tag ist, zeigt erst die App.'],
+  src:[['Japan National Tourism Organization, Preise des Japan Rail Pass ab Oktober 2026','https://www.japan.travel/en/ca/news/price-increases-are-coming-to-the-nationwide-japan-rail-pass-2026/'],['JR West, Kansai Area Pass','https://www.westjr.co.jp/global/en/ticket/pass/kansai/'],['Tokyo Metro, Tokyo Subway Ticket','https://www.tokyometro.jp/en/ticket/value/travel/'],['Japan Guide, Pässe von JR West und Haruka-Ticket','https://www.japan-guide.com/e/e2361_jrwest.html'],['Osaka Amazing Pass','https://osaka-amazing-pass.com/en/info.html'],['Ekitan, Fuji Excursion','https://ekitan.com/en/article/fujikaiyu']]},
  {h:'Varianten',items:[
   'Mit Hiroshima und Miyajima: eine Nacht weniger in Tokio, dafür nach Kyoto zwei Nächte Hiroshima. Dann lohnt der Kansai-Hiroshima Area Pass: 5 Tage für 17.000 Yen je Erwachsenem, 8.500 für das Kind, mit Shinkansen zwischen Osaka und Hiroshima, Fähre nach Miyajima und Flughafenzug. Kyoto nach Hiroshima kostet einzeln schon 11.420 Yen je Strecke.',
   'Hakone statt Kawaguchi-See: mit dem Hakone Freepass ab Shinjuku (2 Tage, 7.100 Yen, Kind 1.600) eine Runde mit Bergbahn, Seilbahn und Schiff. Mehr Abwechslung für das Kind, aber der Fuji ist seltener zu sehen. Mit einer Nacht im Ryokan mit eigenem Thermalbad wäre es das, was ihr 2017 gemacht habt.',
   'Nur zwei Unterkünfte: sechs Nächte Kyoto, Osaka als Tagesausflug (30 Min. mit der Bahn). Noch ein Umzug weniger, dafür am letzten Tag 80 Min. zum Flughafen.',
   'Anderer Termin: Im Mai nach der Golden Week (ab 29. April ist alles voll) sind Flüge und Hotels deutlich günstiger als zur Kirschblüte. Im Juli kosteten dieselben Flüge 3.174 statt 5.493 €.'],
-  src:[['Japan National Tourism Organization, Preise des Japan Rail Pass ab Oktober 2026','https://www.japan.travel/en/ca/news/price-increases-are-coming-to-the-nationwide-japan-rail-pass-2026/'],['JR West, Kansai Area Pass','https://www.westjr.co.jp/global/en/ticket/pass/kansai/'],['JR West, Kansai-Hiroshima Area Pass','https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/'],['Tokyo Metro, Tokyo Subway Ticket','https://www.tokyometro.jp/en/ticket/value/travel/'],['Japan Guide, Pässe von JR West und Haruka-Ticket','https://www.japan-guide.com/e/e2361_jrwest.html'],['Osaka Amazing Pass','https://osaka-amazing-pass.com/en/info.html'],['Ekitan, Fuji Excursion','https://ekitan.com/en/article/fujikaiyu'],['Hakone Navi, Hakone Freepass','https://www.hakonenavi.jp/international/en/discount_passes/free_pass']]}
+  src:[['JR West, Kansai-Hiroshima Area Pass','https://www.westjr.co.jp/travel-information/en/tickets-passes/jrwest-rail-pass/kansai_hiroshima/'],['Hakone Navi, Hakone Freepass','https://www.hakonenavi.jp/international/en/discount_passes/free_pass']]}
 ]
 };
