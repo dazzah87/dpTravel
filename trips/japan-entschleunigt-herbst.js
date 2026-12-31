@@ -70,11 +70,11 @@ days:[
 ],
 stays:[['Tokyu Stay Yotsuya',1,5,'Tokyu Stay Yotsuya'],['MIMARU Kyoto',6,9,'MIMARU Kyoto Nijo Castle'],['Fraser Residence',10,11,'Fraser Residence Nankai Osaka']],
 ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
-// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. Bewertungen bei Google (r, n) fehlen noch; bei Booking.com: Tokyu Stay 8,1, MIMARU 9,1, Fraser 9,2 von 10.
+// s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. r, n: Bewertung und Zahl der Bewertungen bei Google Maps, abgelesen am 31.12.2026 (ohne Place-ID, der Link sucht nach dem Namen). Bei Booking.com: Tokyu Stay 8,1, MIMARU 9,1, Fraser 9,2 von 10.
 hotels:{
- 'Tokyu Stay Yotsuya':{s:3},
- 'MIMARU Kyoto Nijo Castle':{s:4,sOwn:1},
- 'Fraser Residence Nankai Osaka':{s:4}
+ 'Tokyu Stay Yotsuya':{s:3,r:4.4,n:1023},
+ 'MIMARU Kyoto Nijo Castle':{s:4,sOwn:1,r:4.8,n:784},
+ 'Fraser Residence Nankai Osaka':{s:4,r:4.5,n:1041}
 },
 lastNight:'Heimflug ab Osaka',finTonight:'11 Nächte in <b>3 Unterkünften</b>',finOf:'Tage, 3 Unterkünfte',
 included:['11 Übernachtungen in drei Unterkünften, zwei davon Apartments mit Küche','Shinkansen von Tokio nach Kyoto mit reservierten Plätzen','Direktzug zum Fuji und zurück','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Kyoto nach Osaka','Eintritte für die genannten Ziele','Frühstück aus Bäckerei, Café oder Supermarkt','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
