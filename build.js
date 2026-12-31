@@ -122,7 +122,7 @@ const lastN=T.days.length-1;
 const DAYROWS=T.days.filter(d=>!d.fin).map((d,i)=>{const n=i+1,s=T.stays.find(x=>x[1]<=n&&x[2]>=n);let stay='';
   if(s&&s[1]===n){const k=s[2]-s[1]+1;stay='<td class="inn"'+(k>1?' rowspan="'+k+'"':'')+'>'+(s[4]?'<a href="'+esc(s[4])+'" target="_blank" rel="noopener">'+esc(s[3])+'</a>':esc(s[3]))+'<span class="sub">'+k+(k===1?'\u00a0Nacht':'\u00a0Nächte')+(s[5]?', '+esc(s[5]):'')+'</span></td>'}
   else if(!s)stay='<td class="inn">'+esc(n===lastN?T.lastNight:'unterwegs')+'</td>';
-  return '<tr><td><span class="k k-'+d.kind+'"></span>'+n+'</td><td><b class="ort">'+esc(d.w)+'</b><span class="sub">'+esc(d.t)+'</span></td>'+stay+'<td>'+esc(d.mv)+'</td></tr>'}).join('');
+  return '<tr><td><span class="k k-'+d.kind+'"></span>'+n+'<span class="sr">, '+M.KIND[d.kind]+'</span></td><td><b class="ort">'+esc(d.w)+'</b><span class="sub">'+esc(d.t)+'</span></td>'+stay+'<td>'+esc(d.mv)+'</td></tr>'}).join('');
 const PRC=T.prices,defaults=PRC.head.slice(1).map(()=>0);
 {const B=M.bands(T),low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi));defaults[0]=M.F.party.adults;M.F.party.ages.forEach(a=>{defaults[a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col]++})}
 const season0=FLT&&PRC.rows[FLT.seasonIndex]?FLT.seasonIndex:0;

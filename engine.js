@@ -104,7 +104,8 @@ const real=k=>(PL[k].real||PL[k].c).map(v=>v.toFixed(4)).join(',');
 
 // Zeitleiste
 const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
-for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.title=DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
+const KINDNAME={travel:'Reisetag',program:'Programm',free:'Frei'};
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+', '+KINDNAME[DAYS[i].kind]+': '+DAYS[i].w+', '+DAYS[i].t);b.title=KINDNAME[DAYS[i].kind]+': '+DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
 btns.forEach((b,i)=>b.classList.add('k-'+DAYS[i].kind));
 const stayEls=STAYS.map(s=>{const e=document.createElement('div');e.className='stay';e.textContent=s[0];e.title=s[3];e.style.gridColumn=s[1]+' / '+(s[2]+1);$('stays').appendChild(e);return e});
 

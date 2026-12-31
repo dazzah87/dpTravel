@@ -145,7 +145,7 @@ Radius: swatch 3px, bar 4px, stay 6px, chip 8px, control 10px, card 14px, pill 9
 North Star: "Die Wanderkarte"
 Rules:
 - The Routen Rule. Routenrot gehört dem Weg.
-- The Rollen Rule. Farben werden nur über die Variablen `--bg`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--route`, `--land`, `--sea`, `--river`, `--hill` gesetzt.
+- The Rollen Rule. Farben werden nur über die Variablen `--bg`, `--card`, `--ink`, `--muted`, `--line`, `--accent`, `--route`, `--land`, `--sea`, `--river`, `--hill`, `--gain` gesetzt. `--gain` ist das Grün der Ersparnis-Marke im Vergleich (Grün `#1f8a4c`, zu 20 % mit `--ink` gemischt, damit es dem hellen und dunklen Schema folgt) und steht nur dort.
 - The Balken Rule. Die drei Tagesarten haben feste Farben: Reisetag Routenrot, Programm Bernstein, frei Fluss.
 - The Ziffern Rule. Jede Zahl, die sich ändert oder verglichen wird, steht in Tabellenziffern (`font-variant-numeric: tabular-nums`).
 - The Untergrenze Rule. 0.875rem ist die kleinste Schrift auf der Seite.

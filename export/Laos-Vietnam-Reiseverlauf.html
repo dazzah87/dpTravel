@@ -12,7 +12,7 @@
 <style>/* Layout: Kopfzeile, Bühne aus Karte (links) und Tageskarte (rechts), darunter Zeitleiste mit Hotelnächten, dann Leistungen und Preise */
 :root{color-scheme:light dark;
 --bg:#eef2ec;--land:#dde7d6;--sea:#b6d6da;--river:#7fb6c4;--ink:#16302b;--muted:#4f635d;--accent:#e08a1e;--route:#c2410c;--card:#fbfcf9;--line:#c7d3c6;--hill:#c9d8c2;
---display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+--gain:color-mix(in srgb,#1f8a4c 80%,var(--ink));--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
 /* Bewegungswerte aus den transitions.dev-Rezepten */
 --ease-out:cubic-bezier(0.22,1,0.36,1);--page-slide-dur:250ms;--page-slide-distance:8px;--page-blur:3px;
 --text-swap-dur:150ms;--text-swap-translate-y:4px;--text-swap-blur:2px;--text-swap-ease:ease-in-out;
@@ -33,6 +33,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.0
 ::selection{background:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--ink)}
 p,li,dd,dt,td{text-wrap:pretty}
 .wrap{container-type:inline-size;max-width:1180px;margin:0 auto;padding:20px 16px 48px;display:flex;flex-direction:column;gap:18px}
+main{display:contents}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--route);outline-offset:2px}
@@ -55,8 +56,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .river.thin{stroke-width:calc(2px*var(--s));opacity:.75}
 .ghost{fill:none;stroke:var(--route);opacity:.4;stroke-width:calc(2px*var(--s));stroke-linecap:round;stroke-dasharray:calc(1px*var(--s)) calc(7px*var(--s))}
 .river{fill:none;stroke:var(--river);stroke-width:calc(3.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
-.geo{font-family:var(--display);font-weight:700;letter-spacing:.22em;fill:var(--muted);opacity:.45;font-size:calc(17px*var(--s));text-anchor:middle}
-.geo.small{font-size:calc(11.5px*var(--s));letter-spacing:.1em;font-style:italic;opacity:.7}
+.geo{font-family:var(--display);font-weight:700;letter-spacing:.22em;fill:var(--muted);opacity:.85;font-size:calc(17px*var(--s));text-anchor:middle}
+.geo.small{font-size:calc(14px*var(--s));letter-spacing:.06em;font-style:italic;fill:var(--ink);opacity:.8}
 .geo.inset{text-anchor:start}
 .seg{fill:none;stroke:var(--route);stroke-width:calc(4.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
 .seg.done{opacity:.6;stroke-width:calc(3px*var(--s))}
@@ -166,7 +167,7 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 @container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px}}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.box h3{font-size:1.3rem}
+.box h2{font-size:1.3rem}
 .box ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}
 .tablewrap{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
@@ -214,7 +215,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .calc output{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
 .calc .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .overview{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
-.overview h3{font-size:1.3rem}
+.overview h2{font-size:1.3rem}
 .overview td,.overview th{text-align:left;white-space:normal;vertical-align:top}
 .overview td:first-child{font-weight:700;white-space:nowrap}
 .overview a,.meta a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
@@ -234,7 +235,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .player{display:flex;flex-direction:column;gap:10px}
 .ctrl .legend{margin-left:auto}
 .player .line button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;height:62px;padding:4px 5px 5px}
-.line button .bh{position:relative;display:block;height:calc(4px + var(--h)*28px);border-radius:3px;background:var(--k)}
+.line button .bh{position:relative;display:block;height:calc(4px + var(--h)*28px);border-radius:3px;background:var(--k);outline:1.5px solid var(--card)}
 .player .line button i{text-align:center}
 .overview b.ort{display:block}
 .overview td.inn a{display:inline-block;padding:5px 0}
@@ -280,6 +281,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   </div>
   <button type="button" class="settings" role="switch" aria-checked="false" aria-label="Dunkle Darstellung"><span>Hell</span><span>Dunkel</span></button>
 </header>
+<main>
 <section class="stage" aria-label="Animierter Reiseverlauf">
   <div class="mapbox">
     <svg id="map" viewBox="0 0 960 700" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Karte von Laos und Nordvietnam mit der Reiseroute">
@@ -311,8 +313,8 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 <section class="player" aria-label="Steuerung und Zeitleiste">
   <div class="ctrl">
     <button class="play" id="play" type="button">Abspielen</button>
-    <button id="prev" type="button" aria-label="Vorheriger Tag">Zurück</button>
-    <button id="next" type="button" aria-label="Nächster Tag">Weiter</button>
+    <button id="prev" type="button" aria-label="Zurück, vorheriger Tag">Zurück</button>
+    <button id="next" type="button" aria-label="Weiter, nächster Tag">Weiter</button>
     <button id="all" type="button" aria-pressed="false">Ganze Route</button>
     <ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Transferzeit</li></ul>
   </div>
@@ -320,16 +322,16 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   <div class="line" id="stays" aria-hidden="true"></div>
 </section>
 <section class="overview" aria-label="Alle Tage">
-  <h3>Alle Tage und Unterkünfte</h3>
+  <h2>Alle Tage und Unterkünfte</h2>
   <div class="tablewrap"><table>
     <thead><tr><th scope="col">Tag</th><th scope="col">Ort und Programm</th><th scope="col">Unterkunft</th><th scope="col">Unterwegs</th></tr></thead>
-    <tbody><tr><td><span class="k k-travel"></span>1</td><td><b class="ort">Luang Prabang</b><span class="sub">Ankommen und eintauchen</span></td><td class="inn" rowspan="4"><a href="https://www.google.com/maps/search/?api=1&amp;query=My%20Dream%20Boutique%20Resort&amp;query_place_id=ChIJ7QvzMj4qLzERa4TuU3dp4qg" target="_blank" rel="noopener">My Dream Boutique Resort</a><span class="sub">4 Nächte, Bewertung 4,6 von 5 bei Google</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-program"></span>2</td><td><b class="ort">Luang Prabang</b><span class="sub">Schatzsuche und Mekong-Fahrt</span></td><td>Bootsfahrt ca. 2 Std.</td></tr><tr><td><span class="k k-program"></span>3</td><td><b class="ort">Luang Prabang</b><span class="sub">Wasserfälle und Bärenrettung</span></td><td>Transfer ca. 1,5 Std.</td></tr><tr><td><span class="k k-free"></span>4</td><td><b class="ort">Luang Prabang</b><span class="sub">Ein freier Tag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>5</td><td><b class="ort">Luang Prabang → Vientiane</b><span class="sub">Mit dem Schnellzug in die Hauptstadt</span></td><td class="inn"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mintra%20Hotel&amp;query_place_id=ChIJRev-RX9pJDERHQ4wy7d4_PI" target="_blank" rel="noopener">Mintra Hotel</a><span class="sub">1 Nacht, Bewertung 4,5 von 5 bei Google</span></td><td>Zug, dazu Transfer ca. 1,5 Std.</td></tr><tr><td><span class="k k-travel"></span>6</td><td><b class="ort">Vientiane → Hanoi</b><span class="sub">Tempel, Triumphbogen und ein Flug</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Soleil%20Boutique%20Hotel&amp;query_place_id=ChIJA4AdhWWrNTERO7HYgoGwMrQ" target="_blank" rel="noopener">Soleil Boutique Hotel</a><span class="sub">2 Nächte, Bewertung 4,8 von 5 bei Google</span></td><td>Inlandsflug Vientiane – Hanoi</td></tr><tr><td><span class="k k-program"></span>7</td><td><b class="ort">Hanoi</b><span class="sub">Mausoleum, Altstadt und Wasserpuppen</span></td><td>Transfers ca. 1 Std.</td></tr><tr><td><span class="k k-travel"></span>8</td><td><b class="ort">Hanoi → Mai Chau</b><span class="sub">In die Reisfelder</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mai%20Chau%20Ecolodge&amp;query_place_id=ChIJhwcfY1MINDERFnWr9OFoAr0" target="_blank" rel="noopener">Mai Chau Ecolodge</a><span class="sub">3 Nächte, Bewertung 4,5 von 5 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-program"></span>9</td><td><b class="ort">Mai Chau</b><span class="sub">Wanderung im Bambuswald</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-free"></span>10</td><td><b class="ort">Mai Chau</b><span class="sub">Ein freier Tag im Tal</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>11</td><td><b class="ort">Mai Chau → Ninh Binh</b><span class="sub">Trockene Halong-Bucht</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Clos%20du%20Fil&amp;query_place_id=ChIJVVVVVaF7NjERxI7sNv1VRj8" target="_blank" rel="noopener">Le Clos du Fil</a><span class="sub">2 Nächte, Bewertung 4,6 von 5 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-program"></span>12</td><td><b class="ort">Ninh Binh</b><span class="sub">Dschungel im Cuc-Phuong-Nationalpark</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-travel"></span>13</td><td><b class="ort">Ninh Binh → Halong-Bucht</b><span class="sub">Kreuzfahrt zwischen Kalksteininseln</span></td><td class="inn"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kreuzfahrtschiff%20Orchid%20Trendy&amp;query_place_id=ChIJMT1mzN1eSjERQRb-Sr1dZOs" target="_blank" rel="noopener">Kreuzfahrtschiff Orchid Trendy</a><span class="sub">1 Nacht, Bewertung 4,9 von 5 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-travel"></span>14</td><td><b class="ort">Halong-Bucht → Hanoi</b><span class="sub">Sonnenaufgang und Heimreise</span></td><td class="inn">Heimflug ab Hanoi</td><td>Transfer ca. 2,5 Std.</td></tr></tbody>
+    <tbody><tr><td><span class="k k-travel"></span>1<span class="sr">, Reisetag</span></td><td><b class="ort">Luang Prabang</b><span class="sub">Ankommen und eintauchen</span></td><td class="inn" rowspan="4"><a href="https://www.google.com/maps/search/?api=1&amp;query=My%20Dream%20Boutique%20Resort&amp;query_place_id=ChIJ7QvzMj4qLzERa4TuU3dp4qg" target="_blank" rel="noopener">My Dream Boutique Resort</a><span class="sub">4 Nächte, Bewertung 4,6 von 5 bei Google</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-program"></span>2<span class="sr">, Programm</span></td><td><b class="ort">Luang Prabang</b><span class="sub">Schatzsuche und Mekong-Fahrt</span></td><td>Bootsfahrt ca. 2 Std.</td></tr><tr><td><span class="k k-program"></span>3<span class="sr">, Programm</span></td><td><b class="ort">Luang Prabang</b><span class="sub">Wasserfälle und Bärenrettung</span></td><td>Transfer ca. 1,5 Std.</td></tr><tr><td><span class="k k-free"></span>4<span class="sr">, Frei</span></td><td><b class="ort">Luang Prabang</b><span class="sub">Ein freier Tag</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>5<span class="sr">, Reisetag</span></td><td><b class="ort">Luang Prabang → Vientiane</b><span class="sub">Mit dem Schnellzug in die Hauptstadt</span></td><td class="inn"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mintra%20Hotel&amp;query_place_id=ChIJRev-RX9pJDERHQ4wy7d4_PI" target="_blank" rel="noopener">Mintra Hotel</a><span class="sub">1 Nacht, Bewertung 4,5 von 5 bei Google</span></td><td>Zug, dazu Transfer ca. 1,5 Std.</td></tr><tr><td><span class="k k-travel"></span>6<span class="sr">, Reisetag</span></td><td><b class="ort">Vientiane → Hanoi</b><span class="sub">Tempel, Triumphbogen und ein Flug</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Soleil%20Boutique%20Hotel&amp;query_place_id=ChIJA4AdhWWrNTERO7HYgoGwMrQ" target="_blank" rel="noopener">Soleil Boutique Hotel</a><span class="sub">2 Nächte, Bewertung 4,8 von 5 bei Google</span></td><td>Inlandsflug Vientiane – Hanoi</td></tr><tr><td><span class="k k-program"></span>7<span class="sr">, Programm</span></td><td><b class="ort">Hanoi</b><span class="sub">Mausoleum, Altstadt und Wasserpuppen</span></td><td>Transfers ca. 1 Std.</td></tr><tr><td><span class="k k-travel"></span>8<span class="sr">, Reisetag</span></td><td><b class="ort">Hanoi → Mai Chau</b><span class="sub">In die Reisfelder</span></td><td class="inn" rowspan="3"><a href="https://www.google.com/maps/search/?api=1&amp;query=Mai%20Chau%20Ecolodge&amp;query_place_id=ChIJhwcfY1MINDERFnWr9OFoAr0" target="_blank" rel="noopener">Mai Chau Ecolodge</a><span class="sub">3 Nächte, Bewertung 4,5 von 5 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-program"></span>9<span class="sr">, Programm</span></td><td><b class="ort">Mai Chau</b><span class="sub">Wanderung im Bambuswald</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-free"></span>10<span class="sr">, Frei</span></td><td><b class="ort">Mai Chau</b><span class="sub">Ein freier Tag im Tal</span></td><td>kein Transfer</td></tr><tr><td><span class="k k-travel"></span>11<span class="sr">, Reisetag</span></td><td><b class="ort">Mai Chau → Ninh Binh</b><span class="sub">Trockene Halong-Bucht</span></td><td class="inn" rowspan="2"><a href="https://www.google.com/maps/search/?api=1&amp;query=Le%20Clos%20du%20Fil&amp;query_place_id=ChIJVVVVVaF7NjERxI7sNv1VRj8" target="_blank" rel="noopener">Le Clos du Fil</a><span class="sub">2 Nächte, Bewertung 4,6 von 5 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-program"></span>12<span class="sr">, Programm</span></td><td><b class="ort">Ninh Binh</b><span class="sub">Dschungel im Cuc-Phuong-Nationalpark</span></td><td>Transfer ca. 1 Std.</td></tr><tr><td><span class="k k-travel"></span>13<span class="sr">, Reisetag</span></td><td><b class="ort">Ninh Binh → Halong-Bucht</b><span class="sub">Kreuzfahrt zwischen Kalksteininseln</span></td><td class="inn"><a href="https://www.google.com/maps/search/?api=1&amp;query=Kreuzfahrtschiff%20Orchid%20Trendy&amp;query_place_id=ChIJMT1mzN1eSjERQRb-Sr1dZOs" target="_blank" rel="noopener">Kreuzfahrtschiff Orchid Trendy</a><span class="sub">1 Nacht, Bewertung 4,9 von 5 bei Google</span></td><td>Transfer ca. 4 Std.</td></tr><tr><td><span class="k k-travel"></span>14<span class="sr">, Reisetag</span></td><td><b class="ort">Halong-Bucht → Hanoi</b><span class="sub">Sonnenaufgang und Heimreise</span></td><td class="inn">Heimflug ab Hanoi</td><td>Transfer ca. 2,5 Std.</td></tr></tbody>
   </table></div>
 </section>
 <ul class="stats" aria-label="Reise auf einen Blick"><li><b>14 Tage</b><span>Individualreise, ab 2 Jahren</span></li><li><b>5 Hotelwechsel</b><span>6 Unterkünfte</span></li><li><b>23,5 Std. Transfer</b><span>längste Etappe 4 Std. an Tag 8</span></li><li><b>2 freie Tage</b><span>5 Programmtage, 7 Reisetage</span></li><li><b>+6 Std.</b><span>Zeitverschiebung, in der Sommerzeit +5</span></li><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Nach Luang Prabang ab Berlin mit zwei Umstiegen, rund 19 bis 20 Std. Zurück ab Hanoi mit Umstieg ab rund 16 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 10.07.–25.07.2027 (Stand 30.12.2026)</b><span><span class="fl"><strong>Günstigster Flug 5.040 €</strong>, <b class="tot">mit Reise 11.597 €</b><span class="legs">Hin 10.07. BER → LPQ, Thai Airways, 10:45 bis 12:05 (+1), 2 Stopps (Istanbul, Bangkok), 20 Std. 20 Min.<br>Zurück 24.07. HAN → BER, Thai Airways, 20:45 bis 08:55 (+1), 2 Stopps (Bangkok, Frankfurt), 17 Std. 10 Min.<br>Preis von Expedia, gerundet</span></span><span class="fl"><strong>Schnellster Flug 13.527 €</strong>, <b class="tot">mit Reise 20.084 €</b><span class="legs">Hin 10.07. BER → LPQ, Lufthansa, Thai Airways, 11:45 bis 12:05 (+1), 2 Stopps (Frankfurt, Bangkok), 19 Std. 20 Min.<br>Zurück 24.07. HAN → BER, Vietnam Airlines, Lufthansa, 23:00 bis 09:55 (+1), 1 Stopp (Frankfurt), 15 Std. 55 Min.<br>Preis von LetsFG</span></span></span></li></ul>
 <section class="more">
   <div class="box">
-    <h3>Was kostet es für uns?</h3>
+    <h2>Was kostet es für uns?</h2>
     <div class="calc" id="calc" role="group" aria-label="Preisrechner">
       <div class="fields"><label>Reisezeit<select id="calcSeason"><option value="0">01.01.–30.04.2027</option><option value="1" selected>01.05.–30.09.2027</option><option value="2">01.10.2027–31.03.2028</option></select></label><label>Erwachsene<input type="number" id="calcN0" min="0" max="9" step="1" inputmode="numeric" value="2"></label><label>Kind 8–11 J.<input type="number" id="calcN1" min="0" max="9" step="1" inputmode="numeric" value="0"></label><label>Kind 5–7 J.<input type="number" id="calcN2" min="0" max="9" step="1" inputmode="numeric" value="1"></label><label>Kind 2–4 J.<input type="number" id="calcN3" min="0" max="9" step="1" inputmode="numeric" value="0"></label></div>
       <p class="sum"><output id="calcTotal" for="calcSeason">6.557 €</output><span class="small" id="calcNote">ohne Flüge und optionale Ausflüge</span></p>
@@ -347,12 +349,13 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
     <p class="small">Kinderpreise im Zimmer mit zwei Vollzahlern, saisonale Zuschläge möglich.</p>
   </div>
   <div class="box">
-    <h3>Im Preis enthalten</h3>
+    <h2>Im Preis enthalten</h2>
     <ul><li>12 Nächte in Boutique-Hotels, 1 Nacht auf dem Kreuzfahrtschiff</li><li>Deutschsprachige lokale Reiseleitung</li><li>Schnellzug Luang Prabang – Vientiane</li><li>Flug Vientiane – Hanoi (Economy)</li><li>Ausflüge und Eintritte laut Programm</li><li>Transfers im klimatisierten Fahrzeug</li><li>Frühstück täglich ab Tag 2, weitere Mahlzeiten laut Programm</li></ul>
     <p class="small">Nicht enthalten: An- und Abreise, optionale Ausflüge, Visagebühren, Versicherung, Trinkgelder.</p>
   </div>
 </section>
 <p class="small foot">Reisedaten: <a href="https://www.familien-reisen.com/privatreisen/laos-vietnam-for-family-individuell/" target="_blank" rel="noopener">familien-reisen.com</a>, Stand 30.12.2026. Hotelbewertungen: Google, Stand 30.12.2026. Karte: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>, Stand 30.12.2026. Straßen zeigen die schnellste Strecke laut OSRM, die tatsächliche Fahrt kann abweichen.</p>
+</main>
 </div>
 
 <script>
@@ -510,7 +513,8 @@ const real=k=>(PL[k].real||PL[k].c).map(v=>v.toFixed(4)).join(',');
 
 // Zeitleiste
 const line=$('line'),btns=[],hMax=Math.max(4,...DAYS.map(d=>d.h||0));
-for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+': '+DAYS[i].w+', '+DAYS[i].t);b.title=DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
+const KINDNAME={travel:'Reisetag',program:'Programm',free:'Frei'};
+for(let i=0;i<N;i++){const b=document.createElement('button');b.type='button';b.innerHTML='<span class="bh" style="--h:'+((DAYS[i].h||0)/hMax).toFixed(3)+'"></span><i>'+(i+1)+'</i>';b.setAttribute('aria-label','Tag '+(i+1)+', '+KINDNAME[DAYS[i].kind]+': '+DAYS[i].w+', '+DAYS[i].t);b.title=KINDNAME[DAYS[i].kind]+': '+DAYS[i].w+(DAYS[i].h?', '+String(DAYS[i].h).replace('.',',')+' Std. Transfer':'');b.onclick=()=>go(i,true);line.appendChild(b);btns.push(b)}
 btns.forEach((b,i)=>b.classList.add('k-'+DAYS[i].kind));
 const stayEls=STAYS.map(s=>{const e=document.createElement('div');e.className='stay';e.textContent=s[0];e.title=s[3];e.style.gridColumn=s[1]+' / '+(s[2]+1);$('stays').appendChild(e);return e});
 
