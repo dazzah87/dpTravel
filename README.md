@@ -9,6 +9,7 @@ Hier liegt immer der aktuelle Stand, ohne etwas ausführen zu müssen. Anklicken
 - [Reisevergleich](https://github.com/dazzah87/dpTravel/releases/download/seiten/Reisevergleich.html)
 - [A: Laos & Vietnam](https://github.com/dazzah87/dpTravel/releases/download/seiten/Laos-Vietnam-Reiseverlauf.html)
 - [B: Bali](https://github.com/dazzah87/dpTravel/releases/download/seiten/Bali-Reiseverlauf.html)
+- [B2: Bali entschleunigt, eigener Entwurf](https://github.com/dazzah87/dpTravel/releases/download/seiten/Bali-entschleunigt-Reiseverlauf.html)
 - [Alle Seiten als Zip](https://github.com/dazzah87/dpTravel/releases/download/seiten/dpTravel-Seiten.zip)
 
 GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht unter [Aktuelle Seiten](https://github.com/dazzah87/dpTravel/releases/tag/seiten).
@@ -66,6 +67,10 @@ Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, 
 2. Je Tag: `kind` (`travel`, `program`, `free`), `h` (Transferstunden laut Programm), `tags`, Programmpunkte in `li` (Präfix `Optional: ` für Aufpreis), `at`/`on`/`route` für die Karte. `route` nennt nur die Orte; den Straßenverlauf dazwischen holt `osm.js`. Fährt ein Abschnitt nicht auf der Straße, steht das in `legs`, je Abschnitt `road`, `rail` oder `boat` (Boot bleibt eine gezeichnete Linie, hier helfen Zwischenpunkte).
 3. Unterkünfte in `stays` (Kurzname, erster Tag, letzter Tag, voller Name) und Google-Eintrag in `hotels` (Place-ID, Bewertung, Anzahl).
 4. `variant` setzen, `node osm.js <reise>` für die Kartendaten, dann `node build.js <reise>`, bis keine Fehler mehr gemeldet werden. Zum Schluss `npm run seiten`, das legt die Seiten nach `export/`.
+
+## Eigener Entwurf, selbst gebucht
+
+Eine Reise ohne Veranstalter (Beispiel: `trips/bali-entschleunigt.js`) trägt statt `prices` den Block `own`: Posten je Gruppe wie in `diy.js`, mit Quelle oder als geschätzt gekennzeichnet. Die Seite zeigt dann statt des Preisrechners die Rechnung mit allen Posten. `basis` nennt die Veranstalterreise, von der der Entwurf abgeleitet ist (für den Vergleichssatz unter der Rechnung), `changes` listet, was anders ist. `compare:false` hält die Reise aus dem Reisevergleich heraus. In `flights.js` genügt `same:'<reise>'`, wenn die Flüge dieselben sind. Liegt die Reise im selben Kartenausschnitt wie eine vorhandene, holt `node osm.js <reise> --karte-von=<reise>` nur die Strecken neu.
 
 ## Quellen
 
