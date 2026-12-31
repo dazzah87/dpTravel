@@ -36,7 +36,7 @@ const dSwap=trips.map((t,i)=>{const w=(D.trips[t.slug]||{}).swap||[];return '<sp
 const dHotels=d=>{const g=d.groups.filter(g=>g.stay);return g.length?M.eur(g.reduce((a,x)=>a+x.sum,0))+(g.some(x=>x.est)?' <span class="est">teils geschätzt</span>':''):'keine Angabe'};
 // Ersparnis gegenüber dem Veranstalter für dieselbe Gruppe und dieselben Flüge; nur wenn selbst gebucht günstiger ist.
 // Sie ist genau die Differenz der beiden Endpreise, die in der Zeile stehen
-const dSave=(d,i)=>{const f=FL[i].cheap.raw,v=d?d.agency+f-r10(d.total+f):0;return v>0?'<span class="save">'+M.eur(v)+' günstiger</span>':''};
+const dSave=(d,i)=>{const f=FL[i].cheap.raw,v=d?d.agency+f-r10(d.total+f):0;return v>0?'<span class="save"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg>'+M.eur(v)+' günstiger</span>':''};
 const dDyn={hotels:dCell(dLines(d=>'darin '+dHotels(d))+dSwap),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell(dLines((d,i)=>M.eur(FL[i].cheap.raw))+'<span class="legs">dieselben Flüge</span>'),fast:dCell(dLines((d,i)=>M.eur(FL[i].fast.raw))+'<span class="legs">dieselben Flüge</span>'),
  cheapTotal:dCell(diy.map((d,i)=>'<span class="dl"><span>'+shorts[i]+'</span><b>'+(d?'rund '+M.eur(r10(d.total+FL[i].cheap.raw)):'nicht recherchiert')+'</b>'+dSave(d,i)+'</span>').join(''),1),fastTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].fast.raw))),1)};
 const rows=[
@@ -70,11 +70,11 @@ const priceRows=[
  // Summe steht unten: Reisepreis plus günstigste Flüge
  dyn('Endpreis<span class="who1">'+pl+'</span><span class="tag">Reisepreis und günstigste Flüge</span>','cheapTotal'),
  // Alternative außerhalb der Summe
- dyn('Alternative: schnellste Flüge','fast'),dyn('Endpreis mit schnellsten Flügen','fastTotal')
+ dyn('Flüge, schnellste','fast'),dyn('Endpreis mit schnellsten Flügen','fastTotal')
 ].filter(r=>r[1]);
 const tripLink=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>';
 const mkTable=(rs,withDiy,src)=>'<table><thead><tr><td></td>'+names.map((n,i)=>'<th scope="col">'+n+(!src?'':'<span class="tag">'+tripLink(trips[i])+'</span>')+'</th>').join('')+(withDiy?'<th scope="col" class="diy">Selbst gebucht<span class="tag">eigene Recherche</span></th>':'')+'</tr></thead><tbody>'+
- rs.map(r=>'<tr'+(r[3]==='cheapTotal'?' class="end"':r[3]==='hotels'?' class="part"':r[3]==='fast'||r[3]==='fastTotal'?' class="alt"':'')+(r[3]&&r[3]!=='dates'&&r[3]!=='hotels'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
+ rs.map(r=>(r[3]==='fast'&&src?'</tbody><tbody class="altb"><tr class="althead"><th scope="rowgroup" colspan="'+(names.length+1+(withDiy?1:0))+'">Alternative: schnellste Flüge<span class="tag">nicht im Endpreis oben</span></th></tr>':'')+'<tr'+(r[3]==='cheapTotal'?' class="end"':r[3]==='hotels'?' class="part"':r[3]==='fast'||r[3]==='fastTotal'?' class="alt"':'')+(r[3]&&r[3]!=='dates'&&r[3]!=='hotels'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
   (withDiy?dDyn[r[3]]:'')+'</tr>').join('')+'</tbody></table>';
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,hasDiy,true);
 // Kasten mit allen Posten der eigenen Recherche
@@ -177,7 +177,7 @@ tr.end>th{font-family:var(--display);font-size:1.125rem;font-weight:700;color:va
 .est{font-size:.875rem;font-weight:400;color:var(--muted);font-style:italic}
 .legs{display:block;font-size:.875rem;font-weight:400;color:var(--muted);margin-top:3px}
 tr.part>th{padding-left:26px;font-weight:400}tr:has(+tr.part)>*{border-bottom-color:transparent;padding-bottom:4px}tr.part>*{padding-top:2px}tr.part .dl b{font-weight:400;color:var(--muted)}
-tr:has(+tr.end)>*{border-bottom-color:transparent}tr.end>*{border-top:2px solid var(--ink);padding-top:14px;padding-bottom:14px}tr.alt>th{font-weight:400}tr.alt>td:not(.diy){color:var(--muted)}
+tr:has(+tr.end)>*{border-bottom-color:transparent}tr.end>*{border-top:2px solid var(--ink);padding-top:14px;padding-bottom:14px}tr.end>*{border-bottom-color:transparent}tr.end>td.diy{border-radius:0 0 10px 10px}tbody tr.althead>th{width:auto;padding:34px 10px 8px;font-family:var(--display);font-size:1.125rem;font-weight:700;color:var(--ink);border-bottom:1px solid var(--line)}tr.althead .tag{display:inline;margin-left:10px}tr.alt:last-child>td.diy{border-radius:0 0 10px 10px}tr.alt:nth-child(2)>td.diy{border-radius:10px 10px 0 0}
 .hl{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:1rem}.hl .legs{margin-top:1px}.hl a{color:var(--ink);text-underline-offset:3px;text-decoration-color:var(--muted)}
 .small{font-size:.875rem;color:var(--muted);margin:0}.small a{color:inherit}
 .notes{padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
@@ -186,7 +186,8 @@ thead th.diy{border-radius:10px 10px 0 0;border-bottom-color:var(--accent)}
 td.diy{border-bottom-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .tag a{color:inherit;text-underline-offset:3px;display:inline-block;padding:4px 0}.src{display:none}.src .nb{display:block}.src a{display:inline-block;padding:4px 0}
 .tag{display:block;font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}
-.save{margin-left:auto;background:var(--ink);color:var(--card);border-radius:999px;padding:2px 11px;font-size:.9375rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}tr.end .dl:has(.save){margin-bottom:9px}
+/* Ersparnis: Grün aus einem festen Ton, mit --ink gemischt, damit es in Hell und Dunkel zur Seite passt */
+.save{--gain:color-mix(in srgb,#1f8a4c 80%,var(--ink));margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--gain);color:var(--card);border-radius:999px;padding:3px 13px 3px 10px;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}tr.end .dl:has(.save){margin-bottom:9px}
 .dl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.dl b{white-space:nowrap}.diy .est{display:block;margin-top:3px}.diy a{color:inherit}
 .dsum{display:flex;flex-direction:column;gap:10px}.dsum p,.dsum dl,.dsum dd{margin:0}.dsum .dh{font-family:var(--display);font-weight:700;margin-top:6px}
 dl.dsum,.dsum dl{display:flex;flex-direction:column;gap:5px}dl.dsum{margin:0}.dbig{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.dless{font-size:.875rem;color:var(--muted)}.dmore{display:flex;flex-direction:column;gap:12px}.dmore summary{font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px}.dmore summary::before{content:"+";display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:1px solid var(--line);border-radius:6px;font-weight:700}.dmore[open] summary::before{content:"\\2212"}.dmore summary::-webkit-details-marker{display:none}.dmore .dgroup{margin-top:10px}.dmore .notes{margin:12px 0 0}
@@ -199,7 +200,7 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 .dgroup{display:flex;flex-direction:column;gap:7px;padding-top:11px;border-top:1px solid var(--line)}
 .ditems{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}.ditems b{font-weight:600}
 .dd{display:block;font-size:.875rem;color:var(--muted)}
-@container (max-width:620px){.src{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}td{overflow-wrap:break-word}}
+@container (max-width:620px){tr.end>*{border-top:0;padding-top:2px;padding-bottom:2px}tbody tr.end{border-top:2px solid var(--ink)}tr.althead .tag{display:block;margin-left:0}tbody tr.althead>th{padding:22px 0 0}.src{display:block}thead{display:none}tbody tr{display:grid;grid-template-columns:repeat(${trips.length},minmax(0,1fr));gap:2px 10px;padding:9px 0;border-bottom:1px solid var(--line)}tbody th{grid-column:1/-1;width:auto}th,td{border:0;padding:0}td::before{content:attr(data-n);display:block;font-size:.875rem;color:var(--muted);font-weight:600}td.diy{grid-column:1/-1;width:auto;padding:8px 10px;border-radius:8px;margin-top:6px}td{overflow-wrap:break-word}}
 @media print{:root,:root[data-theme="dark"],:root:not([data-theme="light"]),:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:light}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.wrap{max-width:none;padding:0}.settings{display:none}.who{display:none}.box,.trip{break-inside:avoid}}
 </style>
 </head>
