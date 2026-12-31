@@ -1,4 +1,4 @@
-// node osm.js <reise> [--neu]   ->  data/osm/<slug>.json
+// node osm.js <reise> [--neu] [--karte-von=<reise>]   ->  data/osm/<slug>.json
 // Holt die Kartendaten einer Reise aus OpenStreetMap: Küsten und Grenzen, die Flüsse aus riverNames und die
 // gefahrenen Strecken (Straße über OSRM, Bahn über die Gleise). Das Ergebnis ist vereinfacht und wird eingecheckt;
 // build.js liest nur noch diese Datei und braucht kein Netz. Die rohen Antworten liegen in out/osm/ (nicht versioniert),
@@ -164,13 +164,20 @@ function routes(){const out={};
 const pack=l=>{const o=[];let px=0,py=0;for(const c of l){const x=Math.round(c[0]*1e5),y=Math.round(c[1]*1e5);o.push(x-px,y-py);px=x;py=y}return o};
 if(plan)console.warn=console.log=()=>{};
 console.log('OpenStreetMap für '+name+':');
-const mainLand=land(name+'-kueste',EB,P);
-const res={quelle:'© OpenStreetMap-Mitwirkende (ODbL), Strecken: OSRM',asOf:new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),
+// --karte-von=<reise>: Küsten, Grenzen und Flüsse aus der schon abgelegten Datei einer Reise mit demselben Ausschnitt übernehmen und nur die Strecken neu holen
+// (für Varianten derselben Gegend; Overpass ist dann nicht nötig). Der Stand bleibt der der übernommenen Karte.
+const von=(args.find(a=>a.startsWith('--karte-von='))||'').slice(12);let BASE=null;
+if(von){BASE=JSON.parse(fs.readFileSync(path.join(__dirname,'data','osm',von+'.json'),'utf8'));
+  if(JSON.stringify(BASE.proj)!==JSON.stringify(PR)||JSON.stringify(BASE.insetSpecs)!==JSON.stringify(T.insetSpecs||[])){console.error('--karte-von: '+von+' hat einen anderen Kartenausschnitt (proj, insetSpecs).');process.exit(1)}
+  if((T.riverNames||[]).length){console.error('--karte-von geht nur für Reisen ohne riverNames.');process.exit(1)}
+  console.log('  Küsten und Grenzen übernommen von '+von+' (Stand '+BASE.asOf+')')}
+const mainLand=BASE?null:land(name+'-kueste',EB,P);
+const res={quelle:'© OpenStreetMap-Mitwirkende (ODbL), Strecken: OSRM',asOf:BASE?BASE.asOf:new Date().toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}),
   proj:PR,insetSpecs:T.insetSpecs||[],
-  land:mainLand.map(pack),
-  borders:borders(name+'-grenzen',EB,mainLand).map(pack),
-  insets:insets.map((n,i)=>land(name+'-ausschnitt'+i,n.box,n.proj).map(pack)),
-  rivers:rivers().map(r=>({main:r.main,lines:r.lines.map(pack)})),
+  land:BASE?BASE.land:mainLand.map(pack),
+  borders:BASE?BASE.borders:borders(name+'-grenzen',EB,mainLand).map(pack),
+  insets:BASE?BASE.insets:insets.map((n,i)=>land(name+'-ausschnitt'+i,n.box,n.proj).map(pack)),
+  rivers:BASE?BASE.rivers:rivers().map(r=>({main:r.main,lines:r.lines.map(pack)})),
   routes:Object.fromEntries(Object.entries(routes()).map(([k,v])=>[k,{key:v.key,legs:v.legs.map(l=>l?{km:l.km,h:l.h,pts:pack(l.pts)}:null)}]))};
 // --befehle: nur die Abrufe ausgeben, etwa um sie auf einem anderen Rechner laufen zu lassen; die Antworten gehören nach out/osm/
 if(plan){process.stdout.write(jobs.map(([k,q])=>"curl -sS --fail --max-time 600 -A dpTravel-Kartenbau -o "+k+".json --data-urlencode 'data="+QL(q)+"' "+OVERPASS[0]).join('\n')+'\n');process.exit(0)}

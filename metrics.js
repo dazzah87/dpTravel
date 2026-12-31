@@ -7,11 +7,12 @@ const eur=n=>n.toLocaleString('de-DE')+'\u00a0€';
 function metrics(T){
   const days=T.days.filter(d=>!d.fin),N=days.length,hs=days.map(d=>d.h||0);
   const longest=Math.max(...hs),longestDay=hs.indexOf(longest)+1;
-  const adult=T.prices.rows.map(r=>num(r[1]));
-  const family=T.prices.rows.map(r=>2*num(r[1])+num(r[2]));
+  const rows=T.prices?T.prices.rows:[]; // selbst gebuchte Reisen (own) haben keine Preistabelle
+  const adult=rows.map(r=>num(r[1]));
+  const family=rows.map(r=>2*num(r[1])+num(r[2]));
   return {N,hotels:T.stays.length,changes:T.stays.length-1,hours:hs.reduce((a,b)=>a+b,0),longest,longestDay,
     free:days.filter(d=>d.kind==='free').length,travel:days.filter(d=>d.kind==='travel').length,program:days.filter(d=>d.kind==='program').length,
-    longDrives:hs.filter(h=>h>=3).length,ratings:T.stays.map(s=>(T.hotels||{})[s[3]]).filter(h=>h&&h.r).map(h=>h.r),adultMin:Math.min(...adult),adultMax:Math.max(...adult),familyMin:Math.min(...family),childCol:T.prices.head[2]};
+    longDrives:hs.filter(h=>h>=3).length,ratings:T.stays.map(s=>(T.hotels||{})[s[3]]).filter(h=>h&&h.r).map(h=>h.r),adultMin:Math.min(...adult),adultMax:Math.max(...adult),familyMin:Math.min(...family),childCol:T.prices?T.prices.head[2]:''};
 }
 // Flüge aus flights.js: Reisepreis zum Flugtermin, Flugpreis und Gesamtpreis für die Reisegruppe
 const F=require('./flights.js');
@@ -25,10 +26,20 @@ function priceData(T,name){const f=flights(T),age=/ab (\d+)/.exec(T.facts[2]||''
 const fmtDur=d=>{const [h,m]=String(d).split(':').map(Number);return h+' Std.'+(m?' '+m+' Min.':'')};
 const durH=d=>{const [h,m]=String(d).split(':').map(Number);return h+m/60};
 const legText=(l,label)=>label+' '+l.date+' '+l.route+', '+l.airline+', '+l.dep+' bis '+l.arr+', '+(l.via.length?l.via.length+(l.via.length===1?' Stopp':' Stopps')+' ('+l.via.join(', ')+')':'nonstop')+', '+fmtDur(l.dur);
-function flights(T){const f=F.trips[T.slug];if(!f)return null;
-  const row=T.prices.rows[f.season];if(!row)throw new Error('flights.js: season '+f.season+' fehlt in '+T.slug);
+// Selbst gebuchte Reise (own in der Reisedatei, aufgebaut wie ein Eintrag in diy.js): Posten je Gruppe, Summe, Puffer, Gesamt auf 10 € gerundet
+function own(T){const o=T.own;if(!o)return null;
+  const groups=o.groups.map(g=>({...g,sum:g.items.reduce((a,x)=>a+x[2],0)})),sub=groups.reduce((a,g)=>a+g.sum,0),buf=Math.round(sub*(o.buffer||0));
+  return {groups,sub,buf,total:Math.round((sub+buf)/10)*10,est:groups.filter(g=>g.est).reduce((a,g)=>a+g.sum,0),party:Party.label(o.party.adults,o.party.ages)}}
+// same in flights.js: dieselben Flüge wie die genannte Reise
+const flightEntry=slug=>{const f=F.trips[slug];return f&&f.same?Object.assign({},F.trips[f.same],f):f};
+function flights(T){const f=flightEntry(T.slug);if(!f)return null;
+  let row,trip;
+  if(T.own){ // Reisepreis ist die eigene Rechnung; sie gilt nur für ihre Gruppe
+    const p=T.own.party;if(!(p.adults===F.party.adults&&String(p.ages)===String(F.party.ages)))throw new Error(T.slug+': own.party passt nicht zu party in flights.js');
+    row=[T.own.dates||f.dates];trip=own(T).total}
+  else{row=T.prices.rows[f.season];if(!row)throw new Error('flights.js: season '+f.season+' fehlt in '+T.slug);
   const B=bands(T),low=B.reduce((a,b)=>b.lo<a.lo?b:a),hi=Math.max(...B.map(b=>b.hi));
-  const trip=F.party.adults*num(row[1])+F.party.ages.reduce((s,a)=>s+num(row[(a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col)+1]),0);
+  trip=F.party.adults*num(row[1])+F.party.ages.reduce((s,a)=>s+num(row[(a>hi?0:(B.find(b=>a>=b.lo&&a<=b.hi)||low).col)+1]),0)}
   const x=f.extra;if(x&&!F.sources[x.src])throw new Error('flights.js: src von extra fehlt oder unbekannt in '+T.slug);
   const xp=x?x.price:0,xt=x?['Dazu '+x.label+' '+eur(x.price)+': '+x.text+', Preis von '+F.sources[x.src][0]]:[];
   // Weicht die Startgruppe von der Flugsuche ab, gilt der Preis je Sitz mal Zahl der Reisenden, wie in party.js (est = geschätzt); raw bleibt der Preis der Suche
@@ -68,4 +79,4 @@ const themeJs=`
 // Woran build.js erkennt, ob die in data/osm/ abgelegte Strecke eines Tages noch zur Reisedatei passt
 const routeKey=(T,d)=>{const c=x=>{const p=typeof x==='string'?(T.places[x].real||T.places[x].c):x;return p.map(v=>v.toFixed(4)).join(',')};
  return d.route.map(c).join(';')+'|'+d.route.slice(1).map((_,i)=>(d.legs||[])[i]||'road').join(',')};
-module.exports={routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};
+module.exports={own,routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};

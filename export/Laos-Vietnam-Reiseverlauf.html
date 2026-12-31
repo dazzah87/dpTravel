@@ -214,6 +214,14 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .calc input{width:4.6rem;font-variant-numeric:tabular-nums}
 .calc output{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
 .calc .sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+/* Kosten einer selbst gebuchten Reise (own): Summe und Posten statt Preisrechner */
+.ownsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0}
+.ownsum b{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.own td:first-child,.own th:first-child{white-space:normal}
+.own .sub{display:block;font-size:.875rem;color:var(--muted)}
+.own tr.grp th{padding-top:16px;font-weight:700;color:var(--ink)}
+.own tr.grp .badge{margin-left:6px;font-weight:600}
+.own tr.tot>*{border-top:2px solid var(--ink);font-weight:700}
 .overview{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .overview h2{font-size:1.3rem}
 .overview td,.overview th{text-align:left;white-space:normal;vertical-align:top}

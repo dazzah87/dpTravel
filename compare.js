@@ -1,8 +1,8 @@
 // node compare.js  ->  out/vergleich/index.html  (alle Reisen aus trips/ nebeneinander)
 const fs=require('fs'),path=require('path'),M=require('./metrics.js');
-// node compare.js [reise ...]: ohne Angabe alle Reisen, sonst nur die genannten
+// node compare.js [reise ...]: ohne Angabe alle Reisen, sonst nur die genannten; Reisen mit compare:false (eigene Entwürfe ohne Veranstalterpreis) bleiben draußen
 const only=process.argv.slice(2);
-const trips=fs.readdirSync(path.join(__dirname,'trips')).filter(f=>f.endsWith('.js')&&(!only.length||only.includes(f.slice(0,-3)))).map(f=>require('./trips/'+f)).sort((a,b)=>String(a.variant).localeCompare(String(b.variant)));
+const trips=fs.readdirSync(path.join(__dirname,'trips')).filter(f=>f.endsWith('.js')&&(!only.length||only.includes(f.slice(0,-3)))).map(f=>require('./trips/'+f)).filter(t=>t.compare!==false).sort((a,b)=>String(a.variant).localeCompare(String(b.variant)));
 const tpl=fs.readFileSync(path.join(__dirname,'template.html'),'utf8');
 const style=tpl.match(/<style>([\s\S]*?)<\/style>/)[1];
 const base=style.slice(0,style.indexOf('.head{'));
