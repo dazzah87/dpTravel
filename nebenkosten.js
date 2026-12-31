@@ -15,7 +15,9 @@ module.exports={
   aaVietnam:['Auswärtiges Amt, Vietnam','https://www.auswaertiges-amt.de/de/service/laender/vietnam-node/vietnamsicherheit/217274'],
   aaIndonesien:['Auswärtiges Amt, Indonesien','https://www.auswaertiges-amt.de/de/service/laender/indonesien-node/indonesiensicherheit-212396'],
   aaSingapur:['Auswärtiges Amt, Singapur','https://www.auswaertiges-amt.de/de/service/laender/singapur-node/singapursicherheit-225412'],
-  aaJapan:['Auswärtiges Amt, Japan','https://www.auswaertiges-amt.de/de/reiseundsicherheit/japansicherheit-213032']
+  aaJapan:['Auswärtiges Amt, Japan','https://www.auswaertiges-amt.de/de/reiseundsicherheit/japansicherheit-213032'],
+  aaUsa:['Auswärtiges Amt, USA','https://www.auswaertiges-amt.de/de/service/laender/usa-node/usa-reisehinweise-201382'],
+  estaFee:['Federal Register, Gebühren des US-Heimatschutzministeriums ab 16.10.2026','https://www.federalregister.gov/documents/2026/10/01/2026-20185/certain-dhs-immigration-related-fees-required-by-hr-1-fiscal-year-2027-adjustments-for-inflation']
  },
  trips:{
   'laos-vietnam':{
@@ -23,6 +25,9 @@ module.exports={
   'bali':{
    visa:{eur:idr(500000)+idr(150000),text:'Indonesien: Visum bei der Einreise für 500.000 Rupiah und Touristenabgabe für Bali von 150.000 Rupiah, beides je Person. Ob Kinder weniger zahlen, steht dort nicht; das Kind ist voll gerechnet. Singapur: bis 90 Tage ohne Visum.',src:['aaIndonesien','aaSingapur']}},
   'japan-12-tage':{
-   visa:{eur:0,text:'Japan: bis 90 Tage ohne Visum, Gebühren für die Einreise nennt das Auswärtige Amt nicht.',agency:'Ob Übernachtungssteuern im Reisepreis stecken, sagt der Anbieter bei dieser Reise nicht; sie hängen vom Zimmerpreis ab und stehen deshalb nicht in der Rechnung.',src:['aaJapan']}}
+   visa:{eur:0,text:'Japan: bis 90 Tage ohne Visum, Gebühren für die Einreise nennt das Auswärtige Amt nicht.',agency:'Ob Übernachtungssteuern im Reisepreis stecken, sagt der Anbieter bei dieser Reise nicht; sie hängen vom Zimmerpreis ab und stehen deshalb nicht in der Rechnung.',src:['aaJapan']}},
+  // ESTA: 40,62 US-Dollar seit 16.10.2026. Das Auswärtige Amt nennt nur die Gebührenpflicht; den Betrag nennt die Bekanntmachung im Federal Register (dort selbst nicht abrufbar, Betrag aus Berichten darüber).
+  'new-york':{
+   visa:{eur:usd(40.62),fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',text:'USA: Einreise ohne Visum nur mit der elektronischen Genehmigung ESTA, 40,62 US-Dollar je Person, auch für das Kind. Sie gilt zwei Jahre und für mehrere Einreisen. Jeder braucht einen eigenen elektronischen Reisepass. Den Betrag konnte ich in der amtlichen Bekanntmachung nicht selbst nachlesen, er stammt aus Berichten darüber.',src:['aaUsa','estaFee']}}
  }
 };

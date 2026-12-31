@@ -68,6 +68,12 @@ function endpreis(T){const f=flights(T);if(!f)return null;
   const nk=NK.trips[T.own&&T.basis?T.basis:T.slug]||null,n=F.party.adults+F.party.ages.length,x=nk?nk.visa.eur*n:0;
   const est=f.est||(T.own?true:Party.quote(priceData(T,''),F.party.adults,F.party.ages).est);
   return {f,nk,n,est,trip:f.trip,cheap:f.cheap.price,sum:f.cheap.total,extras:x,total:f.cheap.total+x,fastTotal:f.fast.total+x}}
+// Reisejahr aus jahr.js: Endpreise mit Einreise und Visa der genannten Reisen und ihre Summe, für die Startgruppe. null, wenn dort keine Reise steht.
+function year(){const Y=require('./jahr.js');if(!Y||!(Y.trips||[]).length)return null;
+  const items=Y.trips.map(slug=>{let T;try{T=require('./trips/'+slug+'.js')}catch(e){throw new Error('jahr.js: Reise trips/'+slug+'.js gibt es nicht')}
+    const E=endpreis(T);if(!E)throw new Error('jahr.js: '+slug+' hat keine Flüge in flights.js');
+    return {slug,name:(T.variant?T.variant+': ':'')+T.h1,dates:E.f.dates,total:E.total,est:E.est}});
+  return {label:Y.label,open:Y.open||'',items,total:items.reduce((a,x)=>a+x.total,0)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>glue(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Balken je Tag: Höhe = Transferstunden, Farbe = Tagestyp
@@ -100,4 +106,4 @@ const themeJs=`
 // Woran build.js erkennt, ob die in data/osm/ abgelegte Strecke eines Tages noch zur Reisedatei passt
 const routeKey=(T,d)=>{const c=x=>{const p=typeof x==='string'?(T.places[x].real||T.places[x].c):x;return p.map(v=>v.toFixed(4)).join(',')};
  return d.route.map(c).join(';')+'|'+d.route.slice(1).map((_,i)=>(d.legs||[])[i]||'road').join(',')};
-module.exports={own,endpreis,NK,tripAt,routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};
+module.exports={year,own,endpreis,NK,tripAt,routeKey,F,Party,partyLabel,priceData,bands,flights,fmtDur,themeHtml,themeJs,hotelUrl,ratingText,metrics,bars,legend,item,liHtml,fmtH,eur,num,esc,glue,KIND};

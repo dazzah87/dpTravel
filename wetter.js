@@ -22,6 +22,7 @@ module.exports={
   osa:['Wikipedia, Klimatabelle Osaka (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Osaka'],
   him:['Wikipedia, Klimatabelle Himeji (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Himeji'],
   hir:['Wikipedia, Klimatabelle Hiroshima (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Hiroshima'],
+  nyc:['Wikipedia, Klima von New York, Station Central Park (dort: NOAA, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Climate_of_New_York_City'],
   jmaTc:['Japan Meteorological Agency, Taifune je Monat (Mittel 1991–2020)','https://www.data.jma.go.jp/cpd/longfcst/en/tourist_tc.html'],
   koyo:['Japan Guide, wann sich das Laub färbt','https://www.japan-guide.com/e/e2014_when.html'],
   aaJapan:['Auswärtiges Amt, Japan: Reise- und Sicherheitshinweise','https://www.auswaertiges-amt.de/de/reiseundsicherheit/japansicherheit-213032'],
@@ -78,6 +79,13 @@ module.exports={
    notes:[
     {t:'Die Werte sind Mittel für den ganzen Oktober. Der Monat ist in Tokio und am Kawaguchi-See regenreich; ein Teil davon kommt von Taifunen und ihren Ausläufern.'},
     {t:'Taifune: Im Mittel der Jahre 1991 bis 2020 nähern sich im Oktober 1,7 Taifune Japan, 0,9 davon den Hauptinseln, 0,3 ziehen an Land. Im September sind es 3,3, 1,9 und 1,0.',src:'jmaTc'},
-    {t:'Das Herbstlaub färbt sich Mitte Oktober erst in den Bergen; Tokio und Kyoto sind in der zweiten Novemberhälfte so weit.',src:'koyo'}]}
+    {t:'Das Herbstlaub färbt sich Mitte Oktober erst in den Bergen; Tokio und Kyoto sind in der zweiten Novemberhälfte so weit.',src:'koyo'}]},
+  // Eigenständiger Entwurf: Termin 27.04.–04.05., Werte für April; der Mai steht in der Anmerkung
+  'new-york':{
+   month:'April',season:'Frühling, mild',
+   stations:[
+    {n:'New York, Central Park',days:'Tag 1 bis 7',hi:16.6,lo:7.5,mm:104,rd:11,src:'nyc'}],
+   notes:[
+    {t:'Die Werte sind Mittel für den ganzen April. Die Reise liegt am Monatsende und reicht bis zum 3. Mai, es dürfte also eher wärmer sein: Im Mai sind es im Mittel 22 Grad am Tag und 13 in der Nacht, bei 101 mm Regen an 12 Tagen.'}]}
  }
 };
