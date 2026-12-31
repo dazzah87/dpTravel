@@ -617,7 +617,7 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  for(const k in PL){PL[k].g.classList.toggle('seen',seen.has(k));PL[k].g.classList.toggle('now',!d.fin&&(d.on.includes(k)||k===d.at))}
  DAYS.forEach((x,j)=>{if(!x.path)return;x.path.classList.toggle('done',j<i);x.path.style.strokeDasharray=j<i?(x.len+' 0'):('0 '+(x.len+10))});
  const ns=d.fin?null:newStay(n);STAYS.forEach(x=>{if(x.place)PL[x.place].g.classList.remove('arrive','hotel')});STAYS.forEach(x=>{if(x.place&&(d.fin||n>=x[1]))PL[x.place].g.classList.add('hotel')});
- if(ns){const nn=ns[2]-ns[1]+1;PL[ns.place].note.textContent=(/schiff/i.test(ns[3])?'Schiff':'Hotel')+' · '+nn+(nn>1?'\u00a0Nächte':'\u00a0Nacht');PL[ns.place].g.classList.add('arrive')}
+ if(ns){const nn=ns[2]-ns[1]+1;PL[ns.place].note.textContent=(/schiff/i.test(ns[3])?'Schiff':/zug/i.test(ns[3])?'Zug':'Hotel')+' · '+nn+(nn>1?'\u00a0Nächte':'\u00a0Nacht');PL[ns.place].g.classList.add('arrive')}
  d.arr=ns?ns.place:null;$('dStay').previousElementSibling.textContent=ns?'Neue Unterkunft':'Unterkunft';
  if(d.pass)d.pass.forEach(q=>{q.on=null});me.style.removeProperty('--lift');
  svg.classList.toggle('final',!!d.fin);me.style.display=mDot.style.display=d.fin?'none':'';
