@@ -257,7 +257,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .stats .fl b.tot{font-weight:700;color:var(--ink)}
 #calcFlight{font-size:1rem;color:var(--ink)}
 .overview .sub{display:block;font-size:.875rem;color:var(--muted)}
-@container (min-width:801px){.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
+@container (min-width:801px){.overview td:nth-child(-n+3) .sub{white-space:nowrap}.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 /* Abschnitte unter der Karte: solange sie außerhalb des Bildschirms liegen, lässt der Browser sie beim Zeichnen aus. Das entlastet jedes Bild der Kartenfahrt. */
 .overview,.stats,.more,.cost{content-visibility:auto;contain-intrinsic-size:auto 600px}

@@ -6,9 +6,9 @@
 // Je Posten gilt der günstigste Preis aus LetsFG, Booking.com und Expedia (Japan: nur Booking.com); ein fünfter Wert im Posten nennt die Quelle, wenn sie von der Gruppe abweicht.
 // buffer: Aufschlag auf die Summe für Buchungsgebühren, Kurse und Unvorhergesehenes.
 module.exports={
- asOf:'30.12.2026, Japan 31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,
+ asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,
  // fx: nur zum Nachrechnen, die Seiten zeigen ausschließlich Euro
- fx:'Umgerechnet mit 1 € = 1,082 US-Dollar = 19.899 Rupiah = 1,402 Singapur-Dollar (Banque de France, 11.12.2026); Japan: 1 € = 173,21 Yen (EZB, 24.12.2026)',
+ fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar = 19.605 Rupiah = 1,3800 Singapur-Dollar (EZB, 30.12.2026); Japan: 1 € = 173,21 Yen (EZB, 24.12.2026)',
  sources:{
   letsfg:['LetsFG, Hotelsuche und Flugsuche','https://letsfg.co/de'],
   booking:['Booking.com, Hotelsuche','https://www.booking.com/'],
@@ -24,13 +24,13 @@ module.exports={
   'laos-vietnam':{
    groups:[
     {label:'Unterkünfte, 12 Nächte',stay:true,src:'letsfg',items:[
-     ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, wie im Programm, Preis von Booking.com',470,4.6,'booking'],
-     ['Vientiane, 1 Nacht','Mintra Hotel, wie im Programm',117,4.5],
-     ['Hanoi, 2 Nächte','Soleil Boutique Hotel, wie im Programm',263,4.8],
-     ['Mai Chau, 3 Nächte','Mai Chau Ecolodge, wie im Programm, Preis von Booking.com',339,4.5,'booking'],
+     ['Luang Prabang, 4 Nächte','My Dream Boutique Resort, wie im Programm, Preis von Booking.com',472,4.6,'booking'],
+     ['Vientiane, 1 Nacht','Mintra Hotel, wie im Programm',65,4.5],
+     ['Hanoi, 2 Nächte','Soleil Boutique Hotel, wie im Programm',265,4.8],
+     ['Mai Chau, 3 Nächte','Mai Chau Ecolodge, wie im Programm, Preis von Booking.com',341,4.5,'booking'],
      ['Ninh Binh, 2 Nächte','Le Clos du Fil, wie im Programm',156,4.6]]},
     {label:'Schiff in der Halong-Bucht, 1 Nacht',stay:true,est:true,src:'orchid',items:[
-     ['Orchid Trendy, 2 Tage','Kind zu 75 % des Erwachsenenpreises; Preis ohne Datum',496]]},
+     ['Orchid Trendy, 2 Tage','Kind zu 75 % des Erwachsenenpreises; Preis ohne Datum',506]]},
     {label:'Zug und Flug in Laos',items:[
      ['Zug Luang Prabang nach Vientiane','2. Klasse, Kind voll gerechnet',45,null,'zug'],
      ['Flug Vientiane nach Hanoi','Vietnam Airlines, nonstop, mit Gepäck, Preis von Expedia, gerundet',430,null,'expedia']]},
@@ -43,17 +43,18 @@ module.exports={
      ['Mai Chau und Ninh Binh','Radtour, Wanderung, Bootsfahrt, Thung Nham, Cuc Phuong',250]]}],
    notes:[
     'Ohne die durchgehende deutschsprachige Reiseleitung des Veranstalters; gerechnet sind englischsprachige Führer an einzelnen Tagen.',
-    'Ausflüge und Führer sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']},
+    'Ausflüge und Führer sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.',
+    'Am 31.12.2026 neu abgefragt: alle Hotels, der Flug Vientiane – Hanoi und der Preis des Schiffs. Die Schätzungen für Transfers und Ausflüge und der Zugpreis sind unverändert vom 30.12.2026.']},
   'bali':{
    // swap: anderes Haus als im Programm (for: Name in stays der Reise), s Sterne laut Booking.com, r Bewertung bei Google
    swap:[{for:'Tandjung Sari',place:'Sanur',name:'Maya Sanur Resort & Spa',s:5,r:4.8}],
    groups:[
     {label:'Unterkünfte, 12 Nächte',stay:true,src:'letsfg',items:[
-     ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, wie im Programm',669,4.5],
-     ['Munduk, 2 Nächte','Munduk Moding Plantation, wie im Programm',966,4.9],
-     ['Ubud, 3 Nächte','Alaya Resort Ubud, wie im Programm',596,4.7],
-     ['Nusa Lembongan, 3 Nächte','Indiana Kenanga, wie im Programm',810,4.5],
-     ['Sanur, 2 Nächte','Maya Sanur Resort & Spa, 5 Sterne am Strand, Ersatz für Tandjung Sari',567,4.8]]},
+     ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, wie im Programm',694,4.5],
+     ['Munduk, 2 Nächte','Munduk Moding Plantation, wie im Programm',684,4.9],
+     ['Ubud, 3 Nächte','Alaya Resort Ubud, wie im Programm',598,4.7],
+     ['Nusa Lembongan, 3 Nächte','Indiana Kenanga, wie im Programm',826,4.5],
+     ['Sanur, 2 Nächte','Maya Sanur Resort & Spa, 5 Sterne am Strand, Ersatz für Tandjung Sari',523,4.8]]},
     {label:'Transfers',est:true,src:'fahrer',items:[
      ['Bali mit Auto und Fahrer','alle Strecken und ein Tag um Ubud',305],
      ['Singapur','Taxi Flughafen und Hotel',60],
@@ -64,8 +65,9 @@ module.exports={
      ['Foodie-Tour in Denpasar','geführt',120],
      ['Eintritte','Tempel, Reisterrassen, Nusa Penida',45]]}],
    notes:[
-    'Das Tandjung Sari gibt es bei Booking.com: Der Bungalow für 657 € ist nur für zwei Personen ausgewiesen, der Familienbungalow kostet 1.284 €. Gerechnet ist deshalb weiter das Maya Sanur.',
-    'Dorfspaziergang, Foodie-Tour und Eintritte sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.']},
+    'Das Tandjung Sari gibt es bei Booking.com: Der Bungalow für 658 € ist nur für zwei Personen ausgewiesen, der Familienbungalow kostet 1.288 €. Gerechnet ist deshalb weiter das Maya Sanur.',
+    'Dorfspaziergang, Foodie-Tour und Eintritte sind aus üblichen Preisen vor Ort geschätzt. Einige Hotelpreise sind nicht stornierbar.',
+    'Am 31.12.2026 neu abgefragt: alle Hotels. Das Munduk Moding Plantation ist für diese Nächte deutlich günstiger zu haben als am Vortag (Luxury Suite mit Frühstück, nicht stornierbar; stornierbar 720 €). Die Schätzungen für Transfers und Ausflüge sind unverändert vom 30.12.2026.']},
   'japan-12-tage':{
    groups:[
     {label:'Unterkünfte, 11 Nächte',stay:true,src:'booking',items:[
