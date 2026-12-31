@@ -1,6 +1,6 @@
 module.exports={
 variant:'B',
-slug:'bali',url:'https://www.familien-reisen.com/privatreisen/bali-for-family-deluxe/',stand:'30.12.2026',
+slug:'bali',url:'https://www.familien-reisen.com/privatreisen/bali-for-family-deluxe/',stand:'31.12.2026',
 title:'Bali Reiseverlauf',h1:'Bali for family Deluxe',sub:'Der Reiseverlauf Tag für Tag, von Singapur über die Berge Balis bis an den Strand von Sanur',
 facts:['13 Tage','Individualreise','empfohlen ab 4 Jahren','Singapur + Bali'],
 mapLabel:'Karte von Bali mit Ausschnitt für Singapur und der Reiseroute',
