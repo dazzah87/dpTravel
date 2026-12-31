@@ -26,7 +26,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 
 - Ablauf bei einem neuen Link: Seite des Anbieters auslesen, `trips/<reise>.js` anlegen, bauen, Flüge in `flights.js` eintragen, Vergleich neu bauen.
 - Jede Seite ist eine einzige HTML-Datei. Die fertigen Seiten liegen in `export/`.
-- Drei Reisen von familien-reisen.com: A Laos & Vietnam, B Bali, C Japan (12 Tage, Osterferien 2027). Dazu drei eigene Entwürfe ohne Veranstalter, die im Vergleich als Spalte neben ihrer Reise stehen: B2 Bali entschleunigt, C2 Japan entschleunigt (Osterferien) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Die frühere Variante C (Vietnam for family Summer) hat Daryl am 30.12.2026 herausgenommen.
+- Drei Reisen von familien-reisen.com: A Laos & Vietnam, B Bali, C Japan (12 Tage, Osterferien 2027). Dazu drei eigene Entwürfe ohne Veranstalter, die im Vergleich als Spalte neben ihrer Reise stehen: B2 Bali entschleunigt, C2 Japan entschleunigt (Osterferien) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Dazu E, Paris im Nachtzug: eine eigene Kurzreise ohne Veranstalter, die nicht zur Wahl steht, sondern 2027 dazukommt (Daryl, 31.12.2026: drei Reisen 2027, New York, Paris, Japan); sie hat eine eigene Seite und steht nicht im Vergleich. Die frühere Variante C (Vietnam for family Summer) hat Daryl am 30.12.2026 herausgenommen.
 
 ## Capabilities and Constraints
 
