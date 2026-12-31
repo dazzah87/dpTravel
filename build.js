@@ -183,7 +183,7 @@ function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.s
 // Reisejahr (jahr.js): gehört die Reise dazu, nennt die Seite die anderen Reisen des Jahres und die Summe aller Endpreise mit Einreise und Visa
 function yearNote(E){const Y=M.year();if(!Y||!Y.items.some(x=>x.slug===T.slug))return '';
   const o=Y.items.filter(x=>x.slug!==T.slug);if(!o.length)return '';
-  return '    <p class="small"><b>'+esc(Y.label)+':</b> Dazu '+(o.length>1?'kommen':'kommt')+' '+o.map(x=>esc(x.name)+' mit rund '+M.eur(x.total)+' ('+esc(x.dates)+')').join(' und ')+'. Zusammen mit dieser Reise sind das <b>rund '+M.eur(Y.total)+'</b> für '+esc(M.partyLabel)+', jeweils mit den günstigsten Flügen, Einreise und Visa.'+(Y.open?' '+esc(Y.open)+'.':'')+'</p>\n'}
+  return '    <p class="small"><b>'+esc(Y.label)+':</b> Dazu '+(o.length>1?'kommen':'kommt')+' '+o.map(x=>esc(x.name)+' mit rund '+M.eur(x.total)+' ('+esc(x.dates)+(x.note?', '+esc(x.note):'')+')').join(', ').replace(/, (?=[^,]*$)/,o.length>1?' und ':', ')+'. Zusammen mit dieser Reise sind das <b>rund '+M.eur(Y.total)+'</b> für '+esc(M.partyLabel)+', jeweils mit den günstigsten Flügen, Einreise und Visa'+(o.some(x=>x.travel)?' oder dem Nachtzug':'')+'.'+(Y.open?' '+esc(Y.open)+'.':'')+'</p>\n'}
 function endBox(){const E=M.endpreis(T);if(!E)return '';
   const num=n=>n.toLocaleString('de-DE'),f=E.f,fx=(M.F.trips[T.slug]&&M.F.trips[T.slug].extra)||(M.F.trips[T.basis]||{}).extra,nk=E.nk,src=k=>link(M.NK.sources[k][1],M.NK.sources[k][0]);
   const row=(a,b,v,id,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td><div class="it"><span>'+a+'</span>'+(b?'<span class="sub">'+b+'</span>':'')+'</div></td><td'+(id?' id="'+id+'"':'')+'>'+num(v)+'</td></tr>';
