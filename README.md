@@ -23,6 +23,8 @@ GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht 
 | `metrics.js` | Kennzahlen und gemeinsame Bausteine für Einzelseite und Vergleich |
 | `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
 | `diy.js` | Eigene Recherche „selbst gebucht“: was dieselbe Route einzeln gebucht kostet, mit Posten, Quellen, Annahmen und Stand; erscheint im Vergleich als hervorgehobene Spalte |
+| `nebenkosten.js` | Geschätzte Nebenkosten je Reise (Visa, Versicherung, Trinkgeld, Essen außerhalb des Programms) mit Annahmen, Quellen und Stand; im Vergleich eigene Zeilen unter dem Endpreis |
+| `wetter.js` | Wetter im Reisemonat je Station (langjährige Mittelwerte) mit Quellen und Stand; im Vergleich ein eigener Abschnitt |
 | `fonts.js`, `fonts/` | Die beiden Schriften als Dateien und ihre feste Einbettung in jede Seite; die Seiten laden nichts von außen |
 | `party.js` | Preislogik für eine frei wählbare Reisegruppe (Erwachsene, Kinder, Alter je Kind); läuft beim Bauen und im Browser |
 | `seiten.js` | Baut alles in einem Schritt und legt die Seiten nach `export/`: `npm run seiten` |
@@ -70,6 +72,8 @@ Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, 
 - Reisedaten: Seiten des Anbieters, Stand jeweils in der Reisedatei
 - Flüge: LetsFG und Expedia, je Angebot die Quelle (`src`), Stand in `flights.js` (`asOf`)
 - Selbst gebucht: LetsFG, Booking.com, Expedia und die in `diy.js` genannten Seiten, Stand dort (`asOf`); vieles davon ist geschätzt
+- Nebenkosten: Auswärtiges Amt (Visa), dazu die in `nebenkosten.js` genannten Seiten, Stand dort (`asOf`); bis auf die Visa geschätzt
+- Wetter: Klimatabellen laut `wetter.js` (Wikipedia mit WMO-Mitteln, Climate-Data.org, Climates to Travel), Hinweise des Auswärtigen Amts, Stand dort (`asOf`)
 - Karte: © OpenStreetMap-Mitwirkende, [ODbL](https://www.openstreetmap.org/copyright) (Küsten, Grenzen, Flüsse, Gleise), Stand in `data/osm/<reise>.json` (`asOf`). Straßenverlauf: schnellste Strecke laut OSRM, die tatsächliche Fahrt kann abweichen. Ohne diese Daten ersatzweise Natural Earth
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`
 - Übergänge: Rezepte von transitions.dev
