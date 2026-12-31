@@ -81,13 +81,11 @@ module.exports={
      ['Fünf Fahrten im Shinkansen','Tokio bis Osaka über Kyoto, Himeji und Hiroshima, reservierte Plätze, rund 40.000 Yen je Erwachsenem, Kind die Hälfte',580],
      ['Fahrer am Fuji','Tag 4 ganztägig, Tag 5 zum Bahnhof',580],
      ['Nahverkehr, Flughafenbahn und Fähre nach Miyajima','alle Tage',120]]},
-    {label:'Führung, Eintritte und Essen',est:true,items:[
+    {label:'Führung und Eintritte',est:true,items:[
      ['Reiseleitung am ersten Tag','Abholung am Flughafen und Nachmittag in Asakusa',230],
-     ['Eintritte laut Programm','Museen, Samurai-Park, Burg Himeji, Gärten, Aquarium, Aussichtsplattform',200],
-     ['Drei Abendessen','Tag 1, 4 und 9, wie beim Veranstalter',150],
-     ['Frühstück an 11 Tagen','falls es nicht im Zimmerpreis steckt: Bäckerei, Café oder Supermarkt, rund 2.500 Yen am Tag für drei; im Hotel teurer',159]]}],
+     ['Eintritte laut Programm','Museen, Samurai-Park, Burg Himeji, Gärten, Aquarium, Aussichtsplattform',200]]}],
    notes:[
-    'Die Hotelpreise stammen von Booking.com für zwei Erwachsene und ein Kind; ob Frühstück enthalten ist, zeigt die Suche nicht. Beim Veranstalter ist es dabei; hier ist es deshalb als eigener, geschätzter Posten gerechnet. Gesucht für 21.03. bis 01.04.2027, also zur Kirschblüte und in den Osterferien: Dieselben Häuser kosteten im Juli zusammen 1.844 € statt 3.859 €.',
-    'Bahn, Fahrer, Führung, Eintritte und Essen sind aus üblichen Preisen geschätzt, kein Posten davon ist ein festes Angebot.']}
+    'Die Hotelpreise stammen von Booking.com für zwei Erwachsene und ein Kind; ob Frühstück enthalten ist, zeigt die Suche nicht. Essen ist hier nicht eingerechnet (Daryl, 31.12.2026); beim Veranstalter sind Frühstück und drei Abendessen im Preis. Gesucht für 21.03. bis 01.04.2027, also zur Kirschblüte und in den Osterferien: Dieselben Häuser kosteten im Juli zusammen 1.844 € statt 3.859 €.',
+    'Bahn, Fahrer, Führung und Eintritte sind aus üblichen Preisen geschätzt, kein Posten davon ist ein festes Angebot.']}
  }
 };

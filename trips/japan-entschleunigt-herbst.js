@@ -77,10 +77,10 @@ hotels:{
  'Fraser Residence Nankai Osaka':{s:4,r:4.5,n:1041}
 },
 lastNight:'Heimflug ab Osaka',finTonight:'11 Nächte in <b>3 Unterkünften</b>',finOf:'Tage, 3 Unterkünfte',
-included:['11 Übernachtungen ohne Frühstück in drei Unterkünften, zwei davon Apartments mit Küche','Shinkansen von Tokio nach Kyoto mit reservierten Plätzen','Direktzug zum Fuji und zurück','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Kyoto nach Osaka','Eintritte für die genannten Ziele','Frühstück aus Bäckerei, Café oder Supermarkt','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
+included:['11 Übernachtungen ohne Frühstück in drei Unterkünften, zwei davon Apartments mit Küche','Shinkansen von Tokio nach Kyoto mit reservierten Plätzen','Direktzug zum Fuji und zurück','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Kyoto nach Osaka','Eintritte für die genannten Ziele','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
 // endNotIncluded: was im Endpreis der Seite sicher fehlt, aber keinen festen Betrag hat; steht dort vor der allgemeinen Liste
 endNotIncluded:'Übernachtungssteuern der Städte (wenige Euro je Nacht)',
-notIncluded:'An- und Abreise, Mittag- und Abendessen, Reiseleitung, Übernachtungssteuern der Städte (wenige Euro je Nacht), Versicherung. Anders als beim Veranstalter gibt es keinen Ansprechpartner vor Ort, keine Führung am ersten Tag und keine Absicherung als Pauschalreise.',
+notIncluded:'An- und Abreise, alles Essen (auch Frühstück), Reiseleitung, Übernachtungssteuern der Städte (wenige Euro je Nacht), Versicherung. Anders als beim Veranstalter gibt es keinen Ansprechpartner vor Ort, keine Führung am ersten Tag und keine Absicherung als Pauschalreise.',
 own:{
  asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'10.10.–21.10.2027',
  sources:{
@@ -106,9 +106,8 @@ own:{
    ['U-Bahn in Osaka und Bahn zum Flughafen','Nankai ab Namba rund 970 Yen je Erwachsenem',31],
    ['Taxi für kurze Wege mit Kind','rund acht kurze Fahrten in Kyoto, Himeji und Nara statt Bus oder Fußweg, je etwa 1.300 Yen',60],
    ['Gepäckversand Kyoto nach Osaka','zwei Koffer, über die Rezeption aufgegeben',29]]},
-  {label:'Eintritte und Frühstück',est:true,items:[
-   ['Eintritte','teamLab, Seilbahn und Schiff am Kawaguchi-See, Tempel in Kyoto, Burg Himeji (für Gäste aus dem Ausland 2.500 Yen, Kinder frei), Aquarium, Riesenrad, Burg Osaka',260],
-   ['Frühstück an 11 Tagen','Bäckerei, Café oder Supermarkt, rund 2.500 Yen am Tag für drei; beim Veranstalter ist Frühstück enthalten',159]]}],
+  {label:'Eintritte',est:true,items:[
+   ['Eintritte','teamLab, Seilbahn und Schiff am Kawaguchi-See, Tempel in Kyoto, Burg Himeji (für Gäste aus dem Ausland 2.500 Yen, Kinder frei), Aquarium, Riesenrad, Burg Osaka',260]]}],
  fx:'Umgerechnet mit 1 € = 173,21 Yen (EZB, 24.12.2026)',
  notes:[
   'Hotelpreise: Angebote von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer, abgerufen am 31.12.2026, gut neun Monate vor der Reise. Alle drei sind Raten ohne Frühstück, in der Zimmerliste von Booking.com am 31.12.2026 geprüft; in Osaka gibt es Frühstück nur gegen Aufpreis, in Tokio und Kyoto bietet Booking.com keine Rate mit Frühstück an. Die Preise ändern sich täglich. Tokio und Kyoto sind die günstigsten Raten mit besonderen Stornobedingungen, kostenlos stornierbar kosten sie 1.618 € und 1.078 €; Osaka ist bis 15.10. kostenlos stornierbar. Zum Vergleich: Dieselben drei Häuser kosten zum Ostertermin 3.539 € statt 2.817 €; Tokio ist im Oktober etwas teurer, Kyoto und Osaka deutlich günstiger.',
@@ -125,7 +124,7 @@ changes:[
  'Himeji bleibt als Halt auf dem Weg von Kyoto nach Osaka; die Koffer reisen per Gepäckversand voraus.',
  'Hiroshima und Miyajima entfallen. Das spart zwei Hotelwechsel und rund vier Stunden Bahnfahrt. Wer sie nicht missen will: siehe „Varianten“ unten.',
  'Yokohama und das Edo-Tokyo-Museum entfallen, dafür kommen die Ziele aus eurer Reise von 2017 hinein: Ueno-Park, Meiji-Schrein, Shibuya, Bambushain, Fushimi Inari und Nara.',
- 'Keine Reiseleitung am ersten Tag und keine Hilfe per WhatsApp. Frühstück und die drei Abendessen des Veranstalters sind nicht dabei; das Frühstück ist in der Rechnung geschätzt.',
+ 'Keine Reiseleitung am ersten Tag und keine Hilfe per WhatsApp. Essen ist nicht eingerechnet, auch kein Frühstück; beim Veranstalter sind Frühstück und drei Abendessen im Preis.',
  'Der günstigste Flug landet erst um 23:55. Das passt, weil am ersten Tag nichts geplant ist; der zweite Tag beginnt dafür später.',
  'Tagesausflüge zählen hier als Fahrzeit mit (Fuji 4 Std., Nara 2 Std.).'],
 boxes:[
