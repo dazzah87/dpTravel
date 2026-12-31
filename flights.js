@@ -32,14 +32,6 @@ module.exports={
     out:{date:'10.07.',route:'BER → SIN',airline:'Lufthansa',dep:'19:50',arr:'16:35 (+1)',via:['München'],dur:'14:45'},
     back:{date:'23.07.',route:'DPS → BER',airline:'Qatar Airways',dep:'09:55',arr:'20:35',via:['Doha'],dur:'16:40'}}},
   // Japan: Hin- und Rückflug auf einem Ticket (Gabelflug), gesucht am 31.12.2026 bei LetsFG; Expedia lieferte an dem Tag keine Antwort
-  'japan-10-tage':{season:0,dates:'10.07.–21.07.2027',
-   note:'Hin- und Rückflug auf einem Ticket. Das günstigste Angebot landet erst um 23:55 an Tag 1; ihr wärt gegen 1 Uhr nachts im Hotel, und am nächsten Vormittag beginnt die Stadttour. Mit Ankunft am frühen Nachmittag gibt es nur das schnellste Angebot; dessen Preis enthält kein Aufgabegepäck.',
-   cheap:{price:3174,src:'letsfg',
-    out:{date:'10.07.',route:'BER → HND',airline:'Qatar Airways',dep:'22:30',arr:'23:55 (+1)',via:['Doha'],dur:'18:25'},
-    back:{date:'20.07.',route:'KIX → BER',airline:'Qatar Airways',dep:'18:55',arr:'07:25 (+1)',via:['Doha'],dur:'19:30'}},
-   fast:{price:4488,src:'letsfg',
-    out:{date:'10.07.',route:'BER → HND',airline:'Finnair',dep:'13:50',arr:'13:50 (+1)',via:['Helsinki'],dur:'17:00'},
-    back:{date:'20.07.',route:'KIX → BER',airline:'Finnair',dep:'22:15',arr:'08:05 (+1)',via:['Helsinki'],dur:'16:50'}}},
   'japan-12-tage':{season:1,dates:'20.03.–02.04.2027',
    note:'Termin in den Berliner Osterferien (22.03.–02.04.2027), Reisezeit 01.03.–31.05.2027 beim Veranstalter; Flüge und Hotels sind dann deutlich teurer als im Juli. Hin- und Rückflug auf einem Ticket. Der günstigste Flug landet erst um 22:55 an Tag 1: Begrüßung durch die Reiseleitung, Asakusa und das Abendessen fielen weg, oder ihr fliegt einen Tag früher und bucht eine Nacht dazu. Der schnellste landet um 06:50 und passt zum Programm, hat aber kein Aufgabegepäck im Preis. Der Veranstalter nennt für Ostern saisonale Zuschläge, ohne Betrag; die sind hier nicht eingerechnet.',
    cheap:{price:5493,src:'letsfg',
@@ -50,6 +42,8 @@ module.exports={
     back:{date:'01.04.',route:'KIX → BER',airline:'KLM',dep:'11:55',arr:'22:15',via:['Amsterdam'],dur:'17:20'}}},
   // same: dieselben Flüge wie die genannte Reise (eigener Entwurf zum selben Termin)
   'bali-entschleunigt':{same:'bali',
-   note:'Dieselben Flüge wie bei B. Der schnellste Rückflug startet um 09:55; damit entfiele der letzte Vormittag am Strand.'}
+   note:'Dieselben Flüge wie bei B. Der schnellste Rückflug startet um 09:55; damit entfiele der letzte Vormittag am Strand.'},
+  'japan-entschleunigt':{same:'japan-12-tage',
+   note:'Dieselben Flüge wie bei C. Der günstigste landet erst um 22:55; hier passt das, weil am ersten Tag nichts geplant ist. Der schnellste Rückflug startet um 11:55; damit entfiele der letzte Tag in Osaka.'}
  }
 };
