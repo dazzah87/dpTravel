@@ -165,7 +165,7 @@ const pack=l=>{const o=[];let px=0,py=0;for(const c of l){const x=Math.round(c[0
 if(plan)console.warn=console.log=()=>{};
 console.log('OpenStreetMap für '+name+':');
 // --karte-von=<reise>: Küsten, Grenzen und Flüsse aus der schon abgelegten Datei einer Reise mit demselben Ausschnitt übernehmen und nur die Strecken neu holen
-// (für Varianten derselben Gegend; Overpass ist dann nicht nötig). Der Stand bleibt der der übernommenen Karte.
+// (für Varianten derselben Gegend; Overpass ist dann nur noch für rail-Abschnitte nötig). Der Stand bleibt der der übernommenen Karte.
 const von=(args.find(a=>a.startsWith('--karte-von='))||'').slice(12);let BASE=null;
 if(von){BASE=JSON.parse(fs.readFileSync(path.join(__dirname,'data','osm',von+'.json'),'utf8'));
   if(JSON.stringify(BASE.proj)!==JSON.stringify(PR)||JSON.stringify(BASE.insetSpecs)!==JSON.stringify(T.insetSpecs||[])){console.error('--karte-von: '+von+' hat einen anderen Kartenausschnitt (proj, insetSpecs).');process.exit(1)}
