@@ -19,7 +19,7 @@ const shorts=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.title.replace
 const NK=require('./nebenkosten.js'),W=require('./wetter.js'),hasNk=hasFl&&trips.every(t=>NK.trips[t.slug]),hasW=trips.every(t=>W.trips[t.slug]);
 const deg=n=>String(Math.round(n)),rng=(a,u)=>{const lo=Math.min(...a),hi=Math.max(...a);return (lo===hi?lo:lo+' bis '+hi)+u};
 const wSt=trips.map(t=>hasW?W.trips[t.slug].stations:[]),wDays=wSt.map(s=>rng(s.map(x=>x.rd),'')),wMm=wSt.map(s=>rng(s.map(x=>x.mm),'\u00a0mm'));
-const nkData=t=>{const x=NK.trips[t.slug];return {visa:x.visa.eur,health:NK.health.eur,pct:NK.cancel.pct,tips:x.tips.rows.reduce((s,r)=>s+r[3],0),meals:x.meals.rows.map(r=>[r[1],r[2]])}};
+const nkData=t=>({visa:NK.trips[t.slug].visa.eur});
 const P0=M.F.party,Ps=trips.map((t,i)=>Object.assign(M.priceData(t,names[i]),hasNk?{extras:nkData(t)}:{})),V=M.Party.view(Ps,P0.adults,P0.ages);
 const pl='<span class="party">'+esc(V.party)+'</span>',dyn=(label,key)=>[label,V.rows[key],V.wins[key],key];
 // Selbst gebucht: eigene Recherche aus diy.js, je Reise Posten, Summe und Puffer; nur mit Flugdaten, weil die Spalte bei den Preisen zum Flugtermin steht
@@ -43,7 +43,7 @@ const dHotels=d=>{const g=d.groups.filter(g=>g.stay);return g.length?M.eur(g.red
 // Sie ist genau die Differenz der beiden Endpreise, die in der Zeile stehen
 const dSave=(d,i)=>{const f=FL[i].cheap.raw,v=d?d.agency+f-r10(d.total+f):0;return v>0?'<span class="save"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg>'+M.eur(v)+' günstiger</span>':''};
 const dDyn={hotels:dCell(dLines(d=>'darin '+dHotels(d))+dSwap),dates:'<td class="diy" data-n="Selbst gebucht">derselbe Termin</td>',trip:dCell(dLines(d=>'rund '+M.eur(d.total)),1,', ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>'),cheap:dCell(dLines((d,i)=>M.eur(FL[i].cheap.raw))+'<span class="legs">dieselben Flüge</span>'),fast:dCell(dLines((d,i)=>M.eur(FL[i].fast.raw))+'<span class="legs">dieselben Flüge</span>'),
- extras:dCell(dLines((d,i)=>'rund '+M.eur(dQ[i].extras))+'<span class="legs">dieselben Nebenkosten wie beim Veranstalter angenommen</span>',1),
+ extras:dCell(dLines((d,i)=>M.eur(dQ[i].extras))+'<span class="legs">dieselben Gebühren</span>'),
  withExtras:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].cheap.raw)+dQ[i].extras)),1),
  cheapTotal:dCell(diy.map((d,i)=>'<span class="dl"><span>'+shorts[i]+'</span><b>'+(d?'rund '+M.eur(r10(d.total+FL[i].cheap.raw)):'nicht recherchiert')+'</b>'+dSave(d,i)+'</span>').join(''),1),fastTotal:dCell(dLines((d,i)=>'rund '+M.eur(r10(d.total+FL[i].fast.raw))),1)};
 const rows=[
@@ -66,26 +66,26 @@ const rows=[
 ].filter(r=>r[1]);
 // Preise zum Flugtermin: hier steht die eigene Recherche in denselben Zeilen wie die Veranstalter
 const extraFl=trips.map((t,i)=>{const m=!(M.F.trips[t.slug]||{}).extra&&/Flug ([^,.]+)/.exec(t.notIncluded||'');return m?'Bei '+esc(t.variant||shorts[i])+' fehlt außerdem der Flug '+esc(m[1])+(hasDiy?', beim Veranstalter wie bei „Selbst gebucht“':'')+'.':''}).filter(Boolean).join(' ');
-const notIn=(hasNk?'<b>Nicht im Endpreis:</b> Visa, Versicherung, Trinkgelder und Mahlzeiten außerhalb des Programms. Sie stehen geschätzt als <a href="#neben">Nebenkosten</a> darunter und zählen erst in der Zeile „Endpreis mit Nebenkosten“ mit. <b>In keiner Zeile enthalten:</b> optionale Ausflüge, Getränke zwischendurch, Impfungen und persönliche Ausgaben. '
+const notIn=(hasNk?'<b>Nicht im Endpreis:</b> Einreise und Visa. Die Gebühren stehen darunter und zählen erst in der Zeile „Endpreis mit Einreise und Visa“ mit. <b>In keiner Zeile enthalten</b>, weil sich dafür kein sicherer Betrag nennen lässt: Mahlzeiten außerhalb des Programms, Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet. '
  :'<b>Nicht im Endpreis:</b> optionale Ausflüge, Visa, Versicherung, Trinkgelder und Mahlzeiten außerhalb des Programms. ')+extraFl;
 // Stand der Bewertungen: jedes Datum, das eine Reise nennt, einmal
 const asOfs=[...new Set(trips.map(t=>t.ratingsAsOf).filter(Boolean))];
 const priceRows=[
  ['Termin',FL.map(f=>f?esc(f.dates):'nicht recherchiert'),null,'dates'],
- dyn('Reisepreis','trip'),
+ dyn('Reisepreis<span class="tag">Preistabelle des Veranstalters</span>','trip'),
  // Hotels stecken beim Veranstalter im Reisepreis (kein Einzelpreis genannt); bei Selbst gebucht steht der Betrag aus diy.js
  ['darin Hotels<span class="tag">Sterne laut Booking.com, Bewertung von Google'+(asOfs.length?', Stand '+esc(asOfs.join(' und ')):'')+'</span>',trips.map(t=>hList(t)),null,'hotels'],
- dyn('Flüge, günstigste','cheap'),
+ dyn('Flüge, günstigste<span class="tag">Flugsuche vom '+esc(M.F.asOf)+'</span>','cheap'),
  // Summe steht unten: Reisepreis plus günstigste Flüge
  dyn('Endpreis<span class="who1">'+pl+'</span><span class="tag">Reisepreis und günstigste Flüge</span>','cheapTotal'),
  // Nebenkosten: eigener Block unter der Summe, der Endpreis darüber bleibt Reisepreis plus Flüge
- dyn('Nebenkosten<span class="tag"><a href="#neben">So ist geschätzt</a></span>','extras'),dyn('Endpreis mit Nebenkosten','withExtras'),
+ dyn('Einreise und Visa<span class="tag">amtliche Gebühren, <a href="#neben">Quellen</a></span>','extras'),dyn('Endpreis mit Einreise und Visa','withExtras'),
  // Alternative außerhalb der Summe
  dyn('Flüge, schnellste','fast'),dyn('Endpreis mit schnellsten Flügen','fastTotal')
 ].filter(r=>r[1]);
 const tripLink=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>';
 const mkTable=(rs,withDiy,src)=>'<table><thead><tr><td></td>'+names.map((n,i)=>'<th scope="col">'+n+(!src?'':'<span class="tag">'+tripLink(trips[i])+'</span>')+'</th>').join('')+(withDiy?'<th scope="col" class="diy">Selbst gebucht<span class="tag">eigene Recherche</span></th>':'')+'</tr></thead><tbody>'+
- rs.map(r=>((r[3]==='fast'||r[3]==='extras')&&src?'</tbody><tbody class="altb"><tr class="althead"><th scope="rowgroup" colspan="'+(names.length+1+(withDiy?1:0))+'">'+(r[3]==='fast'?'Alternative: schnellste Flüge<span class="tag">nicht im Endpreis oben</span>':'Dazu kommen: Nebenkosten<span class="tag">geschätzt, nicht im Endpreis oben</span>')+'</th></tr>':'')+'<tr'+(r[3]==='cheapTotal'?' class="end"':r[3]==='hotels'?' class="part"':r[3]==='withExtras'?' class="alt sum"':r[3]==='fast'||r[3]==='fastTotal'||r[3]==='extras'?' class="alt"':'')+(r[3]&&r[3]!=='dates'&&r[3]!=='hotels'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
+ rs.map(r=>((r[3]==='fast'||r[3]==='extras')&&src?'</tbody><tbody class="altb"><tr class="althead"><th scope="rowgroup" colspan="'+(names.length+1+(withDiy?1:0))+'">'+(r[3]==='fast'?'Alternative: schnellste Flüge<span class="tag">nicht im Endpreis oben</span>':'Dazu kommen: feste Nebenkosten<span class="tag">nicht im Endpreis oben</span>')+'</th></tr>':'')+'<tr'+(r[3]==='cheapTotal'?' class="end"':r[3]==='hotels'?' class="part"':r[3]==='withExtras'?' class="alt sum"':r[3]==='fast'||r[3]==='fastTotal'||r[3]==='extras'?' class="alt"':'')+(r[3]&&r[3]!=='dates'&&r[3]!=='hotels'?' data-dyn="'+r[3]+'"':'')+'><th scope="row">'+r[0]+'</th>'+r[1].map((v,i)=>'<td'+(r[2]===i?' class="win"':'')+'>'+v+(r[2]===i?' <span class="badge">im Vorteil</span>':'')+'</td>').join('')+
   (withDiy?dDyn[r[3]]:'')+'</tr>').join('')+'</tbody></table>';
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,hasDiy,true);
 // Kasten mit allen Posten der eigenen Recherche
@@ -104,14 +104,12 @@ const diyBox=!hasDiy?'':'<section class="box" id="diy"><h2><span class="mark">Se
    (ks.length?'<p class="small">'+(ks.length>1?'Quellen':'Quelle')+': '+ks.map(srcLink).join(', ')+'</p>':'')+'</div>'}).join('')+
   '<ul class="small notes">'+d.notes.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></details></article>').join('')+'</div>'+
  '<p class="small">Hotels mit Frühstück, ein Zimmer für alle; Preise vom '+esc(D.asOf)+', sie ändern sich täglich. „Geschätzt“ heißt: übliche Preise, kein festes Angebot.</p></section>';
-// Kasten zu den Nebenkosten: je Reise die Annahmen hinter den vier Posten, mit Quellen. Die Beträge stehen in der Tabelle, weil sie mit der Reisegruppe mitrechnen
+// Kasten zu den festen Nebenkosten: je Reise, welche Gebühren bei der Einreise anfallen, mit Quelle
 const nkLink=k=>'<a href="'+esc(NK.sources[k][1])+'" target="_blank" rel="noopener">'+esc(NK.sources[k][0])+'</a>';
-const nkItem=(label,x)=>'<div class="dgroup"><p class="dgh"><b>'+label+'</b></p><p class="nkt">'+esc(x.text)+'</p><p class="small">'+(x.src.length>1?'Quellen':'Quelle')+': '+x.src.map(nkLink).join(', ')+'</p></div>';
-const nkBox=!hasNk?'':'<section class="box" id="neben"><h2>Nebenkosten: woraus sich die Schätzung ergibt</h2>'+
- '<p class="sub">Was zum Endpreis noch dazukommt. Die Beträge stehen oben in der Tabelle und rechnen mit der Reisegruppe mit. Stand '+esc(NK.asOf)+'.</p><div class="dtrips">'+
- trips.map((t,i)=>{const x=NK.trips[t.slug];return '<article class="dtrip"><h3>'+names[i]+'</h3>'+nkItem('Einreise und Visa',x.visa)+nkItem('Trinkgeld <span class="est">geschätzt</span>',x.tips)+nkItem('Essen außerhalb des Programms <span class="est">geschätzt</span>',x.meals)+'</article>'}).join('')+'</div>'+
- '<div class="dgroup"><p class="dgh"><b>Versicherung, bei '+(trips.length===2?'beiden':'allen')+' Reisen gleich gerechnet <span class="est">geschätzt</span></b></p><p class="nkt">'+esc(NK.health.text)+' '+esc(NK.cancel.text)+'</p><p class="small">Quellen: '+[...NK.health.src,...NK.cancel.src].map(nkLink).join(', ')+'</p></div>'+
- '<p class="small">Essen: je Erwachsenem die Hälfte des Preises, den die Quelle für ein Drei-Gänge-Essen für zwei im mittleren Restaurant nennt; Kinder bis 11 Jahre zählen halb. Wer an Garküchen isst, zahlt deutlich weniger, im Hotel mehr. '+esc(NK.fx)+'. Für „Selbst gebucht“ gelten dieselben Nebenkosten als Annahme.</p></section>';
+const nkBox=!hasNk?'':'<section class="box" id="neben"><h2>Einreise und Visa</h2>'+
+ '<p class="sub">Die Gebühren, die sicher zum Endpreis dazukommen, je Person. Stand '+esc(NK.asOf)+'.</p><div class="dtrips">'+
+ trips.map((t,i)=>{const x=NK.trips[t.slug].visa;return '<article class="dtrip"><h3>'+names[i]+'</h3><p class="nkt">'+esc(x.text)+'</p><p class="small">'+(x.src.length>1?'Quellen':'Quelle')+': '+x.src.map(nkLink).join(', ')+'</p></article>'}).join('')+'</div>'+
+ '<p class="small">'+esc(NK.fx)+'. Die Gebühren werden in fremder Währung erhoben, der Betrag in Euro schwankt mit dem Kurs.</p></section>';
 // Wetter im Reisemonat: je Reise die Stationen mit langjährigen Mittelwerten
 const wLink=k=>'<a href="'+esc(W.sources[k][1])+'" target="_blank" rel="noopener">'+esc(W.sources[k][0])+'</a>';
 const wBox=!hasW?'':'<section class="box" id="wetter"><h2>Wetter im '+esc(W.month)+'</h2>'+
@@ -182,7 +180,7 @@ const html=`<!DOCTYPE html>
 <meta name="color-scheme" content="light dark">
 <script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark"}catch{}</script>
 <title>${esc(title)}</title>
-<meta name="claude:search" content="Vergleich mehrerer Familienreisen nebeneinander: Dauer, Preise, Transferzeit, Hotelwechsel, freie Tage, Zeitverschiebung, Flugpreise, Flugzeiten, Gesamtpreis mit Flug, geschätzte Nebenkosten und Wetter im Reisemonat. Dazu je Reise ein Balkenbild der Tage, Höhepunkte und Stationen. Eine Vergleichstabelle mit kurzer Einordnung aus den Zahlen.">
+<meta name="claude:search" content="Vergleich mehrerer Familienreisen nebeneinander: Dauer, Preise, Transferzeit, Hotelwechsel, freie Tage, Zeitverschiebung, Flugpreise, Flugzeiten, Gesamtpreis mit Flug, Gebühren für Einreise und Visa und Wetter im Reisemonat. Dazu je Reise ein Balkenbild der Tage, Höhepunkte und Stationen. Eine Vergleichstabelle mit kurzer Einordnung aus den Zahlen.">
 ${require('./fonts.js').html}
 <style>${base}${head}${glance}details summary{cursor:pointer}
 ${settings}
