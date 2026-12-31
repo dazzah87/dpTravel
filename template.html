@@ -35,6 +35,7 @@ p,li,dd,dt,td{text-wrap:pretty}
 main{display:contents}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
 button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--route);outline-offset:2px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -57,7 +58,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .river{fill:none;stroke:var(--river);stroke-width:calc(3.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
 .geo{font-family:var(--display);font-weight:700;letter-spacing:.22em;fill:var(--muted);opacity:.85;font-size:calc(17px*var(--s));text-anchor:middle}
 .geo.small{font-size:calc(14px*var(--s));letter-spacing:.06em;font-style:italic;fill:var(--ink);opacity:.8}
-.geo.inset{text-anchor:start}
+.geo.inset{text-anchor:start;opacity:1;paint-order:stroke;stroke:var(--sea);stroke-width:calc(4px*var(--s));stroke-linejoin:round}
 .seg{fill:none;stroke:var(--route);stroke-width:calc(4.5px*var(--s));stroke-linecap:round;stroke-linejoin:round}
 .seg.done{opacity:.6;stroke-width:calc(3px*var(--s))}
 svg.final .seg.done{opacity:1;stroke-width:calc(4px*var(--s))}
@@ -163,8 +164,9 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 .stay{border-radius:6px;padding:3px 6px;font-size:.875rem;font-weight:600;color:var(--muted);border:1px dashed var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
 .stay.on{color:var(--ink);border-style:solid;border-color:var(--route)}
 .ctrl button[aria-pressed="true"]{border-color:var(--route);box-shadow:inset 0 0 0 1px var(--route)}
-@container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px}}
-.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+@container (max-width:620px){.line{grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}#stays{display:none}.player .ctrl .legend{margin-left:0;flex-basis:100%}.ctrl button.play{flex:1 0 100%}.ctrl button:not(.play){flex:1 1 auto;padding-inline:8px;white-space:nowrap}.mini{width:72px;top:10px;bottom:auto}}
+.more{display:flex;flex-wrap:wrap;gap:16px}
+.more>.box{flex:1 1 300px;min-width:0}
 .box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px}
 .box h2{font-size:1.3rem}
 .box ul,.box ol{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}.box ol{padding-left:1.4em}
@@ -207,6 +209,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .calc{display:flex;flex-direction:column;gap:10px}
 .calc h4{margin:0;font-family:var(--display);font-size:1rem}
 .calc .fields{display:flex;flex-wrap:wrap;gap:10px 14px}
+.calc label:has(select){flex:1 0 100%;align-items:flex-start}
 .calc label{display:flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:var(--muted)}
 .calc select,.calc input{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--muted);border-radius:8px;padding:7px 8px;min-height:40px}
 .calc select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}
@@ -217,7 +220,9 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .ownsum{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0}
 .ownsum b{font-family:var(--display);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .own td:first-child,.own th:first-child{white-space:normal}
-.own .sub{display:block;font-size:.875rem;color:var(--muted)}
+.own .sub{display:block;font-size:.875rem;color:var(--muted);max-width:75ch}
+.own td:last-child,.own th:last-child{vertical-align:top}
+@container (min-width:801px){.own .it{display:grid;grid-template-columns:minmax(0,19rem) minmax(0,1fr);gap:0 24px;align-items:baseline}}
 .own tr.grp th{padding-top:16px;font-weight:700;color:var(--ink)}
 .own tr.grp .badge{margin-left:6px;font-weight:600}
 .own tr.tot>*{border-top:2px solid var(--ink);font-weight:700}
@@ -231,21 +236,23 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .overview td.inn{border-left:1px solid var(--line)}
 @container (max-width:620px){.overview thead{display:none}.overview tr{display:grid;grid-template-columns:2.6rem minmax(0,1fr);gap:2px 8px;padding:9px 0;border-bottom:1px solid var(--line)}.overview td,.overview td.inn{border:0;padding:0}.overview td:first-child{grid-row:span 3}.overview td:nth-child(n+3){font-size:.875rem}.overview td{overflow-wrap:break-word}}
 .stats{display:flex;flex-wrap:wrap;gap:14px 22px;margin:0;padding:16px 20px;list-style:none;background:var(--card);border:1px solid var(--line);border-radius:14px}
-.stats li{flex:1 1 150px;display:flex;flex-direction:column;gap:2px;min-width:0}
-.stats b{font-family:var(--display);font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums}
+.stats li{flex:1 1 auto;display:flex;flex-direction:column;gap:2px;min-width:0}
+.stats b{font-family:var(--display);font-size:1.5rem;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats li:not(.wide)>span{width:0;min-width:100%}
+@container (max-width:620px){.stats li{flex-basis:100%}}
 .stats span{font-size:.875rem;color:var(--muted)}
 .stats li.wide{flex-basis:100%;border-top:1px solid var(--line);padding-top:12px}
 .stats li.wide span{font-size:1rem;color:var(--ink)}
 .stats .fl{display:block}.stats .fl+.fl{margin-top:8px}.stats .fl strong{font-weight:700}
 .stats li.wide .legs{display:block;font-size:.875rem;color:var(--muted)}
-.stats li.wide b{font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}
+.stats li.wide b{font-family:var(--body);font-size:.875rem;font-weight:600;line-height:1.4;color:var(--muted);white-space:normal}
 .player{display:flex;flex-direction:column;gap:10px}
 .ctrl .legend{margin-left:auto}
 .player .line button{display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:3px;height:62px;padding:4px 5px 5px}
 .line button .bh{position:relative;display:block;height:calc(4px + var(--h)*28px);border-radius:3px;background:var(--k);outline:1.5px solid var(--card)}
 .player .line button i{text-align:center}
 .overview b.ort{display:block}
-.overview td.inn a{display:inline-block;padding:5px 0}
+.overview td.inn a{display:inline-block;padding:5px 0;margin:-5px 0}
 .ctrl button:disabled{opacity:.45;cursor:default}
 .stats .fl b.tot{font-weight:700;color:var(--ink)}
 #calcFlight{font-size:1rem;color:var(--ink)}
@@ -253,7 +260,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 @container (min-width:801px){.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 /* Abschnitte unter der Karte: solange sie außerhalb des Bildschirms liegen, lässt der Browser sie beim Zeichnen aus. Das entlastet jedes Bild der Kartenfahrt. */
-.overview,.stats,.more{content-visibility:auto;contain-intrinsic-size:auto 600px}
+.overview,.stats,.more,.cost{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
 .settings::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--accent) 30%,var(--card));transition:translate var(--tabs-dur) var(--ease-out)}
 .settings[aria-checked="true"]::before{translate:100% 0}
@@ -262,6 +269,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 @media (hover:hover) and (pointer:fine){.settings:hover{border-color:var(--muted)}}
 /* Nur die zentrierte Fußzeile ist auf rund 75 Zeichen begrenzt; Hinweise in Karten nutzen die volle Breite */
 .foot{text-align:center;align-self:center;max-width:58ch;text-wrap:balance}
+.foot a,.nw{white-space:nowrap}
 @media print{
  :root,:root[data-theme="dark"],:root:not([data-theme="light"]),:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:light}
  @page{margin:14mm}
@@ -271,10 +279,9 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
  .player,.mini,.calc,.day,details summary,.settings{display:none!important}
  .stage{grid-template-columns:minmax(0,1fr)}
  .mapbox{max-height:120mm}
- .overview,.stats,.more{content-visibility:visible}
+ .overview,.stats,.more,.cost{content-visibility:visible}
  .glance,.overview,.box,.mapbox{break-inside:avoid;box-shadow:none}
  .overview tr{break-inside:avoid}
- .more{grid-template-columns:1fr 1fr}
  a{color:inherit;text-decoration:none}
 }
 </style>
@@ -336,16 +343,13 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   </table></div>
 </section>
 <ul class="stats" aria-label="Reise auf einen Blick">{{STATS}}</ul>
-<section class="more">{{CHANGES}}
-  <div class="box">
-    {{PRICEBOX}}
-  </div>
+<section class="more">{{CHANGES}}{{PRICEBOX}}
   <div class="box">
     <h2>{{INC_TITLE}}</h2>
     <ul>{{INCLUDED}}</ul>
     <p class="small">Nicht enthalten: {{NOTINCLUDED}}</p>
   </div>
-</section>
+</section>{{OWNCOST}}
 <p class="small foot">{{DATASRC}} Hotelbewertungen: Google, Stand {{RATED}}. {{MAPSOURCE}}</p>
 </main>
 </div>

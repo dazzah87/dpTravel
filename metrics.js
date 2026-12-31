@@ -2,7 +2,7 @@
 const num=s=>parseInt(String(s).replace(/\./g,''),10);
 const fmtH=h=>{const r=Math.round(h*2)/2;return String(r).replace('.',',')+'\u00a0Std.'};
 // Zahl und Einheit bleiben in einer Zeile: geschütztes Leerzeichen in „3,5 Std.“, „ca. 20 Min.“, „4,6 von 5“, „2 Nächte“
-const glue=s=>String(s).replace(/(\d) (?=Std\.|Min\.|km\b|Uhr\b|%|Nächte|Nacht\b|Tag(?:en?)?\b|Jahr(?:en?)?\b|Stopps?\b|Sterne?\b)/g,'$1\u00a0').replace(/(Std\.|ca\.) (?=\d)/g,'$1\u00a0').replace(/(\d) von (?=\d)/g,'$1\u00a0von\u00a0');
+const glue=s=>String(s).replace(/(\d) (?=Std\.|Min\.|km\b|Uhr\b|%|Nächte|Nacht\b|Tag(?:en?)?\b|Jahr(?:en?)?\b|Stopps?\b|Sterne?\b)/g,'$1\u00a0').replace(/(Std\.|ca\.) (?=\d)/g,'$1\u00a0').replace(/(\d) von (?=\d)/g,'$1\u00a0von\u00a0').replace(/ → /g,'\u00a0→ ');
 const eur=n=>n.toLocaleString('de-DE')+'\u00a0€';
 function metrics(T){
   const days=T.days.filter(d=>!d.fin),N=days.length,hs=days.map(d=>d.h||0);
@@ -46,7 +46,7 @@ function flights(T){const f=flightEntry(T.slug);if(!f)return null;
   const s=F.searched,est=!(F.party.adults===s.adults&&F.party.ages.length===s.children&&F.party.ages.every(a=>a<=11)),seat=p=>est?Math.round(p/(s.adults+s.children)*(F.party.adults+F.party.ages.length)):p;
   const opt=o=>{if(!F.sources[o.src])throw new Error('flights.js: src fehlt oder unbekannt in '+T.slug);
    return {raw:o.price+xp,price:seat(o.price+xp),total:trip+seat(o.price+xp),out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')].concat(xt)}};
-  return {est,dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
+  return {est,asOf:f.asOf||F.asOf,dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',cheap:opt(f.cheap),fast:opt(f.fast)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>glue(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 // Balken je Tag: Höhe = Transferstunden, Farbe = Tagestyp
