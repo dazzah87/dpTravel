@@ -70,7 +70,7 @@ Was auf den Seiten steht, ändert ihr in zwei Dateien: `flights.js` (Abflugort, 
 
 ## Eigener Entwurf, selbst gebucht
 
-Eine Reise ohne Veranstalter (Beispiel: `trips/bali-entschleunigt.js`) trägt statt `prices` den Block `own`: Posten je Gruppe wie in `diy.js`, mit Quelle oder als geschätzt gekennzeichnet. Die Seite zeigt dann statt des Preisrechners die Rechnung mit allen Posten. `basis` nennt die Veranstalterreise, von der der Entwurf abgeleitet ist (für den Vergleichssatz unter der Rechnung), `changes` listet, was anders ist. `compare:false` hält die Reise aus dem Reisevergleich heraus. In `flights.js` genügt `same:'<reise>'`, wenn die Flüge dieselben sind. Liegt die Reise im selben Kartenausschnitt wie eine vorhandene, holt `node osm.js <reise> --karte-von=<reise>` nur die Strecken neu.
+Eine Reise ohne Veranstalter (Beispiel: `trips/bali-entschleunigt.js`) trägt statt `prices` den Block `own`: Posten je Gruppe wie in `diy.js`, mit Quelle oder als geschätzt gekennzeichnet (`est:true`); `list:true` kennzeichnet Preise aus Preislisten der Anbieter, die nicht für den Termin zugesagt sind. Die Seite zeigt dann statt des Preisrechners die Rechnung mit allen Posten. `basis` nennt die Veranstalterreise, von der der Entwurf abgeleitet ist (für den Vergleichssatz unter der Rechnung), `changes` listet, was anders ist. `compare:false` hält die Reise aus dem Reisevergleich heraus. In `flights.js` genügt `same:'<reise>'`, wenn die Flüge dieselben sind. Liegt die Reise im selben Kartenausschnitt wie eine vorhandene, holt `node osm.js <reise> --karte-von=<reise>` nur die Strecken neu.
 
 ## Quellen
 

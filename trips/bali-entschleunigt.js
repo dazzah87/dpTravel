@@ -1,5 +1,5 @@
 // Eigener Entwurf: die Bali-Reise (trips/bali.js) mit weniger Ortswechseln. Kein Angebot eines Veranstalters, alles einzeln zu buchen.
-// own: was die Reise selbst gebucht kostet, aufgebaut wie ein Eintrag in diy.js (est:true = geschätzt, src = Schlüssel in sources;
+// own: was die Reise selbst gebucht kostet, aufgebaut wie ein Eintrag in diy.js (est:true = geschätzt, list:true = Preisliste eines Anbieters ohne Angebot für den Termin, src = Schlüssel in sources;
 // je Posten: Name, Erläuterung, Euro, optional Bewertung, optional abweichende Quelle). Die Reise braucht dann keine prices.
 // compare:false hält die Reise aus dem Vergleich heraus; basis nennt die Veranstalterreise, von der sie abgeleitet ist.
 module.exports={
@@ -86,25 +86,40 @@ own:{
  sources:{
   letsfg:['LetsFG, Hotelsuche','https://letsfg.co/de'],
   fahrer:['Bali Holiday Secrets, Preise für Fahrer mit Auto 2026','https://www.baliholidaysecrets.com/book-private-car-driver/'],
-  boot:['12Go, Schnellboote Sanur nach Nusa Lembongan','https://12go.asia/en/ferry/sanur/nusa-lembongan']
+  fahrerweg:['Bali Holiday Secrets, Festpreise für Fahrten nach Sanur','https://www.baliholidaysecrets.com/how-to-get-to-sanur/'],
+  rocky:['The Lembongan Traveller, Preise von Rocky Fast Cruise','https://thelembongantraveller.com/rocky-fast-cruises'],
+  dorf:['GoWithGuide, Dorfspaziergang in Penestanan','https://gowithguide.com/indonesia/tour/bali-authentic-balinese-village-walk-canang-sari-family-meal-26604'],
+  mangrove:['Adeeva Tours, Mangroventour im traditionellen Boot','https://adeevatours.com/book-lembongan-mangrove-tour-by-traditional-boat'],
+  foodie:['A Chef\u2019s Tour, Bali Bites in Denpasar','https://achefstour.com/tour/bali-food-tour'],
+  eintritt:['Bali Holiday Secrets, Eintrittspreise auf Bali','https://www.baliholidaysecrets.com/bali-entrance-fees/'],
+  changi:['Flughafen Changi, Taxipreise','https://www.changiairport.com/en/airport-guide/transport/leaving-the-airport.html']
  },
  groups:[
   {label:'Unterkünfte, 12 Nächte',src:'letsfg',items:[
    ['Singapur, 2 Nächte','Parkroyal Collection Marina Bay, 5 Sterne, wie beim Veranstalter; Preis vom 30.12.2026',669],
    ['Ubud, 5 Nächte','Adiwana Unagi Suites, 5 Sterne, rund 2 km nördlich des Palasts von Ubud, Zimmer „Club“ mit Frühstück, nicht stornierbar (stornierbar 829 €)',746],
    ['Sanur, 5 Nächte','Maya Sanur Resort & Spa, 5 Sterne, am Strand, mit Kinderclub, Zimmer mit Gartenblick und Frühstück, nicht stornierbar (stornierbar 1.764 €)',1309]]},
-  {label:'Transfers',est:true,items:[
-   ['Bali mit Auto und Fahrer','Flughafen nach Ubud, Tagesausflug Jatiluwih, Ubud nach Sanur, Sanur zum Flughafen',190,null,'fahrer'],
-   ['Singapur','Taxi Flughafen und Hotel',60],
-   ['Schnellboot Sanur und Nusa Lembongan','hin und zurück',40,null,'boot']]},
-  {label:'Ausflüge und Eintritte',est:true,items:[
-   ['Dorfspaziergang bei Ubud','mit Führer und Mittagessen',110],
-   ['Inseltour auf Nusa Lembongan','Mangrovenboot und Fahrzeug mit Fahrer',60],
-   ['Foodie-Tour in Denpasar','geführt',120],
-   ['Eintritte','Jatiluwih, Taman Ayun, Tegallalang',35]]}],
+  {label:'Fahrer, Boot und Ausflüge',list:true,items:[
+   ['Fahrer Ubud nach Sanur','Bali Holiday Secrets, Festpreis je Auto 41,30 US-Dollar',38,null,'fahrerweg'],
+   ['Fahrer Sanur zum Flughafen','Bali Holiday Secrets, Festpreis je Auto 34,50 US-Dollar, genannt für die Gegenrichtung',32,null,'fahrerweg'],
+   ['Tagesausflug Jatiluwih mit Fahrer','Bali Holiday Secrets, Auto mit Fahrer für 10 Stunden, 83 US-Dollar; angesetzt ist der höhere Tarif für Nord-Bali',77,null,'fahrer'],
+   ['Schnellboot Sanur und Nusa Lembongan','Rocky Fast Cruise, hin und zurück mit Abholung am Hotel, Steg zu Steg; 55 australische Dollar je Erwachsenem, 35 für das Kind',87,null,'rocky'],
+   ['Dorfspaziergang bei Ubud','Penestanan, privat, 3 Stunden mit Opfergaben-Basteln und Mittagessen; regulär 32 US-Dollar je Person, zurzeit für 16 angeboten',89,null,'dorf'],
+   ['Mangrovenboot auf Nusa Lembongan','Adeeva Tours, 187.500 Rupiah je Person, Kind voll gerechnet',28,null,'mangrove'],
+   ['Foodie-Tour in Denpasar','A Chef\u2019s Tour, 15:30 bis 19:30 Uhr, 45 US-Dollar je Erwachsenem, Kind die Hälfte',104,null,'foodie'],
+   ['Eintritte','Jatiluwih, Taman Ayun, Tegallalang; zusammen 485.000 Rupiah',24,null,'eintritt']]},
+  {label:'Noch ohne festen Preis',est:true,items:[
+   ['Fahrer Flughafen nach Ubud','der Anbieter nennt den Preis erst im Buchungsformular; angesetzt wie Ubud nach Sanur',40,null,'fahrerweg'],
+   ['Singapur','zwei Taxifahrten Flughafen und Hotel nach Taxameter; der Flughafen nennt 25 bis 45 Singapur-Dollar je Fahrt plus Zuschlag',60,null,'changi'],
+   ['Fahrzeug mit Fahrer auf Nusa Lembongan','Gelbe Brücke und Devil\u2019s Tear, etwa ein halber Tag',25],
+   ['Kurze Fahrten','zum Dorfspaziergang, nach Tegallalang und zur Foodie-Tour',35]]}],
+ // fx: nur zum Nachrechnen, wie in diy.js
+ fx:'Umgerechnet mit 1 € = 1,082 US-Dollar = 19.899 Rupiah = 1,402 Singapur-Dollar (Banque de France, 11.12.2026); australische Dollar über das Preispaar des Anbieters (92,50 australische = 60 US-Dollar)',
  notes:[
   'Hotelpreise: Angebote für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre) in einem Zimmer. Sie ändern sich täglich.',
-  'Transfers, Ausflüge und Eintritte sind aus üblichen Preisen vor Ort geschätzt, kein festes Angebot. Die Fahrerpreise der Quelle gelten je Tag (10 Stunden); einzelne Strecken sind daraus abgeleitet.']},
+  'Fahrer, Boot und Ausflüge: Preise aus den Preislisten der Anbieter, recherchiert am 31.12.2026. Sie sind nicht für euren Termin zugesagt; im Juli und August können Boote und Touren teurer oder ausgebucht sein.',
+  'Ein Kindersitz ist beim Fahrer wählbar, der Aufpreis steht nicht in der Preisliste. Parkgebühren und Trinkgelder sind nicht eingerechnet.',
+  'Geschätzt bleibt, wofür kein Anbieter einen Preis nennt.']},
 changes:[
  'Drei Hotels statt fünf: Munduk und Nusa Lembongan entfallen als Übernachtungsorte, dafür fünf Nächte am Stück in Ubud und in Sanur.',
  'Die Berge bleiben als Tagesausflug ab Ubud zu den Reisterrassen von Jatiluwih. Der Wassertempel Ulun Danu entfällt, er läge noch einmal rund 45 Minuten weiter nördlich.',

@@ -140,9 +140,9 @@ T.calc={P:Object.assign(M.priceData(T,''),{season:season0}),prices:PRC.rows.map(
 // Selbst gebuchte Reise: statt Preisrechner die eigene Rechnung mit allen Posten; was geschätzt ist, steht dabei
 const OWN=M.own(T),link=(u,t)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(t)+'</a>';
 function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.sources[k][1],o.sources[k][0]);
-  const rows=OWN.groups.map(g=>'<tr class="grp"><th scope="colgroup" colspan="2">'+esc(g.label)+'<span class="badge">'+(g.est?'geschätzt':'Angebot vom '+esc(o.asOf))+'</span></th></tr>'+
+  const rows=OWN.groups.map(g=>'<tr class="grp"><th scope="colgroup" colspan="2">'+esc(g.label)+'<span class="badge">'+(g.est?'geschätzt':g.list?'Preisliste, Stand '+esc(o.asOf):'Angebot vom '+esc(o.asOf))+'</span></th></tr>'+
     g.items.map(x=>{const k=x[4]||g.src;return '<tr><td>'+esc(x[0])+'<span class="sub">'+esc(x[1])+(k?'. Quelle: '+src(k):'')+'</span></td><td>'+num(x[2])+'</td></tr>'}).join('')).join('');
-  const fixed=OWN.sub-OWN.est;
+  const fixed=OWN.sub-OWN.est-OWN.list;
   // Zum Vergleich: die Veranstalterreise, von der der Entwurf abgeleitet ist, und deren Route selbst gebucht (diy.js)
   let cmp='';
   if(T.basis){const B=require('./trips/'+T.basis+'.js'),bf=M.flights(B),D=require('./diy.js'),d=D.trips[T.basis];
@@ -150,7 +150,7 @@ function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.s
       if(d){const sub=d.groups.reduce((a,g)=>a+g.items.reduce((b,x)=>b+x[2],0),0);cmp+=', dieselbe Route mit fünf Hotels selbst gebucht rund '+M.eur(Math.round((sub+Math.round(sub*D.buffer))/10)*10)+' (eigene Recherche, Stand '+esc(D.asOf)+')'}
       cmp='<p class="small">'+cmp+'.</p>'}}
   return '<h2>Was kostet es für uns?</h2>\n    <p class="ownsum"><b>rund '+M.eur(OWN.total)+'</b><span class="small">für '+esc(OWN.party)+(o.dates?', '+esc(o.dates):'')+', selbst gebucht, ohne Flüge und optionale Ausflüge. Stand '+esc(o.asOf)+'</span></p>\n'+
-    '    <p class="small">Davon '+M.eur(fixed)+' aus Angeboten für genau eure Nächte, '+M.eur(OWN.est)+' geschätzt'+(OWN.buf?' und '+M.eur(OWN.buf)+' Aufschlag ('+Math.round(o.buffer*100)+'\u00a0%)':'')+'. Gebucht ist nichts.</p>\n'+
+    '    <p class="small">Davon '+M.eur(fixed)+' aus Angeboten für genau eure Nächte, '+(OWN.list?M.eur(OWN.list)+' aus Preislisten der Anbieter, ':'')+M.eur(OWN.est)+' geschätzt'+(OWN.buf?' und '+M.eur(OWN.buf)+' Aufschlag ('+Math.round(o.buffer*100)+'\u00a0%)':'')+'. Gebucht ist nichts.</p>\n'+
     '    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody>'+rows+
     '<tr class="tot"><td>Zwischensumme</td><td>'+num(OWN.sub)+'</td></tr>'+(OWN.buf?'<tr><td>Aufschlag '+Math.round(o.buffer*100)+'\u00a0%<span class="sub">Buchungsgebühren, Wechselkurse, Unvorhergesehenes</span></td><td>'+num(OWN.buf)+'</td></tr>':'')+
     '<tr class="tot"><td>Gesamt, auf 10\u00a0€ gerundet</td><td>'+num(OWN.total)+'</td></tr></tbody></table></div>\n'+
