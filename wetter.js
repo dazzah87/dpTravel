@@ -51,13 +51,12 @@ module.exports={
   'japan-entschleunigt-herbst':{
    month:'Oktober',season:'Herbst, mild, vor der Laubfärbung',
    stations:[
-    {n:'Tokio',days:'Tag 1 bis 6',hi:22.0,lo:14.8,mm:235,rd:12,src:'tyo'},
-    {n:'Kawaguchi-See',days:'Tag 4, Ausflug',hi:18.3,lo:8.7,mm:230,rd:11,src:'kawa'},
+    {n:'Tokio',days:'Tag 1 bis 5',hi:22.0,lo:14.8,mm:235,rd:12,src:'tyo'},
     {n:'Kyoto',days:'Tag 6 bis 10',hi:23.4,lo:14.4,mm:143,rd:9,src:'kyo'},
     {n:'Himeji',days:'Tag 10, Halt',hi:23.1,lo:13.4,mm:109,rd:8,src:'him'},
     {n:'Osaka',days:'Tag 10 bis 12',hi:23.7,lo:16.0,mm:136,rd:9,src:'osa'}],
    notes:[
-    {t:'Die Werte sind Mittel für den ganzen Oktober. Der Monat ist in Tokio und am Kawaguchi-See regenreich; ein Teil davon kommt von Taifunen und ihren Ausläufern.'},
+    {t:'Die Werte sind Mittel für den ganzen Oktober. Der Monat ist in Tokio regenreich; ein Teil davon kommt von Taifunen und ihren Ausläufern. Für Hakone (Tag 5 und 6) habe ich keine Messreihe; in den Bergen dort ist es einige Grad kühler als in Tokio (eigenes Wissen).'},
     {t:'Taifune: Im Mittel der Jahre 1991 bis 2020 nähern sich im Oktober 1,7 Taifune Japan, 0,9 davon den Hauptinseln, 0,3 ziehen an Land. Im September sind es 3,3, 1,9 und 1,0.',src:'jmaTc'},
     {t:'Das Herbstlaub färbt sich Mitte Oktober erst in den Bergen; Tokio und Kyoto sind in der zweiten Novemberhälfte so weit.',src:'koyo'}]},
   // Eigenständiger Entwurf: Termin 27.04.–04.05., Werte für April; der Mai steht in der Anmerkung
