@@ -142,9 +142,9 @@ html:active-view-transition-type(backward)::view-transition-new(daycard){animati
 .day h2{font-family:var(--body);font-size:1.125rem;font-weight:600;color:var(--muted);margin-top:-8px}
 .day ul.t-stagger{list-style:disc;text-wrap:pretty;margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px;font-size:1.0625rem}
 .day .t-stagger li::marker{color:var(--accent)}
-.meta{margin:auto 0 0;display:grid;grid-template-columns:auto 1fr;gap:8px 16px;border-top:1px solid var(--line);padding-top:14px;font-size:1rem}
+.meta{margin:auto 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 16px;border-top:1px solid var(--line);padding-top:14px;font-size:1rem}
 .meta dt{color:var(--muted);font-weight:600}
-.meta dd{margin:0}
+.meta dd{margin:0}.meta .g{white-space:normal}
 @container (max-width:800px){.stage{grid-template-columns:minmax(0,1fr)}}
 .ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .ctrl button{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:600}
@@ -254,7 +254,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 .stats .fl b.tot{font-weight:700;color:var(--ink)}
 #calcFlight{font-size:1rem;color:var(--ink)}
 .overview .sub{display:block;font-size:.875rem;color:var(--muted)}
-@container (min-width:801px){.overview td:nth-child(-n+3) .sub{white-space:nowrap}.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
+@container (min-width:801px){.overview td:nth-child(-n+3) .sub{white-space:nowrap}.mapbox{min-width:0;align-self:start}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 /* Kurzfassung unter der Karte: Preis in Posten, was drin ist, was dazukommt, Eckdaten. Alles Weitere steht eingeklappt unter der Karte (.mehr). */
 .kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 44px}
@@ -282,7 +282,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .kurz a,.mehr a{color:inherit;text-decoration-color:var(--route);text-underline-offset:3px}
 .stagehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 16px}
 .stagehead h2{font-size:1.3rem}
-.stage{grid-template-areas:"map day" "player player"}
+.stage{grid-template-areas:"map day" "player day";grid-template-rows:auto 1fr}.stage>.player{align-self:start}
 .stage>.mapbox{grid-area:map}.stage>.player{grid-area:player}.stage>.day{grid-area:day}
 .dmore{display:none;align-self:flex-start;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:1rem;font-weight:600;min-height:44px}
 .mehr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 4px;display:flex;flex-direction:column}
@@ -297,8 +297,8 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .fbody ul,.fbody ol{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}.fbody ol{padding-left:1.4em}
 .fbody .stats{background:none;border:0;padding:0}.fbody .stats li.wide:first-child{border-top:0;padding-top:0}
 .fbody .overview{background:none;border:0;padding:0}
-@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.stage{grid-template-areas:"map" "player" "day"}
- .day:not(.all) #dList li:nth-child(n+4){display:none}.dmore:not([hidden]){display:block}}
+@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.stage{grid-template-areas:"map" "player" "day"}}
+.day:not(.all) #dList li:nth-child(n+4){display:none}.dmore:not([hidden]){display:block}
 @container (max-width:620px){.player .line{order:-1}.ctrl #prev{order:1}.ctrl button.play{order:2;flex:1 1 auto;min-width:0}.ctrl #next{order:3}.ctrl #all{order:4}.ctrl .legend{order:5}.ctrl button:not(.play){flex:0 1 auto}.player .ctrl .legend{flex-basis:auto;flex:1 1 0}.kurz{padding:16px}.mehr{padding:16px 16px 2px}}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
 .settings::before{content:"";position:absolute;inset:3px 50% 3px 3px;border-radius:999px;background:color-mix(in srgb,var(--accent) 30%,var(--card));transition:translate var(--tabs-dur) var(--ease-out)}
