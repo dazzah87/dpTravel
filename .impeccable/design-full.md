@@ -213,7 +213,7 @@ Beide Schriften sind fest in jede Seite eingebettet (lateinischer Zeichensatz, D
 
 Eine Spalte mit höchstens 1180px Breite, mittig, 16px Rand seitlich. Die Abschnitte stehen mit 18px Abstand untereinander: Kopf, Bühne, Steuerung mit Zeitleiste, Tabelle aller Tage, Kennzahlen, „Endpreis für uns“, Preise und Leistungen, bei eigenen Entwürfen die Rechnung, Fußzeile. Der Vergleich ordnet so: „Was es kostet“ mit Reiseauswahl, Reisegruppe und Preistabelle, dann „Reisejahr 2027“, „Die Reise im Vergleich“, „Was die Zahlen sagen“, „Einreise und Visa“, „Selbst gebucht“, „Wetter im Reisemonat“ und zuletzt je Reise eine Karte mit Höhepunkten und Stationen.
 
-Die Bühne teilt sich in Karte und Tageskarte im Verhältnis 1.55 zu 1, mit 16px Abstand. Die Karte hat das Seitenverhältnis 960 zu 700, in der breiten Ansicht mindestens 440px Höhe.
+Die Bühne teilt sich in Karte und Tageskarte im Verhältnis 1.55 zu 1, mit 16px Abstand. Die Karte hat auf jeder Breite das Seitenverhältnis 960 zu 700, damit der Ausschnitt eines Tages nie beschnitten wird. In der breiten Ansicht stehen Steuerung und Zeitleiste unter der Karte in ihrer Spalte, die Tageskarte daneben reicht über beide Zeilen und darf wachsen, ohne die Knöpfe zu verschieben. Die Tageskarte zeigt auf jeder Breite zuerst drei Punkte, „Alle n Punkte zeigen“ öffnet den Rest.
 
 Umbrüche hängen an der Breite des Containers, nicht des Fensters (Container Queries auf `.wrap`):
 - bis 800px: Karte und Tageskarte untereinander.
