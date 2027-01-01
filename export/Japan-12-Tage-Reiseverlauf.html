@@ -257,7 +257,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 @container (min-width:801px){.overview td:nth-child(-n+3) .sub{white-space:nowrap}.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 /* Kurzfassung unter der Karte: Preis in Posten, was drin ist, was dazukommt, Eckdaten. Alles Weitere steht eingeklappt unter der Karte (.mehr). */
-.kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 44px}
+.kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 44px}
 .kurz h2{font-size:1.3rem}
 .kurz h3{font-family:var(--body);font-size:1rem;font-weight:700;margin-top:6px}
 .kpreis,.kdrin{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -265,15 +265,15 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .ksum{margin:2px 0 0;padding-top:12px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
 .ksum b{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ksum span{font-size:1.125rem;font-weight:700}
-.kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .kpost li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:1rem}
 .kpost b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpost i{grid-column:1/-1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .kpost i::after{content:"";display:block;height:100%;width:calc(var(--w,0)*100%);min-width:6px;border-radius:4px;background:var(--muted);transition:width var(--tabs-dur) var(--ease-out)}
-.kdrin ul{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
-.kdrin li{list-style-type:"✓  "}.kdrin li::marker{color:var(--accent);font-weight:700}
+.kpost .sub{grid-column:1/-1;font-size:.875rem;color:var(--muted)}
+.kdrin ul.dazu{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
 .kdrin ul.dazu li{list-style-type:"+  "}.kdrin ul.dazu li::marker{color:var(--muted)}
-.kfacts{grid-column:1/-1;list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 36px}
+.kfacts{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
 .kfacts li{display:flex;flex-direction:column;gap:1px;min-width:0}
 .kfacts b{font-family:var(--display);font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums}
 .kfacts span{font-size:.875rem;color:var(--muted)}
@@ -295,7 +295,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .fbody ul,.fbody ol{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}.fbody ol{padding-left:1.4em}
 .fbody .stats{background:none;border:0;padding:0}.fbody .stats li.wide:first-child{border-top:0;padding-top:0}
 .fbody .overview{background:none;border:0;padding:0}
-@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.kfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.stage{grid-template-areas:"map" "player" "day"}
+@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.stage{grid-template-areas:"map" "player" "day"}
  .day:not(.all) #dList li:nth-child(n+4){display:none}.dmore:not([hidden]){display:block}}
 @container (max-width:620px){.player .line{order:-1}.ctrl #prev{order:1}.ctrl button.play{order:2;flex:1 1 auto;min-width:0}.ctrl #next{order:3}.ctrl #all{order:4}.ctrl .legend{order:5}.ctrl button:not(.play){flex:0 1 auto}.player .ctrl .legend{flex-basis:auto;flex:1 1 0}.kurz{padding:16px}.mehr{padding:16px 16px 2px}}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
@@ -376,19 +376,17 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 <p class="sr" id="live" aria-live="polite"></p>
 <section class="kurz" aria-label="Preis und Leistungen">
   <div class="kpreis">
-    <h2>Was ihr zahlt</h2>
+    <h2>Was ihr zahlt und was drin ist</h2>
     <p class="kwho"><span id="kWho">für 2 Erwachsene + 1 Kind (6 J.)</span>, 20.03.–01.04.2027</p>
-    <ul class="kpost"><li id="kTrip" style="--w:1.000"><span>Reise beim Veranstalter</span><b>8.895 €</b><i></i></li><li id="kFl" style="--w:0.839"><span>Flüge ab Berlin (BER), hin und zurück</span><b>7.464 €</b><i></i></li></ul>
+    <ul class="kpost"><li id="kTrip" style="--w:1.000"><span>Reise beim Veranstalter</span><b>8.895 €</b><i></i><span class="sub">10 Nächte in Mittelklasse-Hotels, 1 Nacht im Ryokan; Frühstück täglich ab Tag 2, drei Abendessen (Tag 1, 4 und 9); Reiseleitung nur am ersten oder zweiten Tag in Tokio, deutsch- oder englischsprachig; Ausflüge und Eintritte laut Programm, sonst ohne Reiseleitung mit Reise-App; Alle Shinkansen-Fahrten in der 2. Klasse mit Sitzplatz; Fahrer am Fuji an Tag 4 und 5; Wege vom und zum Flughafen mit öffentlichen Verkehrsmitteln</span></li><li id="kFl" style="--w:0.839"><span>Flüge ab Berlin (BER), hin und zurück</span><b>7.464 €</b><i></i><span class="sub">BER → HND und KIX → BER, mit Aufgabegepäck</span></li></ul>
     <p class="ksum"><span>Zusammen</span><b id="kTotal">16.359 €</b></p>
     <p class="small">Stand 31.12.2026, gebucht ist nichts. <a href="#endpreis">Der Endpreis im Einzelnen</a></p>
   </div>
   <div class="kdrin">
-    <h2>Was drin ist</h2>
-    <ul><li>Flüge ab Berlin (BER), hin und zurück, mit Aufgabegepäck</li><li>10 Nächte in Mittelklasse-Hotels, 1 Nacht im Ryokan</li><li>Frühstück täglich ab Tag 2, drei Abendessen (Tag 1, 4 und 9)</li><li>Reiseleitung nur am ersten oder zweiten Tag in Tokio, deutsch- oder englischsprachig</li><li>Ausflüge und Eintritte laut Programm, sonst ohne Reiseleitung mit Reise-App</li><li>Alle Shinkansen-Fahrten in der 2. Klasse mit Sitzplatz</li><li>Fahrer am Fuji an Tag 4 und 5</li><li>Wege vom und zum Flughafen mit öffentlichen Verkehrsmitteln</li></ul>
-    <h3>Kommt noch dazu</h3>
+    <h2>Kommt noch dazu</h2>
     <ul class="dazu"><li>Mahlzeiten außerhalb des Programms</li><li>Gepäcktransport zwischen den Hotels</li><li>Nahverkehr in den Städten, falls nicht enthalten (der Anbieter sagt es nicht)</li><li>Optionale Ausflüge</li><li>Trinkgelder</li><li>Versicherung</li></ul>
+    <ul class="kfacts" aria-label="Eckdaten"><li><b>12 Tage</b><span>Individualreise, empfohlen ab 4 Jahren</span></li><li><b>6 Unterkünfte</b><span>5 Hotelwechsel</span></li><li><b>17,5 Std. unterwegs</b><span>davon 12 Std. in der Bahn, längste Etappe 4 Std. an Tag 4</span></li><li><b>0 freie Tage</b><span>5 Tage mit Programm, 7 Reisetage</span></li><li><b>+8 Std.</b><span>Zeitverschiebung, in der Sommerzeit +7</span></li></ul>
   </div>
-  <ul class="kfacts" aria-label="Eckdaten"><li><b>12 Tage</b><span>Individualreise, empfohlen ab 4 Jahren</span></li><li><b>5 Hotelwechsel</b><span>6 Unterkünfte</span></li><li><b>17,5 Std. Fahrzeit</b><span>längste Etappe 4 Std. an Tag 4</span></li><li><b>0 freie Tage</b><span>5 Programmtage, 7 Reisetage</span></li><li><b>+8 Std.</b><span>Zeitverschiebung, in der Sommerzeit +7</span></li></ul>
 </section>
 <section class="mehr" aria-label="Zum Nachlesen">
   <h2>Zum Nachlesen</h2>

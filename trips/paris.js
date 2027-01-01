@@ -67,10 +67,10 @@ own:{
   ratp:['RATP, Preise für Fahrkarten 2027','https://www.bonjour-ratp.fr/en/actualites/articles/tarifs-forfaits-navigo-tickets-2027/']
  },
  groups:[
-  {label:'Nachtzug hin und zurück',src:'es',items:[
+  {label:'Nachtzug hin und zurück',kurz:'Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen',src:'es',items:[
    ['Hinfahrt, Mittwoch 10.03.','Berlin Hbf 19:33 bis Paris Nord 10:09, Classic-Privatabteil mit fünf Liegen nur für euch, 249,99 €. Im geteilten Abteil mit bis zu zwei Fremden 199,97 €; Schlafwagen mit drei richtigen Betten 289,97 € (Comfort Standard) oder 469,97 € (Comfort Plus, mit Frühstück)',250],
    ['Rückfahrt, Sonntag 14.03.','Paris Nord 18:03 bis Berlin Hbf 10:00, Classic-Privatabteil, 249,99 €. Im geteilten Abteil 199,97 €; Schlafwagen 379,97 € (Comfort Standard) oder 439,97 € (Comfort Plus, mit Frühstück)',250]]},
-  {label:'Hotel, 3 Nächte',src:'booking',items:[
+  {label:'Hotel, 3 Nächte',kurz:'Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer, ohne Frühstück',src:'booking',items:[
    ['Paris France Hotel','11. bis 14.03., 3 Sterne, Rue de Turbigo im Marais, drei Métro-Stationen vom Gare du Nord, Rezeption rund um die Uhr, Klimaanlage; mit Übernachtungssteuer, ohne Frühstück. Bei Google 4,7 von 5 (1.576 Bewertungen), bei Booking.com 8,6 von 10. Zum Vergleich im selben Viertel: The Originals City Hotel Paix République 834 € (3 Sterne, Booking.com 8,5), Hôtel Bellevue et du Chariot d’Or 635 € (2 Sterne, Booking.com 8,0); deren Bewertung bei Google habe ich nicht abgelesen',843]]},
   {label:'Eintritte mit festem Preis',list:true,items:[
    ['Eiffelturm, Aufzug bis zur Spitze','37,70 € je Erwachsenem, 9,40 € für Kinder von 4 bis 11 Jahren. Nur bis zur zweiten Etage: zusammen 54,40 €',85,null,'eiffel'],

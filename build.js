@@ -11,6 +11,7 @@ const T=require('./trips/'+name+'.js');
  if(T.kommtDazu!==undefined&&!(Array.isArray(T.kommtDazu)&&T.kommtDazu.length&&T.kommtDazu.every(x=>typeof x==='string')))err.push('kommtDazu muss eine Liste kurzer Texte sein: was zum Endpreis oben auf der Seite noch dazukommt');
  if(!T.prices&&!T.own)err.push('Feld fehlt: prices (oder own für eine selbst gebuchte Reise)');
  if(T.own){const o=T.own;for(const k of ['asOf','party','groups','sources'])if(o[k]===undefined)err.push('own: Feld fehlt: '+k);
+  for(const g of o.groups||[])if(g.kurz!==undefined&&typeof g.kurz!=='string')err.push('own: kurz einer Gruppe muss ein Text sein');
   for(const g of o.groups||[]){if(!g.label||!Array.isArray(g.items))err.push('own: Gruppe braucht label und items');
    for(const x of g.items||[]){if(typeof x[2]!=='number'||!(x[2]>0))err.push('own: Posten ohne Preis: '+x[0]);const k=x[4]||g.src;if(k&&!(o.sources||{})[k])err.push('own: unbekannte Quelle '+k+' bei '+x[0]);if(!k&&!g.est)err.push('own: Posten ohne Quelle muss in einer geschätzten Gruppe (est:true) stehen: '+x[0])}}}
  // Eigener Entwurf: basis muss eine vorhandene Reise sein; boxes brauchen Überschrift und Zeilen, unbekannte Schlüssel sind meist Tippfehler
@@ -135,8 +136,12 @@ const FLSAME=!!FLT&&FLT.cheap.price===FLT.fast.price&&FLT.cheap.text.join()===FL
 const RATED=Object.values(H).some(h=>h.r)?'Hotelbewertungen: Google, Stand '+esc0(T.ratingsAsOf||T.stand)+'.':(T.starsSrc?'Hotelkategorie: '+esc0(T.starsSrc)+', Stand '+esc0(T.ratingsAsOf||T.stand)+'; ':'')+(Object.values(H).some(h=>h.b)?'Hotelbewertungen: Booking.com, Stand '+esc0(T.ratingsAsOf||T.stand)+'; bei Google noch nicht erfasst.':'Bewertungen bei Google sind noch nicht erfasst.');
 for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?M.glue('Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google'):h&&h.b?M.glue('Bewertung '+String(h.b.toFixed(1)).replace('.',',')+' von 10 bei Booking.com'):''}
 const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><span>'+small+'</span></li>';
-const FACTS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Fahrzeit','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
- stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):''].join('');
+// Eckdaten: nur was zur Reise passt. Nächte im Zug sind keine Unterkunft; Tagesarten ohne Tag entfallen
+const INNS=T.stays.filter(x=>!/zug/i.test(x[3])),INN=new Set(INNS.map(x=>x[3])).size,plur=(n,a,b)=>n+' '+(n===1?a:b);
+const FACTS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),
+ INN===1?stat('1 Unterkunft','kein Hotelwechsel'):stat(INN+' Unterkünfte',plur(INNS.length-1,'Hotelwechsel','Hotelwechsel')),
+ stat(M.fmtH(K.hours)+' unterwegs',(K.rail>0&&K.rail>=K.hours?'alles in der Bahn':K.rail>0?'davon '+M.fmtH(K.rail)+' in der Bahn':'am Boden, ohne Flüge')+', längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
+ stat(plur(K.free,'freier Tag','freie Tage'),[K.program?plur(K.program,'Tag','Tage')+' mit Programm':'',K.travel?plur(K.travel,'Reisetag','Reisetage'):''].filter(Boolean).join(', ')),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):''].join('');
 const TRAVEL=[ T.flight?stat('Flug ab Deutschland, nicht im Preis',esc(T.flight.out)+' '+esc(T.flight.back),'wide'):'',
  // arrival: Anreise ohne Flug, etwa im Nachtzug (h = Überschrift, text = Verbindung); sie steckt dann in der eigenen Rechnung
  T.arrival?stat(esc(T.arrival.h),esc(T.arrival.text),'wide'):'',
@@ -219,21 +224,21 @@ const OWNTOP=!!OWN&&!!T.own.travel,END=OWNTOP?null:M.endpreis(T);
 // Kurzfassung unter der Karte: der Endpreis in wenigen Posten mit Balken, was drin ist, was dazukommt, Eckdaten.
 // Die Posten müssen genau den Endpreis ergeben. Auf Seiten mit Preisrechner rechnet engine.js die Felder mit id für eine andere Gruppe neu.
 function kurz(){const rows=[];
-  if(OWN){for(const g of OWN.groups)rows.push({l:g.label,v:g.sum,est:g.est});
-    if(OWN.total!==OWN.sub)rows.push({l:'Aufschlag für Unvorhergesehenes',v:OWN.total-OWN.sub,est:true})}
-  else rows.push({l:'Reise beim Veranstalter',v:END?END.trip:total0,id:'kTrip'});
-  if(END){rows.push({l:'Flüge ab '+M.F.from+', hin und zurück',v:END.cheap,id:'kFl'});if(END.extras)rows.push({l:'Einreise und Visa',v:END.extras,id:'kX'})}
+  // Unter jedem Posten steht in einer Zeile, was er enthält: kurz der Gruppe, sonst die Namen ihrer Posten
+  if(OWN){for(const g of OWN.groups)rows.push({l:g.label,v:g.sum,est:g.est,sub:g.kurz||g.items.map(x=>x[0]).join('; ')});
+    if(OWN.total!==OWN.sub)rows.push({l:'Aufschlag für Unvorhergesehenes',v:OWN.total-OWN.sub,est:true,sub:Math.round(T.own.buffer*100)+'\u00a0% auf alles, gerundet'})}
+  else rows.push({l:'Reise beim Veranstalter',v:END?END.trip:total0,id:'kTrip',sub:T.included.join('; ')});
+  if(END){rows.push({l:'Flüge ab '+M.F.from+', hin und zurück',v:END.cheap,id:'kFl',sub:END.f.cheap.out.route+' und '+END.f.cheap.back.route+(END.f.extra?', dazu '+END.f.extra.label:'')+', mit Aufgabegepäck'});if(END.extras)rows.push({l:'Einreise und Visa',v:END.extras,id:'kX',sub:END.nk.visa.what||'amtliche Gebühren'})}
   const total=rows.reduce((a,r)=>a+r.v,0),want=OWNTOP?OWN.total:END?END.total:OWN?OWN.total:total0;
   if(total!==want)throw new Error('Kurzfassung: Die Posten ergeben '+total+' €, der Endpreis ist '+want+' €');
   const max=Math.max(...rows.map(r=>r.v)),est=!!OWN||(END&&END.est),dates=OWN&&T.own.dates?T.own.dates:END?END.f.dates:'',asOf=OWN?T.own.asOf:END?M.F.asOf:T.stand;
   const who=OWN?OWN.party:M.partyLabel,hasEst=rows.some(r=>r.est),target=OWN?'rechnung':END?'endpreis':'rechner';
-  return '<section class="kurz" aria-label="Preis und Leistungen">\n  <div class="kpreis">\n    <h2>Was ihr zahlt</h2>\n'+
+  return '<section class="kurz" aria-label="Preis und Leistungen">\n  <div class="kpreis">\n    <h2>Was ihr zahlt und was drin ist</h2>\n'+
    '    <p class="kwho"><span id="kWho">für '+esc(who)+'</span>'+(dates?', '+esc(dates):'')+(END||OWNTOP?'':', ohne Flüge')+'</p>\n'+
-   '    <ul class="kpost">'+rows.map(r=>'<li'+(r.id?' id="'+r.id+'"':'')+' style="--w:'+(r.v/max).toFixed(3)+'"><span>'+esc(r.l)+(r.est?' <span class="badge">geschätzt</span>':'')+'</span><b>'+M.eur(r.v)+'</b><i></i></li>').join('')+'</ul>\n'+
+   '    <ul class="kpost">'+rows.map(r=>'<li'+(r.id?' id="'+r.id+'"':'')+' style="--w:'+(r.v/max).toFixed(3)+'"><span>'+esc(r.l)+(r.est?' <span class="badge">geschätzt</span>':'')+'</span><b>'+M.eur(r.v)+'</b><i></i>'+(r.sub?'<span class="sub">'+esc(r.sub)+'</span>':'')+'</li>').join('')+'</ul>\n'+
    '    <p class="ksum"><span>Zusammen</span><b id="kTotal">'+(est?'rund ':'')+M.eur(total)+'</b></p>\n'+
    '    <p class="small">Stand '+esc(asOf)+', gebucht ist nichts.'+(hasEst?' Geschätztes ist markiert.':'')+' <a href="#'+target+'">'+(OWN?'Alle Posten und Quellen':END?'Der Endpreis im Einzelnen':'Preisrechner')+'</a></p>\n  </div>\n'+
-   '  <div class="kdrin">\n    <h2>Was drin ist</h2>\n    <ul>'+li((END?['Flüge ab '+M.F.from+', hin und zurück, mit Aufgabegepäck']:[]).concat(T.included,END&&END.extras?['Gebühren für Einreise und Visa']:[]))+'</ul>\n    <h3>Kommt noch dazu</h3>\n    <ul class="dazu">'+li(T.kommtDazu)+'</ul>\n  </div>\n'+
-   '  <ul class="kfacts" aria-label="Eckdaten">'+FACTS+'</ul>\n</section>'}
+   '  <div class="kdrin">\n    <h2>Kommt noch dazu</h2>\n    <ul class="dazu">'+li(T.kommtDazu)+'</ul>\n    <ul class="kfacts" aria-label="Eckdaten">'+FACTS+'</ul>\n  </div>\n</section>'}
 // Alles Weitere steht eingeklappt unter der Karte: ein Abschnitt je Frage, die Überschrift ist der Schalter
 const fold=(id,h,body)=>body?'\n  <details class="fold"'+(id?' id="'+id+'"':'')+'>\n    <summary>'+h+'</summary>\n    <div class="fbody">\n    '+body+'\n    </div>\n  </details>':'';
 const list=b=>'<'+(b.ol?'ol':'ul')+'>'+li(b.items)+'</'+(b.ol?'ol':'ul')+'>'+(b.src?'\n    <p class="small">Quellen: '+b.src.map(x=>link(x[1],x[0])).join('; ')+'</p>':'');

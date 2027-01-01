@@ -257,7 +257,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 @container (min-width:801px){.overview td:nth-child(-n+3) .sub{white-space:nowrap}.mapbox{aspect-ratio:auto;min-width:0;min-height:440px}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 /* Kurzfassung unter der Karte: Preis in Posten, was drin ist, was dazukommt, Eckdaten. Alles Weitere steht eingeklappt unter der Karte (.mehr). */
-.kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 44px}
+.kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 44px}
 .kurz h2{font-size:1.3rem}
 .kurz h3{font-family:var(--body);font-size:1rem;font-weight:700;margin-top:6px}
 .kpreis,.kdrin{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -265,15 +265,15 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .ksum{margin:2px 0 0;padding-top:12px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
 .ksum b{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ksum span{font-size:1.125rem;font-weight:700}
-.kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .kpost li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:1rem}
 .kpost b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpost i{grid-column:1/-1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .kpost i::after{content:"";display:block;height:100%;width:calc(var(--w,0)*100%);min-width:6px;border-radius:4px;background:var(--muted);transition:width var(--tabs-dur) var(--ease-out)}
-.kdrin ul{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
-.kdrin li{list-style-type:"✓  "}.kdrin li::marker{color:var(--accent);font-weight:700}
+.kpost .sub{grid-column:1/-1;font-size:.875rem;color:var(--muted)}
+.kdrin ul.dazu{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
 .kdrin ul.dazu li{list-style-type:"+  "}.kdrin ul.dazu li::marker{color:var(--muted)}
-.kfacts{grid-column:1/-1;list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 36px}
+.kfacts{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
 .kfacts li{display:flex;flex-direction:column;gap:1px;min-width:0}
 .kfacts b{font-family:var(--display);font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums}
 .kfacts span{font-size:.875rem;color:var(--muted)}
@@ -295,7 +295,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .fbody ul,.fbody ol{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}.fbody ol{padding-left:1.4em}
 .fbody .stats{background:none;border:0;padding:0}.fbody .stats li.wide:first-child{border-top:0;padding-top:0}
 .fbody .overview{background:none;border:0;padding:0}
-@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.kfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.stage{grid-template-areas:"map" "player" "day"}
+@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.stage{grid-template-areas:"map" "player" "day"}
  .day:not(.all) #dList li:nth-child(n+4){display:none}.dmore:not([hidden]){display:block}}
 @container (max-width:620px){.player .line{order:-1}.ctrl #prev{order:1}.ctrl button.play{order:2;flex:1 1 auto;min-width:0}.ctrl #next{order:3}.ctrl #all{order:4}.ctrl .legend{order:5}.ctrl button:not(.play){flex:0 1 auto}.player .ctrl .legend{flex-basis:auto;flex:1 1 0}.kurz{padding:16px}.mehr{padding:16px 16px 2px}}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
@@ -376,19 +376,17 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 <p class="sr" id="live" aria-live="polite"></p>
 <section class="kurz" aria-label="Preis und Leistungen">
   <div class="kpreis">
-    <h2>Was ihr zahlt</h2>
+    <h2>Was ihr zahlt und was drin ist</h2>
     <p class="kwho"><span id="kWho">für 2 Erwachsene + 1 Kind (6 J.)</span>, 10.03.–15.03.2027</p>
-    <ul class="kpost"><li style="--w:0.593"><span>Nachtzug hin und zurück</span><b>500 €</b><i></i></li><li style="--w:1.000"><span>Hotel, 3 Nächte</span><b>843 €</b><i></i></li><li style="--w:0.223"><span>Eintritte mit festem Preis</span><b>188 €</b><i></i></li><li style="--w:0.208"><span>Métro und Kleines <span class="badge">geschätzt</span></span><b>175 €</b><i></i></li><li style="--w:0.100"><span>Aufschlag für Unvorhergesehenes <span class="badge">geschätzt</span></span><b>84 €</b><i></i></li></ul>
+    <ul class="kpost"><li style="--w:0.593"><span>Nachtzug hin und zurück</span><b>500 €</b><i></i><span class="sub">Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen</span></li><li style="--w:1.000"><span>Hotel, 3 Nächte</span><b>843 €</b><i></i><span class="sub">Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer, ohne Frühstück</span></li><li style="--w:0.223"><span>Eintritte mit festem Preis</span><b>188 €</b><i></i><span class="sub">Eiffelturm, Aufzug bis zur Spitze; Louvre; Batobus, 24 Stunden</span></li><li style="--w:0.208"><span>Métro und Kleines <span class="badge">geschätzt</span></span><b>175 €</b><i></i><span class="sub">Métro; Zoo im Jardin des Plantes; Karussells, Segelboot, Trampolin</span></li><li style="--w:0.100"><span>Aufschlag für Unvorhergesehenes <span class="badge">geschätzt</span></span><b>84 €</b><i></i><span class="sub">5 % auf alles, gerundet</span></li></ul>
     <p class="ksum"><span>Zusammen</span><b id="kTotal">rund 1.790 €</b></p>
     <p class="small">Stand 31.12.2026, gebucht ist nichts. Geschätztes ist markiert. <a href="#rechnung">Alle Posten und Quellen</a></p>
   </div>
   <div class="kdrin">
-    <h2>Was drin ist</h2>
-    <ul><li>Nachtzug Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen</li><li>3 Übernachtungen im Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer</li><li>Eiffelturm mit dem Aufzug bis zur Spitze</li><li>Eintritt in den Louvre (das Kind ist frei)</li><li>Batobus auf der Seine für 24 Stunden</li><li>Métro in Paris</li><li>Zoo im Jardin des Plantes, Karussells und Boote</li><li>5 % Aufschlag für Unvorhergesehenes</li></ul>
-    <h3>Kommt noch dazu</h3>
+    <h2>Kommt noch dazu</h2>
     <ul class="dazu"><li>Essen und Trinken, auch das Frühstück</li><li>Weg zum Berliner Hauptbahnhof</li><li>Versicherung</li></ul>
+    <ul class="kfacts" aria-label="Eckdaten"><li><b>4 Tage in Paris</b><span>2 Nächte im Zug, selbst gebucht, eigener Entwurf, kein Veranstalter</span></li><li><b>1 Unterkunft</b><span>kein Hotelwechsel</span></li><li><b>31 Std. unterwegs</b><span>alles in der Bahn, längste Etappe 16 Std. an Tag 4</span></li><li><b>2 freie Tage</b><span>2 Reisetage</span></li></ul>
   </div>
-  <ul class="kfacts" aria-label="Eckdaten"><li><b>4 Tage in Paris</b><span>2 Nächte im Zug, selbst gebucht, eigener Entwurf, kein Veranstalter</span></li><li><b>1 Hotelwechsel</b><span>2 Unterkünfte</span></li><li><b>31 Std. Fahrzeit</b><span>längste Etappe 16 Std. an Tag 4</span></li><li><b>2 freie Tage</b><span>0 Programmtage, 2 Reisetage</span></li></ul>
 </section>
 <section class="mehr" aria-label="Zum Nachlesen">
   <h2>Zum Nachlesen</h2>
