@@ -6,19 +6,20 @@
 module.exports={
 variant:'D',
 slug:'new-york',url:'https://www.nyctourism.com/',stand:'31.12.2026',
-title:'New York Reiseverlauf',h1:'New York im Frühjahr',sub:'Sechs Nächte Manhattan außerhalb der Ferien, 27. April bis 4. Mai 2027, mit Direktflug: ein Apartment mit Küche in Midtown, jeden Tag ein Ziel und viel Luft. Der Termin ist ein Vorschlag',
-facts:['7 Tage, Ende April','selbst gebucht','eigener Entwurf, kein Veranstalter','ein Apartment in Manhattan'],
+title:'New York Reiseverlauf',h1:'New York im Frühjahr',sub:'Sechs Nächte New York außerhalb der Ferien, 27. April bis 4. Mai 2027, mit Direktflug: ein Hotel mit Frühstück in Long Island City, eine U-Bahn-Station von Manhattan, jeden Tag ein Ziel und viel Luft. Der Termin ist ein Vorschlag',
+facts:['7 Tage, Ende April','selbst gebucht','eigener Entwurf, kein Veranstalter','ein Hotel nahe Manhattan'],
 mapLabel:'Karte von New York mit Manhattan, dem Flughafen JFK und den Zielen der Woche',
 search:'Animierte Präsentation eines eigenen Entwurfs für eine Woche New York mit Kind Ende April 2027. Eine Karte zeigt Tag für Tag die Ziele: Central Park, Naturkundemuseum, Freiheitsstatue und Ellis Island mit der Fähre, Empire State Building, Brooklyn Bridge und den Flugzeugträger Intrepid; daneben stehen Programm, Unterkunft und Fahrzeit des Tages. Darunter der Endpreis mit Direktflug und ESTA, die eigene Rechnung, der Vergleich mit Ostern, der Buchungsweg und die Pässe, die sich lohnen.',
 proj:{lon0:-74.1,lat0:40.83,kx:2600,ky:3430},
 shapes:[],
-riverNames:[],finStops:['mid'],
+riverNames:[],finStops:['lic'],
 labels:[['MANHATTAN',40.8,-73.95,1],['BROOKLYN',40.67,-73.95,1],['QUEENS',40.735,-73.84,1],['NEW JERSEY',40.76,-74.075,1],['Hudson',40.775,-74.0,1],['Upper Bay',40.665,-74.045,1]],
 flight:{out:'Ab Berlin ohne Umsteigen nach New York in rund 9 Std.;',back:'zurück ohne Umsteigen in rund 8 Std.'},
 tz:['−6 Std.','New York ist sechs Stunden zurück'],
 highlights:['Central Park im Frühling','Dinosaurier im Naturkundemuseum','Mit der Fähre zur Freiheitsstatue','Aussicht vom Empire State Building','Zu Fuß über die Brooklyn Bridge','Flugzeugträger Intrepid mit Raumfähre'],
 places:{
  jfk:{n:'Flughafen JFK',c:[40.6413,-73.7781],side:-1},
+ lic:{n:'Long Island City',c:[40.7497,-73.94],side:-1},
  mid:{n:'Midtown',c:[40.7599,-73.983],side:-1},
  cpark:{n:'Central Park',c:[40.7739,-73.9712],side:1,minor:1},
  amnh:{n:'Naturkundemuseum',c:[40.7813,-73.974],side:-1,minor:1},
@@ -30,40 +31,41 @@ places:{
  intrepid:{n:'Intrepid',c:[40.7645,-73.9996],side:-1,minor:1}
 },
 days:[
- {kind:'travel',h:1,tags:['Ankommen'],hl:'Ankommen mit einem halben Tag Zeit',scene:'city',t:'Ankommen in New York',w:'New York',land:'USA',at:'jfk',on:['jfk','mid'],icon:'🧳',mode:'Ankunft',view:[40.715,-73.885,0.3],
-  route:['jfk','mid'],
-  li:['Dienstag, 27. April: Abflug in Berlin um 09:50, Landung am Flughafen JFK um 12:55 Ortszeit, ohne Umsteigen','Einreise, Koffer, Taxi zum Apartment: rechnet mit zwei bis drei Stunden ab der Landung','Einkaufen fürs Frühstück, dann ein Gang zum Rockefeller Center oder in den Central Park, zehn Straßen nach Norden','Für den Körper ist es sechs Stunden später; früh essen, früh schlafen. Das Kind wird am ersten Morgen sehr früh wach sein'],mv:'Taxi ab JFK ca. 1 Std., eigene Schätzung',meal:'nach eigener Wahl'},
- {kind:'free',h:0,tags:['Park', 'Museum', 'Dinosaurier'],hl:'Central Park und die Dinosaurier',scene:'city',t:'Central Park und Naturkundemuseum',w:'New York',land:'USA',at:'mid',on:['mid','cpark','amnh'],icon:'🦖',mode:'auf eigene Faust',view:[40.769,-73.977,0.09],
-  li:['Früh in den Central Park: Karussell, Spielplätze, Bethesda-Brunnen, Schloss Belvedere. Ende April blühen die Bäume','Am Westrand des Parks liegt das American Museum of Natural History: Dinosauriersäle im vierten Stock, der Blauwal, das Planetarium','Im CityPASS sind der Eintritt und eine Sonderschau enthalten; das Zeitfenster vorab buchen','Optional: Zoo im Central Park, klein und in gut einer Stunde zu schaffen','Bei Regen reicht das Museum für den ganzen Tag'],mv:'zu Fuß, zurück mit der U-Bahn 10 Min.',meal:'nach eigener Wahl'},
- {kind:'program',h:1,tags:['Fähre', 'Freiheitsstatue'],hl:'Mit der Fähre zur Freiheitsstatue',scene:'bay',t:'Freiheitsstatue und Ellis Island',w:'New York',land:'USA',at:'mid',on:['battery','liberty','ellis'],icon:'🗽',mode:'Ausflug mit der Fähre',view:[40.715,-74.01,0.14],
+ {kind:'travel',h:1,tags:['Ankommen'],hl:'Ankommen mit einem halben Tag Zeit',scene:'city',t:'Ankommen in New York',w:'New York',land:'USA',at:'jfk',on:['jfk','lic'],icon:'🧳',mode:'Ankunft',view:[40.715,-73.885,0.3],
+  route:['jfk','lic'],
+  li:['Dienstag, 27. April: Abflug in Berlin um 09:50, Landung am Flughafen JFK um 12:55 Ortszeit, ohne Umsteigen','Einreise, Koffer, Taxi zum Hotel: rechnet mit zwei bis drei Stunden ab der Landung','Koffer abstellen, dann mit der U-Bahn in rund 15 Minuten nach Midtown (eigene Schätzung): ein Gang zum Rockefeller Center oder an den Rand des Central Park','Für den Körper ist es sechs Stunden später; früh essen, früh schlafen. Das Kind wird am ersten Morgen sehr früh wach sein'],mv:'Taxi ab JFK ca. 1 Std., eigene Schätzung',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Park', 'Museum', 'Dinosaurier'],hl:'Central Park und die Dinosaurier',scene:'city',t:'Central Park und Naturkundemuseum',w:'New York',land:'USA',at:'lic',on:['lic','cpark','amnh'],icon:'🦖',mode:'auf eigene Faust',view:[40.769,-73.968,0.09],
+  li:['Früh in den Central Park: Karussell, Spielplätze, Bethesda-Brunnen, Schloss Belvedere. Ende April blühen die Bäume','Am Westrand des Parks liegt das American Museum of Natural History: Dinosauriersäle im vierten Stock, der Blauwal, das Planetarium','Im CityPASS sind der Eintritt und eine Sonderschau enthalten; das Zeitfenster vorab buchen','Optional: Zoo im Central Park, klein und in gut einer Stunde zu schaffen','Bei Regen reicht das Museum für den ganzen Tag'],mv:'U-Bahn je Strecke rund 20 Min., eigene Schätzung',meal:'nach eigener Wahl'},
+ {kind:'program',h:1,tags:['Fähre', 'Freiheitsstatue'],hl:'Mit der Fähre zur Freiheitsstatue',scene:'bay',t:'Freiheitsstatue und Ellis Island',w:'New York',land:'USA',at:'lic',on:['lic','battery','liberty','ellis'],icon:'🗽',mode:'Ausflug mit der Fähre',view:[40.715,-74.01,0.14],
   route:['battery','liberty','ellis','battery'],legs:['boat','boat','boat'],
-  li:['Mit der U-Bahn-Linie 1 ab der 50. Straße ohne Umsteigen bis South Ferry, 25 Minuten','Die erste Fähre am Morgen nehmen: Sicherheitskontrolle wie am Flughafen, später am Tag stehen dort lange Schlangen','Liberty Island mit dem Museum, dann Ellis Island mit der Halle der Einwanderer','Nachmittags zu Fuß zum 9/11-Mahnmal und zur Bahnhofshalle Oculus','Optional: 9/11-Museum; für ein Kind von sechs Jahren ist es schwere Kost'],mv:'Fähre, zusammen ca. 1 Std., eigene Schätzung; U-Bahn je Strecke 25 Min.',meal:'nach eigener Wahl'},
- {kind:'free',h:0,tags:['Aussicht', 'Midtown'],hl:'Aussicht vom Empire State Building',scene:'city',t:'Midtown und Empire State Building',w:'New York',land:'USA',at:'mid',on:['mid','esb'],icon:'🏙️',mode:'auf eigene Faust',view:[40.757,-73.983,0.09],
-  li:['Empire State Building am Vormittag, mit Zeitfenster, zwölf Straßen südlich des Apartments','Zu Fuß weiter: Bryant Park, die Bibliothek, die Halle der Grand Central Station','Times Square liegt um die Ecke und reicht für eine halbe Stunde; der Spielzeugladen FAO Schwarz am Rockefeller Center für mehr','Optional: ein Musical am Broadway, zum Beispiel „Der König der Löwen“; die Theater liegen wenige Minuten zu Fuß entfernt (eigenes Wissen, Spielplan bitte prüfen)'],mv:'zu Fuß',meal:'nach eigener Wahl'},
- {kind:'free',h:0,tags:['Brücke', 'Brooklyn'],hl:'Zu Fuß über die Brooklyn Bridge',scene:'bay',t:'Brooklyn Bridge und DUMBO',w:'New York',land:'USA',at:'mid',on:['mid','dumbo'],icon:'🌉',mode:'auf eigene Faust',view:[40.73,-73.985,0.14],
+  li:['Mit der U-Bahn bis South Ferry, mit einem Umstieg rund 40 Minuten (eigene Schätzung)','Die erste Fähre am Morgen nehmen: Sicherheitskontrolle wie am Flughafen, später am Tag stehen dort lange Schlangen','Liberty Island mit dem Museum, dann Ellis Island mit der Halle der Einwanderer','Nachmittags zu Fuß zum 9/11-Mahnmal und zur Bahnhofshalle Oculus','Optional: 9/11-Museum; für ein Kind von sechs Jahren ist es schwere Kost'],mv:'Fähre, zusammen ca. 1 Std., eigene Schätzung; U-Bahn je Strecke rund 40 Min.',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Aussicht', 'Midtown'],hl:'Aussicht vom Empire State Building',scene:'city',t:'Midtown und Empire State Building',w:'New York',land:'USA',at:'lic',on:['lic','mid','esb'],icon:'🏙️',mode:'auf eigene Faust',view:[40.757,-73.972,0.09],
+  li:['Empire State Building am Vormittag, mit Zeitfenster; vom Hotel mit der U-Bahn rund 15 Minuten (eigene Schätzung)','Zu Fuß weiter: Bryant Park, die Bibliothek, die Halle der Grand Central Station','Times Square liegt wenige Straßen weiter und reicht für eine halbe Stunde; der Spielzeugladen FAO Schwarz am Rockefeller Center für mehr','Optional: ein Musical am Broadway, zum Beispiel „Der König der Löwen“; die Theater liegen rund um den Times Square (eigenes Wissen, Spielplan bitte prüfen)'],mv:'U-Bahn je Strecke rund 15 Min., eigene Schätzung; dort zu Fuß',meal:'nach eigener Wahl'},
+ {kind:'free',h:0,tags:['Brücke', 'Brooklyn'],hl:'Zu Fuß über die Brooklyn Bridge',scene:'bay',t:'Brooklyn Bridge und DUMBO',w:'New York',land:'USA',at:'lic',on:['lic','dumbo'],icon:'🌉',mode:'auf eigene Faust',view:[40.73,-73.985,0.14],
   li:['Samstag: mit der U-Bahn nach Brooklyn und zu Fuß über die Brücke zurück Richtung Manhattan, oder andersherum: rund 2 km, gut 40 Minuten mit Kind','Im Viertel DUMBO: Karussell am Wasser, Spielplätze im Brooklyn Bridge Park, Pizza','Optional: mit dem Linienschiff „NYC Ferry“ über den East River zurück, es kostet wenig mehr als die U-Bahn','Am Wochenende ist die Brücke voll; früh gehen'],mv:'U-Bahn je Strecke ca. 25 Min.',meal:'nach eigener Wahl'},
- {kind:'free',h:0,tags:['Flugzeugträger', 'frei'],hl:'Ein Tag nach Wunsch des Kindes',scene:'city',t:'Intrepid, High Line oder Zoo',w:'New York',land:'USA',at:'mid',on:['mid','intrepid'],icon:'🚀',mode:'auf eigene Faust',view:[40.757,-73.99,0.09],
-  li:['Flugzeugträger Intrepid am Hudson mit Raumfähre, Concorde und U-Boot, im CityPASS enthalten, 25 Minuten zu Fuß','Danach über die High Line bis zum Chelsea Market und zur Insel Little Island','Oder: Bronx Zoo, mit der U-Bahn rund 50 Minuten','Puffer für alles, was liegen geblieben ist, und der fünfte Eintritt aus dem CityPASS: Top of the Rock zum Sonnenuntergang, zwei Straßen vom Apartment'],mv:'zu Fuß oder Bus, je Strecke 15 bis 25 Min.',meal:'nach eigener Wahl'},
- {kind:'travel',h:1,tags:['Park', 'Heimflug'],hl:'Ein letzter Vormittag in der Stadt',scene:'city',t:'Letzter Vormittag und Heimflug',w:'New York',land:'USA',at:'mid',on:['mid','jfk'],icon:'✈️',mode:'Fahrt zum Flughafen',view:[40.715,-73.885,0.3],
-  route:['mid','jfk'],
+ {kind:'free',h:0,tags:['Flugzeugträger', 'frei'],hl:'Ein Tag nach Wunsch des Kindes',scene:'city',t:'Intrepid, High Line oder Zoo',w:'New York',land:'USA',at:'lic',on:['lic','intrepid'],icon:'🚀',mode:'auf eigene Faust',view:[40.757,-73.975,0.09],
+  li:['Flugzeugträger Intrepid am Hudson mit Raumfähre, Concorde und U-Boot, im CityPASS enthalten; mit U-Bahn und Bus rund 35 Minuten (eigene Schätzung)','Danach über die High Line bis zum Chelsea Market und zur Insel Little Island','Oder: Bronx Zoo, mit der U-Bahn rund 50 Minuten','Puffer für alles, was liegen geblieben ist, und der fünfte Eintritt aus dem CityPASS: Top of the Rock zum Sonnenuntergang'],mv:'U-Bahn und Bus, je Strecke rund 35 Min., eigene Schätzung',meal:'nach eigener Wahl'},
+ {kind:'travel',h:1,tags:['Park', 'Heimflug'],hl:'Ein letzter Vormittag in der Stadt',scene:'city',t:'Letzter Vormittag und Heimflug',w:'New York',land:'USA',at:'lic',on:['lic','jfk'],icon:'✈️',mode:'Fahrt zum Flughafen',view:[40.715,-73.885,0.3],
+  route:['lic','jfk'],
   li:['Montag, 3. Mai: Koffer an der Rezeption lassen, noch einmal in den Central Park oder zum Lieblingsort der Woche','Gegen 13:45 mit dem Taxi zum Flughafen JFK, der Flug startet um 17:45','Nachtflug ohne Umsteigen, gut acht Stunden: Ihr landet am Dienstag, 4. Mai, um 07:55 in Berlin','Plant den Dienstag frei: Nach einer kurzen Nacht im Flugzeug ist niemand ausgeschlafen'],mv:'Taxi zum Flughafen JFK ca. 1 Std., eigene Schätzung',meal:'nach eigener Wahl'},
- {fin:1,t:'Sechs Nächte Manhattan',w:'Die ganze Reise',land:'USA',on:[],icon:'',mode:'Ganze Route',view:[40.73,-73.916,0.37],
-  li:['New York, Midtown: 6 Nächte'],stay:'6 Nächte in einer Unterkunft',mv:'zu Fuß, U-Bahn, Fähre',meal:'nach eigener Wahl, Küche im Apartment'}
+ {fin:1,t:'Sechs Nächte New York',w:'Die ganze Reise',land:'USA',on:[],icon:'',mode:'Ganze Route',view:[40.73,-73.916,0.37],
+  li:['New York, Long Island City: 6 Nächte'],stay:'6 Nächte in einer Unterkunft',mv:'U-Bahn, zu Fuß, Fähre',meal:'Frühstück im Hotel, sonst nach eigener Wahl'}
 ],
-stays:[['Radio City Apartments',1,6,'Radio City Apartments']],
+stays:[['Hyatt Place',1,6,'Hyatt Place Long Island City']],
 ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
 // s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. b, bn: Bewertung von 10 und Zahl der Bewertungen bei Booking.com;
 // die Seiten zeigen sie, solange die Bewertung bei Google (r, n) fehlt (Daryl, 31.12.2026: „für jedes hotel bewertung anzeigen“).
 hotels:{
- 'Radio City Apartments':{s:3,sOwn:1,r:4.4,n:2043,b:8.8,bn:4193} // r, n: über reviews.birdeye.com abgelesen (4,4 aus 2.054, davon 2.043 von Google), Google selbst war aus der Cloud nicht erreichbar
+ // Hyatt Place (Daryl, 01.01.2027: „New York tauschen“, um zu sparen): Google war aus der Cloud nicht erreichbar, deshalb nur b und bn. Vorher Radio City Apartments in Midtown für 3.109 € (Google 4,4 laut Birdeye, Booking.com 8,8).
+ 'Hyatt Place Long Island City':{s:3,b:8.6,bn:920}
 },
 lastNight:'Nachtflug nach Berlin',finTonight:'6 Nächte in <b>einer Unterkunft</b>',finOf:'Tage, eine Unterkunft',
-included:['6 Übernachtungen im Apartment mit Küche in Midtown, mit Steuern','CityPASS für fünf Ziele: Naturkundemuseum, Fähre zur Freiheitsstatue, Empire State Building, Intrepid und ein weiteres','U-Bahn und Busse für die Woche','Taxi zwischen Flughafen und Apartment, hin und zurück','Kleine Eintritte: Zoo im Central Park, Karussells, Linienschiff','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
+included:['6 Übernachtungen mit Frühstück im Hotel in Long Island City, mit Steuern','CityPASS für fünf Ziele: Naturkundemuseum, Fähre zur Freiheitsstatue, Empire State Building, Intrepid und ein weiteres','U-Bahn und Busse für die Woche','Taxi zwischen Flughafen und Hotel, hin und zurück','Kleine Eintritte: Zoo im Central Park, Karussells, Linienschiff','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
 mapNote:'Die Karte ist vorerst stark vereinfacht: Küsten und Inseln der Stadt sind nur grob getroffen, die Orte selbst liegen richtig.',
-endNotIncluded:'Essen und Getränke (auf euren Wunsch nicht gerechnet), ein Musical am Broadway',
-notIncluded:'An- und Abreise, Essen und Getränke (auf euren Wunsch nicht gerechnet), Trinkgelder, Musical, Versicherung. Es gibt keinen Ansprechpartner vor Ort und keine Absicherung als Pauschalreise.',
+endNotIncluded:'Essen und Getränke außer dem Frühstück im Hotel (auf euren Wunsch nicht gerechnet), ein Musical am Broadway',
+notIncluded:'An- und Abreise, Essen und Getränke außer dem Frühstück im Hotel (auf euren Wunsch nicht gerechnet), Trinkgelder, Musical, Versicherung. Es gibt keinen Ansprechpartner vor Ort und keine Absicherung als Pauschalreise.',
 // kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
-kommtDazu:['Essen und Getränke','Trinkgelder','Musical am Broadway','Versicherung'],
+kommtDazu:['Essen und Getränke außer dem Frühstück','Trinkgelder','Musical am Broadway','Versicherung'],
 own:{
  asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'27.04.–03.05.2027',
  sources:{
@@ -72,28 +74,28 @@ own:{
   mta:['MTA, Fahrpreise für U-Bahn und Bus','https://www.mta.info/fares-and-tolls/subway-bus-and-staten-island-railway']
  },
  groups:[
-  {label:'Unterkunft, 6 Nächte',kurz:'Apartment mit Küche in Midtown, mit Steuern',src:'booking',items:[
-   ['New York, 6 Nächte','27.04. bis 03.05., Radio City Apartments, Apartmenthotel mit Küche, 3 Sterne nach eigener Angabe, bei Booking.com 8,8 von 10 aus 4.193 Bewertungen. Bei Google 4,4 von 5 aus rund 2.040 Bewertungen; diese Zahl stammt aus dem Verzeichnis Birdeye, bei Google selbst konnte ich sie nicht ablesen. 49. Straße zwischen Sixth und Seventh Avenue: zwei Straßen zum Rockefeller Center, zehn zum Central Park, U-Bahn-Linie 1 um die Ecke, Rezeption rund um die Uhr. Ohne Frühstück gebucht, wie ihr es wollt. Im Preis sind 396 € Steuern und 31 € Übernachtungssteuer',3109]]},
+  {label:'Unterkunft, 6 Nächte',kurz:'Hotel mit Frühstück in Long Island City, mit Steuern',src:'booking',items:[
+   ['New York, 6 Nächte','27.04. bis 03.05., Hyatt Place Long Island City, 3 Sterne, bei Booking.com 8,6 von 10 aus 920 Bewertungen; die Bewertung bei Google ließ sich am 01.01.2027 nicht ablesen. Zimmer mit zwei Queensize-Betten und Schlafsofa in einer hohen Etage, 37 m², mit Kühlschrank, ohne Küche. Frühstück ist in jeder Rate des Hauses enthalten. Gerechnet ist die günstigste Rate für drei, nicht erstattbar; stornierbar bis zum Anreisetag kostet das Zimmer 2.337 €. Welche Stufe der Zimmerliste für drei Personen gilt, habe ich aus der Staffel der Preise gelesen; prüft es bei der Buchung. Im Preis sind 264 € Steuern, 11 € Übernachtungssteuer und 9 € Tourismusabgabe, eine Resortgebühr nennt Booking.com nicht. Queensboro Plaza mit den U-Bahn-Linien 7, N und W liegt wenige Minuten zu Fuß entfernt, von dort sind es rund 15 Minuten bis zum Times Square (eigenes Wissen, nicht nachgemessen)',2071]]},
   {label:'Pässe mit festem Preis',list:true,items:[
    ['CityPASS für drei','fünf Ziele nach Wahl aus zehn, neun Tage gültig: 149 US-Dollar je Erwachsenem, 129 für das Kind (6 bis 17 Jahre), dazu 2 US-Dollar Gebühr je Karte',409,null,'citypass'],
    ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',99,null,'mta']]},
   {label:'Fahrten zum und vom Flughafen',est:true,items:[
-   ['Taxi vom Flughafen JFK zum Apartment','Festpreis nach Manhattan, mit Zuschlägen, Maut und Trinkgeld rund 95 US-Dollar (eigenes Wissen); U-Bahn und AirTrain wären günstiger, mit Koffern und müdem Kind aber mühsam',90],
-   ['Taxi zum Flughafen JFK','wie auf dem Hinweg',90]]},
+   ['Taxi vom Flughafen JFK zum Hotel','nach Taxameter, mit Trinkgeld rund 75 US-Dollar (eigenes Wissen; der Festpreis gilt nur nach Manhattan); U-Bahn und AirTrain wären günstiger, mit Koffern und müdem Kind aber mühsam',70],
+   ['Taxi zum Flughafen JFK','wie auf dem Hinweg',70]]},
   {label:'Kleine Eintritte',kurz:'Zoo im Central Park, Karussells, Linienschiff',est:true,items:[
    ['Kleine Eintritte','Zoo im Central Park, Karussells im Park und in Brooklyn, Linienschiff über den East River',120]]}],
  fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',
  notes:[
-  'Preis der Unterkunft: Angebot von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre), abgerufen am 31.12.2026. Er ändert sich täglich; ob er stornierbar ist und welches Apartment dazugehört, zeigt die Suche nicht. Prüft bei der Buchung, dass es Betten für drei hat.',
-  'Andere Häuser in denselben Nächten, jeweils mit Bewertung bei Booking.com: Arthouse Hotel an der Upper West Side 2.850 € (7,9 von 10, ohne Küche), Hotel Belleclaire an der Upper West Side 3.419 € (8,4, ohne Küche), Hotel Beacon an der Upper West Side mit Kochnische 4.232 € (8,7). Das Apartment kostet 259 € mehr als das günstigste Haus, ist am besten bewertet und spart Frühstück im Café.',
-  'Midtown ist der lauteste Teil der Stadt. Wer es ruhiger will und auf die Küche verzichtet, wohnt an der Upper West Side drei Straßen vom Central Park.',
+  'Preis der Unterkunft: Zimmerliste von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre), abgerufen am 01.01.2027. Er ändert sich täglich.',
+  'Getauscht, um zu sparen (Daryl, 01.01.2027): Vorher standen hier die Radio City Apartments in Midtown, ein Apartment mit Küche für 3.109 €. Das Hotel kostet 1.038 € weniger und hat Frühstück dabei. Dafür fahrt ihr jeden Tag mit der U-Bahn nach Manhattan, und die Küche entfällt.',
+  'Ebenfalls geprüft: Boro Hotel in Long Island City, 4 Sterne, Booking.com 8,6 (877). Zimmer mit zwei Doppelbetten, 33 m², für drei 2.185 € nicht erstattbar oder 2.538 € stornierbar bis 25.04., ohne Frühstück, darin 142 € Resortgebühr. Das Hyatt Place ist größer, günstiger und hat Frühstück.',
   'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026). Der Preis des CityPASS und die Fahrpreise gelten heute; für 2027 sind sie nicht zugesagt.',
-  'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe. Mittag- und Abendessen stehen nicht in der Rechnung: Rechnet in New York im Restaurant mit 100 bis 150 US-Dollar am Tag für drei; das ist eigenes Wissen und keine recherchierte Zahl. Mit der Küche lässt sich ein Teil davon sparen.']},
+  'Geschätzt ist alles, wofür ich keinen Preis für euren Termin gefunden habe. Mittag- und Abendessen stehen nicht in der Rechnung: Rechnet in New York im Restaurant mit 100 bis 150 US-Dollar am Tag für drei; das ist eigenes Wissen und keine recherchierte Zahl. Das Frühstück ist im Hotelpreis enthalten.']},
 boxes:[
  {h:'Warum dieser Termin',items:[
   'Eure Vorgaben: Frühjahr 2027, sechs bis sieben Nächte, Direktflug bevorzugt. Nicht möglich sind die erste Märzwoche, der 23. und 24. April und die Zeit von Mitte Mai bis Anfang Juni. Schulferien spielen erst ab August eine Rolle.',
   'Vorschlag: Dienstag, 27. April, bis Dienstag, 4. Mai 2027, sechs Nächte. In den zwei Wochen zwischen dem 25. April und dem 9. Mai hat die Flugsuche diese Tage als die günstigsten für einen Direktflug gefunden. Geprüft wurden nicht alle Tage einzeln.',
-  'Gegenüber Ostern spart das rund 1.100 €, beide Male mit drei Koffern gerechnet: Für den 20. bis 28. März (sieben Nächte, Direktflug mit United, Arthouse Hotel ohne Küche) kam der Endpreis mit ESTA auf rund 7.760 €. Die Flüge kosten mit drei Koffern 2.251 € statt 3.226 €; das Arthouse Hotel kostet je Nacht fast gleich viel, 475 € statt 435 €. Der Unterschied kommt also aus dem Flug und aus der einen Nacht weniger.',
+  'Gegenüber Ostern sparte das rund 1.100 €, beide Male mit drei Koffern und einem Hotel in Manhattan gerechnet, also noch vor dem Wechsel nach Long Island City: Für den 20. bis 28. März (sieben Nächte, Direktflug mit United, Arthouse Hotel ohne Küche) kam der Endpreis mit ESTA auf rund 7.760 €. Die Flüge kosten mit drei Koffern 2.251 € statt 3.226 €; das Arthouse Hotel kostet je Nacht fast gleich viel, 475 € statt 435 €. Der Unterschied kommt also aus dem Flug und aus der einen Nacht weniger.',
   'Das Wetter ist besser: Ende April sind es im Mittel 17 Grad am Tag, Anfang Mai 22; Ende März nur 10. Im Park blüht es.',
   'Gebucht ist nichts. Sagt, wenn Termin, Dauer oder Unterkunft anders sein sollen; dann rechne ich neu.']},
  {h:'Ist Ende April eine gute Zeit?',items:[
@@ -107,7 +109,7 @@ boxes:[
  {h:'So würde ich buchen',ol:true,items:[
   'Zuerst die Reisepässe prüfen: Ohne Visum einreisen kann nur, wer einen eigenen elektronischen Reisepass hat, auch das Kind. Ein Kinderreisepass reicht nicht. Der Pass muss bis zum Tag der Ausreise gültig sein.',
   'Flüge: den Direktflug hin und zurück auf einem Ticket. Der günstigste Tarif ist ohne Aufgabegepäck, und der Aufpreis für Koffer ist hoch (769 € für alle drei). Gerechnet ist mit zwei Koffern, geschätzt rund 513 €; den genauen Preis je Koffer zeigt erst die Buchung. Auf Sitzplätze nebeneinander achten.',
-  'Gleich danach das Apartment, mit kostenloser Stornierung, und dabei die Betten für drei prüfen.',
+  'Gleich danach das Hotel: das Zimmer mit zwei Queensize-Betten wählen. Gerechnet ist die nicht erstattbare Rate; mit kostenloser Stornierung bis zum Anreisetag kostet es 266 € mehr.',
   'ESTA für alle drei auf der amtlichen Seite esta.cbp.dhs.gov beantragen, spätestens 72 Stunden vor dem Abflug, besser einige Wochen vorher. Die Genehmigung gilt zwei Jahre. Andere Seiten verlangen für denselben Antrag ein Vielfaches.',
   'Zwei bis drei Wochen vorher: CityPASS kaufen und die Zeitfenster buchen, zuerst die Fähre zur Freiheitsstatue (erste Abfahrt am Morgen) und das Empire State Building.',
   'Vor Ort: U-Bahn und Bus mit der eigenen Bank- oder Kreditkarte am Drehkreuz bezahlen, immer mit derselben Karte, je Person eine. Ab der zwölften Fahrt in sieben Tagen kostet die Woche nichts mehr.'],
@@ -115,7 +117,7 @@ boxes:[
  {h:'Pässe: was sich lohnt',items:[
   'CityPASS: lohnt für diesen Plan. Fünf Ziele kosten für euch drei 433 US-Dollar; an der Kasse wären es nach Angabe des Anbieters rund 910 US-Dollar. Zur Wahl stehen zehn Ziele, darunter alle aus dem Plan: Naturkundemuseum, Fähre zur Freiheitsstatue und nach Ellis Island, Empire State Building, Intrepid, Top of the Rock, 9/11-Museum.',
   'Wer nur drei Ziele will, nimmt statt des CityPASS das kleinere „C3“-Ticket desselben Anbieters; den Preis habe ich nicht abgerufen.',
-  'U-Bahn: keine Wochenkarte kaufen. Die Obergrenze von 35 US-Dollar in sieben Tagen gilt von selbst, wenn ihr immer mit derselben Karte bezahlt. Von Midtown aus geht vieles zu Fuß, ihr erreicht die Obergrenze womöglich gar nicht.',
+  'U-Bahn: keine Wochenkarte kaufen. Die Obergrenze von 35 US-Dollar in sieben Tagen gilt von selbst, wenn ihr immer mit derselben Karte bezahlt. Vom Hotel aus fahrt ihr jeden Tag, die Obergrenze erreicht ihr also sicher.',
   'Die Fähre nach Staten Island ist kostenlos und fährt an der Freiheitsstatue vorbei, ohne anzulegen: ein Ersatz, falls die Fähre zur Statue ausgebucht ist.'],
   src:[['CityPASS New York','https://www.citypass.com/new-york'],['MTA, Fahrpreise','https://www.mta.info/fares-and-tolls/subway-bus-and-staten-island-railway']]},
  {h:'Touren und Tickets zum Dazubuchen',items:[
@@ -128,20 +130,20 @@ boxes:[
   'Bus zum Ein- und Aussteigen (Big Bus, 24 Stunden): Booking.com 58,67 € (4,1, 300). Mit der U-Bahn-Wochenkarte im Plan nicht nötig.'],
   src:[['GetYourGuide: Familienangebote an der Freiheitsstatue','https://www.getyourguide.com/liberty-island-l158431/family-friendly-activities-tc1094/'],['GetYourGuide: geführt zur Freiheitsstatue','https://www.getyourguide.com/ellis-island-national-museum-of-immigration-l158432/nyc-statue-of-liberty-and-ellis-island-tour-with-ferry-t432471/'],['Booking.com: 90-Minuten-Rundfahrt','https://www.booking.com/attractions/us/prrbhbvtdbf5-new-york-city-90-minute-cruise-lady-liberty-bridges-and-skyline.en-gb.html'],['Booking.com: Top of the Rock','https://www.booking.com/attractions/us/prvhxo5sfzyj-top-of-the-rock-flexible-date-ticket.en-gb.html'],['Booking.com: Summit One Vanderbilt','https://www.booking.com/attractions/us/prcmokyuz7um-summit-one-vanderbilt-tickets.en-gb.html'],['Booking.com: Intrepid Museum','https://www.booking.com/attractions/us/pr04vyythp6c-intrepid-sea-air-and-space-museum.en-gb.html']]},
  {h:'Andere Hotels zur Wahl',items:[
-  'Gerechnet sind die Radio City Apartments (3 Sterne, Booking.com 8,8) für 3.109 €. Die Alternativen stammen von Booking.com für eure sechs Nächte und euch drei, mit Steuern, ohne Frühstück; abgerufen am 31.12.2026.',
+  'Gerechnet ist das Hyatt Place Long Island City (3 Sterne, Booking.com 8,6) für 2.071 €, mit Frühstück. Bis zum 01.01.2027 standen hier die Radio City Apartments in Midtown (Booking.com 8,8) für 3.109 €; „das Apartment“ meint unten dieses Haus. Die Alternativen stammen von Booking.com für eure sechs Nächte und euch drei, mit Steuern, ohne Frühstück; abgerufen am 31.12.2026.',
   'Zentraler und eine Klasse höher: Riu Plaza Manhattan Times Square, 4 Sterne, Booking.com 8,9 von 10 (8.468 Bewertungen). Zimmer mit zwei Queensize-Betten, 21 m²: 3.244 € stornierbar bis 24.04. (135 € mehr), 3.092 € mit Sonderbedingungen. Ohne Küche und kleiner als das Apartment.',
   'Mit Dachpool: Margaritaville Resort Times Square, 3.414 €, aber schlechter bewertet (Booking.com 8,3).',
   'Breitere Suche am 01.01.2027 bei Booking.com (Hotels mit 3 bis 4 Sternen, Bewertung ab 8,0, eure Nächte, ihr drei, mit Steuern, ohne Frühstück). Genannt ist jeweils der günstigste Preis der Suche; welches Zimmer und welche Betten dahinterstehen, ist nicht einzeln geprüft. 20 Hotels rund um die Times Square im Umkreis von 2 km.',
   'Am besten bewertet und günstiger als das Apartment: LUMA Hotel Times Square, 4 Sterne, Booking.com 9,1 von 10 (2.800 Bewertungen), 2.780 € für sechs Nächte, also 329 € weniger. Ohne Küche.',
   'Am günstigsten mit guter Bewertung: Romer Hell’s Kitchen, 4 Sterne, 8,6 (5.702), 2.464 €; Courtyard Midtown East, 8,5 (1.309), 2.469 €; Fairfield Inn Times Square South, 8,4 (5.742), 2.451 €.',
   'Das Riu Plaza kostete in dieser Suche 3.031 €, The Pearl Hotel 3.119 € (8,7, 1.957), Warwick New York 2.667 € (8,4, 7.782).'],
-  src:[['Booking.com: Riu Plaza Manhattan Times Square','https://www.booking.com/hotel/us/riu-plaza-manhattan-times-square.html'],['Booking.com: LUMA Hotel Times Square','https://www.booking.com/hotel/us/luma-times-square.html'],['Booking.com: Romer Hell’s Kitchen','https://www.booking.com/hotel/us/romer-hell-39-s-kitchen.html']]},
+  src:[['Booking.com: Hyatt Place Long Island City','https://www.booking.com/hotel/us/hyatt-place-long-island-new-york-city.html'],['Booking.com: Boro Hotel','https://www.booking.com/hotel/us/the-boro-hotel-lic.html'],['Booking.com: Riu Plaza Manhattan Times Square','https://www.booking.com/hotel/us/riu-plaza-manhattan-times-square.html'],['Booking.com: LUMA Hotel Times Square','https://www.booking.com/hotel/us/luma-times-square.html'],['Booking.com: Romer Hell’s Kitchen','https://www.booking.com/hotel/us/romer-hell-39-s-kitchen.html']]},
  {h:'Varianten',items:[
-  'Sieben statt sechs Nächte: ein Tag mehr kostet im Apartment rund 520 €. Flugpreise für einen Rückflug am 4. Mai habe ich nicht gesucht; die Suche nannte den 27. April bis 3. Mai als günstigstes Paar.',
+  'Sieben statt sechs Nächte: ein Tag mehr kostet im Hotel rund 345 €. Flugpreise für einen Rückflug am 4. Mai habe ich nicht gesucht; die Suche nannte den 27. April bis 3. Mai als günstigstes Paar.',
   'Über ein Wochenende hin und zurück, etwa Samstag, 1. Mai, bis Samstag, 8. Mai: liegt noch vor eurer Sperrzeit ab Mitte Mai und braucht weniger Urlaubstage. Preise dafür habe ich nicht einzeln gesucht.',
-  'Günstiger wohnen: Arthouse Hotel an der Upper West Side für 2.850 € statt 3.109 €, bei Booking.com 7,9 statt 8,8 von 10, ohne Küche. Dafür ruhiger und drei Straßen vom Central Park.',
-  'Günstigere Alternative, 3. bis 9. April: bringt kaum Ersparnis. Der Direktflug kostet im Grundtarif dasselbe (1.482 € ohne Aufgabegepäck), das Apartment 3.091 € statt 3.109 €. Für Tarife mit Aufgabegepäck nennt die Suche dort 412 statt 769 € Aufpreis; ob das für denselben Flug gilt, zeigt sie nicht. Im besten Fall wären es also rund 375 € weniger, bei im Mittel 17 statt gut 20 Grad am Tag; Anfang April ist es eher noch kühler als dieses Monatsmittel.',
-  'Zu Ostern, 20. bis 28. März: rund 1.100 € teurer und kälter, siehe oben. In der zweiten Osterwoche (27. März bis 4. April) gab es keinen Direktflug; mit einem Umstieg und gut drei Stunden Aufenthalt kosten die Flüge dort 2.160 € ohne Aufgabegepäck.']}
+  'Mitten in Manhattan wohnen: Radio City Apartments in Midtown, Apartment mit Küche, 3.109 € statt 2.071 €. Dann geht vieles zu Fuß. An der Upper West Side, drei Straßen vom Central Park: Arthouse Hotel für 2.850 €, Booking.com 7,9, ohne Küche.',
+  'Günstigere Alternative, 3. bis 9. April: bringt kaum Ersparnis. Der Direktflug kostet im Grundtarif dasselbe (1.482 € ohne Aufgabegepäck), das Apartment in Midtown 3.091 € statt 3.109 €. Für Tarife mit Aufgabegepäck nennt die Suche dort 412 statt 769 € Aufpreis; ob das für denselben Flug gilt, zeigt sie nicht. Im besten Fall wären es also rund 375 € weniger, bei im Mittel 17 statt gut 20 Grad am Tag; Anfang April ist es eher noch kühler als dieses Monatsmittel.',
+  'Zu Ostern, 20. bis 28. März: bei gleicher Unterkunft rund 1.100 € teurer und kälter, siehe oben. In der zweiten Osterwoche (27. März bis 4. April) gab es keinen Direktflug; mit einem Umstieg und gut drei Stunden Aufenthalt kosten die Flüge dort 2.160 € ohne Aufgabegepäck.']}
 ]
 
 };
