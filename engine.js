@@ -300,6 +300,15 @@ if(self.ResizeObserver){new ResizeObserver(()=>movePill(false)).observe(line);co
 
 // Schalter der Tageskarte und Sprünge in eingeklappte Abschnitte: der Abschnitt klappt auf, bevor die Seite hinrollt
 {const b=$('dMore');if(b){b.onclick=()=>moreBtn(DAYS[cur].li.length,!$('day').classList.contains('all'));moreBtn(DAYS[cur].li.length)}
+ // Akkordeon (transitions.dev): Die Höhe des Abschnitts gleitet auf und zu, der Pfeil dreht per CSS. Ohne Bewegung klappt details wie gewohnt.
+ document.querySelectorAll('.fold>summary').forEach(sm=>{const d=sm.parentElement,b=d.querySelector('.fbody');let an=null;
+  sm.addEventListener('click',ev=>{if(reduce||!b||!b.animate)return;ev.preventDefault();if(an)an.cancel();
+   const opening=!d.open||d.classList.contains('closing'),from=d.open?b.offsetHeight:0;d.classList.toggle('closing',!opening);if(opening)d.open=true;
+   b.style.overflow='hidden';an=b.animate({height:[from+'px',(opening?b.scrollHeight:0)+'px'],opacity:opening?[from?1:0,1]:[1,0]},{duration:250,easing:'cubic-bezier(0.22,1,0.36,1)'});
+   an.onfinish=()=>{an=null;b.style.overflow='';if(!opening){d.open=false;d.classList.remove('closing')}}})});
+ // Balken der Kurzfassung wachsen nacheinander, sobald sie in den Blick kommen (gestaffelt wie die Punkte der Tageskarte)
+ {const kz=document.querySelector('.kurz');if(kz&&!reduce&&self.IntersectionObserver){kz.querySelectorAll('.kpost li').forEach((li,i)=>li.style.setProperty('--i',i));kz.classList.add('pre');
+   const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){kz.classList.remove('pre');io.disconnect()}},{threshold:.15});io.observe(kz);addEventListener('beforeprint',()=>kz.classList.remove('pre'))}}
  const openAt=()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView({block:'start'})}};
  addEventListener('hashchange',openAt);openAt();
  document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS'){ev.preventDefault();t.open=true;t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}})}
