@@ -130,8 +130,12 @@ boxes:[
  {h:'Andere Hotels zur Wahl',items:[
   'Gerechnet sind die Radio City Apartments (3 Sterne, Booking.com 8,8) für 3.109 €. Die Alternativen stammen von Booking.com für eure sechs Nächte und euch drei, mit Steuern, ohne Frühstück; abgerufen am 31.12.2026.',
   'Zentraler und eine Klasse höher: Riu Plaza Manhattan Times Square, 4 Sterne, Booking.com 8,9 von 10 (8.468 Bewertungen). Zimmer mit zwei Queensize-Betten, 21 m²: 3.244 € stornierbar bis 24.04. (135 € mehr), 3.092 € mit Sonderbedingungen. Ohne Küche und kleiner als das Apartment.',
-  'Mit Dachpool: Margaritaville Resort Times Square, 3.414 €, aber schlechter bewertet (Booking.com 8,3).'],
-  src:[['Booking.com: Riu Plaza Manhattan Times Square','https://www.booking.com/hotel/us/riu-plaza-manhattan-times-square.html']]},
+  'Mit Dachpool: Margaritaville Resort Times Square, 3.414 €, aber schlechter bewertet (Booking.com 8,3).',
+  'Breitere Suche am 01.01.2027 bei Booking.com (Hotels mit 3 bis 4 Sternen, Bewertung ab 8,0, eure Nächte, ihr drei, mit Steuern, ohne Frühstück). Genannt ist jeweils der günstigste Preis der Suche; welches Zimmer und welche Betten dahinterstehen, ist nicht einzeln geprüft. 20 Hotels rund um die Times Square im Umkreis von 2 km.',
+  'Am besten bewertet und günstiger als das Apartment: LUMA Hotel Times Square, 4 Sterne, Booking.com 9,1 von 10 (2.800 Bewertungen), 2.780 € für sechs Nächte, also 329 € weniger. Ohne Küche.',
+  'Am günstigsten mit guter Bewertung: Romer Hell’s Kitchen, 4 Sterne, 8,6 (5.702), 2.464 €; Courtyard Midtown East, 8,5 (1.309), 2.469 €; Fairfield Inn Times Square South, 8,4 (5.742), 2.451 €.',
+  'Das Riu Plaza kostete in dieser Suche 3.031 €, The Pearl Hotel 3.119 € (8,7, 1.957), Warwick New York 2.667 € (8,4, 7.782).'],
+  src:[['Booking.com: Riu Plaza Manhattan Times Square','https://www.booking.com/hotel/us/riu-plaza-manhattan-times-square.html'],['Booking.com: LUMA Hotel Times Square','https://www.booking.com/hotel/us/luma-times-square.html'],['Booking.com: Romer Hell’s Kitchen','https://www.booking.com/hotel/us/romer-hell-39-s-kitchen.html']]},
  {h:'Varianten',items:[
   'Sieben statt sechs Nächte: ein Tag mehr kostet im Apartment rund 520 €. Flugpreise für einen Rückflug am 4. Mai habe ich nicht gesucht; die Suche nannte den 27. April bis 3. Mai als günstigstes Paar.',
   'Über ein Wochenende hin und zurück, etwa Samstag, 1. Mai, bis Samstag, 8. Mai: liegt noch vor eurer Sperrzeit ab Mitte Mai und braucht weniger Urlaubstage. Preise dafür habe ich nicht einzeln gesucht.',
