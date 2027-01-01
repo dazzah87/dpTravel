@@ -29,10 +29,10 @@ function priceData(T,name){const f=flights(T),age=/ab (\d+)/.exec(T.facts[2]||''
 const fmtDur=d=>{const [h,m]=String(d).split(':').map(Number);return h+' Std.'+(m?' '+m+' Min.':'')};
 const durH=d=>{const [h,m]=String(d).split(':').map(Number);return h+m/60};
 const legText=(l,label)=>label+' '+l.date+' '+l.route+', '+l.airline+', '+l.dep+' bis '+l.arr+', '+(l.via.length?l.via.length+(l.via.length===1?' Stopp':' Stopps')+' ('+l.via.join(', ')+')':'nonstop')+', '+fmtDur(l.dur);
-// Selbst gebuchte Reise (own in der Reisedatei, aufgebaut wie ein Eintrag in diy.js): Posten je Gruppe, Summe, Puffer, Gesamt auf 10 € gerundet; est = geschätzt, list = Preisliste eines Anbieters, kein Angebot für den Termin
+// Selbst gebuchte Reise (own in der Reisedatei, aufgebaut wie ein Eintrag in diy.js): Posten je Gruppe, Summe, Puffer, Gesamt auf 10 € gerundet (ohne Puffer die genaue Summe); est = geschätzt, list = Preisliste eines Anbieters, kein Angebot für den Termin
 function own(T){const o=T.own;if(!o)return null;
   const groups=o.groups.map(g=>({...g,sum:g.items.reduce((a,x)=>a+x[2],0)})),sub=groups.reduce((a,g)=>a+g.sum,0),buf=Math.round(sub*(o.buffer||0));
-  return {groups,sub,buf,total:Math.round((sub+buf)/10)*10,est:groups.filter(g=>g.est).reduce((a,g)=>a+g.sum,0),list:groups.filter(g=>g.list&&!g.est).reduce((a,g)=>a+g.sum,0),party:Party.label(o.party.adults,o.party.ages)}}
+  return {groups,sub,buf,total:o.buffer?Math.round((sub+buf)/10)*10:sub,est:groups.filter(g=>g.est).reduce((a,g)=>a+g.sum,0),list:groups.filter(g=>g.list&&!g.est).reduce((a,g)=>a+g.sum,0),party:Party.label(o.party.adults,o.party.ages)}}
 // same in flights.js: dieselben Flüge wie die genannte Reise
 const flightEntry=slug=>{const f=F.trips[slug];if(!f||!f.same)return f;
   const b=F.trips[f.same];if(!b||b.same)throw new Error('flights.js: same \''+f.same+'\' bei '+slug+' nennt keine Reise mit eigenen Flügen');

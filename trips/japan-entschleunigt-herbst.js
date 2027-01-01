@@ -80,14 +80,14 @@ hotels:{
  'Fraser Residence Nankai Osaka':{s:4,r:4.5,n:1041}
 },
 lastNight:'Heimflug ab Osaka',finTonight:'11 Nächte in <b>4 Unterkünften</b>',finOf:'Tage, 4 Unterkünfte',
-included:['11 Übernachtungen in vier Unterkünften, zwei davon Apartments mit Küche; Hotels ohne Frühstück','Eine Nacht im traditionellen Ryokan in Hakone mit Abendessen und Frühstück und privat nutzbarem Thermalbad','Romancecar nach Hakone und Shinkansen nach Kyoto mit reservierten Plätzen','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Tokio nach Kyoto und von Kyoto nach Osaka','Eintritte für die genannten Ziele','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
+included:['11 Übernachtungen in vier Unterkünften, zwei davon Apartments mit Küche; Hotels ohne Frühstück','Eine Nacht im traditionellen Ryokan in Hakone mit Abendessen und Frühstück und privat nutzbarem Thermalbad','Romancecar nach Hakone und Shinkansen nach Kyoto mit reservierten Plätzen','Tagespass für die Bahn über Himeji nach Osaka','U-Bahn, Busse und Bahnen in den Städten, Taxi am Ankunftsabend','Gepäckversand von Tokio nach Kyoto und von Kyoto nach Osaka','Eintritte für die genannten Ziele'],
 // endNotIncluded: was im Endpreis der Seite sicher fehlt, aber keinen festen Betrag hat; steht dort vor der allgemeinen Liste
 endNotIncluded:'Übernachtungssteuern der Städte (wenige Euro je Nacht)',
 notIncluded:'An- und Abreise, alles Essen (auch Frühstück) außer Abendessen und Frühstück im Ryokan, Reiseleitung, Übernachtungssteuern der Städte (wenige Euro je Nacht), Versicherung. Anders als beim Veranstalter gibt es keinen Ansprechpartner vor Ort, keine Führung am ersten Tag und keine Absicherung als Pauschalreise.',
 // kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
 kommtDazu:['Alles Essen, auch das Frühstück; nur im Ryokan ist beides dabei','Übernachtungssteuern der Städte, wenige Euro je Nacht','Versicherung'],
 own:{
- asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'10.10.–21.10.2027',
+ asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0,dates:'10.10.–21.10.2027',
  sources:{
   booking:['Booking.com, Suche für 2 Erwachsene und 1 Kind','https://www.booking.com/'],
   romance:['Ekitan, Romancecar nach Hakone: Fahrplan und Preise','https://ekitan.com/en/article/hakone-romancecar'],

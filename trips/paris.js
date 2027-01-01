@@ -52,12 +52,12 @@ hotels:{
  'Paris France Hotel':{s:3,r:4.7,n:1576}
 },
 lastNight:'Ankunft in Berlin',finTonight:'5 Nächte, <b>3 im Hotel und 2 im Zug</b>',finOf:'Tage, 1 Hotel',
-included:['Nachtzug Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen','3 Übernachtungen im Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer','Eiffelturm mit dem Aufzug bis zur Spitze','Eintritt in den Louvre (das Kind ist frei)','Batobus auf der Seine für 24 Stunden','Métro in Paris','Zoo im Jardin des Plantes, Karussells und Boote','5 % Aufschlag für Unvorhergesehenes'],
+included:['Nachtzug Berlin–Paris und zurück im eigenen Abteil mit fünf Liegen','3 Übernachtungen im Paris France Hotel, 3 Sterne, im Marais, mit Übernachtungssteuer','Eiffelturm mit dem Aufzug bis zur Spitze','Eintritt in den Louvre (das Kind ist frei)','Batobus auf der Seine für 24 Stunden','Métro in Paris','Zoo im Jardin des Plantes, Karussells und Boote'],
 notIncluded:'Alles Essen und Trinken, auch das Frühstück (auf euren Wunsch nicht gerechnet; Hotel und Zug sind ohne Frühstück), der Weg zum Berliner Hauptbahnhof, Versicherung. Es gibt keinen Veranstalter und damit keine Absicherung als Pauschalreise: Fällt der Zug aus, erstattet die Bahn die Fahrkarte, nicht das Hotel. Deshalb das Hotel stornierbar buchen.',
 // kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
 kommtDazu:['Essen und Trinken, auch das Frühstück','Weg zum Berliner Hauptbahnhof','Versicherung'],
 own:{
- asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.05,bufferNote:'Unvorhergesehenes, Preise von 2027 für Posten, die heute geschätzt sind',dates:'10.03.–15.03.2027',travel:'Nachtzug hin und zurück',
+ asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0,dates:'10.03.–15.03.2027',travel:'Nachtzug hin und zurück',
  sources:{
   es:['European Sleeper, Buchung für 2 Erwachsene und 1 Kind (4 bis 11 Jahre)','https://booking.europeansleeper.eu/de'],
   booking:['Booking.com, Suche für 2 Erwachsene und 1 Kind','https://www.booking.com/'],
@@ -93,7 +93,7 @@ boxes:[
   'Eure Sperren sind berücksichtigt: die erste Märzwoche, der 23. und 24. April und die Zeit von Mitte Mai bis Anfang Juni. Paris liegt damit als erste der drei Reisen vor New York (gesucht ab dem 25. April) und Japan im Oktober, wie gewünscht.',
   'Verglichen habe ich dasselbe Muster (Mittwoch bis Montag, eigenes Abteil, dasselbe Hotel) von Februar bis zum 20. April. Das Hotel kostet an allen geprüften Terminen gleich viel, 843 €; den Unterschied macht allein der Zug. 10. bis 15. März: 499,98 €. 17. bis 22. März: 529,98 €. 14. bis 19. April: 949,98 €, weil die Rückfahrt am Sonntag dann 599,99 € kostet. Im Februar ist der Zug nicht günstiger (Hinfahrt am 17. Februar im geteilten Abteil ab 229,97 €, im März ab 199,97 €), es ist aber vier Grad kälter.',
   'Mitte März ist damit das beste Verhältnis: der günstigste Zug des ganzen Zeitraums und schon Vorfrühling. Der April wäre vier Grad wärmer, kostet aber rund 470 € mehr.',
-  'Und wenn Paris erst nach New York käme? Anfang Juli (30. Juni bis 5. Juli) kostet dieselbe Reise rund 2.150 € statt rund 1.790 €, Mitte Juni noch etwas mehr, weil das Hotel dieser Seite dann nicht frei ist. Paris zuerst spart also rund 360 €; dafür ist es im Juli 26 statt 13 Grad warm.',
+  'Und wenn Paris erst nach New York käme? Anfang Juli (30. Juni bis 5. Juli) kostet dieselbe Reise rund 2.150 € statt rund 1.790 € (beides noch mit 5 % Aufschlag gerechnet, der seit 01.01.2027 entfällt), Mitte Juni noch etwas mehr, weil das Hotel dieser Seite dann nicht frei ist. Paris zuerst spart also rund 360 €; dafür ist es im Juli 26 statt 13 Grad warm.',
   'Der Wochentag zählt außerhalb des März mehr als die Jahreszeit: Im April kostet das eigene Abteil mittwochs hin und dienstags zurück je 349,99 €, freitags hin und sonntags zurück je 599,99 €.',
   'Wetter: In Paris sind es im März im Mittel 13 Grad am Tag und 6 in der Nacht, bei 45 mm Regen an rund 10 Tagen und 135 Sonnenstunden im Monat (Station Parc Montsouris, Mittel 1991 bis 2020). Das sind Mittelwerte, keine Vorhersage. Ihr braucht warme Jacken und für jeden Tag einen Plan für drinnen: Louvre, Galerie der Evolution, das verglaste Boot. Hell ist es von etwa 7 bis 19 Uhr (eigenes Wissen).',
   'Mitte März ist Nebensaison, zwei Wochen vor Ostern (28. März). Eiffelturm und Louvre sind leerer als im Sommer; ein Zeitfenster würde ich trotzdem vorab buchen. Die französischen Schulferien habe ich für diesen Termin nicht geprüft.',

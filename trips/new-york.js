@@ -33,7 +33,7 @@ places:{
 days:[
  {kind:'travel',h:1,tags:['Ankommen'],hl:'Ankommen mit einem halben Tag Zeit',scene:'city',t:'Ankommen in New York',w:'New York',land:'USA',at:'jfk',on:['jfk','lic'],icon:'🧳',mode:'Ankunft',view:[40.715,-73.885,0.3],
   route:['jfk','lic'],
-  li:['Dienstag, 27. April: Abflug in Berlin um 09:50, Landung am Flughafen JFK um 12:55 Ortszeit, ohne Umsteigen','Einreise, Koffer, Taxi zum Hotel: rechnet mit zwei bis drei Stunden ab der Landung','Koffer abstellen, dann mit der U-Bahn in rund 15 Minuten nach Midtown (eigene Schätzung): ein Gang zum Rockefeller Center oder an den Rand des Central Park','Für den Körper ist es sechs Stunden später; früh essen, früh schlafen. Das Kind wird am ersten Morgen sehr früh wach sein'],mv:'Taxi ab JFK ca. 1 Std., eigene Schätzung',meal:'nach eigener Wahl'},
+  li:['Dienstag, 27. April: Abflug in Berlin um 09:50, Landung am Flughafen JFK um 12:55 Ortszeit, ohne Umsteigen','Einreise und Koffer, dann mit der Bahn zum Hotel: vom Terminal mit dem AirTrain nach Jamaica, dort in die U-Bahn-Linie E bis Queens Plaza, wenige Minuten zu Fuß. Rechnet mit zweieinhalb bis drei Stunden ab der Landung','Koffer abstellen, dann mit der U-Bahn in rund 15 Minuten nach Midtown (eigene Schätzung): ein Gang zum Rockefeller Center oder an den Rand des Central Park','Für den Körper ist es sechs Stunden später; früh essen, früh schlafen. Das Kind wird am ersten Morgen sehr früh wach sein'],mv:'AirTrain und U-Bahn ca. 1 Std. mit Umstieg, eigene Schätzung',meal:'nach eigener Wahl'},
  {kind:'free',h:0,tags:['Park', 'Museum', 'Dinosaurier'],hl:'Central Park und die Dinosaurier',scene:'city',t:'Central Park und Naturkundemuseum',w:'New York',land:'USA',at:'lic',on:['lic','cpark','amnh'],icon:'🦖',mode:'auf eigene Faust',view:[40.769,-73.968,0.09],
   li:['Früh in den Central Park: Karussell, Spielplätze, Bethesda-Brunnen, Schloss Belvedere. Ende April blühen die Bäume','Am Westrand des Parks liegt das American Museum of Natural History: Dinosauriersäle im vierten Stock, der Blauwal, das Planetarium','Im CityPASS sind der Eintritt und eine Sonderschau enthalten; das Zeitfenster vorab buchen','Optional: Zoo im Central Park, klein und in gut einer Stunde zu schaffen','Bei Regen reicht das Museum für den ganzen Tag'],mv:'U-Bahn je Strecke rund 20 Min., eigene Schätzung',meal:'nach eigener Wahl'},
  {kind:'program',h:1,tags:['Fähre', 'Freiheitsstatue'],hl:'Mit der Fähre zur Freiheitsstatue',scene:'bay',t:'Freiheitsstatue und Ellis Island',w:'New York',land:'USA',at:'lic',on:['lic','battery','liberty','ellis'],icon:'🗽',mode:'Ausflug mit der Fähre',view:[40.715,-74.01,0.14],
@@ -47,7 +47,7 @@ days:[
   li:['Flugzeugträger Intrepid am Hudson mit Raumfähre, Concorde und U-Boot, im CityPASS enthalten; mit U-Bahn und Bus rund 35 Minuten (eigene Schätzung)','Danach über die High Line bis zum Chelsea Market und zur Insel Little Island','Oder: Bronx Zoo, mit der U-Bahn rund 50 Minuten','Puffer für alles, was liegen geblieben ist, und der fünfte Eintritt aus dem CityPASS: Top of the Rock zum Sonnenuntergang'],mv:'U-Bahn und Bus, je Strecke rund 35 Min., eigene Schätzung',meal:'nach eigener Wahl'},
  {kind:'travel',h:1,tags:['Park', 'Heimflug'],hl:'Ein letzter Vormittag in der Stadt',scene:'city',t:'Letzter Vormittag und Heimflug',w:'New York',land:'USA',at:'lic',on:['lic','jfk'],icon:'✈️',mode:'Fahrt zum Flughafen',view:[40.715,-73.885,0.3],
   route:['lic','jfk'],
-  li:['Montag, 3. Mai: Koffer an der Rezeption lassen, noch einmal in den Central Park oder zum Lieblingsort der Woche','Gegen 13:45 mit dem Taxi zum Flughafen JFK, der Flug startet um 17:45','Nachtflug ohne Umsteigen, gut acht Stunden: Ihr landet am Dienstag, 4. Mai, um 07:55 in Berlin','Plant den Dienstag frei: Nach einer kurzen Nacht im Flugzeug ist niemand ausgeschlafen'],mv:'Taxi zum Flughafen JFK ca. 1 Std., eigene Schätzung',meal:'nach eigener Wahl'},
+  li:['Montag, 3. Mai: Koffer an der Rezeption lassen, noch einmal in den Central Park oder zum Lieblingsort der Woche','Gegen 13:30 mit der U-Bahn-Linie E ab Queens Plaza nach Jamaica und weiter mit dem AirTrain zum Terminal; der Flug startet um 17:45','Nachtflug ohne Umsteigen, gut acht Stunden: Ihr landet am Dienstag, 4. Mai, um 07:55 in Berlin','Plant den Dienstag frei: Nach einer kurzen Nacht im Flugzeug ist niemand ausgeschlafen'],mv:'U-Bahn und AirTrain ca. 1 Std. mit Umstieg, eigene Schätzung',meal:'nach eigener Wahl'},
  {fin:1,t:'Sechs Nächte New York',w:'Die ganze Reise',land:'USA',on:[],icon:'',mode:'Ganze Route',view:[40.73,-73.916,0.37],
   li:['New York, Long Island City: 6 Nächte'],stay:'6 Nächte in einer Unterkunft',mv:'U-Bahn, zu Fuß, Fähre',meal:'Frühstück im Hotel, sonst nach eigener Wahl'}
 ],
@@ -60,28 +60,27 @@ hotels:{
  'Hyatt Place Long Island City':{s:3,b:8.6,bn:920}
 },
 lastNight:'Nachtflug nach Berlin',finTonight:'6 Nächte in <b>einer Unterkunft</b>',finOf:'Tage, eine Unterkunft',
-included:['6 Übernachtungen mit Frühstück im Hotel in Long Island City, mit Steuern','CityPASS für fünf Ziele: Naturkundemuseum, Fähre zur Freiheitsstatue, Empire State Building, Intrepid und ein weiteres','U-Bahn und Busse für die Woche','Taxi zwischen Flughafen und Hotel, hin und zurück','Kleine Eintritte: Zoo im Central Park, Karussells, Linienschiff','10 % Aufschlag für Wechselkurs und Unvorhergesehenes'],
+included:['6 Übernachtungen mit Frühstück im Hotel in Long Island City, mit Steuern','CityPASS für fünf Ziele: Naturkundemuseum, Fähre zur Freiheitsstatue, Empire State Building, Intrepid und ein weiteres','U-Bahn und Busse für die Woche','AirTrain zwischen Flughafen und U-Bahn, hin und zurück','Kleine Eintritte: Zoo im Central Park, Karussells, Linienschiff'],
 mapNote:'Die Karte ist vorerst stark vereinfacht: Küsten und Inseln der Stadt sind nur grob getroffen, die Orte selbst liegen richtig.',
 endNotIncluded:'Essen und Getränke außer dem Frühstück im Hotel (auf euren Wunsch nicht gerechnet), ein Musical am Broadway',
 notIncluded:'An- und Abreise, Essen und Getränke außer dem Frühstück im Hotel (auf euren Wunsch nicht gerechnet), Trinkgelder, Musical, Versicherung. Es gibt keinen Ansprechpartner vor Ort und keine Absicherung als Pauschalreise.',
 // kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
 kommtDazu:['Essen und Getränke außer dem Frühstück','Trinkgelder','Musical am Broadway','Versicherung'],
 own:{
- asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'27.04.–03.05.2027',
+ asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0,dates:'27.04.–03.05.2027',
  sources:{
   booking:['Booking.com, Suche für 2 Erwachsene und 1 Kind','https://www.booking.com/'],
   citypass:['CityPASS New York, Preise','https://www.citypass.com/new-york'],
+  airtrain:['Flughafen JFK, AirTrain: Fahrpreise','https://www.jfkairport.com/transportation/airtrain'],
   mta:['MTA, Fahrpreise für U-Bahn und Bus','https://www.mta.info/fares-and-tolls/subway-bus-and-staten-island-railway']
  },
  groups:[
   {label:'Unterkunft, 6 Nächte',kurz:'Hotel mit Frühstück in Long Island City, mit Steuern',src:'booking',items:[
    ['New York, 6 Nächte','27.04. bis 03.05., Hyatt Place Long Island City, 3 Sterne, bei Booking.com 8,6 von 10 aus 920 Bewertungen; die Bewertung bei Google ließ sich am 01.01.2027 nicht ablesen. Zimmer mit zwei Queensize-Betten und Schlafsofa in einer hohen Etage, 37 m², mit Kühlschrank, ohne Küche. Frühstück ist in jeder Rate des Hauses enthalten. Gerechnet ist die günstigste Rate für drei, nicht erstattbar; stornierbar bis zum Anreisetag kostet das Zimmer 2.337 €. Welche Stufe der Zimmerliste für drei Personen gilt, habe ich aus der Staffel der Preise gelesen; prüft es bei der Buchung. Im Preis sind 264 € Steuern, 11 € Übernachtungssteuer und 9 € Tourismusabgabe, eine Resortgebühr nennt Booking.com nicht. Queensboro Plaza mit den U-Bahn-Linien 7, N und W liegt wenige Minuten zu Fuß entfernt, von dort sind es rund 15 Minuten bis zum Times Square (eigenes Wissen, nicht nachgemessen)',2071]]},
-  {label:'Pässe mit festem Preis',list:true,items:[
+  {label:'Pässe und Bahn mit festem Preis',list:true,items:[
    ['CityPASS für drei','fünf Ziele nach Wahl aus zehn, neun Tage gültig: 149 US-Dollar je Erwachsenem, 129 für das Kind (6 bis 17 Jahre), dazu 2 US-Dollar Gebühr je Karte',409,null,'citypass'],
-   ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',99,null,'mta']]},
-  {label:'Fahrten zum und vom Flughafen',est:true,items:[
-   ['Taxi vom Flughafen JFK zum Hotel','nach Taxameter, mit Trinkgeld rund 75 US-Dollar (eigenes Wissen; der Festpreis gilt nur nach Manhattan); U-Bahn und AirTrain wären günstiger, mit Koffern und müdem Kind aber mühsam',70],
-   ['Taxi zum Flughafen JFK','wie auf dem Hinweg',70]]},
+   ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',99,null,'mta'],
+   ['AirTrain vom und zum Flughafen JFK','Gruppenpreis je Fahrt: 8,75 US-Dollar für die erste Person, 4,50 für jede weitere, für euch drei 17,75 US-Dollar; mit der Bankkarte am Drehkreuz bezahlt. Die U-Bahn ab Jamaica steckt in der Obergrenze für die Woche. Mit dem Taxi wären es geschätzt rund 75 US-Dollar je Fahrt (Daryl, 01.01.2027: beide Fahrten mit der Bahn)',34,null,'airtrain']]},
   {label:'Kleine Eintritte',kurz:'Zoo im Central Park, Karussells, Linienschiff',est:true,items:[
    ['Kleine Eintritte','Zoo im Central Park, Karussells im Park und in Brooklyn, Linienschiff über den East River',120]]}],
  fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',
