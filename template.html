@@ -270,6 +270,8 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .kpost i{grid-column:1/-1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .kpost i::after{content:"";display:block;height:100%;width:calc(var(--w,0)*100%);min-width:6px;border-radius:4px;background:var(--muted);transition:width var(--tabs-dur) var(--ease-out)}
 .kpost .sub{grid-column:1/-1;font-size:.875rem;color:var(--muted)}
+.kpost ul.sub{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:3px}.kpost ul.sub li{display:list-item;font-size:.875rem;list-style-type:"✓  "}.kpost ul.sub li::marker{color:var(--accent)}
+.fbody>p{margin:0;font-size:1rem}
 .kdrin ul.dazu{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
 .kdrin ul.dazu li{list-style-type:"+  "}.kdrin ul.dazu li::marker{color:var(--muted)}
 .kfacts{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}

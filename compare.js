@@ -61,7 +61,7 @@ const hasDiy=diy.some(Boolean),dQ=Ps.map(P=>M.Party.quote(P,D.party.adults,D.par
 // Hotelzeile: je Haus Link zum Google-Eintrag, Nächte, Sterne (Hotelkategorie) und Google-Bewertung; fehlt eine Angabe, steht das da
 const hMeta=(s,own,r,src,b)=>M.glue((s?s+(s===1?' Stern':' Sterne')+(own?' (eigene Angabe des Hauses)':src?' (laut '+esc(src)+')':''):'Sterne: keine Angabe')+(!r&&b?', Booking.com '+b.toFixed(1).replace('.',',')+' von 10':', Google '+(r?r.toFixed(1).replace('.',',')+' von 5':'keine Angabe')));
 const hLink=(name,h)=>'<a href="'+esc(M.hotelUrl(name,h))+'" target="_blank" rel="noopener">'+esc(name)+'</a>';
-const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{},n=s[2]-s[1]+1;return '<li>'+hLink(s[3],h)+'<span class="legs">'+n+(n===1?'\u00a0Nacht':'\u00a0Nächte')+', '+hMeta(h.s,h.sOwn,h.r,h.sSrc,h.b)+'</span></li>'}).join('')+'</ul>';
+const hList=t=>'<ul class="hl">'+t.stays.map(s=>{const h=(t.hotels||{})[s[3]]||{},n=s[2]-s[1]+1;return /zug/i.test(s[3])?'<li>'+esc(s[3])+'<span class="legs">Nacht im Zug, kein Hotel</span></li>':'<li>'+hLink(s[3],h)+'<span class="legs">'+n+(n===1?'\u00a0Nacht':'\u00a0Nächte')+', '+hMeta(h.s,h.sOwn,h.r,h.sSrc,h.b)+'</span></li>'}).join('')+'</ul>';
 
 // Alle Übernachtungen (stay:true in diy.js), auch die Nacht auf dem Schiff; ist ein Teil davon geschätzt, steht das dabei
 const dHotels=d=>{const g=d.groups.filter(g=>g.stay);return g.length?M.eur(g.reduce((a,x)=>a+x.sum,0))+(g.some(x=>x.est)?' <span class="est">teils geschätzt</span>':''):'keine Angabe'};
@@ -137,7 +137,7 @@ const asOfs=[...new Set(trips.map(t=>t.ratingsAsOf).filter(Boolean))];
 const PR=(label,key)=>key==='dates'||key==='hotels'||V.rows[key]?{label,key,cell:c=>pCell(c,key)}:null;
 const priceRows=[
  PR('Termin','dates'),
- PR('Reisepreis<span class="tag">Preistabelle des Veranstalters</span>','trip'),
+ PR('Reisepreis<span class="tag">Preistabelle des Veranstalters oder eigene Rechnung</span>','trip'),
  // Hotels stecken beim Veranstalter im Reisepreis (kein Einzelpreis genannt); bei Selbst gebucht steht der Betrag aus diy.js
  PR('darin Hotels<span class="tag">Sterne laut Booking.com, Bewertung von Google'+(asOfs.length?', Stand '+esc(asOfs.join(' und ')):'')+'</span>','hotels'),
  PR('Flüge, günstigste<span class="tag">Flugsuche vom '+esc(M.F.asOf)+'</span>','cheap'),

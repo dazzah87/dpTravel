@@ -271,6 +271,8 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .kpost i{grid-column:1/-1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .kpost i::after{content:"";display:block;height:100%;width:calc(var(--w,0)*100%);min-width:6px;border-radius:4px;background:var(--muted);transition:width var(--tabs-dur) var(--ease-out)}
 .kpost .sub{grid-column:1/-1;font-size:.875rem;color:var(--muted)}
+.kpost ul.sub{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:3px}.kpost ul.sub li{display:list-item;font-size:.875rem;list-style-type:"✓  "}.kpost ul.sub li::marker{color:var(--accent)}
+.fbody>p{margin:0;font-size:1rem}
 .kdrin ul.dazu{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
 .kdrin ul.dazu li{list-style-type:"+  "}.kdrin ul.dazu li::marker{color:var(--muted)}
 .kfacts{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
@@ -354,7 +356,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
       <button id="prev" type="button" aria-label="Zurück, vorheriger Tag">Zurück</button>
       <button id="next" type="button" aria-label="Weiter, nächster Tag">Weiter</button>
       <button id="all" type="button" aria-pressed="false">Ganze Route</button>
-      <ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Transferzeit</li></ul>
+      <ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Zeit unterwegs</li></ul>
     </div>
     <div class="line" id="line"><span class="t-tabs-pill" aria-hidden="true"></span></div>
     <div class="line" id="stays" aria-hidden="true"></div>
@@ -402,7 +404,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   <details class="fold" id="anreise">
     <summary>Anreise im Nachtzug, im Endpreis enthalten</summary>
     <div class="fbody">
-    <ul class="stats"><li class="wide"><b>Anreise im Nachtzug, im Endpreis enthalten</b><span>Direkt und ohne Umstieg, mit Zwischenhalten in Hamburg und Brüssel. European Sleeper ab Berlin Hbf mittwochs 19:33, an Paris Nord donnerstags 10:09; zurück ab Paris Nord sonntags 18:03, an Berlin Hbf montags 10:00. Der Zug fährt nur an drei Tagen je Woche und Richtung.</span></li></ul>
+    <p>Direkt und ohne Umstieg, mit Zwischenhalten in Hamburg und Brüssel. European Sleeper ab Berlin Hbf mittwochs 19:33, an Paris Nord donnerstags 10:09; zurück ab Paris Nord sonntags 18:03, an Berlin Hbf montags 10:00. Der Zug fährt nur an drei Tagen je Woche und Richtung.</p>
     </div>
   </details>
   <details class="fold" id="rechnung">
@@ -576,6 +578,7 @@ const alongRiver=(a,b)=>{const out=[],n=Math.max(24,Math.ceil(Math.abs(PL[b].l-P
 const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;
 
 const DAYS=T.days,N=DAYS.length-1,FIN=N,STAYS=T.stays;
+const NARROW=(svg.clientWidth||960)<520?1.3:1;
 const stayOf=n=>STAYS.find(s=>n>=s[1]&&n<=s[2]);
 
 // Routen: Vorschau (gepunktet), animierte Linie, Kopie für die Übersicht
@@ -587,7 +590,8 @@ DAYS.forEach(d=>{ let dd;
   d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.m=pathOf(dd,d.path);d.len=d.m.len;
   d.path.style.strokeDasharray='0 '+(d.len+10);
   el('path',{class:'mroute',d:dd},$('mRoutes'));}
- const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx,h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
+ // Auf schmalen Karten (Handy) sind die Ortsnamen im Verhältnis größer: der Tagesausschnitt wird etwas weiter, damit sie nicht am Rand abgeschnitten werden
+ const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx*(d.fin?1:NARROW),h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
 });
 const OVER=DAYS[FIN].vb;
 // Unterkunftsorte: wo eine Unterkunft beginnt, steht ein Haus statt eines Punktes, am Ankunftstag mit Hinweis
@@ -677,6 +681,12 @@ function setVB(v){if(!boxW)measure();vbNow=v;svg.setAttribute('viewBox',v.join('
  const r=mView.style;r.display=v[2]>OVER[2]*.8?'none':'';r.width=px((v[2]+7)*miniK);r.height=px((v[3]+7)*miniK);r.transform='translate('+px((v[0]-OVER[0]-3.5)*miniK)+','+px((v[1]-OVER[1]-3.5)*miniK)+')';putMe()}
 // Am Handy zeigt die Tageskarte zuerst drei Punkte; der Schalter darunter blendet die übrigen ein
 function moreBtn(n,open){const b=$('dMore');if(!b)return;$('day').classList.toggle('all',!!open);b.hidden=n<=3;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Weniger zeigen':'Alle '+n+' Punkte zeigen'}
+// Ortsnamen, die im Tagesausschnitt über den Kartenrand liefen, stehen auf der anderen Seite ihres Punkts (am Handy sind die Namen im Verhältnis zur Karte groß)
+function fitLabels(d){if(!boxW)measure();const v=d.vb,k=v[2]/boxW;
+ for(const key in PL){const p=PL[key],ts=p.g.querySelectorAll('text');if(!ts.length)continue;let side=p.side;
+  if(p.xy[0]>v[0]&&p.xy[0]<v[0]+v[2]&&p.xy[1]>v[1]&&p.xy[1]<v[1]+v[3]){let w=0;ts.forEach(t=>{w=Math.max(w,t.getComputedTextLength())});const need=(16+w)*k;
+   const fitR=p.xy[0]+need<v[0]+v[2],fitL=p.xy[0]-need>v[0];if(side>0&&!fitR&&fitL)side=-1;else if(side<0&&!fitL&&fitR)side=1;else if(!fitL&&!fitR)side=p.xy[0]-v[0]>v[0]+v[2]-p.xy[0]?-1:1}
+  if(p.shown===side)continue;p.shown=side;ts.forEach(t=>{t.setAttribute('x',side*Math.abs(+t.getAttribute('x')));t.setAttribute('text-anchor',side>0?'start':'end')})}}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
@@ -703,6 +713,7 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  if(d.pass)d.pass.forEach(q=>{q.on=null});me.style.removeProperty('--lift');
  svg.classList.toggle('final',!!d.fin);me.style.display=mDot.style.display=d.fin?'none':'';
  document.querySelector('.mini').style.display=d.fin?'none':'';
+ fitLabels(d);
 }
 function ping(g){const c=el('circle',{class:'ping',r:5},g.firstChild);
  const a=c.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(4.6)',opacity:0}],{duration:500,easing:'cubic-bezier(0.22,1,0.36,1)'});a.onfinish=a.oncancel=()=>c.remove()}
