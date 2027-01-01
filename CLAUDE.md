@@ -26,7 +26,7 @@ Tests und Linter gibt es nicht. Die Prüfung ist `build.js`: es validiert die Re
 
 ## Stand der Reisen (31.12.2026)
 
-- Reisejahr 2027 (`jahr.js`): E Paris im Nachtzug (`paris`), D New York im Frühjahr (`new-york`), C3 Japan entschleunigt im Herbst (`japan-entschleunigt-herbst`). Alles ohne Essen gerechnet, gebucht ist nichts.
+- Reisejahr 2027 (`jahr.js`): E Paris im Nachtzug (`paris`), D New York im Frühjahr (`new-york`), C3 Japan entschleunigt im Herbst (`japan-entschleunigt-herbst`, seit 01.01.2027 mit einer Nacht im La Vista am Kawaguchi-See: privates Thermalbad, weiter über Mishima nach Kyoto). Alles ohne Essen gerechnet, gebucht ist nichts.
 - Im Vergleich einblendbar: B Bali (`bali`, mit B1 und B2 `bali-entschleunigt`) und C Japan 12 Tage (`japan-12-tage`, mit C1).
 - Entfernt: A Laos & Vietnam mit A1, die 10-Tage-Japan-Reise, C2 Japan entschleunigt zu Ostern, die frühere Variante C (Vietnam for family Summer).
 
