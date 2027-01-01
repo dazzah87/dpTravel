@@ -112,7 +112,7 @@ const pCell=(c,key)=>{if(key==='dates')return c.fl?esc(c.fl.dates):c.solo&&c.t.o
 const R=(label,cell,val,low)=>({label,cell,val,low});
 const rows=[
  R('Dauer',c=>c.K.N+' Tage'),
- R('Reiseart',c=>c.k==='d'?'selbst gebucht, dieselbe Route wie '+bv(c):esc(c.t.facts[1])),
+ Object.assign(R('Reiseart',c=>c.k==='d'?'selbst gebucht, dieselbe Route wie '+bv(c):esc(c.t.facts[1])),{same:true}),
  R('Transferzeit laut Programm',c=>M.fmtH(c.K.hours)+(c.K.rail?legs('davon '+M.fmtH(c.K.rail)+' in der Bahn'):''),c=>c.K.hours,true),
  R('Längste Etappe',c=>M.fmtH(c.K.longest)+', Tag '+c.K.longestDay,c=>c.K.longest,true),
  R('Etappen ab 3 Std.',c=>String(c.K.longDrives),c=>c.K.longDrives,true),
@@ -121,7 +121,7 @@ const rows=[
  R('Programmtage',c=>String(c.K.program)),
  R('Reisetage',c=>String(c.K.travel),c=>c.K.travel,true),
  R('Google-Bewertung der Unterkünfte',c=>c.K.ratings.length?String(Math.min(...c.K.ratings).toFixed(1)).replace('.',',')+' bis '+String(Math.max(...c.K.ratings).toFixed(1)).replace('.',',')+'\u00a0von\u00a05':'keine Angabe'),
- R('Altersempfehlung',c=>esc(c.t.facts[2])),
+ Object.assign(R('Altersempfehlung',c=>esc(c.t.facts[2])),{same:true}),
  hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti,x=c.k==='o'&&wO[c.t.slug];return c.solo&&!x?'nicht recherchiert':x?x.days+' von '+x.len+(wOne?'':' im '+esc(x.mon))+', '+esc(x.w.season):wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)}),
  R('Zeitverschiebung',c=>c.t.tz?esc(c.t.tz[0])+', '+esc(c.t.tz[1]):'keine'),
  R('Flug ab Deutschland',c=>c.t.flight?esc(c.t.flight.out)+' '+esc(c.t.flight.back):c.t.arrival?'Kein Flug. '+esc(c.t.arrival.h)+legs(esc(c.t.arrival.text)):'keine Angabe'),
@@ -151,12 +151,14 @@ const priceRows=[
 const tripLink=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>';
 // Schmale Ansicht: je Reise eine Zeile, vorn ihr Kürzel (data-k); der Tabellenkopf ist dort die Legende dazu, das Kürzel im Namen (vk) entfällt dann.
 // Die Flugzeiten (legs) in den Zeilen fl klappt dort ein Knopf je Zeile auf; er sitzt an der Zeile, weil der Browser die Zellen mit der Reisegruppe neu schreibt
+// Dateiname der Reiseseite wie in seiten.js: Spaltenköpfe verlinken dorthin (relative Links, jede Datei bleibt für sich lauffähig)
+const pageOf=t=>t.title.replace(/[^0-9A-Za-zÄÖÜäöüß]+/g,'-').replace(/^-|-$/g,'')+'.html',toPage=(c,inner)=>c.k==='d'?inner:'<a class="pg" href="./'+esc(pageOf(c.t))+'">'+inner+'</a>';
 const vk=c=>c.name.startsWith(c.v+': ')?'<span class="vk">'+c.v+': </span>'+c.name.slice(c.v.length+2):c.name;
 const moreBtn='<button type="button" class="more" aria-expanded="false">Flugzeiten zeigen</button>';
-const mkTable=(rs,src)=>'<table><thead><tr><td class="corner"></td>'+cols.map((c,i)=>'<th scope="col" data-c="'+i+'" data-k="'+c.v+'"'+(c.k==='a'?'':' class="diy"')+'>'+vk(c)+(c.k==='a'?(src?'<span class="tag">'+tripLink(c.t)+'</span>':''):'<span class="tag">'+(c.k==='d'?'eigene Recherche':'eigener Entwurf')+'</span>')+'</th>').join('')+'</tr></thead><tbody>'+
+const mkTable=(rs,src)=>'<table><thead><tr><td class="corner"></td>'+cols.map((c,i)=>'<th scope="col" data-c="'+i+'" data-k="'+c.v+'"'+(c.k==='a'?'':' class="diy"')+'>'+toPage(c,vk(c))+(c.k==='a'?(src?'<span class="tag">'+tripLink(c.t)+'</span>':''):'<span class="tag">'+(c.k==='d'?'eigene Recherche':'eigener Entwurf')+'</span>')+'</th>').join('')+'</tr></thead><tbody>'+
  rs.map(r=>{const k=r.key,vals=r.val?cols.map(r.val):null,cells=cols.map(r.cell);
   return ((k==='fast'||k==='extras')&&src?'</tbody><tbody class="altb"><tr class="althead"><th scope="rowgroup" colspan="'+(cols.length+1)+'">'+(k==='fast'?'Alternative: schnellste Flüge<span class="tag">nicht im Endpreis oben</span>':'Dazu kommen: feste Nebenkosten<span class="tag">nicht im Endpreis oben</span>')+'</th></tr>':'')+
-  '<tr'+(!k&&cells.every(x=>x.replace(/<[^>]*>/g,'').length<=3)?' class="sh"':k==='cheapTotal'?' class="end"':k==='hotels'?' class="part"':k==='withExtras'?' class="alt sum"':k==='fast'?' class="alt fl"':k==='fastTotal'||k==='extras'?' class="alt"':k==='cheap'?' class="fl"':'')+(k&&k!=='dates'&&k!=='hotels'?' data-dyn="'+k+'"':'')+(vals?' data-best="'+esc(JSON.stringify(vals))+'" data-low="'+(r.low?1:0)+'"':'')+'><th scope="row">'+r.label+(k==='cheap'||k==='fast'?moreBtn:'')+'</th>'+
+  '<tr'+(!k&&cells.every(x=>x.replace(/<[^>]*>/g,'').length<=3)?' class="sh"':k==='cheapTotal'?' class="end"':k==='hotels'?' class="part"':k==='withExtras'?' class="alt sum"':k==='fast'?' class="alt fl"':k==='fastTotal'||k==='extras'?' class="alt"':k==='cheap'?' class="fl"':'')+(k&&k!=='dates'&&k!=='hotels'?' data-dyn="'+k+'"':'')+(r.same?' data-same':'')+(vals?' data-best="'+esc(JSON.stringify(vals))+'" data-low="'+(r.low?1:0)+'"':'')+'><th scope="row">'+r.label+(k==='cheap'||k==='fast'?moreBtn:'')+'</th>'+
   cols.map((c,i)=>'<td data-c="'+i+'" data-k="'+c.v+'" data-n="'+c.short+'"'+(c.k==='a'?'':' class="diy"')+'>'+cells[i]+'</td>').join('')+'</tr>'}).join('')+'</tbody></table>';
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,true);
 // Kasten mit allen Posten der eigenen Recherche
@@ -212,7 +214,8 @@ if(cols.length>1){cmp('Weniger Zeit unterwegs in Fahrzeug, Bahn und Boot',c=>c.K
 const startOn=JAHR.length&&JAHR.every(s=>cols.some(c=>c.id===s))?JAHR:null;
 const colsHtml=cols.length<2?'':'<fieldset class="who cols" id="cols"><legend>Welche Reisen zeigen?</legend>'+cols.map((c,i)=>{if(c.k==='d')return '';const d=cols[i+1]&&cols[i+1].k==='d'?cols[i+1]:null;
   return '<label class="chip"><input type="checkbox" data-col="'+esc(c.id)+'" data-i="'+i+'"'+(!startOn||startOn.includes(c.id)?' checked':'')+'><span>'+(d?c.v+' und '+d.v+': '+short(c.t):c.short)+'</span></label>'}).join('')+
- '<p class="small">Vorteile und Einordnung gelten für die gezeigten Spalten.'+(hasDiy?' Die selbst gebuchte Fassung ('+M.Party.list(cols.filter(c=>c.k==='d').map(c=>c.v))+') steht immer neben ihrer Reise.':'')+'</p></fieldset>';
+ '<span class="pick">'+(startOn?'<button type="button" data-pick="jahr">Nur '+esc(require('./jahr.js').label)+'</button>':'')+'<button type="button" data-pick="alle">Alle zeigen</button></span>'+
+ '<p class="small">Vorteile und Einordnung gelten für die gezeigten Spalten. Mindestens eine Reise bleibt gezeigt.'+(hasDiy?' Die selbst gebuchte Fassung ('+M.Party.list(cols.filter(c=>c.k==='d').map(c=>c.v))+') steht immer neben ihrer Reise.':'')+'</p></fieldset>';
 // Einstellung der Reisegruppe: Erwachsene, Kinder und Alter je Kind
 const ageSel=(n,a)=>'<label>Alter Kind '+n+'<select data-age>'+Array.from({length:16},(_,i)=>i+2).map(y=>'<option value="'+y+'"'+(y===a?' selected':'')+'>'+y+' Jahre</option>').join('')+'</select></label>';
 const partyHtml='<fieldset class="who" id="who"><legend>Wer reist mit?</legend><label>Erwachsene<input type="number" id="whoAdults" min="1" max="6" step="1" inputmode="numeric" value="'+P0.adults+'"></label>'+
@@ -252,13 +255,21 @@ const partyJs=`
   document.querySelectorAll('[data-cmp]').forEach(li=>say(li,li.dataset.cmp,JSON.parse(li.dataset.v),JSON.parse(li.dataset.f),li.dataset.low==='1',li.dataset.dup));
   document.querySelectorAll('[data-verdict]').forEach(li=>{const a=dynVals(li.dataset.verdict);say(li,li.dataset.label,a,a.map(x=>x==null?'':Party.eur(x)),true,'')});
   const vb=$('verdict');if(vb)vb.hidden=!vb.querySelector('li:not([hidden])');
+  // Zeilen ohne Aussage für die gezeigten Spalten entfallen: überall nur ein Platzhalter (.est allein) oder, bei data-same, überall derselbe Text
+  document.querySelectorAll('.tablewrap tbody tr').forEach(tr=>{const td=[...tr.querySelectorAll('td[data-c]')].filter(x=>!x.hidden);if(!td.length)return;
+   const tx=td.map(x=>x.textContent.trim()),ph=td.every(x=>{const e=x.querySelector('.est');return e&&e.textContent.trim()===x.textContent.trim()});
+   tr.hidden=ph||(tr.hasAttribute('data-same')&&td.length>1&&tx.every(t=>t===tx[0]))});
+  fit();
   // Hinweise zur Reisegruppe nur für die gezeigten Reisen der Veranstalter
   const sub=Ps.filter((p,t)=>C.some((c,i)=>c.k==='a'&&c.ti===t&&on[i])),notes=sub.length?Party.view(sub,st.adults,st.ages).notes:'';
   $('whoNotes').innerHTML=notes;$('whoNotes').hidden=!notes;
   try{localStorage.setItem(KEY,JSON.stringify(st));localStorage.setItem(CK,JSON.stringify(cs.filter(c=>!c.checked).map(c=>c.dataset.col)))}catch{}};
  // Gemerkte Auswahl: ausgeblendete Spalten nach ihrem Kurznamen, damit sie auch nach einer neuen Reise noch stimmt
  try{const off=JSON.parse(localStorage.getItem(CK));if(Array.isArray(off)&&cs.some(c=>!off.includes(c.dataset.col)))cs.forEach(c=>{c.checked=!off.includes(c.dataset.col)})}catch{}
+ // Passt die Tabelle in den Kasten, bleiben die Spaltenköpfe beim Scrollen oben stehen (fit); läuft sie seitlich, geht das nicht
+ const fit=()=>document.querySelectorAll('.tablewrap').forEach(w=>{w.classList.remove('fit');w.classList.toggle('fit',w.scrollWidth<=w.clientWidth+1)});addEventListener('resize',fit);
  cs.forEach(c=>c.addEventListener('change',draw));
+ const JY=${JSON.stringify(startOn||[])};document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{cs.forEach(c=>{c.disabled=false;c.checked=b.dataset.pick==='alle'||JY.includes(c.dataset.col)});draw()}));
  // Schmale Ansicht: Flugzeiten je Zeile auf- und zuklappen; breit sind sie immer zu sehen und die Anmerkungen zu den Flügen stehen offen
  const mores=[...document.querySelectorAll('.more')];mores.forEach(b=>b.addEventListener('click',()=>{const o=b.closest('tr').classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Flugzeiten ausblenden':'Flugzeiten zeigen'}));
  if(!(mores[0]&&getComputedStyle(mores[0]).display!=='none'))document.querySelectorAll('details[data-wide]').forEach(d=>{d.open=true})
@@ -307,6 +318,9 @@ ${settings}
 .box h2,.trip h2{font-size:1.3rem}.trip h3{font-size:1.125rem}
 .sub{margin:0;color:var(--muted)}
 .tablewrap{overflow-x:auto}
+.tablewrap.fit{overflow:visible}.tablewrap.fit thead th,.tablewrap.fit thead td.corner{position:sticky;top:0;z-index:2}.tablewrap.fit thead th:not(.diy),.tablewrap.fit thead td.corner{background:var(--card)}
+a.pg{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:var(--body);font-size:1rem;font-weight:600;cursor:pointer}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
 th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 thead th{font-family:var(--display);font-size:1.0625rem}
