@@ -196,9 +196,9 @@ function endBox(){const E=M.endpreis(T);if(!E)return '';
    '    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody>'+
    (OWN?row('Reise, selbst gebucht','eigene Rechnung im Abschnitt darunter, teils geschätzt',E.trip):row('Reise beim Veranstalter','Reisezeit '+esc(f.season)+', ohne optionale Ausflüge',E.trip,'endTrip'))+
    row(FLSAME?'Flüge':'Flüge, günstigste',(FLSAME?'günstigster und zugleich schnellster Flug, ':'')+esc(f.cheap.out.route+' und '+f.cheap.back.route)+(fx?', dazu '+esc(fx.label):'')+', mit Aufgabegepäck',E.cheap,'endFl')+
-   row('Reise und Flüge',nk?'der Endpreis im Vergleich':'',E.sum,'endSum','tot')+
+   row('Reise und Flüge','',E.sum,'endSum','tot')+
    (nk?row('Einreise und Visa','<span id="endXn">'+(E.extras?E.n+' × '+M.eur(nk.visa.eur)+', ':'')+'</span>'+(E.extras?'amtliche Gebühren':'keine Gebühren')+'. '+(nk.visa.src.length>1?'Quellen':'Quelle')+': '+nk.visa.src.map(src).join(', '),E.extras,'endX')+
-    row('Endpreis mit Einreise und Visa','',E.total,'endAll','tot'):'')+'</tbody></table></div>\n'+
+    row('Endpreis','Reise, Flüge, Einreise und Visa',E.total,'endAll','tot'):'')+'</tbody></table></div>\n'+
    (FLSAME?'':'    <p class="small">Mit den schnellsten Flügen statt der günstigsten: <span id="endFast">'+(E.est?'rund ':'')+M.eur(E.fastTotal)+'</span>. Beide Flüge stehen im Abschnitt „Flüge“.</p>\n')+
    (nk?'    <p class="small">'+esc(nk.visa.text+(!OWN&&nk.visa.agency?' '+nk.visa.agency:''))+(E.extras?' '+esc(nk.visa.fx||M.NK.fx)+'; der Betrag in Euro schwankt mit dem Kurs.':'')+'</p>\n':'    <p class="small">Gebühren für Einreise und Visa sind für diese Reise nicht recherchiert.</p>\n')+
    yearNote()+

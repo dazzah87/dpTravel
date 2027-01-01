@@ -130,7 +130,7 @@ const rows=[
 ].filter(Boolean);
 // Preise zum Flugtermin: hier steht die eigene Recherche in denselben Zeilen wie die Veranstalter
 const extraFl=trips.map((t,i)=>{const m=!(M.F.trips[t.slug]||{}).extra&&/Flug ([^,.]+)/.exec(t.notIncluded||'');return m?'Bei '+esc(t.variant||shorts[i])+' fehlt außerdem der Flug '+esc(m[1])+(hasDiy?', beim Veranstalter wie bei „Selbst gebucht“':'')+'.':''}).filter(Boolean).join(' ');
-const notIn=(hasNk?'<b>Nicht im Endpreis:</b> Einreise und Visa. Die Gebühren stehen darunter und zählen erst in der Zeile „Endpreis mit Einreise und Visa“ mit. <b>In keiner Zeile enthalten</b>, weil sich dafür kein sicherer Betrag nennen lässt: Mahlzeiten außerhalb des Programms, Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet. '
+const notIn=(hasNk?'<b>Nicht in „Reise und Flüge“:</b> Einreise und Visa. Die Gebühren stehen darunter und zählen erst in der Zeile „Endpreis“ mit. <b>In keiner Zeile enthalten</b>, weil sich dafür kein sicherer Betrag nennen lässt: Mahlzeiten außerhalb des Programms, Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet. '
  :'<b>Nicht im Endpreis:</b> optionale Ausflüge, Visa, Versicherung, Trinkgelder und Mahlzeiten außerhalb des Programms. ')+extraFl;
 // Stand der Bewertungen: jedes Datum, das eine Reise nennt, einmal
 const asOfs=[...new Set(trips.map(t=>t.ratingsAsOf).filter(Boolean))];
@@ -142,11 +142,12 @@ const priceRows=[
  PR('darin Hotels<span class="tag">Sterne laut Booking.com, Bewertung von Google'+(asOfs.length?', Stand '+esc(asOfs.join(' und ')):'')+'</span>','hotels'),
  PR('Flüge, günstigste<span class="tag">Flugsuche vom '+esc(M.F.asOf)+'</span>','cheap'),
  // Summe steht unten: Reisepreis plus günstigste Flüge
- PR('Endpreis<span class="who1">'+pl+'</span><span class="tag">Reisepreis und günstigste Flüge</span>','cheapTotal'),
+ // Endpreis heißt nur die Summe mit Einreise und Visa; ohne Gebühren in nebenkosten.js ist die Summe aus Reise und Flügen der Endpreis
+ PR((hasNk?'Reise und Flüge':'Endpreis')+'<span class="who1">'+pl+'</span><span class="tag">Reisepreis und günstigste Flüge</span>','cheapTotal'),
  // Nebenkosten: eigener Block unter der Summe, der Endpreis darüber bleibt Reisepreis plus Flüge
- PR('Einreise und Visa<span class="tag">amtliche Gebühren, <a href="#neben">Quellen</a></span>','extras'),PR('Endpreis mit Einreise und Visa','withExtras'),
+ PR('Einreise und Visa<span class="tag">amtliche Gebühren, <a href="#neben">Quellen</a></span>','extras'),PR('Endpreis<span class="tag">Reise, günstigste Flüge, Einreise und Visa</span>','withExtras'),
  // Alternative außerhalb der Summe
- PR('Flüge, schnellste','fast'),PR('Endpreis mit schnellsten Flügen','fastTotal')
+ PR('Flüge, schnellste','fast'),PR('Reise und schnellste Flüge<span class="tag">ohne Einreise und Visa</span>','fastTotal')
 ].filter(Boolean);
 const tripLink=t=>'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">'+esc(new URL(t.url).hostname.replace(/^www\./,''))+'</a>';
 // Schmale Ansicht: je Reise eine Zeile, vorn ihr Kürzel (data-k); der Tabellenkopf ist dort die Legende dazu, das Kürzel im Namen (vk) entfällt dann.
@@ -157,7 +158,7 @@ const vk=c=>c.name.startsWith(c.v+': ')?'<span class="vk">'+c.v+': </span>'+c.na
 const moreBtn='<button type="button" class="more" aria-expanded="false">Flugzeiten zeigen</button>';
 const mkTable=(rs,src)=>'<table><thead><tr><td class="corner"></td>'+cols.map((c,i)=>'<th scope="col" data-c="'+i+'" data-k="'+c.v+'"'+(c.k==='a'?'':' class="diy"')+'>'+toPage(c,vk(c))+(c.k==='a'?(src?'<span class="tag">'+tripLink(c.t)+'</span>':''):'<span class="tag">'+(c.k==='d'?'eigene Recherche':'eigener Entwurf')+'</span>')+'</th>').join('')+'</tr></thead><tbody>'+
  rs.map(r=>{const k=r.key,vals=r.val?cols.map(r.val):null,cells=cols.map(r.cell);
-  return ((k==='fast'||k==='extras')&&src?'</tbody><tbody class="altb"><tr class="althead"><th scope="rowgroup" colspan="'+(cols.length+1)+'">'+(k==='fast'?'Alternative: schnellste Flüge<span class="tag">nicht im Endpreis oben</span>':'Dazu kommen: feste Nebenkosten<span class="tag">nicht im Endpreis oben</span>')+'</th></tr>':'')+
+  return ((k==='fast'||k==='extras')&&src?'</tbody><tbody class="altb"><tr class="althead"><th scope="rowgroup" colspan="'+(cols.length+1)+'">'+(k==='fast'?'Alternative: schnellste Flüge<span class="tag">nicht im Endpreis</span>':'Dazu kommen: feste Nebenkosten<span class="tag">nicht in „Reise und Flüge“ oben</span>')+'</th></tr>':'')+
   '<tr'+(!k&&cells.every(x=>x.replace(/<[^>]*>/g,'').length<=3)?' class="sh"':k==='cheapTotal'?' class="end"':k==='hotels'?' class="part"':k==='withExtras'?' class="alt sum"':k==='fast'?' class="alt fl"':k==='fastTotal'||k==='extras'?' class="alt"':k==='cheap'?' class="fl"':'')+(k&&k!=='dates'&&k!=='hotels'?' data-dyn="'+k+'"':'')+(r.same?' data-same':'')+(vals?' data-best="'+esc(JSON.stringify(vals))+'" data-low="'+(r.low?1:0)+'"':'')+'><th scope="row">'+r.label+(k==='cheap'||k==='fast'?moreBtn:'')+'</th>'+
   cols.map((c,i)=>'<td data-c="'+i+'" data-k="'+c.v+'" data-n="'+c.short+'"'+(c.k==='a'?'':' class="diy"')+'>'+cells[i]+'</td>').join('')+'</tr>'}).join('')+'</tbody></table>';
 const table=mkTable(rows,false),priceTable=mkTable(priceRows,true);
@@ -247,14 +248,16 @@ const partyJs=`
   // Beträge der eigenen Fassungen gelten nur für ihre Gruppe; für jede andere nehmen sie am Vergleich nicht teil
   const dynVals=k=>C.map(c=>c.k==='a'?v.vals[k][c.ti]:same&&c.val&&c.val[k]!=null?c.val[k]:null);
   const mark=(tr,w)=>tr.querySelectorAll('td[data-c]').forEach(td=>{const is=+td.dataset.c===w,b=td.querySelector('.badge');td.classList.toggle('win',is);if(b&&!is)b.remove();if(is&&!b)td.insertAdjacentHTML('beforeend',' <span class="badge">im Vorteil</span>')});
-  document.querySelectorAll('tr[data-best]').forEach(tr=>mark(tr,pick(JSON.parse(tr.dataset.best),tr.dataset.low==='1','s').w));
-  document.querySelectorAll('tr[data-dyn]').forEach(tr=>{const k=tr.dataset.dyn;mark(tr,k==='extras'?-1:pick(dynVals(k),true,k==='cheap'||k==='fast'?'f':'').w)});
+  // Sind genau die Reisen des Reisejahrs gezeigt, ist das ein Plan und kein Wettbewerb: keine Marken, keine Einordnung
+  const plan=JY.length>0&&cs.filter(c=>c.checked).length===JY.length&&cs.every(c=>c.checked===JY.includes(c.dataset.col));
+  document.querySelectorAll('tr[data-best]').forEach(tr=>mark(tr,plan?-1:pick(JSON.parse(tr.dataset.best),tr.dataset.low==='1','s').w));
+  document.querySelectorAll('tr[data-dyn]').forEach(tr=>{const k=tr.dataset.dyn;mark(tr,k==='extras'||plan?-1:pick(dynVals(k),true,k==='cheap'||k==='fast'?'f':'').w)});
   const say=(li,label,vals,f,low,dup)=>{const p=pick(vals,low,dup),o=p.c.filter(i=>i!==p.w);li.hidden=p.w<0;if(p.w<0){li.innerHTML='';return}
    const lo=o.reduce((a,i)=>vals[i]<vals[a]?i:a,o[0]),hi=o.reduce((a,i)=>vals[i]>vals[a]?i:a,o[0]);
    li.innerHTML='<b>'+label+':</b> '+C[p.w].name+' ('+f[p.w]+' gegenüber '+(o.length>3?f[lo]+' bis '+f[hi]:Party.list(o.map(i=>f[i])))+')'};
   document.querySelectorAll('[data-cmp]').forEach(li=>say(li,li.dataset.cmp,JSON.parse(li.dataset.v),JSON.parse(li.dataset.f),li.dataset.low==='1',li.dataset.dup));
   document.querySelectorAll('[data-verdict]').forEach(li=>{const a=dynVals(li.dataset.verdict);say(li,li.dataset.label,a,a.map(x=>x==null?'':Party.eur(x)),true,'')});
-  const vb=$('verdict');if(vb)vb.hidden=!vb.querySelector('li:not([hidden])');
+  const vb=$('verdict');if(vb)vb.hidden=plan||!vb.querySelector('li:not([hidden])');
   // Zeilen ohne Aussage für die gezeigten Spalten entfallen: überall nur ein Platzhalter (.est allein) oder, bei data-same, überall derselbe Text
   document.querySelectorAll('.tablewrap tbody tr').forEach(tr=>{const td=[...tr.querySelectorAll('td[data-c]')].filter(x=>!x.hidden);if(!td.length)return;
    const tx=td.map(x=>x.textContent.trim()),ph=td.every(x=>{const e=x.querySelector('.est');return e&&e.textContent.trim()===x.textContent.trim()});
@@ -300,7 +303,7 @@ const cards=cols.map((c,i)=>{const t=c.t;return c.k==='d'?'':'<article class="tr
 // die Beträge gelten für die Startgruppe wie die Endpreise auf den Einzelseiten.
 const Y=only.length?null:M.year(),yearBox=!Y?'':'<section class="box" id="jahr"><h2>'+esc(Y.label)+'</h2><p class="sub">Die Reisen, die ihr für dieses Jahr zusammen plant, für '+esc(M.partyLabel)+', jeweils mit den günstigsten Flügen, Einreise und Visa'+(Y.items.some(x=>x.travel)?'; '+Y.items.filter(x=>x.travel).map(x=>esc(x.name.replace(/^\w+: /,''))+': '+esc(x.travel)+' statt Flügen').join(', '):'')+'. Stand '+esc(M.F.asOf)+'.</p>'+
  '<dl class="dsum">'+Y.items.map(x=>'<div><dt>'+esc(x.name)+'<span class="dd">'+esc(x.dates)+(x.note?', '+esc(x.note):'')+'</span></dt><dd>rund '+M.eur(x.total)+'</dd></div>').join('')+'<div class="tot"><dt>Zusammen</dt><dd>rund '+M.eur(Y.total)+'</dd></div></dl>'+
- (Y.open?'<p class="small">'+esc(Y.open)+'. Die Summe steigt dann entsprechend.</p>':'')+'<p class="small">Die Beträge sind die Endpreise mit Einreise und Visa aus der Tabelle oben und von den Seiten der Reisen; eigene Rechnungen sind teils geschätzt. Gebucht ist nichts.</p></section>';
+ (Y.open?'<p class="small">'+esc(Y.open)+'. Die Summe steigt dann entsprechend.</p>':'')+'<p class="small">Die Beträge sind die Endpreise aus der Tabelle oben, also mit Einreise und Visa, und von den Seiten der Reisen; eigene Rechnungen sind teils geschätzt. Gebucht ist nichts.</p></section>';
 const title='Reisevergleich';
 const html=`<!DOCTYPE html>
 <html lang="de">
@@ -370,7 +373,7 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 .tot{font-weight:700;border-top:1px solid var(--muted);padding-top:5px}
 .nkt{margin:0}.wsum{margin:0}
 table.wt{font-size:1rem}table.wt th,table.wt td{padding:8px 10px 8px 0}table.wt thead th{font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}table.wt tbody th{width:auto;color:var(--ink)}table.wt td,table.wt thead th:not(:first-child){white-space:nowrap}table.wt sup{font-size:.875rem;line-height:0}
-tr.sum>th{color:var(--ink);font-weight:700}tr.sum>td{font-family:var(--display);font-weight:700;font-size:1.3rem}tr.sum .est{font-family:var(--body);font-size:.875rem}
+tr.sum>th{color:var(--ink);font-weight:700;font-family:var(--display);font-size:1.125rem}tr.sum>th .tag{font-family:var(--body)}tr.sum>td{font-family:var(--display);font-weight:700;font-size:1.3rem}tr.sum .est{font-family:var(--body);font-size:.875rem}
 .mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--accent) 55%,transparent) 58%);padding:0 .12em;margin:0 -.12em}
 .dtrips{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px 32px}
 .dtrip{display:flex;flex-direction:column;gap:12px}.dtrip h3{font-size:1.125rem}.dcmp,.dgh{margin:0}
