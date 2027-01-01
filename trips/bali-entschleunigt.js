@@ -81,6 +81,8 @@ hotels:{
 lastNight:'Heimflug',finTonight:'12 Nächte in <b>3 Hotels</b>',finOf:'Tage, 3 Hotels',
 included:['12 Übernachtungen mit Frühstück in drei Hotels','Fahrer mit Auto für alle Strecken auf Bali und für den Tagesausflug nach Jatiluwih','Dorfbesuch bei Ubud mit Führer und Mittagessen','Schnellboot nach Nusa Lembongan und zurück, Inseltour mit Mangrovenboot','Foodie-Tour in Denpasar','Eintritte für Jatiluwih, Taman Ayun und Tegallalang','10 % Aufschlag für Buchungsgebühren, Wechselkurse und Unvorhergesehenes'],
 notIncluded:'An- und Abreise, Flug Singapur – Denpasar, optionale Ausflüge, Mahlzeiten außer Frühstück, Einreise- und Visagebühr, Versicherung, Trinkgelder. Anders als beim Veranstalter gibt es keinen Ansprechpartner vor Ort und keine Absicherung als Pauschalreise.',
+// kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
+kommtDazu:['Mahlzeiten außer dem Frühstück','Optionale Ausflüge','Trinkgelder','Versicherung'],
 own:{
  asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'11.07.–23.07.2027',
  sources:{

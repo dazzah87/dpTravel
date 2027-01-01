@@ -5,9 +5,10 @@ const name=process.argv[2];
 if(!name||!fs.existsSync(path.join(__dirname,'trips',name+'.js'))){console.error('Aufruf: node build.js <reise>   (Datei trips/<reise>.js)\nVorhanden: '+fs.readdirSync(path.join(__dirname,'trips')).map(f=>f.replace(/\.js$/,'')).join(', '));process.exit(1)}
 const T=require('./trips/'+name+'.js');
 // Reisedaten prüfen, bevor etwas gebaut wird
-(function validate(){const err=[],need=['slug','url','stand','title','h1','sub','facts','mapLabel','search','proj','places','days','stays','lastNight','finTonight','finOf','included','notIncluded'];
+(function validate(){const err=[],need=['slug','url','stand','title','h1','sub','facts','mapLabel','search','proj','places','days','stays','lastNight','finTonight','finOf','included','notIncluded','kommtDazu'];
  for(const k of need)if(T[k]===undefined)err.push('Feld fehlt: '+k);
  // Preise: entweder die Tabelle des Veranstalters (prices) oder die eigene Rechnung einer selbst gebuchten Reise (own)
+ if(T.kommtDazu!==undefined&&!(Array.isArray(T.kommtDazu)&&T.kommtDazu.length&&T.kommtDazu.every(x=>typeof x==='string')))err.push('kommtDazu muss eine Liste kurzer Texte sein: was zum Endpreis oben auf der Seite noch dazukommt');
  if(!T.prices&&!T.own)err.push('Feld fehlt: prices (oder own für eine selbst gebuchte Reise)');
  if(T.own){const o=T.own;for(const k of ['asOf','party','groups','sources'])if(o[k]===undefined)err.push('own: Feld fehlt: '+k);
   for(const g of o.groups||[]){if(!g.label||!Array.isArray(g.items))err.push('own: Gruppe braucht label und items');
@@ -134,9 +135,9 @@ const FLSAME=!!FLT&&FLT.cheap.price===FLT.fast.price&&FLT.cheap.text.join()===FL
 const RATED=Object.values(H).some(h=>h.r)?'Hotelbewertungen: Google, Stand '+esc0(T.ratingsAsOf||T.stand)+'.':(T.starsSrc?'Hotelkategorie: '+esc0(T.starsSrc)+', Stand '+esc0(T.ratingsAsOf||T.stand)+'; ':'')+(Object.values(H).some(h=>h.b)?'Hotelbewertungen: Booking.com, Stand '+esc0(T.ratingsAsOf||T.stand)+'; bei Google noch nicht erfasst.':'Bewertungen bei Google sind noch nicht erfasst.');
 for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?M.glue('Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google'):h&&h.b?M.glue('Bewertung '+String(h.b.toFixed(1)).replace('.',',')+' von 10 bei Booking.com'):''}
 const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><span>'+small+'</span></li>';
-const STATS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Transfer','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
- stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):'',
- T.flight?stat('Flug ab Deutschland, nicht im Preis',esc(T.flight.out)+' '+esc(T.flight.back),'wide'):'',
+const FACTS=[stat(esc(T.facts[0]),esc(T.facts.slice(1,3).join(', '))),stat(K.changes+' Hotelwechsel',K.hotels+' Unterkünfte'),stat(M.fmtH(K.hours)+' Fahrzeit','längste Etappe '+M.fmtH(K.longest)+' an Tag '+K.longestDay),
+ stat(K.free+(K.free===1?' freier Tag':' freie Tage'),K.program+' Programmtage, '+K.travel+' Reisetage'),T.tz?stat(esc(T.tz[0]),'Zeitverschiebung, '+esc(T.tz[1])):''].join('');
+const TRAVEL=[ T.flight?stat('Flug ab Deutschland, nicht im Preis',esc(T.flight.out)+' '+esc(T.flight.back),'wide'):'',
  // arrival: Anreise ohne Flug, etwa im Nachtzug (h = Überschrift, text = Verbindung); sie steckt dann in der eigenen Rechnung
  T.arrival?stat(esc(T.arrival.h),esc(T.arrival.text),'wide'):'',
  FLT?stat('Flugpreis für '+esc(M.partyLabel)+' ab '+esc(M.F.from)+', '+esc(FLT.dates)+' (Stand '+esc(M.F.asOf)+')'+(FLT.est?', geschätzt: aus der Suche für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind je Sitz hochgerechnet':''),(FLSAME?['cheap']:['cheap','fast']).map(k=>'<span class="fl"><strong>'+(FLSAME?'Günstigster und zugleich schnellster Flug ':k==='cheap'?'Günstigster Flug ':'Schnellster Flug ')+M.eur(FLT[k].price)+'</strong>, <b class="tot">mit Reise '+M.eur(FLT[k].total)+'</b><span class="legs">'+FLT[k].text.map(esc).join('<br>')+'</span></span>').join('')+(FLT.note?'<span class="fl"><span class="legs">'+esc(FLT.note)+'</span></span>':''),'wide'):''].join('');
@@ -172,7 +173,7 @@ function ownBox(){const o=T.own,num=n=>n.toLocaleString('de-DE'),src=k=>link(o.s
       cmp='<p class="small">'+cmp+'.</p>'}
     else console.warn('Hinweis: Für '+T.basis+' stehen keine Flüge in flights.js; der Vergleichssatz unter der Rechnung entfällt.')}
   // own.travel: die Anreise steckt in der Rechnung (Nachtzug statt Flug); dann ist die Summe schon der Endpreis
-  return '<h2>'+(o.travel?'Endpreis für uns':'Was kostet es für uns?')+'</h2>\n    <p class="ownsum"><b>rund '+M.eur(OWN.total)+'</b><span class="small">für '+esc(OWN.party)+(o.dates?', '+esc(o.dates):'')+', selbst gebucht, '+(o.travel?'mit '+esc(o.travel)+', ohne optionale Ausflüge':'ohne Flüge und optionale Ausflüge')+'. Stand '+esc(o.asOf)+'</span></p>\n'+
+  return '<p class="ownsum"><b>rund '+M.eur(OWN.total)+'</b><span class="small">für '+esc(OWN.party)+(o.dates?', '+esc(o.dates):'')+', selbst gebucht, '+(o.travel?'mit '+esc(o.travel)+', ohne optionale Ausflüge':'ohne Flüge und optionale Ausflüge')+'. Stand '+esc(o.asOf)+'</span></p>\n'+
     '    <p class="small">Davon '+M.eur(fixed)+' aus Angeboten für genau eure Nächte, '+(OWN.list?M.eur(OWN.list)+' aus Preislisten der Anbieter, ':'')+M.eur(OWN.est)+' geschätzt'+(OWN.buf?' und '+M.eur(OWN.buf)+' Aufschlag ('+Math.round(o.buffer*100)+'\u00a0%)':'')+'. Gebucht ist nichts.</p>\n'+
     '    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody>'+rows+
     '<tr class="tot"><td>Zwischensumme</td><td>'+num(OWN.sub)+'</td></tr>'+(OWN.buf?'<tr><td><div class="it"><span>Aufschlag '+Math.round(o.buffer*100)+'\u00a0%</span><span class="sub">'+esc(o.bufferNote||'Buchungsgebühren, Wechselkurse, Unvorhergesehenes')+'</span></div></td><td>'+num(OWN.buf)+'</td></tr>':'')+
@@ -187,19 +188,18 @@ function yearNote(){const Y=M.year();if(!Y||!Y.items.some(x=>x.slug===T.slug))re
 function endBox(){const E=M.endpreis(T);if(!E)return '';
   const num=n=>n.toLocaleString('de-DE'),f=E.f,fx=f.extra,nk=E.nk,src=k=>link(M.NK.sources[k][1],M.NK.sources[k][0]);
   const row=(a,b,v,id,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td><div class="it"><span>'+a+'</span>'+(b?'<span class="sub">'+b+'</span>':'')+'</div></td><td'+(id?' id="'+id+'"':'')+'>'+num(v)+'</td></tr>';
-  return '\n<section class="box cost" aria-label="Endpreis">\n    <h2>Endpreis für uns</h2>\n'+
-   '    <p class="ownsum"><b id="endTotal">'+(E.est?'rund ':'')+M.eur(E.total)+'</b><span class="small"><span id="endWho">für '+esc(M.partyLabel)+'</span>, '+esc(f.dates)+', mit '+(FLSAME?'':'den günstigsten ')+'Flügen ab '+esc(M.F.from)+(nk?', Einreise und Visa':'')+'. Stand '+esc(M.F.asOf)+'</span></p>\n'+
+  return '    <p class="ownsum"><b id="endTotal">'+(E.est?'rund ':'')+M.eur(E.total)+'</b><span class="small"><span id="endWho">für '+esc(M.partyLabel)+'</span>, '+esc(f.dates)+', mit '+(FLSAME?'':'den günstigsten ')+'Flügen ab '+esc(M.F.from)+(nk?', Einreise und Visa':'')+'. Stand '+esc(M.F.asOf)+'</span></p>\n'+
    '    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody>'+
-   (OWN?row('Reise, selbst gebucht','eigene Rechnung unten, teils geschätzt',E.trip):row('Reise beim Veranstalter','Reisezeit '+esc(f.season)+', ohne optionale Ausflüge',E.trip,'endTrip'))+
+   (OWN?row('Reise, selbst gebucht','eigene Rechnung im Abschnitt darunter, teils geschätzt',E.trip):row('Reise beim Veranstalter','Reisezeit '+esc(f.season)+', ohne optionale Ausflüge',E.trip,'endTrip'))+
    row(FLSAME?'Flüge':'Flüge, günstigste',(FLSAME?'günstigster und zugleich schnellster Flug, ':'')+esc(f.cheap.out.route+' und '+f.cheap.back.route)+(fx?', dazu '+esc(fx.label):'')+', mit Aufgabegepäck',E.cheap,'endFl')+
    row('Reise und Flüge',nk?'der Endpreis im Vergleich':'',E.sum,'endSum','tot')+
    (nk?row('Einreise und Visa','<span id="endXn">'+(E.extras?E.n+' × '+M.eur(nk.visa.eur)+', ':'')+'</span>'+(E.extras?'amtliche Gebühren':'keine Gebühren')+'. '+(nk.visa.src.length>1?'Quellen':'Quelle')+': '+nk.visa.src.map(src).join(', '),E.extras,'endX')+
     row('Endpreis mit Einreise und Visa','',E.total,'endAll','tot'):'')+'</tbody></table></div>\n'+
-   (FLSAME?'':'    <p class="small">Mit den schnellsten Flügen statt der günstigsten: <span id="endFast">'+(E.est?'rund ':'')+M.eur(E.fastTotal)+'</span>. Beide Flüge stehen oben bei den Kennzahlen.</p>\n')+
+   (FLSAME?'':'    <p class="small">Mit den schnellsten Flügen statt der günstigsten: <span id="endFast">'+(E.est?'rund ':'')+M.eur(E.fastTotal)+'</span>. Beide Flüge stehen im Abschnitt „Flüge“.</p>\n')+
    (nk?'    <p class="small">'+esc(nk.visa.text+(!OWN&&nk.visa.agency?' '+nk.visa.agency:''))+(E.extras?' '+esc(nk.visa.fx||M.NK.fx)+'; der Betrag in Euro schwankt mit dem Kurs.':'')+'</p>\n':'    <p class="small">Gebühren für Einreise und Visa sind für diese Reise nicht recherchiert.</p>\n')+
    yearNote()+
-   '    <p class="small">Nicht enthalten, weil sich dafür kein sicherer Betrag nennen lässt: '+(T.endNotIncluded?esc(T.endNotIncluded)+', ':'')+(/Essen|Mahlzeit/.test(T.endNotIncluded||'')?'':'Mahlzeiten außerhalb des Programms, ')+'Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet.</p>\n</section>'}
-const PRICE_TPL='<h2>Was kostet es für uns?</h2>\n    <div class="calc" id="calc" role="group" aria-label="Preisrechner">\n      <div class="fields">{{CALC_FIELDS}}</div>\n      <p class="sum"><output id="calcTotal" for="calcSeason">{{CALC_TOTAL}}</output><span class="small" id="calcNote">{{CALC_NOTE}}</span></p>\n      <p class="small" id="calcFlight" hidden></p>\n    </div>\n    <details id="priceTable">\n      <summary>Alle Preise pro Person in Euro</summary>\n      <div class="tablewrap">\n        <table>\n          <thead><tr>{{P_HEAD}}</tr></thead>\n          <tbody>{{P_ROWS}}</tbody>\n        </table>\n      </div>\n    </details>\n    <p class="small">{{P_NOTE}}</p>';
+   '    <p class="small">Nicht enthalten, weil sich dafür kein sicherer Betrag nennen lässt: '+(T.endNotIncluded?esc(T.endNotIncluded)+', ':'')+(/Essen|Mahlzeit/.test(T.endNotIncluded||'')?'':'Mahlzeiten außerhalb des Programms, ')+'Trinkgelder, optionale Ausflüge, Impfungen und persönliche Ausgaben. Eine Reiserücktrittsversicherung ist freiwillig und nicht eingerechnet.</p>'}
+const PRICE_TPL='<div class="calc" id="calc" role="group" aria-label="Preisrechner">\n      <div class="fields">{{CALC_FIELDS}}</div>\n      <p class="sum"><output id="calcTotal" for="calcSeason">{{CALC_TOTAL}}</output><span class="small" id="calcNote">{{CALC_NOTE}}</span></p>\n      <p class="small" id="calcFlight" hidden></p>\n    </div>\n    <details id="priceTable">\n      <summary>Alle Preise pro Person in Euro</summary>\n      <div class="tablewrap">\n        <table>\n          <thead><tr>{{P_HEAD}}</tr></thead>\n          <tbody>{{P_ROWS}}</tbody>\n        </table>\n      </div>\n    </details>\n    <p class="small">{{P_NOTE}}</p>';
 const li=a=>a.map(x=>'<li>'+esc(x)+'</li>').join('');
 const liStatic=d=>d.li.map(M.liHtml).join('');
 const d0=T.days[0],N=T.days.length-1,st=T.stays.find(x=>x[1]<=1&&x[2]>=1),n0=st?st[2]-st[1]+1:0;
@@ -208,19 +208,46 @@ const stay0=st?(st[4]?'<a href="'+esc(st[4])+'" target="_blank" rel="noopener">'
 const p0=T.places[(d0.on&&d0.on[d0.on.length-1])||d0.at],c0=p0.real||p0.c;
 const data=Object.assign({},T);for(const k of ['included','notIncluded','prices','own','arrival','changes','boxes','basis','compare','endNotIncluded','search','riverNames','riverLines','riverLinesNote','insetSpecs','facts','sub','h1','title','mapLabel','flight','tz','highlights','hotels','ratingsAsOf','starsSrc'])delete data[k];
 const map0={FONTS:require('./fonts.js').html,THEME:M.themeHtml,THEME_JS:M.themeJs,TITLE:esc(T.title),SEARCH:esc(T.search),N:N,H1:esc(T.h1),SUB:esc(T.sub),MAPLABEL:esc(T.mapLabel),
- D_LAND:esc(d0.land),D_WHERE:esc(d0.w),D_TITLE:esc(d0.t),D_LIST:liStatic(d0),D_TAGS:(d0.tags||[]).map(x=>'<li'+(x==='lange Fahrt'?' class="warn"':'')+'>'+esc(x)+'</li>').join(''),STATS,LEGEND:M.legend,DAYROWS,RATED,CALC_FIELDS,CALC_TOTAL:M.eur(total0),CALC_NOTE:'ohne Flüge und optionale Ausflüge',D_STAY:stay0,GM_URL:'https://www.google.com/maps/search/?api=1&amp;query='+c0.map(v=>v.toFixed(4)).join(','),SOURCE:esc(new URL(T.url).hostname.replace(/^www\./,'')),D_MOVE:esc(d0.mv),D_MEAL:esc(d0.meal),
- INCLUDED:li(T.included),NOTINCLUDED:esc(T.notIncluded),
+ D_LAND:esc(d0.land),D_WHERE:esc(d0.w),D_TITLE:esc(d0.t),D_LIST:liStatic(d0),D_TAGS:(d0.tags||[]).map(x=>'<li'+(x==='lange Fahrt'?' class="warn"':'')+'>'+esc(x)+'</li>').join(''),LEGEND:M.legend,RATED,CALC_FIELDS,CALC_TOTAL:M.eur(total0),CALC_NOTE:'ohne Flüge und optionale Ausflüge',D_STAY:stay0,GM_URL:'https://www.google.com/maps/search/?api=1&amp;query='+c0.map(v=>v.toFixed(4)).join(','),SOURCE:esc(new URL(T.url).hostname.replace(/^www\./,'')),D_MOVE:esc(d0.mv),D_MEAL:esc(d0.meal),
  P_HEAD:T.prices?T.prices.head.map(h=>'<th>'+esc(h)+'</th>').join(''):'',P_ROWS:T.prices?T.prices.rows.map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join(''):'',
  P_NOTE:T.prices?esc(T.prices.note):'',STAND:esc(T.stand),URL:esc(T.url),MAPSOURCE,
  DATA:JSON.stringify(data).replace(/</g,'\\u003c'),ENGINE:fs.readFileSync(path.join(__dirname,'party.js'),'utf8')+fs.readFileSync(path.join(__dirname,'engine.js'),'utf8')};
 const fill=(s,map)=>s.replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in map))throw new Error('missing '+k);return map[k]});
 const SRC=esc(new URL(T.url).hostname.replace(/^www\./,''));
-// Steckt die Anreise in der eigenen Rechnung (own.travel), ist sie der Endpreis und steht oben unter den Kennzahlen, wo sonst endBox steht
-const OWNTOP=!!OWN&&!!T.own.travel,OWNSEC=OWN?'\n<section class="box cost" aria-label="'+(OWNTOP?'Endpreis':'Kosten')+'">\n    '+ownBox()+'\n</section>':'';
-const map=Object.assign({},map0,{ENDBOX:OWNTOP?OWNSEC:endBox(),PRICEBOX:OWN?'':'\n  <div class="box">\n    '+fill(PRICE_TPL,map0)+'\n  </div>',OWNCOST:OWN&&!OWNTOP?OWNSEC:'',INC_TITLE:OWN?'In der Rechnung enthalten':'Im Preis enthalten',
- CHANGES:(T.changes?'\n  <div class="box">\n    <h2>Was anders ist als beim Veranstalter</h2>\n    <ul>'+li(T.changes)+'</ul>\n  </div>':'')+
-  // boxes: weitere Kästen eines eigenen Entwurfs (Buchungsweg, Pässe, Varianten)
-  (T.boxes||[]).map(b=>'\n  <div class="box">\n    <h2>'+esc(b.h)+'</h2>\n    <'+(b.ol?'ol':'ul')+'>'+li(b.items)+'</'+(b.ol?'ol':'ul')+'>'+(b.src?'\n    <p class="small">Quellen: '+b.src.map(x=>link(x[1],x[0])).join('; ')+'</p>':'')+'\n  </div>').join(''),
+// Steckt die Anreise in der eigenen Rechnung (own.travel), ist sie schon der Endpreis; sonst kommt der Endpreis aus endpreis() (Reise, günstigste Flüge, Einreise und Visa)
+const OWNTOP=!!OWN&&!!T.own.travel,END=OWNTOP?null:M.endpreis(T);
+// Kurzfassung unter der Karte: der Endpreis in wenigen Posten mit Balken, was drin ist, was dazukommt, Eckdaten.
+// Die Posten müssen genau den Endpreis ergeben. Auf Seiten mit Preisrechner rechnet engine.js die Felder mit id für eine andere Gruppe neu.
+function kurz(){const rows=[];
+  if(OWN){for(const g of OWN.groups)rows.push({l:g.label,v:g.sum,est:g.est});
+    if(OWN.total!==OWN.sub)rows.push({l:'Aufschlag für Unvorhergesehenes',v:OWN.total-OWN.sub,est:true})}
+  else rows.push({l:'Reise beim Veranstalter',v:END?END.trip:total0,id:'kTrip'});
+  if(END){rows.push({l:'Flüge ab '+M.F.from+', hin und zurück',v:END.cheap,id:'kFl'});if(END.extras)rows.push({l:'Einreise und Visa',v:END.extras,id:'kX'})}
+  const total=rows.reduce((a,r)=>a+r.v,0),want=OWNTOP?OWN.total:END?END.total:OWN?OWN.total:total0;
+  if(total!==want)throw new Error('Kurzfassung: Die Posten ergeben '+total+' €, der Endpreis ist '+want+' €');
+  const max=Math.max(...rows.map(r=>r.v)),est=!!OWN||(END&&END.est),dates=OWN&&T.own.dates?T.own.dates:END?END.f.dates:'',asOf=OWN?T.own.asOf:END?M.F.asOf:T.stand;
+  const who=OWN?OWN.party:M.partyLabel,hasEst=rows.some(r=>r.est),target=OWN?'rechnung':END?'endpreis':'rechner';
+  return '<section class="kurz" aria-label="Preis und Leistungen">\n  <div class="kpreis">\n    <h2>Was ihr zahlt</h2>\n'+
+   '    <p class="kwho"><span id="kWho">für '+esc(who)+'</span>'+(dates?', '+esc(dates):'')+(END||OWNTOP?'':', ohne Flüge')+'</p>\n'+
+   '    <ul class="kpost">'+rows.map(r=>'<li'+(r.id?' id="'+r.id+'"':'')+' style="--w:'+(r.v/max).toFixed(3)+'"><span>'+esc(r.l)+(r.est?' <span class="badge">geschätzt</span>':'')+'</span><b>'+M.eur(r.v)+'</b><i></i></li>').join('')+'</ul>\n'+
+   '    <p class="ksum"><span>Zusammen</span><b id="kTotal">'+(est?'rund ':'')+M.eur(total)+'</b></p>\n'+
+   '    <p class="small">Stand '+esc(asOf)+', gebucht ist nichts.'+(hasEst?' Geschätztes ist markiert.':'')+' <a href="#'+target+'">'+(OWN?'Alle Posten und Quellen':END?'Der Endpreis im Einzelnen':'Preisrechner')+'</a></p>\n  </div>\n'+
+   '  <div class="kdrin">\n    <h2>Was drin ist</h2>\n    <ul>'+li((END?['Flüge ab '+M.F.from+', hin und zurück, mit Aufgabegepäck']:[]).concat(T.included,END&&END.extras?['Gebühren für Einreise und Visa']:[]))+'</ul>\n    <h3>Kommt noch dazu</h3>\n    <ul class="dazu">'+li(T.kommtDazu)+'</ul>\n  </div>\n'+
+   '  <ul class="kfacts" aria-label="Eckdaten">'+FACTS+'</ul>\n</section>'}
+// Alles Weitere steht eingeklappt unter der Karte: ein Abschnitt je Frage, die Überschrift ist der Schalter
+const fold=(id,h,body)=>body?'\n  <details class="fold"'+(id?' id="'+id+'"':'')+'>\n    <summary>'+h+'</summary>\n    <div class="fbody">\n    '+body+'\n    </div>\n  </details>':'';
+const list=b=>'<'+(b.ol?'ol':'ul')+'>'+li(b.items)+'</'+(b.ol?'ol':'ul')+'>'+(b.src?'\n    <p class="small">Quellen: '+b.src.map(x=>link(x[1],x[0])).join('; ')+'</p>':'');
+const MEHR='<section class="mehr" aria-label="Zum Nachlesen">\n  <h2>Zum Nachlesen</h2>'+
+ fold('tage','Alle Tage und Unterkünfte','<div class="overview"><div class="tablewrap"><table>\n      <thead><tr><th scope="col">Tag</th><th scope="col">Ort und Programm</th><th scope="col">Unterkunft</th><th scope="col">Unterwegs</th></tr></thead>\n      <tbody>'+DAYROWS+'</tbody>\n    </table></div></div>')+
+ fold('anreise',T.arrival?esc(T.arrival.h):'Flüge',TRAVEL?'<ul class="stats">'+TRAVEL+'</ul>':'')+
+ // Mit eigener Anreise ist die Rechnung der Endpreis; sonst steht der Endpreis vor der Rechnung
+ (OWNTOP?fold('rechnung','Die Rechnung mit allen Posten und Quellen',ownBox()):
+  fold('endpreis','Der Endpreis im Einzelnen',endBox())+(OWN?fold('rechnung','Die Reise ohne Flüge: alle Posten und Quellen',ownBox()):fold('rechner','Preis für eine andere Gruppe oder Reisezeit',fill(PRICE_TPL,map0))))+
+ (T.changes?fold('','Was anders ist als beim Veranstalter','<ul>'+li(T.changes)+'</ul>'):'')+
+ // boxes: weitere Abschnitte eines eigenen Entwurfs (Buchungsweg, Pässe, Varianten)
+ (T.boxes||[]).map(b=>fold('',esc(b.h),list(b))).join('')+
+ fold('leistungen','Leistungen im Wortlaut','<ul>'+li(T.included)+'</ul>\n    <p class="small">Nicht enthalten: '+esc(T.notIncluded)+'</p>')+'\n</section>';
+const map=Object.assign({},map0,{KURZ:kurz(),MEHR,
  DATASRC:OWN&&!T.basis?'Eigener Entwurf ohne Veranstalter; Preise und Quellen stehen in der Rechnung. Stand '+esc(T.stand)+'.':OWN?'Eigener Entwurf nach der Reise '+link(T.url,(T.basis?require('./trips/'+T.basis+'.js').h1:SRC))+' von <span class="nw">'+SRC+'</span>, kein Angebot eines Veranstalters. Stand '+esc(T.stand)+'.':'Reisedaten: <a href="'+esc(T.url)+'" target="_blank" rel="noopener">'+SRC+'</a>, Stand '+esc(T.stand)+'.'});
 const html=fill(fs.readFileSync(path.join(__dirname,'template.html'),'utf8'),map);
 const dir=path.join(__dirname,'out',T.slug);fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'index.html'),html);

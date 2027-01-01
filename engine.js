@@ -74,7 +74,9 @@ DAYS.forEach(d=>{ let dd;
 });
 const OVER=DAYS[FIN].vb;
 // Unterkunftsorte: wo eine Unterkunft beginnt, steht ein Haus statt eines Punktes, am Ankunftstag mit Hinweis
-STAYS.forEach(s=>{const d=DAYS[s[1]-1],named=(d.route||[]).filter(x=>typeof x==='string'),k=named.length?named[named.length-1]:d.fly?d.fly[1]:d.at,p=PL[k];if(!p)return;s.place=k;
+STAYS.forEach(s=>{const d=DAYS[s[1]-1],named=(d.route||[]).filter(x=>typeof x==='string'),k=named.length?named[named.length-1]:d.fly?d.fly[1]:d.at,p=PL[k];if(!p)return;
+ // Eine Nacht im Zug gehört auf die Strecke, nicht an den Zielort: kein Haus am Ziel, die Marke mit dem Zug zeigt sie
+ if(d.route&&/zug/i.test(s[3]))return;s.place=k;
  const sc=p.g.firstChild;if(!p.note){sc.insertBefore(el('path',{class:'house',d:'M0-8.5 8.5 0H6V7.5H-6V0H-8.5Z'}),sc.firstChild);
   sc.querySelector('text').setAttribute('x',p.side*13);p.note=el('text',{class:'newstay',x:p.side*13,y:23,'text-anchor':p.side>0?'start':'end'},sc)}});
 const newStay=n=>STAYS.find(s=>s[1]===n&&s.place);
@@ -156,11 +158,13 @@ function putMe(){if(!mePos)return;const v=vbNow,k=Math.max(boxW/v[2],boxH/v[3]);
 function setVB(v){if(!boxW)measure();vbNow=v;svg.setAttribute('viewBox',v.join(' '));
  const s=Math.min(v[2]/boxW,v[3]/boxH);svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
  const r=mView.style;r.display=v[2]>OVER[2]*.8?'none':'';r.width=px((v[2]+7)*miniK);r.height=px((v[3]+7)*miniK);r.transform='translate('+px((v[0]-OVER[0]-3.5)*miniK)+','+px((v[1]-OVER[1]-3.5)*miniK)+')';putMe()}
+// Am Handy zeigt die Tageskarte zuerst drei Punkte; der Schalter darunter blendet die übrigen ein
+function moreBtn(n,open){const b=$('dMore');if(!b)return;$('day').classList.toggle('all',!!open);b.hidden=n<=3;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Weniger zeigen':'Alle '+n+' Punkte zeigen'}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
  const ul=$('dList');ul.classList.remove('is-shown');ul.innerHTML='';d.li.forEach((it,k)=>{const li=document.createElement('li');li.className='t-stagger-line '+it.k;li.style.setProperty('--i',k);li.textContent=it.t;
-  if(it.k==='opt'){const bd=document.createElement('span');bd.className='badge';bd.textContent='optional';li.append(' ',bd)}ul.appendChild(li)});void ul.offsetHeight;ul.classList.add('is-shown');
+  if(it.k==='opt'){const bd=document.createElement('span');bd.className='badge';bd.textContent='optional';li.append(' ',bd)}ul.appendChild(li)});void ul.offsetHeight;ul.classList.add('is-shown');moreBtn(d.li.length);
  const tg=$('dTags');tg.innerHTML='';(d.tags||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;if(x==='lange Fahrt')li.className='warn';tg.appendChild(li)});
  const nights=st?(st[2]>st[1]?'Nacht\u00a0'+(n-st[1]+1)+'\u00a0von\u00a0'+(st[2]-st[1]+1):'1\u00a0Nacht'):'';
  const lastDay=n===N,noStay=lastDay?T.lastNight:'unterwegs';
@@ -259,10 +263,13 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  const num=v=>v.toLocaleString('de-DE'),end=(people,adults,ages,same)=>{if(!F||!$('endTotal'))return;
   const q=people?Party.quote(Object.assign({},P,{season:F.season}),adults,ages):{ok:false,why:'Bitte Personen eintragen'},set=(id,v)=>{const e=$(id);if(e)e.textContent=v};
   $('endWho').textContent=!people?q.why:!q.ok?'für '+people+(people===1?' Person':' Personen')+': '+q.why:'für '+(same?Party.label(adults,ages):people+(people===1?' Person':' Personen'));
-  if(!q.ok){for(const id of ['endTotal','endTrip','endFl','endSum','endX','endAll','endFast'])set(id,'–');return}
+  // Kurzfassung: dieselben Zahlen, Balken im Verhältnis zum größten Posten
+  const kz=v=>{const m=Math.max(...v.map(x=>x||0),1);['kTrip','kFl','kX'].forEach((id,i)=>{const e=$(id);if(!e)return;e.querySelector('b').textContent=v[i]===null?'–':eur(v[i]);e.style.setProperty('--w',v[i]===null?0:(v[i]/m).toFixed(3))})};
+  set('kWho',$('endWho').textContent);
+  if(!q.ok){for(const id of ['endTotal','endTrip','endFl','endSum','endX','endAll','endFast','kTotal'])set(id,'–');kz([null,null,null]);return}
   const r=q.est||q.flEst?'rund ':'',x=q.extras||0;
   set('endTotal',r+eur(q.trip+q.cheap+x));set('endTrip',num(q.trip));set('endFl',num(q.cheap));set('endSum',num(q.trip+q.cheap));set('endX',num(x));set('endAll',num(q.trip+q.cheap+x));
-  set('endXn',x?people+' × '+eur(P.extras.visa)+', ':'');set('endFast',r+eur(q.trip+q.fast+x))};
+  set('kTotal',r+eur(q.trip+q.cheap+x));kz([q.trip,q.cheap,x]);set('endXn',x?people+' × '+eur(P.extras.visa)+', ':'');set('endFast',r+eur(q.trip+q.fast+x))};
  const cnt=i=>Math.max(0,Math.min(9,Math.round(+$('calcN'+i).value||0)));
  // Gerechnet wird mit party.js wie im Vergleich. Die Felder nennen nur die Altersstufe: ohne übernommenes Alter zählt das jüngste der Stufe.
  const upd=()=>{const si=P.rows[+$('calcSeason').value]?+$('calcSeason').value:0,n=Array.from({length:cols},(_,i)=>cnt(i)),people=n.reduce((a,v)=>a+v,0);
@@ -279,8 +286,13 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  // Eingaben außerhalb von 0 bis 9 beim Verlassen des Feldes sichtbar berichtigen
  calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
 // Drucken: Gesamtroute zeigen
-addEventListener('beforeprint',()=>{$('priceTable').open=true;playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
+addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>{d.open=true});playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
 if(self.ResizeObserver){new ResizeObserver(()=>movePill(false)).observe(line);const ro=new ResizeObserver(()=>{measure();setVB(vbNow)});ro.observe(svg);ro.observe(miniBox)}
 
+// Schalter der Tageskarte und Sprünge in eingeklappte Abschnitte: der Abschnitt klappt auf, bevor die Seite hinrollt
+{const b=$('dMore');if(b){b.onclick=()=>moreBtn(DAYS[cur].li.length,!$('day').classList.contains('all'));moreBtn(DAYS[cur].li.length)}
+ const openAt=()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(t&&t.tagName==='DETAILS'){t.open=true;t.scrollIntoView({block:'start'})}};
+ addEventListener('hashchange',openAt);openAt();
+ document.addEventListener('click',ev=>{const a=ev.target.closest&&ev.target.closest('a[href^="#"]');if(!a)return;const t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t.tagName==='DETAILS'){ev.preventDefault();t.open=true;t.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}})}
 setVB(OVER);go(0,true);run();
 })();

@@ -82,6 +82,8 @@ included:['11 Übernachtungen ohne Frühstück in drei Unterkünften, zwei davon
 // endNotIncluded: was im Endpreis der Seite sicher fehlt, aber keinen festen Betrag hat; steht dort vor der allgemeinen Liste
 endNotIncluded:'Übernachtungssteuern der Städte (wenige Euro je Nacht)',
 notIncluded:'An- und Abreise, alles Essen (auch Frühstück), Reiseleitung, Übernachtungssteuern der Städte (wenige Euro je Nacht), Versicherung. Anders als beim Veranstalter gibt es keinen Ansprechpartner vor Ort, keine Führung am ersten Tag und keine Absicherung als Pauschalreise.',
+// kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
+kommtDazu:['Alles Essen, auch das Frühstück','Übernachtungssteuern der Städte, wenige Euro je Nacht','Versicherung'],
 own:{
  asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'10.10.–21.10.2027',
  sources:{

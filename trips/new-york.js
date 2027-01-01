@@ -62,6 +62,8 @@ included:['6 Übernachtungen im Apartment mit Küche in Midtown, mit Steuern','C
 mapNote:'Die Karte ist vorerst stark vereinfacht: Küsten und Inseln der Stadt sind nur grob getroffen, die Orte selbst liegen richtig.',
 endNotIncluded:'Essen und Getränke (auf euren Wunsch nicht gerechnet), ein Musical am Broadway',
 notIncluded:'An- und Abreise, Essen und Getränke (auf euren Wunsch nicht gerechnet), Trinkgelder, Musical, Versicherung. Es gibt keinen Ansprechpartner vor Ort und keine Absicherung als Pauschalreise.',
+// kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
+kommtDazu:['Essen und Getränke','Trinkgelder','Musical am Broadway','Versicherung'],
 own:{
  asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0.1,dates:'27.04.–03.05.2027',
  sources:{

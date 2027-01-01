@@ -173,3 +173,7 @@ Map: engine.js
 Map: fonts/
 Map: fonts.js
 Full: .impeccable/design-full.md (read a section when you need its detail)
+
+## Aufbau der Reiseseite (31.12.2026)
+
+Ganz oben Karte, Tagesleiste und Tageskarte als Blickfang. Darunter die Kurzfassung: eine Karte mit dem Endpreis in Posten, Summe darunter (Balken in `--muted`, im Verhältnis zum größten Posten), „Was drin ist“ und „Kommt noch dazu“, darunter die Eckdaten. Alles Weitere steht eingeklappt in einer Karte „Zum Nachlesen“ (`.mehr`, `.fold`). Fließtext steht nie offen auf der Seite.
