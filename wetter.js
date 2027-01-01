@@ -65,7 +65,7 @@ module.exports={
   paris:{
    month:'März',season:'Vorfrühling, kühl',
    stations:[
-    {n:'Paris, Parc Montsouris',days:'Tag 2 bis 5',hi:13,lo:6,mm:45,rd:10,src:'par'}],
+    {n:'Paris, Parc Montsouris',days:'Tag 1 bis 4',hi:13,lo:6,mm:45,rd:10,src:'par'}],
    notes:[
     {t:'Die Werte sind auf ganze Grad gerundet, wie auf der Seite der Reise. Im März scheint die Sonne in Paris rund 135 Stunden.'}]},
   'new-york':{

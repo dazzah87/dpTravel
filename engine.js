@@ -59,6 +59,7 @@ const alongRiver=(a,b)=>{const out=[],n=Math.max(24,Math.ceil(Math.abs(PL[b].l-P
 const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;
 
 const DAYS=T.days,N=DAYS.length-1,FIN=N,STAYS=T.stays;
+const NARROW=(svg.clientWidth||960)<520?1.3:1;
 const stayOf=n=>STAYS.find(s=>n>=s[1]&&n<=s[2]);
 
 // Routen: Vorschau (gepunktet), animierte Linie, Kopie für die Übersicht
@@ -70,7 +71,8 @@ DAYS.forEach(d=>{ let dd;
   d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.m=pathOf(dd,d.path);d.len=d.m.len;
   d.path.style.strokeDasharray='0 '+(d.len+10);
   el('path',{class:'mroute',d:dd},$('mRoutes'));}
- const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx,h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
+ // Auf schmalen Karten (Handy) sind die Ortsnamen im Verhältnis größer: der Tagesausschnitt wird etwas weiter, damit sie nicht am Rand abgeschnitten werden
+ const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx*(d.fin?1:NARROW),h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
 });
 const OVER=DAYS[FIN].vb;
 // Unterkunftsorte: wo eine Unterkunft beginnt, steht ein Haus statt eines Punktes, am Ankunftstag mit Hinweis
@@ -160,6 +162,12 @@ function setVB(v){if(!boxW)measure();vbNow=v;svg.setAttribute('viewBox',v.join('
  const r=mView.style;r.display=v[2]>OVER[2]*.8?'none':'';r.width=px((v[2]+7)*miniK);r.height=px((v[3]+7)*miniK);r.transform='translate('+px((v[0]-OVER[0]-3.5)*miniK)+','+px((v[1]-OVER[1]-3.5)*miniK)+')';putMe()}
 // Am Handy zeigt die Tageskarte zuerst drei Punkte; der Schalter darunter blendet die übrigen ein
 function moreBtn(n,open){const b=$('dMore');if(!b)return;$('day').classList.toggle('all',!!open);b.hidden=n<=3;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Weniger zeigen':'Alle '+n+' Punkte zeigen'}
+// Ortsnamen, die im Tagesausschnitt über den Kartenrand liefen, stehen auf der anderen Seite ihres Punkts (am Handy sind die Namen im Verhältnis zur Karte groß)
+function fitLabels(d){if(!boxW)measure();const v=d.vb,k=v[2]/boxW;
+ for(const key in PL){const p=PL[key],ts=p.g.querySelectorAll('text');if(!ts.length)continue;let side=p.side;
+  if(p.xy[0]>v[0]&&p.xy[0]<v[0]+v[2]&&p.xy[1]>v[1]&&p.xy[1]<v[1]+v[3]){let w=0;ts.forEach(t=>{w=Math.max(w,t.getComputedTextLength())});const need=(16+w)*k;
+   const fitR=p.xy[0]+need<v[0]+v[2],fitL=p.xy[0]-need>v[0];if(side>0&&!fitR&&fitL)side=-1;else if(side<0&&!fitL&&fitR)side=1;else if(!fitL&&!fitR)side=p.xy[0]-v[0]>v[0]+v[2]-p.xy[0]?-1:1}
+  if(p.shown===side)continue;p.shown=side;ts.forEach(t=>{t.setAttribute('x',side*Math.abs(+t.getAttribute('x')));t.setAttribute('text-anchor',side>0?'start':'end')})}}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
@@ -186,6 +194,7 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  if(d.pass)d.pass.forEach(q=>{q.on=null});me.style.removeProperty('--lift');
  svg.classList.toggle('final',!!d.fin);me.style.display=mDot.style.display=d.fin?'none':'';
  document.querySelector('.mini').style.display=d.fin?'none':'';
+ fitLabels(d);
 }
 function ping(g){const c=el('circle',{class:'ping',r:5},g.firstChild);
  const a=c.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(4.6)',opacity:0}],{duration:500,easing:'cubic-bezier(0.22,1,0.36,1)'});a.onfinish=a.oncancel=()=>c.remove()}

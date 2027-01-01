@@ -72,7 +72,7 @@ own:{
   mta:['MTA, Fahrpreise für U-Bahn und Bus','https://www.mta.info/fares-and-tolls/subway-bus-and-staten-island-railway']
  },
  groups:[
-  {label:'Unterkunft, 6 Nächte',src:'booking',items:[
+  {label:'Unterkunft, 6 Nächte',kurz:'Apartment mit Küche in Midtown, mit Steuern',src:'booking',items:[
    ['New York, 6 Nächte','27.04. bis 03.05., Radio City Apartments, Apartmenthotel mit Küche, 3 Sterne nach eigener Angabe, bei Booking.com 8,8 von 10 aus 4.193 Bewertungen. Bei Google 4,4 von 5 aus rund 2.040 Bewertungen; diese Zahl stammt aus dem Verzeichnis Birdeye, bei Google selbst konnte ich sie nicht ablesen. 49. Straße zwischen Sixth und Seventh Avenue: zwei Straßen zum Rockefeller Center, zehn zum Central Park, U-Bahn-Linie 1 um die Ecke, Rezeption rund um die Uhr. Ohne Frühstück gebucht, wie ihr es wollt. Im Preis sind 396 € Steuern und 31 € Übernachtungssteuer',3109]]},
   {label:'Pässe mit festem Preis',list:true,items:[
    ['CityPASS für drei','fünf Ziele nach Wahl aus zehn, neun Tage gültig: 149 US-Dollar je Erwachsenem, 129 für das Kind (6 bis 17 Jahre), dazu 2 US-Dollar Gebühr je Karte',409,null,'citypass'],
@@ -80,7 +80,7 @@ own:{
   {label:'Fahrten zum und vom Flughafen',est:true,items:[
    ['Taxi vom Flughafen JFK zum Apartment','Festpreis nach Manhattan, mit Zuschlägen, Maut und Trinkgeld rund 95 US-Dollar (eigenes Wissen); U-Bahn und AirTrain wären günstiger, mit Koffern und müdem Kind aber mühsam',90],
    ['Taxi zum Flughafen JFK','wie auf dem Hinweg',90]]},
-  {label:'Kleine Eintritte',est:true,items:[
+  {label:'Kleine Eintritte',kurz:'Zoo im Central Park, Karussells, Linienschiff',est:true,items:[
    ['Kleine Eintritte','Zoo im Central Park, Karussells im Park und in Brooklyn, Linienschiff über den East River',120]]}],
  fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',
  notes:[

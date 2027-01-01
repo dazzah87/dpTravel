@@ -257,7 +257,7 @@ button.bar[aria-current] b{background:var(--ink);color:var(--bg)}
 @container (min-width:801px){.overview td:nth-child(-n+3) .sub{white-space:nowrap}.mapbox{min-width:0;align-self:start}.mapbox>svg{position:absolute;inset:0}}
 details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 /* Kurzfassung unter der Karte: Preis in Posten, was drin ist, was dazukommt, Eckdaten. Alles Weitere steht eingeklappt unter der Karte (.mehr). */
-.kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px 44px}
+.kurz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 44px}
 .kurz h2{font-size:1.3rem}
 .kurz h3{font-family:var(--body);font-size:1rem;font-weight:700;margin-top:6px}
 .kpreis,.kdrin{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -265,15 +265,17 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .ksum{margin:2px 0 0;padding-top:12px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
 .ksum b{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ksum span{font-size:1.125rem;font-weight:700}
-.kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .kpost li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:1rem}
 .kpost b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .kpost i{grid-column:1/-1;height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .kpost i::after{content:"";display:block;height:100%;width:calc(var(--w,0)*100%);min-width:6px;border-radius:4px;background:var(--muted);transition:width var(--tabs-dur) var(--ease-out)}
-.kdrin ul{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
-.kdrin li{list-style-type:"✓  "}.kdrin li::marker{color:var(--accent);font-weight:700}
+.kpost .sub{grid-column:1/-1;font-size:.875rem;color:var(--muted)}
+.kpost ul.sub{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:3px}.kpost ul.sub li{display:list-item;font-size:.875rem;list-style-type:"✓  "}.kpost ul.sub li::marker{color:var(--accent)}
+.fbody>p{margin:0;font-size:1rem}
+.kdrin ul.dazu{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:6px;font-size:1rem}
 .kdrin ul.dazu li{list-style-type:"+  "}.kdrin ul.dazu li::marker{color:var(--muted)}
-.kfacts{grid-column:1/-1;list-style:none;margin:0;padding:16px 0 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 36px}
+.kfacts{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px}
 .kfacts li{display:flex;flex-direction:column;gap:1px;min-width:0}
 .kfacts b{font-family:var(--display);font-size:1.3rem;line-height:1.15;font-variant-numeric:tabular-nums}
 .kfacts span{font-size:.875rem;color:var(--muted)}
@@ -295,7 +297,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .fbody ul,.fbody ol{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:7px;font-size:1rem}.fbody ol{padding-left:1.4em}
 .fbody .stats{background:none;border:0;padding:0}.fbody .stats li.wide:first-child{border-top:0;padding-top:0}
 .fbody .overview{background:none;border:0;padding:0}
-@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.kfacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.stage{grid-template-areas:"map" "player" "day"}}
+@container (max-width:800px){.kurz{grid-template-columns:minmax(0,1fr)}.stage{grid-template-areas:"map" "player" "day"}}
 .day:not(.all) #dList li:nth-child(n+4){display:none}.dmore:not([hidden]){display:block}
 @container (max-width:620px){.player .line{order:-1}.ctrl #prev{order:1}.ctrl button.play{order:2;flex:1 1 auto;min-width:0}.ctrl #next{order:3}.ctrl #all{order:4}.ctrl .legend{order:5}.ctrl button:not(.play){flex:0 1 auto}.player .ctrl .legend{flex-basis:auto;flex:1 1 0}.kurz{padding:16px}.mehr{padding:16px 16px 2px}}
 .settings{align-self:flex-start;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:center;height:40px;padding:3px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:.875rem;font-weight:600}
@@ -354,7 +356,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
       <button id="prev" type="button" aria-label="Zurück, vorheriger Tag">Zurück</button>
       <button id="next" type="button" aria-label="Weiter, nächster Tag">Weiter</button>
       <button id="all" type="button" aria-pressed="false">Ganze Route</button>
-      <ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Transferzeit</li></ul>
+      <ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Zeit unterwegs</li></ul>
     </div>
     <div class="line" id="line"><span class="t-tabs-pill" aria-hidden="true"></span></div>
     <div class="line" id="stays" aria-hidden="true"></div>
@@ -376,19 +378,17 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 <p class="sr" id="live" aria-live="polite"></p>
 <section class="kurz" aria-label="Preis und Leistungen">
   <div class="kpreis">
-    <h2>Was ihr zahlt</h2>
+    <h2>Was ihr zahlt und was drin ist</h2>
     <p class="kwho"><span id="kWho">für 2 Erwachsene + 1 Kind (6 J.)</span>, 27.04.–03.05.2027</p>
-    <ul class="kpost"><li style="--w:1.000"><span>Unterkunft, 6 Nächte</span><b>3.109 €</b><i></i></li><li style="--w:0.163"><span>Pässe mit festem Preis</span><b>508 €</b><i></i></li><li style="--w:0.058"><span>Fahrten zum und vom Flughafen <span class="badge">geschätzt</span></span><b>180 €</b><i></i></li><li style="--w:0.039"><span>Kleine Eintritte <span class="badge">geschätzt</span></span><b>120 €</b><i></i></li><li style="--w:0.126"><span>Aufschlag für Unvorhergesehenes <span class="badge">geschätzt</span></span><b>393 €</b><i></i></li><li id="kFl" style="--w:0.642"><span>Flüge ab Berlin (BER), hin und zurück</span><b>1.995 €</b><i></i></li><li id="kX" style="--w:0.037"><span>Einreise und Visa</span><b>114 €</b><i></i></li></ul>
+    <ul class="kpost"><li style="--w:1.000"><span>Unterkunft, 6 Nächte</span><b>3.109 €</b><i></i><span class="sub">Apartment mit Küche in Midtown, mit Steuern</span></li><li style="--w:0.163"><span>Pässe mit festem Preis</span><b>508 €</b><i></i><span class="sub">CityPASS für drei; U-Bahn und Bus für die Woche</span></li><li style="--w:0.058"><span>Fahrten zum und vom Flughafen <span class="badge">geschätzt</span></span><b>180 €</b><i></i><span class="sub">Taxi vom Flughafen JFK zum Apartment; Taxi zum Flughafen JFK</span></li><li style="--w:0.039"><span>Kleine Eintritte <span class="badge">geschätzt</span></span><b>120 €</b><i></i><span class="sub">Zoo im Central Park, Karussells, Linienschiff</span></li><li style="--w:0.126"><span>Aufschlag für Unvorhergesehenes <span class="badge">geschätzt</span></span><b>393 €</b><i></i><span class="sub">10 % auf alles, gerundet</span></li><li id="kFl" style="--w:0.642"><span>Flüge ab Berlin (BER), hin und zurück</span><b>1.995 €</b><i></i><span class="sub">BER → JFK und JFK → BER, mit Aufgabegepäck</span></li><li id="kX" style="--w:0.037"><span>Einreise und Visa</span><b>114 €</b><i></i><span class="sub">ESTA, die elektronische Einreisegenehmigung für die USA</span></li></ul>
     <p class="ksum"><span>Zusammen</span><b id="kTotal">rund 6.419 €</b></p>
     <p class="small">Stand 31.12.2026, gebucht ist nichts. Geschätztes ist markiert. <a href="#rechnung">Alle Posten und Quellen</a></p>
   </div>
   <div class="kdrin">
-    <h2>Was drin ist</h2>
-    <ul><li>Flüge ab Berlin (BER), hin und zurück, mit Aufgabegepäck</li><li>6 Übernachtungen im Apartment mit Küche in Midtown, mit Steuern</li><li>CityPASS für fünf Ziele: Naturkundemuseum, Fähre zur Freiheitsstatue, Empire State Building, Intrepid und ein weiteres</li><li>U-Bahn und Busse für die Woche</li><li>Taxi zwischen Flughafen und Apartment, hin und zurück</li><li>Kleine Eintritte: Zoo im Central Park, Karussells, Linienschiff</li><li>10 % Aufschlag für Wechselkurs und Unvorhergesehenes</li><li>Gebühren für Einreise und Visa</li></ul>
-    <h3>Kommt noch dazu</h3>
+    <h2>Kommt noch dazu</h2>
     <ul class="dazu"><li>Essen und Getränke</li><li>Trinkgelder</li><li>Musical am Broadway</li><li>Versicherung</li></ul>
+    <ul class="kfacts" aria-label="Eckdaten"><li><b>7 Tage, Ende April</b><span>selbst gebucht, eigener Entwurf, kein Veranstalter</span></li><li><b>1 Unterkunft</b><span>kein Hotelwechsel</span></li><li><b>3 Std. unterwegs</b><span>am Boden, ohne Flüge, längste Etappe 1 Std. an Tag 1</span></li><li><b>4 freie Tage</b><span>1 Tag mit Programm, 2 Reisetage</span></li><li><b>−6 Std.</b><span>Zeitverschiebung, New York ist sechs Stunden zurück</span></li></ul>
   </div>
-  <ul class="kfacts" aria-label="Eckdaten"><li><b>7 Tage, Ende April</b><span>selbst gebucht, eigener Entwurf, kein Veranstalter</span></li><li><b>0 Hotelwechsel</b><span>1 Unterkünfte</span></li><li><b>3 Std. Fahrzeit</b><span>längste Etappe 1 Std. an Tag 1</span></li><li><b>4 freie Tage</b><span>1 Programmtage, 2 Reisetage</span></li><li><b>−6 Std.</b><span>Zeitverschiebung, New York ist sechs Stunden zurück</span></li></ul>
 </section>
 <section class="mehr" aria-label="Zum Nachlesen">
   <h2>Zum Nachlesen</h2>
@@ -404,7 +404,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   <details class="fold" id="anreise">
     <summary>Flüge</summary>
     <div class="fbody">
-    <ul class="stats"><li class="wide"><b>Flug ab Deutschland, nicht im Preis</b><span>Ab Berlin ohne Umsteigen nach New York in rund 9 Std.; zurück ohne Umsteigen in rund 8 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 27.04.–04.05.2027 (Stand 31.12.2026)</b><span><span class="fl"><strong>Günstigster und zugleich schnellster Flug 1.995 €</strong>, <b class="tot">mit Reise 6.305 €</b><span class="legs">Hin 27.04. BER → JFK, Air France, 09:50 bis 12:55, nonstop, 9 Std. 5 Min.<br>Zurück 03.05. JFK → BER, Air France, 17:45 bis 07:55 (+1), nonstop, 8 Std. 10 Min.<br>Preis von LetsFG</span></span><span class="fl"><span class="legs">Der Termin ist ein Vorschlag außerhalb der Ferien: Abflug am Dienstag, 27.04., zurück in Berlin am Dienstag, 04.05., um 07:55. Direktflug in beide Richtungen auf einem Ticket; unter den Direktflügen mit sechs bis sieben Nächten zwischen dem 25.04. und dem 09.05. nannte die Suche diese Tage als die günstigsten, einzeln geprüft sind nicht alle. Verkauft wird der Flug von Air France unter der Flugnummer AF 9086 und von KLM für 51 € mehr; welche Gesellschaft ihn durchführt, zeigt die Suche nicht (die Boeing 767 spricht für den Partner Delta, das ist eigenes Wissen). Der Grundtarif kostet 1.482 € mit Handgepäck für alle, ohne Aufgabegepäck. Gerechnet ist mit zwei Koffern, wie ihr es wollt: Für Tarife mit Aufgabegepäck für alle drei nennt LetsFG 769 bis 818 € mehr; zwei Drittel von 769 € sind rund 513 €. Dieser Anteil ist geschätzt, den genauen Preis je Koffer zeigt erst die Buchung. Mit drei Koffern wären es 2.251 €. Zum Vergleich: In den Osterferien (20.03.–28.03.) kostet der Direktflug mit United 3.226 € mit Gepäck für alle drei.</span></span></span></li></ul>
+    <ul class="stats"><li class="wide"><b>Flugzeit ab Deutschland</b><span>Ab Berlin ohne Umsteigen nach New York in rund 9 Std.; zurück ohne Umsteigen in rund 8 Std.</span></li><li class="wide"><b>Flugpreis für 2 Erwachsene + 1 Kind (6 J.) ab Berlin (BER), 27.04.–04.05.2027 (Stand 31.12.2026)</b><span><span class="fl"><strong>Günstigster und zugleich schnellster Flug 1.995 €</strong>, <b class="tot">mit Reise 6.305 €</b><span class="legs">Hin 27.04. BER → JFK, Air France, 09:50 bis 12:55, nonstop, 9 Std. 5 Min.<br>Zurück 03.05. JFK → BER, Air France, 17:45 bis 07:55 (+1), nonstop, 8 Std. 10 Min.<br>Preis von LetsFG</span></span><span class="fl"><span class="legs">Der Termin ist ein Vorschlag außerhalb der Ferien: Abflug am Dienstag, 27.04., zurück in Berlin am Dienstag, 04.05., um 07:55. Direktflug in beide Richtungen auf einem Ticket; unter den Direktflügen mit sechs bis sieben Nächten zwischen dem 25.04. und dem 09.05. nannte die Suche diese Tage als die günstigsten, einzeln geprüft sind nicht alle. Verkauft wird der Flug von Air France unter der Flugnummer AF 9086 und von KLM für 51 € mehr; welche Gesellschaft ihn durchführt, zeigt die Suche nicht (die Boeing 767 spricht für den Partner Delta, das ist eigenes Wissen). Der Grundtarif kostet 1.482 € mit Handgepäck für alle, ohne Aufgabegepäck. Gerechnet ist mit zwei Koffern, wie ihr es wollt: Für Tarife mit Aufgabegepäck für alle drei nennt LetsFG 769 bis 818 € mehr; zwei Drittel von 769 € sind rund 513 €. Dieser Anteil ist geschätzt, den genauen Preis je Koffer zeigt erst die Buchung. Mit drei Koffern wären es 2.251 €. Zum Vergleich: In den Osterferien (20.03.–28.03.) kostet der Direktflug mit United 3.226 € mit Gepäck für alle drei.</span></span></span></li></ul>
     </div>
   </details>
   <details class="fold" id="endpreis">
@@ -594,6 +594,7 @@ const alongRiver=(a,b)=>{const out=[],n=Math.max(24,Math.ceil(Math.abs(PL[b].l-P
 const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;
 
 const DAYS=T.days,N=DAYS.length-1,FIN=N,STAYS=T.stays;
+const NARROW=(svg.clientWidth||960)<520?1.3:1;
 const stayOf=n=>STAYS.find(s=>n>=s[1]&&n<=s[2]);
 
 // Routen: Vorschau (gepunktet), animierte Linie, Kopie für die Übersicht
@@ -605,7 +606,8 @@ DAYS.forEach(d=>{ let dd;
   d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.m=pathOf(dd,d.path);d.len=d.m.len;
   d.path.style.strokeDasharray='0 '+(d.len+10);
   el('path',{class:'mroute',d:dd},$('mRoutes'));}
- const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx,h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
+ // Auf schmalen Karten (Handy) sind die Ortsnamen im Verhältnis größer: der Tagesausschnitt wird etwas weiter, damit sie nicht am Rand abgeschnitten werden
+ const [cx,cy]=P(d.view[0],d.view[1]);const w=d.view[2]*PR.kx*(d.fin?1:NARROW),h=w*700/960;d.vb=[cx-w/2,cy-h/2,w,h];
 });
 const OVER=DAYS[FIN].vb;
 // Unterkunftsorte: wo eine Unterkunft beginnt, steht ein Haus statt eines Punktes, am Ankunftstag mit Hinweis
@@ -695,6 +697,12 @@ function setVB(v){if(!boxW)measure();vbNow=v;svg.setAttribute('viewBox',v.join('
  const r=mView.style;r.display=v[2]>OVER[2]*.8?'none':'';r.width=px((v[2]+7)*miniK);r.height=px((v[3]+7)*miniK);r.transform='translate('+px((v[0]-OVER[0]-3.5)*miniK)+','+px((v[1]-OVER[1]-3.5)*miniK)+')';putMe()}
 // Am Handy zeigt die Tageskarte zuerst drei Punkte; der Schalter darunter blendet die übrigen ein
 function moreBtn(n,open){const b=$('dMore');if(!b)return;$('day').classList.toggle('all',!!open);b.hidden=n<=3;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Weniger zeigen':'Alle '+n+' Punkte zeigen'}
+// Ortsnamen, die im Tagesausschnitt über den Kartenrand liefen, stehen auf der anderen Seite ihres Punkts (am Handy sind die Namen im Verhältnis zur Karte groß)
+function fitLabels(d){if(!boxW)measure();const v=d.vb,k=v[2]/boxW;
+ for(const key in PL){const p=PL[key],ts=p.g.querySelectorAll('text');if(!ts.length)continue;let side=p.side;
+  if(p.xy[0]>v[0]&&p.xy[0]<v[0]+v[2]&&p.xy[1]>v[1]&&p.xy[1]<v[1]+v[3]){let w=0;ts.forEach(t=>{w=Math.max(w,t.getComputedTextLength())});const need=(16+w)*k;
+   const fitR=p.xy[0]+need<v[0]+v[2],fitL=p.xy[0]-need>v[0];if(side>0&&!fitR&&fitL)side=-1;else if(side<0&&!fitL&&fitR)side=1;else if(!fitL&&!fitR)side=p.xy[0]-v[0]>v[0]+v[2]-p.xy[0]?-1:1}
+  if(p.shown===side)continue;p.shown=side;ts.forEach(t=>{t.setAttribute('x',side*Math.abs(+t.getAttribute('x')));t.setAttribute('text-anchor',side>0?'start':'end')})}}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
@@ -721,6 +729,7 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  if(d.pass)d.pass.forEach(q=>{q.on=null});me.style.removeProperty('--lift');
  svg.classList.toggle('final',!!d.fin);me.style.display=mDot.style.display=d.fin?'none':'';
  document.querySelector('.mini').style.display=d.fin?'none':'';
+ fitLabels(d);
 }
 function ping(g){const c=el('circle',{class:'ping',r:5},g.firstChild);
  const a=c.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(4.6)',opacity:0}],{duration:500,easing:'cubic-bezier(0.22,1,0.36,1)'});a.onfinish=a.oncancel=()=>c.remove()}

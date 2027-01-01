@@ -109,7 +109,7 @@ own:{
    ['U-Bahn in Osaka und Bahn zum Flughafen','Nankai ab Namba rund 970 Yen je Erwachsenem',31],
    ['Taxi für kurze Wege mit Kind','rund acht kurze Fahrten in Kyoto, Himeji und Nara statt Bus oder Fußweg, je etwa 1.300 Yen',60],
    ['Gepäckversand Kyoto nach Osaka','zwei Koffer, über die Rezeption aufgegeben',29]]},
-  {label:'Eintritte',est:true,items:[
+  {label:'Eintritte',kurz:'Eintritte für die genannten Ziele',est:true,items:[
    ['Eintritte','teamLab, Seilbahn und Schiff am Kawaguchi-See, Tempel in Kyoto, Burg Himeji (für Gäste aus dem Ausland 2.500 Yen, Kinder frei), Aquarium, Riesenrad, Burg Osaka',260]]}],
  fx:'Umgerechnet mit 1 € = 173,21 Yen (EZB, 24.12.2026)',
  notes:[

@@ -11,7 +11,9 @@ function metrics(T){
   const adult=rows.map(r=>num(r[1]));
   const family=rows.map(r=>2*num(r[1])+num(r[2]));
   // hours zählt alles am Boden (Fahrzeug, Bahn, Boot); rail ist der Anteil davon in der Bahn (hRail je Tag)
-  return {N,hotels:T.stays.length,changes:T.stays.length-1,hours:hs.reduce((a,b)=>a+b,0),rail:days.reduce((a,d)=>a+(d.hRail||0),0),longest,longestDay,
+  // Eine Nacht im Zug ist keine Unterkunft und kein Hotelwechsel
+  const inns=T.stays.filter(x=>!/zug/i.test(x[3])).length;
+  return {N,hotels:inns,changes:Math.max(0,inns-1),hours:hs.reduce((a,b)=>a+b,0),rail:days.reduce((a,d)=>a+(d.hRail||0),0),longest,longestDay,
     free:days.filter(d=>d.kind==='free').length,travel:days.filter(d=>d.kind==='travel').length,program:days.filter(d=>d.kind==='program').length,
     longDrives:hs.filter(h=>h>=3).length,ratings:T.stays.map(s=>(T.hotels||{})[s[3]]).filter(h=>h&&h.r).map(h=>h.r),adultMin:Math.min(...adult),adultMax:Math.max(...adult),familyMin:Math.min(...family),childCol:T.prices?T.prices.head[2]:''};
 }
@@ -85,7 +87,7 @@ function bars(T,interactive){const days=T.days.filter(d=>!d.fin),max=Math.max(4,
     const inner='<i style="--h:'+((d.h||0)/max).toFixed(3)+'"></i><b>'+(i+1)+'</b>';
     return interactive?'<button type="button" class="bar k-'+d.kind+'" data-day="'+i+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+inner+'</button>'
                       :'<span class="bar k-'+d.kind+'" title="'+esc(label)+'">'+inner+'</span>'}).join('')}
-const legend='<ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Transferzeit</li></ul>';
+const legend='<ul class="legend"><li class="k-travel">Reisetag</li><li class="k-program">Programm</li><li class="k-free">Frei</li><li class="note">Balken: Zeit unterwegs</li></ul>';
 // Programmpunkt einordnen: inklusive, optional oder ohne Kennzeichen (freie Tage)
 function item(text,kind){const m=/^Optional:\s*/.exec(text);
   if(m)return {t:text.slice(m[0].length).replace(/^./,c=>c.toUpperCase()),k:'opt'};
