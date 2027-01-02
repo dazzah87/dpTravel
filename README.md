@@ -23,6 +23,7 @@ GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht 
 | `trips/<reise>.js` | Daten einer Reise: Orte, Tage, Unterkünfte, Preise, Kürzel (P, N, J) |
 | `template.html` | Seitengerüst und gesamtes CSS |
 | `engine.js` | Logik der Seite im Browser: Karte, Animation, Zeitleiste, Preisrechner |
+| `sights.js` | Gezeichnete Wahrzeichen für die Karte |
 | `metrics.js` | Kennzahlen, Endpreis und gemeinsame Bausteine für Einzelseite und Vergleich |
 | `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
 | `diy.js` | Eigene Recherche „selbst gebucht“: was dieselbe Route einzeln gebucht kostet, mit Posten, Quellen, Annahmen und Stand; erscheint im Vergleich als Spalte neben einer Veranstalterreise. Zurzeit leer, `party` wird trotzdem gebraucht |

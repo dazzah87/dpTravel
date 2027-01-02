@@ -305,6 +305,11 @@ Die Karte hat als einzige eine längere, erzählende Bewegung, die Kamerafahrt (
 - Die Marke zeigt das Verkehrsmittel des Abschnitts, auf dem sie gerade fährt (aus `legs`): Boot nur auf dem Wasser, Fahrzeug an Land, Zug auf der Schiene.
 - Unterkunftsorte tragen ab dem Ankunftstag ein Haus statt eines Punktes. Am Ankunftstag steht unter dem Ortsnamen „Hotel · 3 Nächte“ (beim Schiff „Schiff · 1 Nacht“), und die Tageskarte nennt die Zeile „Neue Unterkunft“. Ausflugsziele und Durchgangsorte bleiben Punkte.
 - Die Zeitleiste lässt sich mit Maus oder Finger ziehen und fährt dann stufenlos durch die Reise. Bei „Bewegung reduzieren“ springt das Ziehen von Tag zu Tag, Ring und Kamerafahrt entfallen.
+- Wahrzeichen (`sights.js`) zeichnen sich in 1,1 Sekunden über ihren Ort, sobald er erreicht ist: Linie in Tinte, Fläche in Blattweiß, keine Farbe.
+- Fährt die Reise nachts, wird der Kartengrund dunkel, oben links steht ein Mond. Namen und Route bleiben lesbar.
+- „Präsentieren“ zeigt Karte, Tageskarte und Zeitleiste im Vollbild, ohne weitere Gestaltungsmittel.
+
+Im Vergleich zählen die Beträge des Reisejahrs beim Öffnen einmal hoch (900ms), die Balken darunter wachsen mit.
 
 ## Do's and Don'ts
 

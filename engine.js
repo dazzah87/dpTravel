@@ -200,8 +200,18 @@ function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  if(d.pass)d.pass.forEach(q=>{q.on=null});me.style.removeProperty('--lift');
  svg.classList.toggle('final',!!d.fin);me.style.display=mDot.style.display=d.fin?'none':'';
  document.querySelector('.mini').style.display=d.fin?'none':'';
- fitLabels(d);
+ fitLabels(d);drawSights(d);
 }
+// Wahrzeichen des Tages: stehen über ihrem Ort und zeichnen sich, sobald die Route ihn erreicht, an Tagen ohne Strecke nach der Kamerafahrt
+let sights=[];
+function drawSights(d){sights.forEach(g=>g.remove());sights=[];const end=d.route?d.route[d.route.length-1]:d.fly?d.fly[1]:d.at;
+ Object.entries(d.sights||{}).forEach(([k,name],i)=>{const p=PL[k],g=el('g',{class:'sight',transform:'translate(0 '+(k===d.at||k===end?-25:-13)+')'+(d.fin?'':k===d.at||k===end?' scale(1.12)':' scale(1.3)'),style:'--d:'+(d.path?120:900+i*500)+'ms'});
+  T.drawings[name].forEach((q,j)=>el('path',{d:q,pathLength:1,style:'--j:'+j},g));p.g.firstChild.appendChild(g);sights.push(g)});
+ if(sights.length){void svg.getBoundingClientRect();sights.forEach(g=>{getComputedStyle(g.firstChild).opacity;g.classList.add('on')})}}
+// Dunkelheit der Karte beim Fortschritt r, in Zwanzigsteln, damit nicht jedes Bild neue Farben rechnet
+let nightNow=-1;const mapbox=svg.parentElement;
+function setNight(d,r){let v=0;const q=d.night;if(q){v=q[q.length-1][1];for(let i=1;i<q.length;i++)if(r<=q[i][0]){const a=q[i-1],b=q[i];v=a[1]+(b[1]-a[1])*clamp((r-a[0])/(b[0]-a[0]));break}}
+ v=Math.round(v*20)/20;if(v!==nightNow){nightNow=v;mapbox.style.setProperty('--night',v)}}
 function ping(g){const c=el('circle',{class:'ping',r:5},g.firstChild);
  const a=c.animate([{transform:'scale(1)',opacity:.9},{transform:'scale(4.6)',opacity:0}],{duration:500,easing:'cubic-bezier(0.22,1,0.36,1)'});a.onfinish=a.oncancel=()=>c.remove()}
 function frame(i,t){const d=DAYS[i];
@@ -213,9 +223,10 @@ function frame(i,t){const d=DAYS[i];
    if(d.fly){const end=d.modes[1]?d.modes[1].l:d.len;me.style.setProperty('--lift',(L<end?1+.28*Math.sin(Math.PI*L/end):1).toFixed(3))}
    setIcon(iconAt(d,L,r))}
   else{pos=PL[d.at].xy;setIcon(d.icon)}
-  mePos=pos;putDot();
+  mePos=pos;putDot();setNight(d,d.path?r:clamp(t/dur(d)));
   // Fortschritt im Tagesknopf in halben Prozentschritten: feiner als ein Pixel, aber nur ein Bruchteil der Stiländerungen
   const p=Math.round(clamp(t/dur(d))*200)/200;if(p!==pNow){pNow=p;btns[i].style.setProperty('--p',p)}}
+ if(d.fin)setNight(d,1);
  // Die Kamera fährt mit: unterwegs näher an der Marke, zur Ankunft gibt sie den ganzen Tagesausschnitt frei
  if(d.path&&pos){const w=k*(1-ease(clamp((r-.55)/.45))),tv=d.vb;v[0]+=(pos[0]-tv[0]-tv[2]/2)*FOLLOW*w;v[1]+=(pos[1]-tv[1]-tv[3]/2)*FOLLOW*w;v[2]*=1-TIGHT*w}
  const nv=[v[0]-v[2]/2,v[1]-v[2]*ASP/2,v[2],v[2]*ASP];
@@ -224,7 +235,7 @@ function frame(i,t){const d=DAYS[i];
 // Tageswechsel als View Transition: die Karte gleitet in Blätterrichtung, die Karte dahinter läuft live weiter
 function change(update,dir){
  if(!started||reduce||!document.startViewTransition){update();return}
- try{document.startViewTransition({update,types:[dir]})}catch{try{document.startViewTransition(update)}catch{update()}}}
+ try{document.startViewTransition({update,types:[dir]}).ready.catch(()=>{})}catch{try{document.startViewTransition(update)}catch{update()}}}
 function go(i,jump){const from=cur,to=Math.max(0,Math.min(FIN,i));if(started&&to===from&&jump)return;if(jump&&started&&playing)setPlay(false);cur=to;
  if(jump&&!playing){e=dur(DAYS[cur]);aim(DAYS[cur].vb)}else{e=0;aim(vbNow)}
  change(()=>{panel(cur);frame(cur,e)},cur>=from?'forward':'backward');
@@ -244,7 +255,17 @@ $('play').onclick=()=>{if(!playing&&cur===FIN){playing=true;go(0);run()}else{if(
 $('prev').onclick=()=>go(cur-1,true);
 $('next').onclick=()=>go(cur+1,true);
 $('all').onclick=()=>{setPlay(false);go(FIN,true)};
+// Präsentation: Bühne im Vollbild, von Tag 1 an abgespielt. Erlaubt der Browser kein Vollbild (eingebettete Seite), liegt sie als Popover über der Seite.
+const stage=document.querySelector('.stage'),showBtn=$('show');
+function showing(on){stage.classList.toggle('show',on);showBtn.textContent=on?'Beenden':'Präsentieren';showBtn.setAttribute('aria-pressed',on?'true':'false');measure();setVB(vbNow);fitLabels(DAYS[cur]);movePill(false)}
+function endShow(){if(!stage.classList.contains('show'))return;if(document.fullscreenElement===stage)document.exitFullscreen();if(stage.hasAttribute('popover')){try{stage.hidePopover()}catch{}stage.removeAttribute('popover')}showing(false);showBtn.focus({preventScroll:true})}
+async function startShow(){try{await stage.requestFullscreen()}catch{if(stage.showPopover){stage.setAttribute('popover','manual');try{stage.showPopover()}catch{stage.removeAttribute('popover')}}}
+ showing(true);playing=!reduce;go(0);if(reduce){e=dur(DAYS[0]);aim(DAYS[0].vb);frame(0,e)}run();label()}
+showBtn.onclick=()=>stage.classList.contains('show')?endShow():startShow();
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)endShow()});
 addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
+ if(ev.key==='Escape'){endShow();return}
+ if(ev.key==='p'||ev.key==='P'){showBtn.click();return}
  const onCtl=ev.target.closest&&ev.target.closest('button,summary,[role=switch]');
  if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
  else if(ev.key==='ArrowLeft'){go(cur-1,true);ev.preventDefault()}
