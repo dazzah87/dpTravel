@@ -22,7 +22,7 @@ const ENDE=H.preis+1952+133+232+114;
 module.exports={
 variant:'N',
 slug:'new-york',url:'https://www.nyctourism.com/',stand:'02.01.2027',
-title:'New York Trip',h1:'New York im Frühjahr',sub:'Sechs Nächte New York, 6. bis 13. Mai 2027, mit Direktflug: ein Hotel in '+H.ort+', '+H.lage+', jeden Tag ein Ziel und viel Luft',
+title:'New York Trip',h1:'New York Trip',sub:'Sechs Nächte New York, 6. bis 13. Mai 2027, mit Direktflug: ein Hotel in '+H.ort+', '+H.lage+', jeden Tag ein Ziel und viel Luft',
 facts:['7 Tage, Anfang Mai','selbst gebucht','eigener Entwurf, kein Veranstalter','ein Hotel für alle Nächte'],
 mapLabel:'Karte von New York mit Manhattan, dem Flughafen JFK und den Zielen der Woche',
 search:'Animierte Präsentation eines eigenen Entwurfs für eine Woche New York mit Kind im Mai 2027. Eine Karte zeigt Tag für Tag die Ziele: Central Park, Naturkundemuseum, Brooklyn Bridge, Empire State Building, die kostenlose Fähre nach Staten Island mit Blick auf die Freiheitsstatue, und die High Line; daneben stehen Programm, Unterkunft und Fahrzeit des Tages. Darunter der Endpreis mit Direktflug und ESTA, die eigene Rechnung, der Vergleich der Termine, der Buchungsweg und die Pässe im Vergleich.',

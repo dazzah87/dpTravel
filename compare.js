@@ -70,7 +70,7 @@ const dHotels=d=>{const g=d.groups.filter(g=>g.stay);return g.length?M.eur(g.red
 const dSave=(d,i)=>{const f=FL[i].cheap.raw,v=d?d.agency+f-r10(d.total+f):0;return v>0?'<span class="save"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg>'+M.eur(v)+' günstiger</span>':''};
 // Spalten: je Reise die Fassung des Veranstalters (A), dieselbe Route selbst gebucht aus diy.js (A1) und eigene Entwürfe, die auf ihr beruhen (A2 ...).
 // val: feste Beträge der eigenen Fassungen, sie gelten nur für die Gruppe aus diy.js. base: Spalte der Reise; df: Spalte mit denselben Flügen (-1 = eigene Flüge)
-const short=t=>esc(t.title.replace(/\s*(Reiseverlauf|Trip)$/,'')),cols=[];
+const short=t=>esc(t.title.replace(/\s*Reiseverlauf$/,'')),cols=[];
 // Fehlen einer Veranstalterreise die Flüge (hasFl), zeigt der Vergleich keine Flugpreise; Spalten, die an Flügen hängen, entfallen dann mit Hinweis. Eine Reise mit own.travel bleibt
 if(!hasFl)console.warn('Hinweis: In flights.js fehlen Flüge für '+trips.filter((t,i)=>!FL[i]).map(t=>t.slug).join(', ')+'. Der Vergleich zeigt deshalb keine Flugpreise'+((x=>x.length?' und lässt diese Spalten weg: '+x.join(', '):''))([...solos.filter(o=>!o.own.travel),...owns].map(o=>o.slug))+'.');
 for(const o of solos){const tr=o.own.travel,f=tr?null:M.flights(o),O=M.own(o);if(!tr&&!hasFl)continue;if(!f&&!tr){console.warn('Hinweis: '+o.slug+' hat keine Flüge in flights.js und fehlt deshalb im Vergleich.');continue}
