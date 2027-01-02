@@ -284,7 +284,7 @@ Die Wettertabelle („Wetter im Reisemonat“; den Monat nennt jede Reise selbst
 „Welche Reisen zeigen?“ ist eine Reihe von Chips mit Auswahlkästchen, eingefasst wie die Reisegruppe (Faltlinie, 10px Rundung, Überschrift in Bricolage Grotesque). Ein gewählter Chip hat Papiergrün als Grund, einen Rahmen in Moosgrau und Schrift in Tannentinte, 40px hoch; ein abgewählter ist durchsichtig mit Faltlinie und Moosgrau. Das Kästchen selbst ist in Tannentinte gefüllt, nicht in Routenrot. Abgewählte Reisen verschwinden aus allen Abschnitten, „im Vorteil“ und „Was die Zahlen sagen“ rechnen dann nur unter den gezeigten. Im Druck entfällt die Auswahl.
 
 ### Reisejahr
-Der Kasten „Reisejahr 2027“ ist eine gewöhnliche Karte: je Reise eine Zeile mit ihrem Endpreis, darunter die Summe als Summenzeile. Er steht nur, wenn der Vergleich alle Reisen enthält.
+Die Karte „Reisejahr 2027 auf einen Blick“ steht als erste im Vergleich (02.01.2027): je Reise eine Spalte und rechts „Zusammen“, leicht getönt. Die Zeilen sind die Arten (Flug oder Nachtzug, Hotels, Bahn und Nahverkehr, Eintritte, Einreise), jeweils Betrag und darunter in Label-Größe, was er enthält; darunter Endpreis als Summenzeile und „Euer Rahmen“ mit dem, was bleibt. Sie steht nur, wenn der Vergleich alle Reisen enthält. Auf der Einzelseite steht der Rahmen unter der Summe der Kurzfassung.
 
 ### Eigene Entwürfe in der Preistabelle
 Ein eigener Entwurf neben einer Veranstalterreise (B2 neben B) ist eine eigene Spalte ohne Tönung; sein Kopf trägt den Buchstaben und ein Tag „eigener Entwurf“. Blöcke unter dem Endpreis beginnen mit einer Blocküberschrift (`.althead`, Bricolage Grotesque 1.125rem, 34px Abstand nach oben). Eigenständige Reisen ohne Veranstalter (Paris, New York) stehen als Spalten vorn.
