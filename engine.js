@@ -31,20 +31,25 @@ T.rivers.forEach(r=>{const p=el('path',{class:'river'+(r.main?'':' thin'),d:r.d}
 
 // Länge und Punkt auf einem Pfad, selbst gerechnet: Kurven (Q, C) werden dafür in kurze Geraden zerlegt.
 // Das spart die teuren Abfragen an den Browser beim Laden und in jedem Bild. Unbekannte Pfade fragt die Seite weiter beim Browser ab.
-const pathOf=(d,node)=>{
+const pathOf=(d,node,N=32)=>{
  if(/[^MLlQC\d\s.-]/.test(d)){let len;return {get len(){return len??(len=node.getTotalLength())},at:l=>{const p=node.getPointAtLength(l);return [p.x,p.y]}}}
  const xs=[],ys=[],cum=[];let x=0,y=0,L=0;
  const add=(nx,ny,move)=>{if(!move)L+=Math.hypot(nx-x,ny-y);x=nx;y=ny;xs.push(x);ys.push(y);cum.push(L)};
  d.replace(/([MLlQC])([^MLlQC]*)/g,(m,c,a)=>{const n=(a.match(/-?\d*\.?\d+(?:e-?\d+)?/g)||[]).map(Number),w=c==='Q'?4:c==='C'?6:2;
   for(let i=0;i+w<=n.length;i+=w){
    if(w===2)add(c==='l'?x+n[i]:n[i],c==='l'?y+n[i+1]:n[i+1],c==='M'&&!i);
-   else{const x0=x,y0=y,q=n.slice(i,i+w);for(let k=1;k<=32;k++){const t=k/32,u=1-t;
+   else{const x0=x,y0=y,q=n.slice(i,i+w);for(let k=1;k<=N;k++){const t=k/N,u=1-t;
     if(w===4)add(u*u*x0+2*u*t*q[0]+t*t*q[2],u*u*y0+2*u*t*q[1]+t*t*q[3]);
     else add(u*u*u*x0+3*u*u*t*q[0]+3*u*t*t*q[2]+t*t*t*q[4],u*u*u*y0+3*u*u*t*q[1]+3*u*t*t*q[3]+t*t*t*q[5])}}}});
  const at=l=>{l=Math.max(0,Math.min(L,l));let a=0,b=cum.length-1;while(b-a>1){const m=(a+b)>>1;if(cum[m]<=l)a=m;else b=m}const s=cum[b]-cum[a],t=s?(l-cum[a])/s:0;return [xs[a]+(xs[b]-xs[a])*t,ys[a]+(ys[b]-ys[a])*t]};
  // nächster Punkt auf dem Linienzug
  const near=q=>{let bl=0,bd=1e9,bp=[xs[0],ys[0]];for(let i=0;i<xs.length-1;i++){const s=cum[i+1]-cum[i];if(!s)continue;const dx=xs[i+1]-xs[i],dy=ys[i+1]-ys[i],t=Math.max(0,Math.min(1,((q[0]-xs[i])*dx+(q[1]-ys[i])*dy)/(dx*dx+dy*dy))),px=xs[i]+dx*t,py=ys[i]+dy*t,e=(px-q[0])**2+(py-q[1])**2;if(e<bd){bd=e;bl=cum[i]+s*t;bp=[px,py]}}return {l:bl,xy:bp}};
- return {len:L,at,near}};
+ // Teile des Linienzugs im Ausschnitt v, jeder beginnt auf einem Vielfachen von step (damit Punktlinien an derselben Stelle bleiben)
+ const within=(v,step)=>{const x0=v[0]-v[2]*.1,x1=v[0]+v[2]*1.1,y0=v[1]-v[3]*.1,y1=v[1]+v[3]*1.1;let out='',on=false;
+  for(let i=0;i<xs.length-1;i++){const hit=Math.max(xs[i],xs[i+1])>=x0&&Math.min(xs[i],xs[i+1])<=x1&&Math.max(ys[i],ys[i+1])>=y0&&Math.min(ys[i],ys[i+1])<=y1;
+   if(hit){if(!on)out+='M'+at(Math.floor(cum[i]/step)*step).join(' ')+'L'+xs[i]+' '+ys[i];out+='L'+xs[i+1]+' '+ys[i+1]}on=hit}
+  return out};
+ return {len:L,at,near,within}};
 
 // Orte
 const PL=T.places;
@@ -67,8 +72,8 @@ DAYS.forEach(d=>{ let dd;
  if(d.riverTrip&&mainRiver){const out=alongRiver(d.riverTrip[0],d.riverTrip[1]);dd='M'+out.concat(out.slice(0,-1).reverse()).map(p=>p.join(' ')).join(' L')}
  else if(d.fly){dd=arc(pt(d.fly[0]),pt(d.fly[1]),d.bend||1);if(d.route)dd+=d.rd?d.rd.replace(/^M[^lLC]*/,' '):through(d.route.map(pt)).replace(/^M[^C]*/,' ')}
  else if(d.route)dd=d.rd||through(d.route.map(pt));
- if(dd){el('path',{class:'ghost',d:dd},$('ghosts'));
-  d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.m=pathOf(dd,d.path);d.len=d.m.len;
+ if(dd){const g=el('path',{class:'ghost',d:dd},$('ghosts'));
+  d.path=el('path',{class:'seg'+(d.fly&&!d.route?' air':''),d:dd},$('segs'));d.m=pathOf(dd,d.path);d.len=d.m.len;d.dots={g,d:dd,len:d.len,fine:null,cut:false};
   d.path.style.strokeDasharray='0 '+(d.len+10);
   el('path',{class:'mroute',d:dd},$('mRoutes'));}
  // Auf schmalen Karten (Handy) sind die Ortsnamen im Verhältnis größer: der Tagesausschnitt wird etwas weiter, damit sie nicht am Rand abgeschnitten werden
@@ -158,8 +163,12 @@ function putDot(){if(mePos)mDot.style.transform='translate('+px((mePos[0]-OVER[0
 function putMe(){if(!mePos)return;const v=vbNow,k=Math.max(boxW/v[2],boxH/v[3]);
  me.style.transform='translate('+((mePos[0]-v[0]-v[2]/2)*k+boxW/2).toFixed(2)+'px,'+((mePos[1]-v[1]-v[3]/2)*k+boxH/2).toFixed(2)+'px)'}
 function setVB(v){if(!boxW)measure();vbNow=v;svg.setAttribute('viewBox',v.join(' '));
- const s=Math.min(v[2]/boxW,v[3]/boxH);svg.style.setProperty('--s',s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
+ const s=Math.min(v[2]/boxW,v[3]/boxH);svg.style.setProperty('--s',s);trimDots(v,s);svg.classList.toggle('zoomed',v[2]<OVER[2]*.5);
  const r=mView.style;r.display=v[2]>OVER[2]*.8?'none':'';r.width=px((v[2]+7)*miniK);r.height=px((v[3]+7)*miniK);r.transform='translate('+px((v[0]-OVER[0]-3.5)*miniK)+','+px((v[1]-OVER[1]-3.5)*miniK)+')';putMe()}
+// Punktlinie der Vorschau: ganz nah herangezoomt bestünde eine lange Strecke aus Zehntausenden Punkten, die der Browser in jedem Bild
+// zeichnet, obwohl fast alle außerhalb liegen. Dann bekommt er nur das sichtbare Stück, die Punkte darin liegen unverändert.
+function trimDots(v,s){DAYS.forEach(({dots:q})=>{if(!q)return;const cut=q.len/(8*s)>600;if(!cut&&!q.cut)return;
+ if(cut){q.fine??=pathOf(q.d,null,400);if(!q.fine.within)return;q.g.setAttribute('d',q.fine.within(v,8*s))}else q.g.setAttribute('d',q.d);q.cut=cut})}
 // Am Handy zeigt die Tageskarte zuerst drei Punkte; der Schalter darunter blendet die übrigen ein
 function moreBtn(n,open){const b=$('dMore');if(!b)return;$('day').classList.toggle('all',!!open);b.hidden=n<=3;b.setAttribute('aria-expanded',open?'true':'false');b.textContent=open?'Weniger zeigen':'Alle '+n+' Punkte zeigen'}
 // Ortsnamen, die im Tagesausschnitt über den Kartenrand liefen, stehen auf der anderen Seite ihres Punkts (am Handy sind die Namen im Verhältnis zur Karte groß)
