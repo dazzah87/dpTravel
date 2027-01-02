@@ -85,13 +85,28 @@ if(OSM){
   const countries=topo.feature(world,world.objects.countries).features;
   const riverFile=process.env.RIVERS||path.join(__dirname,'data','rivers.geojson');
   const rivers=(T.riverNames||[]).length?JSON.parse(fs.readFileSync(riverFile,'utf8')).features:[];
+  // Punkte weglassen, die man nicht sieht: höchstens ein Viertel Pixel Abweichung (Karte 960 breit) im engsten Tagesausschnitt, der die Stelle zeigt.
+  // Jeder Punkt wird in jedem Bild der Kamerafahrt neu gezeichnet; für Paris waren es über 30.000, davon viele auf dem Rand des Zuschnitts.
+  const views=T.days.map(d=>{const [cx,cy]=P(d.view[1],d.view[0]),w=d.view[2]*PR.kx*1.3,h=w*700/960;return {x0:cx-w/2,y0:cy-h/2,x1:cx+w/2,y1:cy+h/2,tol:.25*w/960}}),coarse=Math.max(...views.map(v=>v.tol));
+  const tolAt=p=>views.reduce((t,v)=>v.tol<t&&p[0]>=v.x0&&p[0]<=v.x1&&p[1]>=v.y0&&p[1]<=v.y1?v.tol:t,coarse);
+  const thin=(q,[x0,y0],[x1,y1])=>{
+    const on=(a,b)=>[0,1].some(k=>a[k]===b[k]&&(a[k]===[x0,y0][k]||a[k]===[x1,y1][k])),r=[];
+    for(const p of q){const n=r.length;if(n>1&&on(r[n-2],r[n-1])&&on(r[n-1],p)&&on(r[n-2],p))r[n-1]=p;else r.push(p)}
+    if(r.length<5)return r;
+    // Douglas-Peucker auf dem geschlossenen Ring, geteilt am Punkt mit dem größten Abstand zum Anfang
+    const far=r.reduce((b,p,i)=>{const d=Math.hypot(p[0]-r[0][0],p[1]-r[0][1]);return d>b[0]?[d,i]:b},[0,0])[1];
+    const c=[...r,r[0]],tol=c.map(tolAt),keep=new Uint8Array(c.length),todo=[[0,far],[far,c.length-1]];keep[0]=keep[far]=1;
+    while(todo.length){const [a,b]=todo.pop(),[ax,ay]=c[a],dx=c[b][0]-ax,dy=c[b][1]-ay,L=dx*dx+dy*dy;let m=-1,bv=1;
+      for(let i=a+1;i<b;i++){const t=L?cl(((c[i][0]-ax)*dx+(c[i][1]-ay)*dy)/L,0,1):0,v=Math.hypot(c[i][0]-ax-t*dx,c[i][1]-ay-t*dy)/tol[i];if(v>bv){bv=v;m=i}}
+      if(m>0){keep[m]=1;todo.push([a,m],[m,b])}}
+    return r.filter((p,i)=>keep[i])};
   const ringPath=(ring,box,proj,minD)=>{
     const xs=ring.map(c=>c[0]),ys=ring.map(c=>c[1]);
     if(Math.max(...xs)<box[0]||Math.min(...xs)>box[2]||Math.max(...ys)<box[1]||Math.min(...ys)>box[3])return '';
     const out=[];let lx,ly;
     for(const c of ring){const [x,y]=proj(cl(c[0],box[0],box[2]),cl(c[1],box[1],box[3]));
       if(lx===undefined||Math.hypot(x-lx,y-ly)>=minD){out.push([x,y]);lx=x;ly=y}}
-    return out.length>2&&Math.max(...out.map(c=>c[0]))-Math.min(...out.map(c=>c[0]))+Math.max(...out.map(c=>c[1]))-Math.min(...out.map(c=>c[1]))>2.5?steps(out,true):''};
+    return out.length>2&&Math.max(...out.map(c=>c[0]))-Math.min(...out.map(c=>c[0]))+Math.max(...out.map(c=>c[1]))-Math.min(...out.map(c=>c[1]))>2.5?steps(proj===P?thin(out,P(box[0],box[3]),P(box[2],box[1])):out,true):''};
   const landPaths=(box,proj,minD)=>{const res=[];
     for(const f of countries){const polys=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates;let d='';
       for(const p of polys)for(const ring of p)d+=ringPath(ring,box,proj,minD);
