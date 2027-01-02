@@ -75,7 +75,7 @@ function endpreis(T){const f=flights(T);if(!f)return null;
 function year(only){const J=require('./jahr.js');if(!J||!(J.trips||[]).length)return null;
   const part=only&&only.length,Y=part?{...J,trips:J.trips.filter(s=>only.includes(s)),open:'',wish:null}:J;if(!Y.trips.length)return null;
   // parts: Endpreis nach Arten (art der Gruppen in own, Anreise aus flights.js, Gebühren aus nebenkosten.js) für die Übersicht oben im Vergleich
-  const items=Y.trips.map(slug=>{let T;try{T=require('./trips/'+slug+'.js')}catch(e){throw new Error('jahr.js: Reise trips/'+slug+'.js gibt es nicht')}
+  const items=Y.trips.map(slug=>{let T;try{T=require('./trips/'+slug+'.js')}catch(e){if(require('fs').existsSync(require('path').join(__dirname,'trips',slug+'.js')))throw e;throw new Error('jahr.js: Reise trips/'+slug+'.js gibt es nicht')}
     const name=(T.variant?T.variant+': ':'')+T.h1,note=(Y.notes||{})[slug]||'',budget=(Y.budget||{})[slug]||null,soft=(Y.soft||[]).includes(slug),O=T.own?own(T):null;
     const parts={anreise:0,hotel:0,bahn:0,eintritt:0,gebuehr:0};if(O)for(const g of O.groups){if(!(g.art in parts))throw new Error('jahr.js: '+slug+', Gruppe „'+g.label+'“ braucht art (anreise, hotel, bahn oder eintritt)');parts[g.art]+=g.sum}
     const done=x=>{const s=Object.values(x.parts).reduce((a,v)=>a+v,0);if(O&&s!==x.total)throw new Error('jahr.js: '+slug+', die Teile ergeben '+s+' €, der Endpreis ist '+x.total+' €');return x};

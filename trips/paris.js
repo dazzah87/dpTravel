@@ -2,6 +2,11 @@
 // Aufbau wie trips/japan-entschleunigt-herbst.js (own, boxes), aber ohne basis und ohne compare:false: eigene Spalte im Vergleich wie New York. Neu hier: arrival (Kennzahl zur Anreise statt flight) und own.travel
 // (die Anreise steckt in der Rechnung, die Summe ist damit der Endpreis). Kein Eintrag in flights.js, deshalb auch kein Abschnitt aus endBox.
 // Daryl, 02.01.2027: „Der Zoo im Jardin des Plantes und Jardin du Luxembourg erstmal raus“; die Zeit bleibt frei.
+// Beträge der Rechnung unten (own.groups). Der Kasten „Rückreise im Vergleich“ und die Varianten rechnen daraus, damit sie beim Ändern eines Postens nicht veralten.
+const ZUG=410,FLUG=234,KOFFER=66,HOTEL=649,EIFFEL=54,LOUVRE=44,METRO=91;
+// VORORT: alles außer An- und Rückreise und Koffer. FLUGHAFEN: Flughafenticket für das Kind, steckt in METRO und entfällt bei der Rückreise mit der Bahn. MONTAG: Mehrkosten, wenn ihr erst am Montag zum Flughafen fahrt (37 € für alle statt nur der Karte für das Kind)
+const VORORT=HOTEL+EIFFEL+LOUVRE+METRO,FLUGHAFEN=7,MONTAG=30,NACHT=139;
+const tsd=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.')+' €',eur=n=>tsd(Math.round(n)),rund=n=>tsd(Math.round(n/10)*10);
 module.exports={
 variant:'P',
 slug:'paris',url:'https://www.europeansleeper.eu/de/night-train-berlin-paris',stand:'02.01.2027',
@@ -69,18 +74,18 @@ own:{
  },
  groups:[
   {label:'Nachtzug hin',art:'anreise',kurz:'Berlin–Paris im Schlafwagen, Abteil mit drei Betten nur für euch',src:'es',items:[
-   ['Hin am Mittwoch, 17.03.','Schlafwagen „Comfort Standard – Triple“, drei Betten und damit das ganze Abteil für euch drei, 409,97 € im Tarif „Easy Night“ ohne Erstattung, Gepäck inklusive (Stand 02.01.2027)',410]]},
+   ['Hin am Mittwoch, 17.03.','Schlafwagen „Comfort Standard – Triple“, drei Betten und damit das ganze Abteil für euch drei, 409,97 € im Tarif „Easy Night“ ohne Erstattung, Gepäck inklusive (Stand 02.01.2027)',ZUG]]},
   {label:'Rückflug',art:'anreise',kurz:'direkt mit easyJet, Sonntag 19:20, mit einer kleinen Tasche je Person',src:'flug',items:[
-   ['Zurück am Sonntag, 21.03.','easyJet U2 4633, Paris Charles de Gaulle 19:20 bis Berlin BER 21:05, für euch drei zusammen, je Person nur eine kleine Tasche unter dem Sitz (Stand 02.01.2027)',234]]},
+   ['Zurück am Sonntag, 21.03.','easyJet U2 4633, Paris Charles de Gaulle 19:20 bis Berlin BER 21:05, für euch drei zusammen, je Person nur eine kleine Tasche unter dem Sitz (Stand 02.01.2027)',FLUG]]},
   {label:'Ein Koffer im Rückflug',art:'anreise',kurz:'zum Aufgeben, für euch drei zusammen',est:true,items:[
-   ['Koffer zum Aufgeben','Ein Koffer für euch drei. Mit einem Koffer je Person kostet der Flug laut Flugsuche rund 199 € mehr, also rund 66 € je Koffer; den Einzelpreis zeigt easyJet erst in der Buchung',66,null,'flug']]},
+   ['Koffer zum Aufgeben','Ein Koffer für euch drei. Mit einem Koffer je Person kostet der Flug laut Flugsuche rund 199 € mehr, also rund 66 € je Koffer; den Einzelpreis zeigt easyJet erst in der Buchung',KOFFER,null,'flug']]},
   {label:'Hotel, 3 Nächte',art:'hotel',kurz:'ibis Montparnasse, 3 Sterne, Dreibettzimmer mit Frühstück, kostenlos stornierbar bis 17.03.',src:'booking',items:[
-   ['ibis Paris Gare Montparnasse Catalogne','18. bis 21.03., 3 Sterne, 11 Rue du Texel. Dreibettzimmer mit Doppelbett und Schlafsofa, 15 m², für euch drei 649,46 € mit Frühstück, kostenlos stornierbar bis 17.03., mit Steuern. Ohne Frühstück kostet es 561,26 €, das Frühstück für drei Tage also rund 88 €. Booking.com 8,6 von 10 (5.349 Bewertungen). Zur Métro-Linie 13 sind es 3 bis 5 Minuten, nach Montparnasse mit den Linien 4, 6 und 12 rund 500 m; die Linie 4 fährt ohne Umsteigen zum Gare du Nord und zu Notre-Dame, die 6 zum Eiffelturm (eigenes Wissen)',649]]},
+   ['ibis Paris Gare Montparnasse Catalogne','18. bis 21.03., 3 Sterne, 11 Rue du Texel. Dreibettzimmer mit Doppelbett und Schlafsofa, 15 m², für euch drei 649,46 € mit Frühstück, kostenlos stornierbar bis 17.03., mit Steuern. Ohne Frühstück kostet es 561,26 €, das Frühstück für drei Tage also rund 88 €. Booking.com 8,6 von 10 (5.349 Bewertungen). Zur Métro-Linie 13 sind es 3 bis 5 Minuten, nach Montparnasse mit den Linien 4, 6 und 12 rund 500 m; die Linie 4 fährt ohne Umsteigen zum Gare du Nord und zu Notre-Dame, die 6 zum Eiffelturm (eigenes Wissen)',HOTEL]]},
   {label:'Eintritte mit festem Preis',art:'eintritt',kurz:'Eiffelturm bis zur 2. Etage, Louvre',list:true,items:[
-   ['Eiffelturm, Aufzug bis zur 2. Etage','24,10 € je Erwachsenem, 6,20 € für Kinder von 4 bis 11 Jahren, zusammen 54,40 €. Bis zur Spitze wären es 84,80 €, über die Treppe zur 2. Etage 34,40 €',54,null,'eiffel'],
-   ['Louvre','22 € je Erwachsenem mit Wohnsitz in Europa, unter 18 Jahren frei',44,null,'louvre']]},
+   ['Eiffelturm, Aufzug bis zur 2. Etage','24,10 € je Erwachsenem, 6,20 € für Kinder von 4 bis 11 Jahren, zusammen 54,40 €. Bis zur Spitze wären es 84,80 €, über die Treppe zur 2. Etage 34,40 €',EIFFEL,null,'eiffel'],
+   ['Louvre','22 € je Erwachsenem mit Wohnsitz in Europa, unter 18 Jahren frei',LOUVRE,null,'louvre']]},
   {label:'Métro',art:'bahn',kurz:'alle Fahrten in Paris, auch vom Zug und zum Flughafen',est:true,items:[
-   ['Wochenpass und Einzelfahrten','Für euch beide je ein Wochenpass „Navigo Semaine“ auf dem Handy, 33,40 €, gilt Montag bis Sonntag für alle Fahrten, auch zum Flughafen. Für das Kind 11 Einzelfahrten zu 1,30 € (10 im Plan, eine als Reserve), das ermäßigte Flughafenticket für 7,45 € und eine Karte „Navigo Easy“ für 2 € (Preise 2027 laut RATP, Zahl der Fahrten geschätzt)',91,null,'ratp']]}],
+   ['Wochenpass und Einzelfahrten','Für euch beide je ein Wochenpass „Navigo Semaine“ auf dem Handy, 33,40 €, gilt Montag bis Sonntag für alle Fahrten, auch zum Flughafen. Für das Kind 11 Einzelfahrten zu 1,30 € (10 im Plan, eine als Reserve), das ermäßigte Flughafenticket für 7,45 € und eine Karte „Navigo Easy“ für 2 € (Preise 2027 laut RATP, Zahl der Fahrten geschätzt)',METRO,null,'ratp']]}],
  notes:[
   'Zugpreise: Angebote von European Sleeper für genau diese Fahrt und 2 Erwachsene mit einem Kind (4 bis 11 Jahre), abgerufen am 02.01.2027. Sie steigen, je voller der Zug wird. Gerechnet ist „Easy Night“ ohne Erstattung; „Good Night“ mit voller Erstattung bis 30 Tage vorher kostet für euch drei rund 60 € mehr, „Flex Night“ bis 48 Stunden vorher rund 80 € mehr. Für Kinder gelten laut Anbieter die Bedingungen von „Flex Night“.',
   'Flugpreis: Angebot von easyJet für euch drei, über die Flugsuche am 02.01.2027 zweimal abgerufen. Er ändert sich täglich.',
@@ -121,11 +126,11 @@ boxes:[
   src:[['European Sleeper, Buchung','https://booking.europeansleeper.eu/de'],['The Man in Seat 61, European Sleeper Paris–Berlin','https://www.seat61.com/trains-and-routes/european-sleeper-paris-berlin.htm']]},
  {h:'Rückreise im Vergleich',items:[
   'Endpreis der ganzen Reise für euch drei, je nach Rückreise, abgerufen am 02.01.2027. Gewählt habt ihr den Flug am Sonntag um 19:20.',
-  'Flug am Sonntag, 21. März, 19:20 ab Charles de Gaulle mit easyJet, 234 €: 1.579 € mit einem Koffer, 1.513 € nur mit kleinen Taschen. Ankunft am BER um 21:05, kein Urlaubstag am Montag.',
-  'Flug am Sonntag, 21. März, 21:15 ab Charles de Gaulle mit easyJet, 201 €: 1.546 € mit einem Koffer, 1.480 € ohne. Ankunft erst um 22:55.',
-  'Nachtzug am Sonntag, 21. März, 18:06, Schlafwagen, 320 €: 1.592 €, Gepäck inklusive. Ankunft am Montag um 10:00, der Montag kostet einen Urlaubstag. Mit zwei oder mehr Koffern ist er günstiger als der Flug.',
-  'Flug am Montag, 22. März, 8:45 ab Charles de Gaulle mit easyJet, 183 €, dazu eine vierte Hotelnacht für 139 €: rund 1.620 €, mit Koffer rund 1.690 €, das vierte Frühstück nicht gerechnet. Der Abendflug um 18:20 ab Orly mit Transavia, 264 €, schenkt euch einen ganzen Tag mehr: rund 1.700 €, mit Koffer rund 1.770 €.',
-  'ICE am Montag, 22. März, 11:07 ab Gare de l’Est, direkt, an Berlin 18:54: Einen Preis für euren Tag habe ich nicht bekommen. Bei einem unbestätigten Startpreis von 99,99 € je Erwachsenem wären es mit der Hotelnacht mindestens rund 1.610 €, dazu kommt die Fahrkarte für das Kind.',
+  'Flug am Sonntag, 21. März, 19:20 ab Charles de Gaulle mit easyJet, 234 €: '+eur(ZUG+VORORT+FLUG+KOFFER)+' mit einem Koffer, '+eur(ZUG+VORORT+FLUG)+' nur mit kleinen Taschen. Ankunft am BER um 21:05, kein Urlaubstag am Montag.',
+  'Flug am Sonntag, 21. März, 21:15 ab Charles de Gaulle mit easyJet, 201 €: '+eur(ZUG+VORORT+201+KOFFER)+' mit einem Koffer, '+eur(ZUG+VORORT+201)+' ohne. Ankunft erst um 22:55.',
+  'Nachtzug am Sonntag, 21. März, 18:06, Schlafwagen, 320 €: '+eur(ZUG+VORORT-FLUGHAFEN+320)+', Gepäck inklusive. Ankunft am Montag um 10:00, der Montag kostet einen Urlaubstag. Mit zwei oder mehr Koffern ist er günstiger als der Flug.',
+  'Flug am Montag, 22. März, 8:45 ab Charles de Gaulle mit easyJet, 183 €, dazu eine vierte Hotelnacht für 139 €: rund '+rund(ZUG+VORORT+183+NACHT+MONTAG)+', mit Koffer rund '+rund(ZUG+VORORT+183+NACHT+MONTAG+KOFFER)+', das vierte Frühstück nicht gerechnet. Der Abendflug um 18:20 ab Orly mit Transavia, 264 €, schenkt euch einen ganzen Tag mehr: rund '+rund(ZUG+VORORT+264+NACHT+MONTAG)+', mit Koffer rund '+rund(ZUG+VORORT+264+NACHT+MONTAG+KOFFER)+'.',
+  'ICE am Montag, 22. März, 11:07 ab Gare de l’Est, direkt, an Berlin 18:54: Einen Preis für euren Tag habe ich nicht bekommen. Bei einem unbestätigten Startpreis von 99,99 € je Erwachsenem wären es mit der Hotelnacht mindestens rund '+rund(ZUG+VORORT-FLUGHAFEN+200+NACHT)+', dazu kommt die Fahrkarte für das Kind.',
   'So gerechnet: ein Koffer rund 66 € (aus der Flugsuche abgeleitet, nicht einzeln geprüft). Am Sonntag schließt der Wochenpass den Flughafen ein; am Montag ist er abgelaufen, dann kostet die Fahrt zum Flughafen 37 €. Der Weg vom BER nach Hause ist nicht gerechnet.'],
   src:[['LetsFG, Flugsuche Paris–Berlin','https://letsfg.co/'],['RATP, Flughafenticket 14,90 €, ermäßigt 7,45 €','https://www.bonjour-ratp.fr/en/actualites/articles/tarifs-forfaits-navigo-tickets-2027/'],['Pixidia, Direktzug Berlin–Paris ab 13.12.2026','https://pixidia.com/de/direktzug-berlin-paris-13-dezember-2026/']]},
  {h:'Touren und Tickets zum Dazubuchen',items:[
@@ -144,8 +149,8 @@ boxes:[
   'Beste Lage und höchste Bewertung: Hotel Malte Astotel zwischen Louvre und Palais Royal, 4 Sterne (9,2 aus 944), 1.576 € ohne Frühstück.'],
   src:[['Booking.com','https://www.booking.com/'],['Booking.com: Hotel Malte Astotel','https://www.booking.com/hotel/fr/malteopera.html']]},
  {h:'Varianten',items:[
-  'Ganz im Zeitraum, 19. bis 24. März: Freitagabend hin, Dienstagabend zurück, beides im Nachtzug, ebenfalls vier Tage und drei Hotelnächte. Auf der Hinfahrt gibt es keinen Schlafwagen mehr; im eigenen Liegewagenabteil kostet der Zug 739,98 € und die ganze Reise rund 1.600 €. Ankunft in Paris erst um 11:45, und dienstags ist der Louvre zu.',
-  'Mitte April, 14. bis 19. April: im Mittel 17 Grad, Nachtzug hin und zurück im eigenen Liegewagenabteil 949,98 €, bei gleichem Hotelpreis zusammen rund 1.810 €.',
+  'Ganz im Zeitraum, 19. bis 24. März: Freitagabend hin, Dienstagabend zurück, beides im Nachtzug, ebenfalls vier Tage und drei Hotelnächte. Auf der Hinfahrt gibt es keinen Schlafwagen mehr; im eigenen Liegewagenabteil kostet der Zug 739,98 € und die ganze Reise rund '+rund(VORORT-FLUGHAFEN+740)+'. Ankunft in Paris erst um 11:45, und dienstags ist der Louvre zu.',
+  'Mitte April, 14. bis 19. April: im Mittel 17 Grad, Nachtzug hin und zurück im eigenen Liegewagenabteil 949,98 €, bei gleichem Hotelpreis zusammen rund '+rund(VORORT-FLUGHAFEN+950)+'.',
   'Disneyland Paris statt Louvre und Montmartre: mit der RER A rund 40 Minuten ab Châtelet. Ein voller Tag und teuer; Preise habe ich nicht gesucht.',
   'Versailles als halber Tag: Schloss und vor allem der Park mit Booten und Rädern, mit der RER C rund 40 Minuten. Montags ist das Schloss zu (eigenes Wissen), das trifft euch nicht.',
   'Ein Apartment mit Küche statt Hotel: Das Aparthotel Adagio Montmartre ist bei Google mit 4,4 von 5 bewertet (1.199 Bewertungen) und liegt weiter vom Zentrum; den Preis für März habe ich nicht abgerufen (im Juli 911 €).']}

@@ -272,8 +272,9 @@ async function startShow(){try{await stage.requestFullscreen()}catch{if(stage.sh
  showing(true);playing=!reduce;go(0);if(reduce){e=dur(DAYS[0]);aim(DAYS[0].vb);frame(0,e)}run();label()}
 showBtn.onclick=()=>stage.classList.contains('show')?endShow():startShow();
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)endShow()});
-addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
- if(ev.key==='Escape'){endShow();return}
+// Esc zuerst: beendet die Präsentation auch, wenn gerade ein Link den Fokus hat
+addEventListener('keydown',ev=>{if(ev.key==='Escape'){endShow();return}
+ if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
  if(ev.key==='p'||ev.key==='P'){showBtn.click();return}
  const onCtl=ev.target.closest&&ev.target.closest('button,summary,[role=switch]');
  if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
@@ -330,8 +331,9 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  calc.addEventListener('input',upd);
  // Eingaben außerhalb von 0 bis 9 beim Verlassen des Feldes sichtbar berichtigen
  calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
-// Drucken: Gesamtroute zeigen
-addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>{d.open=true});playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
+// Drucken: Gesamtroute zeigen und alles aufklappen; danach zurück zum Tag und zu den Abschnitten von vorher
+let printed=null;addEventListener('afterprint',()=>{if(!printed)return;const {day,shut}=printed;printed=null;shut.forEach(d=>{d.open=false});if(day!==FIN)go(day,true)});
+addEventListener('beforeprint',()=>{const shut=[...document.querySelectorAll('details:not([open])')];printed=printed||{day:cur,shut};shut.forEach(d=>{d.open=true});playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
 if(self.ResizeObserver){new ResizeObserver(()=>movePill(false)).observe(line);const ro=new ResizeObserver(()=>{measure();setVB(vbNow)});ro.observe(svg);ro.observe(miniBox)}
 
 // Schalter der Tageskarte und Sprünge in eingeklappte Abschnitte: der Abschnitt klappt auf, bevor die Seite hinrollt

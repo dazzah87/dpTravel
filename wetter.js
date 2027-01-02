@@ -27,7 +27,6 @@ module.exports={
     {t:'Die Werte sind Mittel für den ganzen Oktober. Der Monat ist in Tokio regenreich; ein Teil davon kommt von Taifunen und ihren Ausläufern. Für Hakone (Tag 5 und 6) habe ich keine Messreihe; in den Bergen dort ist es einige Grad kühler als in Tokio (eigenes Wissen).'},
     {t:'Taifune: Im Mittel der Jahre 1991 bis 2020 nähern sich im Oktober 1,7 Taifune Japan, 0,9 davon den Hauptinseln, 0,3 ziehen an Land. Im September sind es 3,3, 1,9 und 1,0.',src:'jmaTc'},
     {t:'Das Herbstlaub färbt sich Mitte Oktober erst in den Bergen; Tokio und Kyoto sind in der zweiten Novemberhälfte so weit.',src:'koyo'}]},
-  // Eigenständiger Entwurf: New York 05.05.–13.05., Werte für Mai
   // Werte von der Paris-Seite (trips/paris.js, Kasten zum Termin) übernommen, dort auf ganze Grad gerundet
   paris:{
    month:'März',season:'Vorfrühling, kühl',
@@ -35,6 +34,7 @@ module.exports={
     {n:'Paris, Parc Montsouris',days:'Tag 1 bis 4',hi:13,lo:6,mm:45,rd:10,src:'par'}],
    notes:[
     {t:'Die Werte sind auf ganze Grad gerundet, wie auf der Seite der Reise. Im März scheint die Sonne in Paris rund 135 Stunden.'}]},
+  // Eigenständiger Entwurf: New York 06.05.–13.05., Werte für Mai
   'new-york':{
    month:'Mai',season:'Frühling, warm',
    stations:[

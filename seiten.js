@@ -18,4 +18,5 @@ for(const t of trips){const T=require('./trips/'+t+'.js');fs.copyFileSync(dir('o
 fs.copyFileSync(dir('out/vergleich/index.html'),dir('export/Reisevergleich.html'));done.push('Reisevergleich.html');
 // Beim vollständigen Bau fliegen Seiten entfernter Reisen aus export/, damit dort nichts Veraltetes liegen bleibt.
 if(!want.length)for(const f of fs.readdirSync(dir('export')))if(f.endsWith('.html')&&!done.includes(f)){fs.unlinkSync(dir('export/'+f));console.log('Entfernt, weil die Reise nicht mehr existiert: export/'+f)}
+if(want.length)console.warn('\nHinweis: export/Reisevergleich.html zeigt jetzt nur '+trips.join(', ')+'. Vor dem Einchecken `npm run seiten` ohne Angabe laufen lassen.');
 console.log('\nFertig. In export/ liegen:\n'+done.map(f=>'  '+f).join('\n')+'\nZum Ansehen export/Reisevergleich.html im Browser öffnen.');
