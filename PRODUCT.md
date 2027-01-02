@@ -26,7 +26,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 
 - Ablauf bei einem neuen Link: Seite des Anbieters auslesen, `trips/<reise>.js` anlegen, bauen, Flüge in `flights.js` eintragen, Vergleich neu bauen.
 - Jede Seite ist eine einzige HTML-Datei. Die fertigen Seiten liegen in `export/`.
-- Reisejahr 2027 (`jahr.js`), drei eigene Entwürfe ohne Veranstalter, alles ohne Essen gerechnet, gebucht ist nichts: E Paris im Nachtzug (10.03.–15.03.2027), D New York im Frühjahr (27.04.–04.05.2027) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Der Vergleich zeigt beim Öffnen diese drei und nennt ihre Summe.
+- Reisejahr 2027 (`jahr.js`), drei eigene Entwürfe ohne Veranstalter, alles ohne Essen gerechnet, gebucht ist nichts: E Paris im Nachtzug (17.03.–22.03.2027), D New York im Frühjahr (27.04.–04.05.2027) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Der Vergleich zeigt beim Öffnen diese drei und nennt ihre Summe.
 - Weiter im Vergleich einblendbar: zwei Reisen von familien-reisen.com, B Bali und C Japan (12 Tage, Osterferien 2027), jeweils mit der selbst gebuchten Fassung (B1, C1), dazu der eigene Entwurf B2 Bali entschleunigt. B2 und C3 stehen als Spalte neben ihrer Reise, D und E sind eigene Spalten.
 - Herausgenommen hat Daryl: die frühere Variante C (Vietnam for family Summer) am 30.12.2026, am 31.12.2026 A (Laos & Vietnam, mit A1), die 10-Tage-Japan-Reise und C2 (Japan entschleunigt zu Ostern). Die Buchstaben der übrigen Reisen bleiben.
 
