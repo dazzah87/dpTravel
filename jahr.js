@@ -5,7 +5,7 @@
 module.exports={
  label:'Reisejahr 2027',
  trips:['paris','new-york','japan-entschleunigt-herbst'],
- // Daryl hat am 31.12.2026 für Paris die Fassung Mittwoch bis Montag (10.–15.03.2027) gewählt; gebucht ist nichts.
+ // Daryl hat am 31.12.2026 für Paris die Fassung Mittwoch bis Montag (10.–15.03.2027) gewählt, am 02.01.2027 den 10.03. ausgeschlossen; danach den 17.–22.03. gewählt, gebucht ist nichts.
  notes:{},
  // Obergrenzen je Reise ohne Essen (Daryl, 02.01.2027): „5.000 new york, japan 7000 wäre glaub ich ok mit allem drum und dran“, Paris „für unter 1500“. Zusammen „unter 12 000 euro wäre super“ (wish).
  budget:{paris:1500,'new-york':5000,'japan-entschleunigt-herbst':7000},wish:12000
