@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-31T08:02:59Z",
+  "generatedAt": "2027-01-02T13:16:14Z",
   "title": "Design System: dpTravel",
   "extensions": {
     "colorMeta": {
@@ -430,6 +430,36 @@
         "name": "hint-dur",
         "value": "250ms",
         "purpose": "Hinweis zur Reisegruppe fährt aus; nach 5 Sekunden von selbst wieder ein."
+      },
+      {
+        "name": "sight-draw",
+        "value": "1100ms",
+        "purpose": "Wahrzeichen zeichnet sich über seinem Ort, sobald die Route ihn erreicht; Linie in Tinte, Fläche in Kartenblatt."
+      },
+      {
+        "name": "night-dur",
+        "value": "500ms",
+        "purpose": "Kartengrund wird bei Nachtfahrten dunkel, oben links ein Mond; Namen und Route bleiben lesbar."
+      },
+      {
+        "name": "year-count",
+        "value": "900ms",
+        "purpose": "Beträge in „Reisejahr auf einen Blick“ zählen beim Öffnen einmal hoch."
+      },
+      {
+        "name": "year-bars",
+        "value": "800ms",
+        "purpose": "Balken darunter wachsen mit, 45ms Versatz."
+      },
+      {
+        "name": "kurz-bars",
+        "value": "500ms",
+        "purpose": "Balken der Kurzfassung wachsen beim ersten Blick, 40ms Versatz."
+      },
+      {
+        "name": "fold-arrow",
+        "value": "250ms",
+        "purpose": "Pfeil der Klappabschnitte dreht sich."
       }
     ],
     "breakpoints": [
@@ -478,7 +508,7 @@
       "refersTo": "day-card",
       "description": "Ein Reisetag: Nummer, Ort, Titel, Programm.",
       "html": "<article class=\"ds-daycard\"><div class=\"ds-top\"><div class=\"ds-daynum\"><b>3</b><span>Tag von 13</span></div><span class=\"ds-land\">Japan</span></div><p class=\"ds-where\"><span>Kyoto</span></p><h2 class=\"ds-dtitle\">Tempel und Bambuswald</h2><ul class=\"ds-list\"><li>Stadtrundgang</li><li>Teezeremonie</li></ul></article>",
-      "css": ".ds-daycard{font-family:Figtree,system-ui,sans-serif;background:#fbfcf9;color:#16302b;border:1px solid #c7d3c6;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;max-width:360px;line-height:1.55}.ds-top{display:flex;justify-content:space-between;align-items:flex-start}.ds-daynum{display:flex;align-items:baseline;gap:10px;font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;color:#c2410c;font-weight:700}.ds-daynum b{font-size:1.5rem;line-height:.9}.ds-daynum span{letter-spacing:.08em;text-transform:uppercase}.ds-land{border:1px solid #c7d3c6;border-radius:999px;padding:3px 12px;font-size:.875rem;font-weight:700}.ds-where{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-weight:700;font-size:2rem;line-height:1.15;margin:0}.ds-where span{background:linear-gradient(transparent 58%,color-mix(in srgb,#e08a1e 55%,transparent) 58%);padding:0 .12em}.ds-dtitle{font-size:1.2rem;font-weight:600;color:#4f635d;margin:-8px 0 0}.ds-list{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}.ds-list li::marker{color:#e08a1e}"
+      "css": ".ds-daycard{font-family:Figtree,system-ui,sans-serif;background:#fbfcf9;color:#16302b;border:1px solid #c7d3c6;border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:14px;max-width:360px;line-height:1.55}.ds-top{display:flex;justify-content:space-between;align-items:flex-start}.ds-daynum{display:flex;align-items:baseline;gap:10px;font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;color:#c2410c;font-weight:700}.ds-daynum b{font-size:1.5rem;line-height:.9}.ds-daynum span{letter-spacing:.08em;text-transform:uppercase}.ds-land{border:1px solid #c7d3c6;border-radius:999px;padding:3px 12px;font-size:.875rem;font-weight:700}.ds-where{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-weight:700;font-size:2rem;line-height:1.15;margin:0}.ds-where span{background:linear-gradient(transparent 58%,color-mix(in srgb,#e08a1e 55%,transparent) 58%);padding:0 .12em}.ds-dtitle{font-size:1.125rem;font-weight:600;color:#4f635d;margin:-8px 0 0}.ds-list{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:8px}.ds-list li::marker{color:#e08a1e}"
     },
     {
       "name": "Chip",
@@ -497,34 +527,41 @@
       "css": ".ds-tag{font-family:Figtree,system-ui,sans-serif;display:inline-block;border-radius:999px;padding:2px 10px;font-size:.875rem;font-weight:600;color:#16302b;background:color-mix(in srgb,#7fb6c4 28%,transparent)}.ds-warn{background:color-mix(in srgb,#c2410c 22%,transparent)}"
     },
     {
-      "name": "Kennzahl-Kachel",
-      "kind": "custom",
-      "refersTo": "tile",
-      "description": "Große Zahl über einer Beschriftung.",
-      "html": "<div class=\"ds-tile\"><b>14</b><span>Nächte</span></div>",
-      "css": ".ds-tile{font-family:Figtree,system-ui,sans-serif;border:1px solid #c7d3c6;border-radius:10px;padding:10px 12px;display:inline-flex;flex-direction:column;gap:2px;min-width:132px;color:#16302b;background:#fbfcf9}.ds-tile b{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.ds-tile span{font-size:.875rem;color:#4f635d}"
-    },
-    {
       "name": "Eingabefeld",
       "kind": "input",
       "refersTo": "input",
       "description": "Felder im Preisrechner und für die Reisegruppe; Auswahlfelder mit eigenem Pfeil.",
       "html": "<label class=\"ds-field\">Erwachsene<input class=\"ds-input\" type=\"number\" value=\"2\"></label> <label class=\"ds-field\">Reisezeit<select class=\"ds-input ds-select\"><option>Sommerferien</option><option>Nebensaison</option></select></label>",
-      "css": ".ds-field{font-family:Figtree,system-ui,sans-serif;display:inline-flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:#4f635d}.ds-input{font:inherit;font-size:1.0625rem;color:#16302b;background:#eef2ec;border:1px solid #c7d3c6;border-radius:8px;padding:7px 8px;min-height:40px;width:4.6rem;font-variant-numeric:tabular-nums}.ds-input:hover{border-color:#4f635d}.ds-input:focus-visible{outline:3px solid #c2410c;outline-offset:2px}.ds-select{width:auto;appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#4f635d 50%),linear-gradient(135deg,#4f635d 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}"
+      "css": ".ds-field{font-family:Figtree,system-ui,sans-serif;display:inline-flex;flex-direction:column;gap:3px;font-size:.875rem;font-weight:600;color:#4f635d}.ds-input{font:inherit;font-size:1.0625rem;color:#16302b;background:#eef2ec;border:1px solid #4f635d;border-radius:8px;padding:7px 8px;min-height:40px;width:4.6rem;font-variant-numeric:tabular-nums}.ds-input:focus-visible{outline:3px solid #c2410c;outline-offset:2px}.ds-select{width:auto;appearance:none;-webkit-appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,#4f635d 50%),linear-gradient(135deg,#4f635d 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat}"
     },
     {
       "name": "Summenblock der Preistabelle",
       "kind": "custom",
-      "description": "Preistabelle im Vergleich: Endpreis als Summenzeile, darunter ein eigener Block für feste Nebenkosten (Einreise und Visa) mit zweiter, leiserer Summe.",
-      "html": "<table class=\"ds-pt\"><tbody><tr><th>Reisepreis</th><td>6.557 €</td></tr><tr><th>Flüge, günstigste</th><td>5.040 €</td></tr><tr class=\"ds-pt-end\"><th>Endpreis</th><td>11.597 €</td></tr></tbody><tbody><tr class=\"ds-pt-head\"><th colspan=\"2\">Dazu kommen: feste Nebenkosten<span class=\"ds-pt-tag\">nicht im Endpreis oben</span></th></tr><tr><th>Einreise und Visa</th><td>141 €<span class=\"ds-pt-legs\">3 × 47 €</span></td></tr><tr class=\"ds-pt-sum\"><th>Endpreis mit Einreise und Visa</th><td>11.738 €</td></tr></tbody></table>",
+      "description": "Preistabelle im Vergleich: „Reise und Flüge“ als Summenzeile, darunter ein eigener Block für Einreise und Visa mit dem Endpreis. „Endpreis“ heißt nur die Summe mit Einreise und Visa.",
+      "html": "<table class=\"ds-pt\"><tbody><tr><th>Reisepreis</th><td>6.557 €</td></tr><tr><th>Flüge, günstigste</th><td>5.040 €</td></tr><tr class=\"ds-pt-end\"><th>Reise und Flüge</th><td>11.597 €</td></tr></tbody><tbody><tr class=\"ds-pt-head\"><th colspan=\"2\">Dazu kommen: feste Nebenkosten<span class=\"ds-pt-tag\">nicht in „Reise und Flüge“</span></th></tr><tr><th>Einreise und Visa</th><td>141 €<span class=\"ds-pt-legs\">3 × 47 €</span></td></tr><tr class=\"ds-pt-sum\"><th>Endpreis</th><td>11.738 €</td></tr></tbody></table>",
       "css": ".ds-pt{border-collapse:collapse;width:100%;font-family:Figtree,system-ui,sans-serif;font-size:1rem;color:#16302b;font-variant-numeric:tabular-nums}.ds-pt th,.ds-pt td{padding:11px 10px;border-bottom:1px solid #c7d3c6;text-align:left;vertical-align:top}.ds-pt th{color:#4f635d;font-weight:600;width:40%}.ds-pt-end>*{border-top:2px solid #16302b;border-bottom-color:transparent;padding-top:14px;padding-bottom:14px}.ds-pt .ds-pt-end th{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.125rem;font-weight:700;color:#16302b}.ds-pt-end td{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.5rem;font-weight:700}.ds-pt .ds-pt-head th{width:auto;padding:34px 10px 8px;font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.125rem;font-weight:700;color:#16302b}.ds-pt-tag{margin-left:10px;font-family:Figtree,system-ui,sans-serif;font-size:.875rem;font-weight:600;color:#4f635d}.ds-pt-est{font-size:.875rem;font-weight:400;color:#4f635d;font-style:italic;font-family:Figtree,system-ui,sans-serif}.ds-pt-legs{display:block;font-size:.875rem;color:#4f635d;margin-top:3px}.ds-pt .ds-pt-sum th{color:#16302b;font-weight:700}.ds-pt-sum td{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.3rem;font-weight:700}"
     },
     {
-      "name": "Wettertabelle",
+      "name": "Kurzfassung",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Steht auf der Reiseseite direkt unter der Karte: Endpreis in Posten mit Balken im Verhältnis zum größten Posten, Summe darunter. Beträge sind Beispiele.",
+      "html": "<section class=\"ds-kurz\"><h2>Endpreis</h2><ul><li style=\"--w:1\"><span>Flug</span><b>1.950 €</b><i></i><span class=\"ds-sub\">direkt, für euch drei</span></li><li style=\"--w:.6\"><span>Hotel <em class=\"ds-est\">geschätzt</em></span><b>1.170 €</b><i></i><span class=\"ds-sub\">6 Nächte, ohne Frühstück</span></li></ul><p class=\"ds-ksum\"><span>Endpreis</span><b>3.120 €</b></p></section>",
+      "css": ".ds-kurz{font-family:Figtree,system-ui,sans-serif;background:#fbfcf9;color:#16302b;border:1px solid #c7d3c6;border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:12px;max-width:420px;line-height:1.55}.ds-kurz h2{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.3rem;line-height:1.1;margin:0}.ds-kurz ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}.ds-kurz li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:1rem}.ds-kurz b{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.ds-kurz i{grid-column:1/-1;height:6px;border-radius:4px;background:color-mix(in srgb,#16302b 9%,transparent)}.ds-kurz i::after{content:'';display:block;height:100%;width:calc(var(--w,0)*100%);min-width:6px;border-radius:4px;background:#4f635d;transition:width 500ms cubic-bezier(0.22,1,0.36,1)}.ds-sub{grid-column:1/-1;font-size:.875rem;color:#4f635d}.ds-est{font-style:normal;border:1px solid #c7d3c6;border-radius:999px;padding:0 8px;font-size:.875rem;font-weight:600;color:#4f635d}.ds-ksum{margin:2px 0 0;padding-top:12px;border-top:2px solid #16302b;display:flex;align-items:baseline;justify-content:space-between;gap:12px}.ds-ksum span{font-size:1.125rem;font-weight:700}.ds-ksum b{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.1}@media (prefers-reduced-motion:reduce){.ds-kurz i::after{transition:none}}"
+    },
+    {
+      "name": "Klappabschnitt",
       "kind": "custom",
-      "description": "Wetter im Reisemonat je Station im Vergleich: Temperatur, Regenmenge und Regentage, Orte ohne eigene Messreihe mit Sternchen.",
-      "html": "<table class=\"ds-wt\"><thead><tr><th>Station</th><th>Tag / Nacht</th><th>Regen</th><th>Regentage</th></tr></thead><tbody><tr><th>Ubud<span class=\"ds-wt-days\">Tag 5 bis 8</span></th><td>27 / 22 °C</td><td>63 mm</td><td>11</td></tr><tr><th>Sanur<sup>*</sup><span class=\"ds-wt-days\">Tag 11 bis 13</span></th><td>29 / 24 °C</td><td>30 mm</td><td>3</td></tr></tbody></table>",
-      "css": ".ds-wt{border-collapse:collapse;width:100%;font-family:Figtree,system-ui,sans-serif;font-size:1rem;color:#16302b;font-variant-numeric:tabular-nums}.ds-wt th,.ds-wt td{padding:8px 10px 8px 0;border-bottom:1px solid #c7d3c6;text-align:left;vertical-align:top}.ds-wt thead th{font-size:.875rem;font-weight:600;color:#4f635d}.ds-wt tbody th{font-weight:600}.ds-wt td{white-space:nowrap}.ds-wt-days{display:block;font-size:.875rem;font-weight:400;color:#4f635d;margin-top:3px}.ds-wt sup{font-size:.875rem;line-height:0}"
+      "description": "Abschnitte unter „Zum Nachlesen“ auf der Reiseseite. Fließtext steht nur hier.",
+      "html": "<details class=\"ds-fold\"><summary>Alle Tage und Unterkünfte</summary><p>Der Text erscheint erst nach dem Aufklappen.</p></details>",
+      "css": ".ds-fold{font-family:Figtree,system-ui,sans-serif;color:#16302b;border-top:1px solid #c7d3c6;line-height:1.55}.ds-fold summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;min-height:48px;box-sizing:border-box;font-size:1.0625rem;font-weight:600;list-style:none;cursor:pointer}.ds-fold summary::-webkit-details-marker{display:none}.ds-fold summary::after{content:'';flex:none;width:9px;height:9px;margin:0 6px 4px;border-right:2px solid #4f635d;border-bottom:2px solid #4f635d;rotate:45deg;transition:rotate 250ms cubic-bezier(0.22,1,0.36,1)}.ds-fold[open] summary::after{rotate:225deg;margin-bottom:-4px}.ds-fold summary:hover{color:#c2410c}.ds-fold summary:focus-visible{outline:3px solid #c2410c;outline-offset:2px}.ds-fold p{margin:0 0 14px;font-size:1rem}@media (prefers-reduced-motion:reduce){.ds-fold summary::after{transition:none}}"
+    },
+    {
+      "name": "Reisejahr auf einen Blick",
+      "kind": "custom",
+      "description": "Erste Karte im Vergleich: je Reise eine Spalte, rechts „Zusammen“ leicht getönt, Balken im Anteil am größten Posten aller Reisen. Beträge sind Beispiele.",
+      "html": "<table class=\"ds-year\"><thead><tr><td></td><th>Paris</th><th>Japan</th><th>Zusammen</th></tr></thead><tbody><tr><th>Anreise</th><td><b>600 €</b><i style=\"--w:0.3\"></i><span>Nachtzug</span></td><td><b>2.000 €</b><i style=\"--w:1\"></i><span>Flug</span></td><td><b>2.600 €</b></td></tr><tr class=\"ds-year-end\"><th>Endpreis</th><td><b>600 €</b></td><td><b>2.000 €</b></td><td><b>2.600 €</b></td></tr></tbody></table>",
+      "css": ".ds-year{border-collapse:collapse;table-layout:fixed;width:100%;font-family:Figtree,system-ui,sans-serif;font-size:1rem;color:#16302b;background:#fbfcf9;font-variant-numeric:tabular-nums}.ds-year th,.ds-year td{padding:9px 10px;border-bottom:1px solid #c7d3c6;text-align:left;vertical-align:top}.ds-year thead th{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.0625rem}.ds-year tbody th{color:#4f635d;font-weight:600}.ds-year b{font-size:1.125rem;font-weight:700}.ds-year span{display:block;font-size:.875rem;color:#4f635d;margin-top:2px}.ds-year i{display:block;height:6px;max-width:220px;margin:5px 0 4px}.ds-year i::before{content:'';display:block;height:100%;width:calc(var(--w)*100%);min-width:6px;border-radius:4px;background:#4f635d;transform-origin:left;animation:ds-yb 800ms cubic-bezier(0.22,1,0.36,1) backwards}@keyframes ds-yb{from{transform:scaleX(0)}}.ds-year th:last-child,.ds-year td:last-child{background:color-mix(in srgb,#16302b 4%,#fbfcf9)}.ds-year .ds-year-end>*{border-top:2px solid #16302b;border-bottom-color:transparent}.ds-year .ds-year-end th{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.125rem;font-weight:700;color:#16302b}.ds-year .ds-year-end b{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;font-size:1.5rem}@media (prefers-reduced-motion:reduce){.ds-year i::before{animation:none}}"
     }
   ],
   "narrative": {
@@ -606,6 +643,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "0195cf42f89d93af6dfec0064511f19e2013178c6eead86da1b4c24892291500"
+    "digest": "4cd387c4ef8e3798fce3019050ed573ea07d3afdbe27bfc2302908cbcf2fdfa7"
   }
 }
