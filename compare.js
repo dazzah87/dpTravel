@@ -316,11 +316,13 @@ const yearBox=!Y?'':(()=>{const I=Y.items,key=x=>(x.T.variant||x.name.slice(0,1)
  // Stand der Preise: die Tage, an denen Rechnungen und Flüge der drei Reisen geprüft wurden
  const day=s=>s.split('.').reverse().join(''),asof=[...new Set(I.flatMap(x=>[x.T.own&&x.T.own.asOf,x.f&&x.f.asOf]).filter(Boolean))].sort((a,b)=>day(a)<day(b)?-1:1);
  const arts=[['anreise','Flug oder Nachtzug',x=>esc(via(x))],['hotel','Hotels',hotels],['bahn','Bahn und Nahverkehr',was('bahn')],['eintritt','Eintritte',was('eintritt')],['gebuehr','Einreise',x=>x.parts.gebuehr?'ESTA':'']];
- const cell=(k,v,s,cls)=>'<td data-k="'+esc(k)+'"'+(cls?' class="'+cls+'"':'')+'><b>'+v+'</b>'+(s?'<span class="ys">'+s+'</span>':'')+'</td>';
+ // w: Anteil am größten Posten der drei Reisen, als Balken unter dem Betrag
+ const top=Math.max(...I.flatMap(x=>Object.values(x.parts)));
+ const cell=(k,v,s,cls,w)=>'<td data-k="'+esc(k)+'"'+(cls?' class="'+cls+'"':'')+'><b>'+v+'</b>'+(w?'<i class="yb" style="--w:'+w.toFixed(3)+'" aria-hidden="true"></i>':'')+(s?'<span class="ys">'+s+'</span>':'')+'</td>';
  const bud=I.every(x=>x.budget)?I.reduce((a,x)=>a+x.budget,0):0,left=(t,b)=>t<=b?'bleiben '+M.eur(b-t):M.eur(t-b)+' darüber';
  return '<section class="box" id="jahr"><h2>'+esc(Y.label)+' auf einen Blick</h2><p class="sub">Eure drei Reisen mit allem außer Essen, für '+esc(M.partyLabel)+'. Gebucht ist nichts.</p><div class="tablewrap"><table class="year" style="--n:'+(I.length+1)+'"><thead><tr><td class="corner"></td>'+
   I.map(x=>'<th scope="col" data-k="'+esc(key(x))+'"><a class="pg" href="'+esc(pageOf(x.T))+'">'+esc(x.T.h1)+'</a><span class="tag">'+esc(x.dates)+'</span></th>').join('')+'<th scope="col" data-k="Σ">Zusammen</th></tr></thead><tbody>'+
-  arts.map(([k,l,s])=>'<tr><th scope="row">'+l+'</th>'+I.map(x=>cell(key(x),x.parts[k]?M.eur(x.parts[k]):'–',x.parts[k]?s(x):'')).join('')+cell('Σ',M.eur(sum(k)),'')+'</tr>').join('')+
+  arts.map(([k,l,s])=>'<tr><th scope="row">'+l+'</th>'+I.map(x=>cell(key(x),x.parts[k]?M.eur(x.parts[k]):'–',x.parts[k]?s(x):'','',x.parts[k]/top)).join('')+cell('Σ',M.eur(sum(k)),'')+'</tr>').join('')+
   '<tr class="end"><th scope="row">Endpreis</th>'+I.map(x=>cell(key(x),M.eur(x.total),'')).join('')+cell('Σ',M.eur(Y.total),'')+'</tr>'+
   (bud?'<tr class="bud"><th scope="row">Euer Rahmen</th>'+I.map(x=>cell(key(x),M.eur(x.budget),x.soft?'zur Orientierung':left(x.total,x.budget))).join('')+cell('Σ',M.eur(bud),left(Y.total,bud)+(Y.wish&&Y.total>Y.wish?'<br>'+M.eur(Y.total-Y.wish)+' über dem Wunsch von '+M.eur(Y.wish):''))+'</tr>':'')+
   '</tbody></table></div>'+(Y.open?'<p class="small">'+esc(Y.open)+'. Die Summe steigt dann entsprechend.</p>':'')+
@@ -393,7 +395,10 @@ dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-betw
 .dsum dd,.pr{white-space:nowrap;font-variant-numeric:tabular-nums}.dsum dt .est{display:inline}
 .tot{font-weight:700;border-top:1px solid var(--muted);padding-top:5px}
 /* Reisejahr: die Rechnung aller Reisen, oben im Vergleich */
-table.year{table-layout:fixed}table.year td.corner{width:160px}table.year thead th:last-child{width:180px}table.year th,table.year td{padding-top:9px;padding-bottom:9px}table.year tr.end>*{padding-bottom:6px}.nw{white-space:nowrap}table.year tbody b{font-size:1.125rem;font-weight:700}table.year .ys{display:block;font-family:var(--body);font-size:.875rem;font-weight:400;color:var(--muted);margin-top:2px}table.year .yh{display:block}table.year .yh+.yh{margin-top:2px}table.year tr.end b{font-size:inherit}table.year th:last-child,table.year td:last-child{background:color-mix(in srgb,var(--ink) 4%,var(--card))}table.year tr.bud>*{border-bottom:0}table.year tr.bud b{font-size:1rem}
+/* Balken unter jedem Posten, wie in der Kurzfassung der Einzelseiten */
+.yb{display:block;height:6px;max-width:220px;margin:5px 0 4px}.yb::before{content:"";display:block;height:100%;width:calc(var(--w)*100%);min-width:6px;border-radius:4px;background:var(--muted);transform-origin:left}
+@media (prefers-reduced-motion:no-preference){.yb::before{animation:yb .8s cubic-bezier(.22,1,.36,1) calc(var(--i,0)*45ms) backwards}}@keyframes yb{from{transform:scaleX(0)}}
+table.year b{font-variant-numeric:tabular-nums}table.year{table-layout:fixed}table.year td.corner{width:160px}table.year thead th:last-child{width:180px}table.year th,table.year td{padding-top:9px;padding-bottom:9px}table.year tr.end>*{padding-bottom:6px}.nw{white-space:nowrap}table.year tbody b{font-size:1.125rem;font-weight:700}table.year .ys{display:block;font-family:var(--body);font-size:.875rem;font-weight:400;color:var(--muted);margin-top:2px}table.year .yh{display:block}table.year .yh+.yh{margin-top:2px}table.year tr.end b{font-size:inherit}table.year th:last-child,table.year td:last-child{background:color-mix(in srgb,var(--ink) 4%,var(--card))}table.year tr.bud>*{border-bottom:0}table.year tr.bud b{font-size:1rem}
 .nkt{margin:0}.wsum{margin:0}
 table.wt{font-size:1rem}table.wt th,table.wt td{padding:8px 10px 8px 0}table.wt thead th{font-family:var(--body);font-size:.875rem;font-weight:600;color:var(--muted)}table.wt tbody th{width:auto;color:var(--ink)}table.wt td,table.wt thead th:not(:first-child){white-space:nowrap}table.wt sup{font-size:.875rem;line-height:0}
 tr.sum>th{color:var(--ink);font-weight:700;font-family:var(--display);font-size:1.125rem}tr.sum>th .tag{font-family:var(--body)}tr.sum>td{font-family:var(--display);font-weight:700;font-size:1.3rem}tr.sum .est{font-family:var(--body);font-size:.875rem}
@@ -429,6 +434,13 @@ ${M.legend}
 </main>
 </div>
 <script>${M.themeJs}</script>
+<script>// Reisejahr: Beträge zählen beim Öffnen einmal hoch. Der fertige Betrag steht schon im Dokument und bleibt es ohne Bewegung, beim Drucken und im Hintergrund.
+(()=>{const t=document.querySelector('table.year');if(!t)return;t.querySelectorAll('.yb').forEach((b,i)=>b.style.setProperty('--i',i));
+ if(document.hidden||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const L=[...t.querySelectorAll('tbody tr:not(.bud) b')].map(b=>({b,s:b.textContent,v:+b.textContent.replace(/[^0-9]/g,'')})).filter(x=>x.v);let t0=0,off=false;
+ const end=()=>{off=true;L.forEach(x=>x.b.textContent=x.s)},put=(x,v)=>x.b.textContent=x.s.replace(/[0-9.]+/,Math.round(v).toLocaleString('de-DE'));
+ L.forEach(x=>put(x,0));const f=n=>{if(off)return;t0=t0||n;const k=Math.min(1,(n-t0)/900);if(k===1)return end();L.forEach(x=>put(x,x.v*(1-Math.pow(1-k,4))));requestAnimationFrame(f)};
+ requestAnimationFrame(f);setTimeout(end,1600);addEventListener('beforeprint',end)})()</script>
 <script>${fs.readFileSync(path.join(__dirname,'party.js'),'utf8')}${partyJs}</script>
 </body>
 </html>`;
