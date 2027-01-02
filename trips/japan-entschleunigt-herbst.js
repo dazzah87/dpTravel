@@ -30,6 +30,8 @@ riverNames:[],finStops:['tokyo','kyoto','osaka'],
 labels:[['JAPAN',36.1,137.2],['Fuji',35.3,138.45,1],['Pazifik',33.9,138.2,1],['Japanisches Meer',36.6,135.6,1]],
 flight:{out:'Ab Berlin nach Tokio mit einem Umstieg ab rund 17 Std.;',back:'zurück ab Osaka (Kansai) mit Umstieg ab rund 17 Std.'},
 tz:['+7 Std.','nach der Zeitumstellung am 31.10. wieder +8'],
+// top: Auswahl der Höhepunkte für die Reiseübersicht (Index in highlights), höchstens sechs
+top:[0,2,3,4,6,8],
 highlights:['Sensō-ji in Asakusa','Zoo in Ueno oder teamLab','Eine Nacht im Ryokan von 1890 in Hakone','Fahrt im Shinkansen','Bambushain und Goldener Pavillon','Torii-Tunnel von Fushimi Inari','Hirsche im Nara-Park','Burg Himeji','Aquarium und Dotonbori in Osaka'],
 places:{
  hnd:{n:'Flughafen Tokio-Haneda',c:[35.549,139.78],side:1},

@@ -15,7 +15,7 @@ riverNames:[],
 riverLines:[[[48.8266,2.3862],[48.8322,2.3794],[48.838,2.3747],[48.845,2.3655],[48.8497,2.359],[48.8508,2.3553],[48.8527,2.3469],[48.8575,2.341],[48.8597,2.333],[48.8603,2.3299],[48.8635,2.3194],[48.8639,2.3136],[48.8636,2.3104],[48.8636,2.3016],[48.8625,2.297],[48.8598,2.2924],[48.8556,2.2876],[48.8502,2.2802],[48.8466,2.2756],[48.8388,2.268]]],
 riverLinesNote:'Die Seine in Paris ist nach der Lage der Brücken von Hand eingezeichnet, Straßen zeigt die Karte nicht.',finStops:['berlin','paris'],
 labels:[['DEUTSCHLAND',51.3,10.3],['FRANKREICH',47.5,3.2],['Nordsee',54.0,5.2,1]],
-arrival:{h:'Hin im Nachtzug, zurück im Flugzeug, beides im Endpreis',text:'Hin direkt und ohne Umstieg mit European Sleeper: ab Berlin Hbf am Mittwoch, 17. März, 19:33, mit Zwischenhalten in Hamburg und Brüssel, an Paris Nord am Donnerstag um 10:09. Zurück im Direktflug mit easyJet (U2 4633): ab Paris Charles de Gaulle am Sonntag, 21. März, 19:20, an Berlin BER um 21:05. Uhrzeiten laut Buchungsseite und Flugsuche am 02.01.2027; sie können sich noch ändern.'},
+arrival:{kurz:[['Hin 17.03. im Nachtzug','19:33 bis 10:09 am Folgetag'],['Zurück 21.03. im Direktflug','19:20 bis 21:05']],h:'Hin im Nachtzug, zurück im Flugzeug, beides im Endpreis',text:'Hin direkt und ohne Umstieg mit European Sleeper: ab Berlin Hbf am Mittwoch, 17. März, 19:33, mit Zwischenhalten in Hamburg und Brüssel, an Paris Nord am Donnerstag um 10:09. Zurück im Direktflug mit easyJet (U2 4633): ab Paris Charles de Gaulle am Sonntag, 21. März, 19:20, an Berlin BER um 21:05. Uhrzeiten laut Buchungsseite und Flugsuche am 02.01.2027; sie können sich noch ändern.'},
 highlights:['Im Schlafwagen nach Paris','Notre-Dame nach dem Wiederaufbau','Eiffelturm bis zur Spitze','Spaziergang an der Seine','Mona Lisa im Louvre','Standseilbahn nach Montmartre'],
 places:{
  berlin:{n:'Berlin',c:[52.525,13.369],side:-1},
@@ -79,7 +79,7 @@ own:{
   {label:'Eintritte mit festem Preis',art:'eintritt',kurz:'Eiffelturm bis zur Spitze, Louvre',list:true,items:[
    ['Eiffelturm, Aufzug bis zur Spitze','37,70 € je Erwachsenem, 9,40 € für Kinder von 4 bis 11 Jahren. Nur bis zur zweiten Etage: zusammen 54,40 €',85,null,'eiffel'],
    ['Louvre','22 € je Erwachsenem mit Wohnsitz in Europa, unter 18 Jahren frei',44,null,'louvre']]},
-  {label:'Métro',art:'bahn',kurz:'für euch alle drei: alle Fahrten in Paris, auch vom Zug und zum Flughafen',est:true,items:[
+  {label:'Métro',art:'bahn',kurz:'alle Fahrten in Paris, auch vom Zug und zum Flughafen',est:true,items:[
    ['Wochenpass und Einzelfahrten','Für euch beide je ein Wochenpass „Navigo Semaine“ auf dem Handy, 33,40 €, gilt Montag bis Sonntag für alle Fahrten, auch zum Flughafen. Für das Kind 11 Einzelfahrten zu 1,30 € (9 im Plan, zwei als Reserve), das ermäßigte Flughafenticket für 7,45 € und eine Karte „Navigo Easy“ für 2 € (Preise 2027 laut RATP, Zahl der Fahrten geschätzt)',91,null,'ratp']]}],
  notes:[
   'Zugpreise: Angebote von European Sleeper für genau diese Fahrt und 2 Erwachsene mit einem Kind (4 bis 11 Jahre), abgerufen am 02.01.2027. Sie steigen, je voller der Zug wird. Gerechnet ist „Easy Night“ ohne Erstattung; „Good Night“ mit voller Erstattung bis 30 Tage vorher kostet für euch drei rund 60 € mehr, „Flex Night“ bis 48 Stunden vorher rund 80 € mehr. Für Kinder gelten laut Anbieter die Bedingungen von „Flex Night“.',
