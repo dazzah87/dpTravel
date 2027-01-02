@@ -9,7 +9,6 @@ module.exports={
   tyo:['Wikipedia, Klimatabelle Tokio, Station Kitanomaru-Park (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Tokyo'],
   kyo:['Wikipedia, Klimatabelle Kyoto (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Kyoto'],
   osa:['Wikipedia, Klimatabelle Osaka (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Osaka'],
-  him:['Wikipedia, Klimatabelle Himeji (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Himeji'],
   par:['Wikipedia, Klimatabelle Paris (Parc Montsouris, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Paris'],
   nyc:['Wikipedia, Klima von New York, Station Central Park (dort: NOAA, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Climate_of_New_York_City'],
   jmaTc:['Japan Meteorological Agency, Taifune je Monat (Mittel 1991–2020)','https://www.data.jma.go.jp/cpd/longfcst/en/tourist_tc.html'],
@@ -23,7 +22,6 @@ module.exports={
    stations:[
     {n:'Tokio',days:'Tag 1 bis 5',hi:22.0,lo:14.8,mm:235,rd:12,src:'tyo'},
     {n:'Kyoto',days:'Tag 6 bis 10',hi:23.4,lo:14.4,mm:143,rd:9,src:'kyo'},
-    {n:'Himeji',days:'Tag 10, Halt',hi:23.1,lo:13.4,mm:109,rd:8,src:'him'},
     {n:'Osaka',days:'Tag 10 bis 12',hi:23.7,lo:16.0,mm:136,rd:9,src:'osa'}],
    notes:[
     {t:'Die Werte sind Mittel für den ganzen Oktober. Der Monat ist in Tokio regenreich; ein Teil davon kommt von Taifunen und ihren Ausläufern. Für Hakone (Tag 5 und 6) habe ich keine Messreihe; in den Bergen dort ist es einige Grad kühler als in Tokio (eigenes Wissen).'},
