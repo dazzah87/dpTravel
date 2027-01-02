@@ -62,7 +62,7 @@ function flights(T){const f=flightEntry(T.slug);if(!f)return null;
   const opt=o=>{if(!F.sources[o.src])throw new Error('flights.js: src fehlt oder unbekannt in '+T.slug);
    for(const l of [o.out,o.back])if(l.via.length>1&&!warned.has(T.slug+l.route)){warned.add(T.slug+l.route);console.warn('Hinweis: flights.js, '+T.slug+', '+l.route+': '+l.via.length+' Zwischenstopps, vereinbart ist höchstens einer.')}
    return {raw:o.price+xp,price:seat(o.price+xp),total:trip+seat(o.price+xp),out:o.out,back:o.back,hours:durH(o.out.dur)+durH(o.back.dur),text:[legText(o.out,'Hin'),legText(o.back,'Zurück'),'Preis von '+F.sources[o.src][0]+(o.approx?', gerundet':'')].concat(xt)}};
-  return {est,dates:f.dates,season:row[0],seasonIndex:f.season,trip,note:f.note||'',extra:x,cheap:opt(f.cheap),fast:opt(f.fast)}}
+  return {est,dates:f.dates,asOf:f.asOf||F.asOf,season:row[0],seasonIndex:f.season,trip,note:f.note||'',extra:x,cheap:opt(f.cheap),fast:opt(f.fast)}}
 // Endpreis für die Startgruppe: Reise, günstigste Flüge, Einreise und Visa (nebenkosten.js). Dieselben Zahlen wie im Vergleich.
 // Ein eigener Entwurf zahlt die Gebühren der Reise aus basis. nk fehlt, wenn für die Reise nichts in nebenkosten.js steht.
 const NK=require('./nebenkosten.js');
