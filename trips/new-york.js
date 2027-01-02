@@ -18,7 +18,7 @@ const HOTELS={
   text:'Studio mit Queensize-Bett, Schlafsofa und Küche, 30 m², stornierbar bis zum 1. Mai. Die Suite mit King-Size-Bett und 61 m² kostet ab 2.960 €',hin:'vom Terminal mit dem AirTrain nach Jamaica, dort in die U-Bahn-Linie E bis Queens Plaza, rund 10 Minuten zu Fuß (eigene Schätzung)',zurueck:'mit der U-Bahn-Linie E ab Queens Plaza nach Jamaica',midtown:20}};
 const HOTEL='hyatt',H=HOTELS[HOTEL],eur=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.')+' €';
 // Endpreis für den Text: Hotel, Flug (flights.js), Bahn, Eintritte, ESTA
-const ENDE=H.preis+1808+133+232+114;
+const ENDE=H.preis+1952+133+232+114;
 module.exports={
 variant:'N',
 slug:'new-york',url:'https://www.nyctourism.com/',stand:'02.01.2027',
@@ -110,10 +110,10 @@ boxes:[
  {h:'Warum dieser Termin',items:[
   'Gewählt: Donnerstag, 6. Mai, bis Donnerstag, 13. Mai, für rund '+eur(ENDE)+'. Das sind fünf volle Tage in New York, dazu der Hinflugtag und der Rückflugtag.',
   'Ihr braucht fünf Urlaubstage: Der 6. Mai ist Christi Himmelfahrt. Der 13. Mai zählt dabei mit, ihr landet morgens um 07:55.',
-  'Der Flugpreis von 1.808 € ist noch zu bestätigen: Ihr habt ihn bei Delta für den 5. bis 12. Mai gesehen, im Tarif „Main Classic“ mit Sitzplatzwahl und einem Koffer pro Person. Für den 6. bis 12. Mai nennt Expedia im einfachsten Tarif genau denselben Preis wie für den 5. bis 12. Mai (1.671 € ohne Koffer), deshalb rechne ich mit demselben Betrag.',
-  'Eine Nacht mehr, 5. bis 12. Mai, kostet im Hyatt Place rund 380 € zusätzlich und einen sechsten Urlaubstag.',
-  'Sechs Nächte vom 5. bis 11. Mai sind teurer: Der Flug kostet bei Expedia 236 € mehr.',
-  'Andere Abflugtage, ebenfalls direkt und ohne Koffer, Stand 02.01.2027: 1. Mai 2.745 €, 2. Mai 2.432 €, 3. Mai 2.818 €, 4. Mai 2.041 €, 7. oder 8. Mai 2.279 €.',
+  'Der Flug kostet 1.952 € für euch drei, am 02.01.2027 für genau diese Flüge bei Delta gesehen, im Tarif „Main Classic“ mit Sitzplatzwahl und einem Koffer pro Person.',
+  'Eine Nacht mehr, 5. bis 12. Mai, kostet im Hyatt Place rund 236 € zusätzlich und einen sechsten Urlaubstag. Der Flug ist dann mit 1.808 € günstiger, das Hotel aber teurer.',
+  'Sechs Nächte vom 5. bis 11. Mai waren bei Expedia im Flug 236 € teurer als 6. bis 12. Mai; bei Delta direkt ist das nicht geprüft.',
+  'Andere Abflugtage, ebenfalls direkt und ohne Koffer, bei Expedia, Stand 02.01.2027: 1. Mai 2.745 €, 2. Mai 2.432 €, 3. Mai 2.818 €, 4. Mai 2.041 €, 7. oder 8. Mai 2.279 €.',
   'Gebucht ist nichts.']},
  {h:'Ist Anfang Mai eine gute Zeit?',items:[
   'Ja. Im Mai sind es in New York im Mittel 22 Grad am Tag und 13 in der Nacht. Die Werte sind Mittel über viele Jahre, keine Vorhersage; in der ersten Monatshälfte ist es eher etwas kühler. Eine Jacke für morgens und abends gehört in den Koffer.',
@@ -125,7 +125,7 @@ boxes:[
   src:[['Wikipedia, Klima von New York, Station Central Park (dort: NOAA, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Climate_of_New_York_City']]},
  {h:'So würde ich buchen',ol:true,items:[
   'Zuerst die Reisepässe prüfen: Ohne Visum einreisen kann nur, wer einen eigenen elektronischen Reisepass hat, auch das Kind. Ein Kinderreisepass reicht nicht. Der Pass muss bis zum Tag der Ausreise gültig sein.',
-  'Flüge: direkt bei Delta, hin am 6. Mai um 09:50, zurück am 12. Mai um 17:45, Tarif „Main Classic“. Gerechnet sind 1.808 €, der Preis bei Delta für den Abflug am 5. Mai; für den 6. Mai bitte dort noch einmal nachsehen. Sitzplatzwahl und ein Koffer pro Person sind dabei, drei Plätze nebeneinander gleich mitwählen. Ändern kostet eine Gebühr, erstattet wird nichts. „Main Basic“ kostete beim Abflug am 5. Mai 1.358 €, mit 140 € je Koffer und ohne Sitzplatzwahl; voll erstattbar 2.483 €.',
+  'Flüge: direkt bei Delta, hin am 6. Mai um 09:50, zurück am 12. Mai um 17:45, Tarif „Main Classic“. Am 02.01.2027 kostete er 1.952 €. Sitzplatzwahl und ein Koffer pro Person sind dabei, drei Plätze nebeneinander gleich mitwählen. Ändern kostet eine Gebühr, erstattet wird nichts. „Main Basic“ kostet 1.502 €, mit zwei Koffern zu je 140 € rund 1.782 €, aber ohne Sitzplatzwahl; voll erstattbar sind es 2.627 €.',
   'Gleich danach das Hotel: '+H.name+', '+H.text+'.',
   'ESTA für alle drei auf der amtlichen Seite esta.cbp.dhs.gov beantragen, spätestens 72 Stunden vor dem Abflug, besser einige Wochen vorher. Die Genehmigung gilt zwei Jahre. Andere Seiten verlangen für denselben Antrag ein Vielfaches.',
   'Zwei bis drei Wochen vorher: Karten mit Zeitfenster für das Naturkundemuseum und das Empire State Building, jeweils auf der Seite des Hauses. Die Fähre nach Staten Island braucht kein Ticket.',
