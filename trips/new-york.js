@@ -5,7 +5,7 @@
 // Zuerst gerechnet und jetzt nur noch Vergleich: Osterferien 20.03.–28.03. (Direktflug United 3.226 € mit Gepäck, Arthouse Hotel 7 Nächte 3.045 €, Endpreis mit ESTA 7.760 €, ohne Essen).
 module.exports={
 variant:'D',
-slug:'new-york',url:'https://www.nyctourism.com/',stand:'31.12.2026',
+slug:'new-york',url:'https://www.nyctourism.com/',stand:'02.01.2027',
 title:'New York Reiseverlauf',h1:'New York im Frühjahr',sub:'Sechs Nächte New York außerhalb der Ferien, 27. April bis 4. Mai 2027, mit Direktflug: ein Hotel mit Frühstück in Long Island City, eine U-Bahn-Station von Manhattan, jeden Tag ein Ziel und viel Luft. Der Termin ist ein Vorschlag',
 facts:['7 Tage, Ende April','selbst gebucht','eigener Entwurf, kein Veranstalter','ein Hotel nahe Manhattan'],
 mapLabel:'Karte von New York mit Manhattan, dem Flughafen JFK und den Zielen der Woche',
@@ -23,8 +23,8 @@ places:{
  mid:{n:'Midtown',c:[40.7599,-73.983],side:-1},
  cpark:{n:'Central Park',c:[40.7739,-73.9712],side:1,minor:1},
  amnh:{n:'Naturkundemuseum',c:[40.7813,-73.974],side:-1,minor:1},
- esb:{n:'Empire State Building',c:[40.7484,-73.9857],side:1,minor:1},
- battery:{n:'Battery Park',c:[40.7022,-74.0155],side:1,minor:1},
+ esb:{n:'Empire State Building',c:[40.7484,-73.9857],side:1,dy:14,minor:1},
+ battery:{n:'Battery Park',c:[40.7022,-74.0155],side:1,dy:16,minor:1},
  liberty:{n:'Freiheitsstatue',c:[40.6898,-74.0437],side:-1,minor:1},
  ellis:{n:'Ellis Island',c:[40.6986,-74.0405],side:-1,minor:1},
  dumbo:{n:'Brooklyn Bridge',c:[40.7033,-73.9903],side:1,minor:1},
@@ -52,7 +52,7 @@ days:[
   li:['New York, Long Island City: 6 Nächte'],stay:'6 Nächte in einer Unterkunft',mv:'U-Bahn, zu Fuß, Fähre',meal:'Frühstück im Hotel, sonst nach eigener Wahl'}
 ],
 stays:[['Hyatt Place',1,6,'Hyatt Place Long Island City']],
-ratingsAsOf:'31.12.2026',starsSrc:'Booking.com',
+ratingsAsOf:'02.01.2027',starsSrc:'Booking.com',
 // s: Hotelkategorie in Sternen laut Booking.com (starsSrc, Stand ratingsAsOf), sOwn: Angabe des Hauses selbst. b, bn: Bewertung von 10 und Zahl der Bewertungen bei Booking.com;
 // die Seiten zeigen sie, solange die Bewertung bei Google (r, n) fehlt (Daryl, 31.12.2026: „für jedes hotel bewertung anzeigen“).
 hotels:{
@@ -67,7 +67,7 @@ notIncluded:'An- und Abreise, Essen und Getränke außer dem Frühstück im Hote
 // kommtDazu: kurze Liste für die Kurzfassung oben, bezogen auf den Endpreis dort (mit Anreise); der Wortlaut steht in notIncluded
 kommtDazu:['Essen und Getränke außer dem Frühstück','Trinkgelder','Musical am Broadway','Versicherung'],
 own:{
- asOf:'31.12.2026',party:{adults:2,ages:[6]},buffer:0,dates:'27.04.–03.05.2027',
+ asOf:'02.01.2027',party:{adults:2,ages:[6]},buffer:0,dates:'27.04.–03.05.2027',
  sources:{
   booking:['Booking.com, Suche für 2 Erwachsene und 1 Kind','https://www.booking.com/'],
   citypass:['CityPASS New York, Preise','https://www.citypass.com/new-york'],
@@ -75,13 +75,14 @@ own:{
   mta:['MTA, Fahrpreise für U-Bahn und Bus','https://www.mta.info/fares-and-tolls/subway-bus-and-staten-island-railway']
  },
  groups:[
-  {label:'Unterkunft, 6 Nächte',kurz:'Hotel mit Frühstück in Long Island City, mit Steuern',src:'booking',items:[
+  {label:'Unterkunft, 6 Nächte',art:'hotel',kurz:'Hyatt Place, 3 Sterne, Familienzimmer mit 37 m² und Frühstück, eine U-Bahn-Station von Manhattan',src:'booking',items:[
    ['New York, 6 Nächte','27.04. bis 03.05., Hyatt Place Long Island City, 3 Sterne, bei Booking.com 8,6 von 10 aus 920 Bewertungen; die Bewertung bei Google ließ sich am 01.01.2027 nicht ablesen. Zimmer mit zwei Queensize-Betten und Schlafsofa in einer hohen Etage, 37 m², mit Kühlschrank, ohne Küche. Frühstück ist in jeder Rate des Hauses enthalten. Gerechnet ist die günstigste Rate für drei, nicht erstattbar; stornierbar bis zum Anreisetag kostet das Zimmer 2.337 €. Welche Stufe der Zimmerliste für drei Personen gilt, habe ich aus der Staffel der Preise gelesen; prüft es bei der Buchung. Im Preis sind 264 € Steuern, 11 € Übernachtungssteuer und 9 € Tourismusabgabe, eine Resortgebühr nennt Booking.com nicht. Queensboro Plaza mit den U-Bahn-Linien 7, N und W liegt wenige Minuten zu Fuß entfernt, von dort sind es rund 15 Minuten bis zum Times Square (eigenes Wissen, nicht nachgemessen)',2071]]},
-  {label:'Pässe und Bahn mit festem Preis',list:true,items:[
-   ['CityPASS für drei','fünf Ziele nach Wahl aus zehn, neun Tage gültig: 149 US-Dollar je Erwachsenem, 129 für das Kind (6 bis 17 Jahre), dazu 2 US-Dollar Gebühr je Karte',409,null,'citypass'],
+  {label:'CityPASS für fünf Ziele',art:'eintritt',kurz:'Naturkundemuseum, Freiheitsstatue, Empire State Building, Intrepid und ein weiteres',list:true,items:[
+   ['CityPASS für drei','fünf Ziele nach Wahl aus zehn, neun Tage gültig: 149 US-Dollar je Erwachsenem, 129 für das Kind (6 bis 17 Jahre), dazu 2 US-Dollar Gebühr je Karte',409,null,'citypass']]},
+  {label:'U-Bahn und AirTrain',art:'bahn',kurz:'alle Fahrten der Woche, auch vom und zum Flughafen',list:true,items:[
    ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',99,null,'mta'],
    ['AirTrain vom und zum Flughafen JFK','Gruppenpreis je Fahrt: 8,75 US-Dollar für die erste Person, 4,50 für jede weitere, für euch drei 17,75 US-Dollar; mit der Bankkarte am Drehkreuz bezahlt. Die U-Bahn ab Jamaica steckt in der Obergrenze für die Woche. Mit dem Taxi wären es geschätzt rund 75 US-Dollar je Fahrt (Daryl, 01.01.2027: beide Fahrten mit der Bahn)',34,null,'airtrain']]},
-  {label:'Kleine Eintritte',kurz:'Zoo im Central Park, Karussells, Linienschiff',est:true,items:[
+  {label:'Kleine Eintritte',art:'eintritt',kurz:'Zoo im Central Park, Karussells, Linienschiff',est:true,items:[
    ['Kleine Eintritte','Zoo im Central Park, Karussells im Park und in Brooklyn, Linienschiff über den East River',120]]}],
  fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',
  notes:[
@@ -107,7 +108,7 @@ boxes:[
   src:[['Wikipedia, Klima von New York, Station Central Park (dort: NOAA, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Climate_of_New_York_City']]},
  {h:'So würde ich buchen',ol:true,items:[
   'Zuerst die Reisepässe prüfen: Ohne Visum einreisen kann nur, wer einen eigenen elektronischen Reisepass hat, auch das Kind. Ein Kinderreisepass reicht nicht. Der Pass muss bis zum Tag der Ausreise gültig sein.',
-  'Flüge: den Direktflug hin und zurück auf einem Ticket. Der günstigste Tarif ist ohne Aufgabegepäck, und der Aufpreis für Koffer ist hoch (769 € für alle drei). Gerechnet ist mit zwei Koffern, geschätzt rund 513 €; den genauen Preis je Koffer zeigt erst die Buchung. Auf Sitzplätze nebeneinander achten.',
+  'Flüge: den Direktflug hin und zurück auf einem Ticket. Der günstigste Tarif ist ohne Aufgabegepäck, und Koffer kosten extra. Am 02.01.2027 bei Expedia: 1.671 € für euch drei, dazu rund 279 € für zwei Koffer hin und zurück (geschätzt aus der Gebühr von 147,60 US-Dollar je Koffer). Verkauft wird derselbe Flug von Delta, KLM und Virgin Atlantic; die Koffer sind bei Delta am günstigsten. Der Tarif ist nicht erstattbar. Auf Sitzplätze nebeneinander achten.',
   'Gleich danach das Hotel: das Zimmer mit zwei Queensize-Betten wählen. Gerechnet ist die nicht erstattbare Rate; mit kostenloser Stornierung bis zum Anreisetag kostet es 266 € mehr.',
   'ESTA für alle drei auf der amtlichen Seite esta.cbp.dhs.gov beantragen, spätestens 72 Stunden vor dem Abflug, besser einige Wochen vorher. Die Genehmigung gilt zwei Jahre. Andere Seiten verlangen für denselben Antrag ein Vielfaches.',
   'Zwei bis drei Wochen vorher: CityPASS kaufen und die Zeitfenster buchen, zuerst die Fähre zur Freiheitsstatue (erste Abfahrt am Morgen) und das Empire State Building.',
@@ -129,19 +130,17 @@ boxes:[
   'Bus zum Ein- und Aussteigen (Big Bus, 24 Stunden): Booking.com 58,67 € (4,1, 300). Mit der U-Bahn-Wochenkarte im Plan nicht nötig.'],
   src:[['GetYourGuide: Familienangebote an der Freiheitsstatue','https://www.getyourguide.com/liberty-island-l158431/family-friendly-activities-tc1094/'],['GetYourGuide: geführt zur Freiheitsstatue','https://www.getyourguide.com/ellis-island-national-museum-of-immigration-l158432/nyc-statue-of-liberty-and-ellis-island-tour-with-ferry-t432471/'],['Booking.com: 90-Minuten-Rundfahrt','https://www.booking.com/attractions/us/prrbhbvtdbf5-new-york-city-90-minute-cruise-lady-liberty-bridges-and-skyline.en-gb.html'],['Booking.com: Top of the Rock','https://www.booking.com/attractions/us/prvhxo5sfzyj-top-of-the-rock-flexible-date-ticket.en-gb.html'],['Booking.com: Summit One Vanderbilt','https://www.booking.com/attractions/us/prcmokyuz7um-summit-one-vanderbilt-tickets.en-gb.html'],['Booking.com: Intrepid Museum','https://www.booking.com/attractions/us/pr04vyythp6c-intrepid-sea-air-and-space-museum.en-gb.html']]},
  {h:'Andere Hotels zur Wahl',items:[
-  'Gerechnet ist das Hyatt Place Long Island City (3 Sterne, Booking.com 8,6) für 2.071 €, mit Frühstück. Bis zum 01.01.2027 standen hier die Radio City Apartments in Midtown (Booking.com 8,8) für 3.109 €; „das Apartment“ meint unten dieses Haus. Die Alternativen stammen von Booking.com für eure sechs Nächte und euch drei, mit Steuern, ohne Frühstück; abgerufen am 31.12.2026.',
-  'Zentraler und eine Klasse höher: Riu Plaza Manhattan Times Square, 4 Sterne, Booking.com 8,9 von 10 (8.468 Bewertungen). Zimmer mit zwei Queensize-Betten, 21 m²: 3.244 € stornierbar bis 24.04. (135 € mehr), 3.092 € mit Sonderbedingungen. Ohne Küche und kleiner als das Apartment.',
-  'Mit Dachpool: Margaritaville Resort Times Square, 3.414 €, aber schlechter bewertet (Booking.com 8,3).',
-  'Breitere Suche am 01.01.2027 bei Booking.com (Hotels mit 3 bis 4 Sternen, Bewertung ab 8,0, eure Nächte, ihr drei, mit Steuern, ohne Frühstück). Genannt ist jeweils der günstigste Preis der Suche; welches Zimmer und welche Betten dahinterstehen, ist nicht einzeln geprüft. 20 Hotels rund um die Times Square im Umkreis von 2 km.',
-  'Am besten bewertet und günstiger als das Apartment: LUMA Hotel Times Square, 4 Sterne, Booking.com 9,1 von 10 (2.800 Bewertungen), 2.780 € für sechs Nächte, also 329 € weniger. Ohne Küche.',
-  'Am günstigsten mit guter Bewertung: Romer Hell’s Kitchen, 4 Sterne, 8,6 (5.702), 2.464 €; Courtyard Midtown East, 8,5 (1.309), 2.469 €; Fairfield Inn Times Square South, 8,4 (5.742), 2.451 €.',
-  'Das Riu Plaza kostete in dieser Suche 3.031 €, The Pearl Hotel 3.119 € (8,7, 1.957), Warwick New York 2.667 € (8,4, 7.782).'],
-  src:[['Booking.com: Hyatt Place Long Island City','https://www.booking.com/hotel/us/hyatt-place-long-island-new-york-city.html'],['Booking.com: Boro Hotel','https://www.booking.com/hotel/us/the-boro-hotel-lic.html'],['Booking.com: Riu Plaza Manhattan Times Square','https://www.booking.com/hotel/us/riu-plaza-manhattan-times-square.html'],['Booking.com: LUMA Hotel Times Square','https://www.booking.com/hotel/us/luma-times-square.html'],['Booking.com: Romer Hell’s Kitchen','https://www.booking.com/hotel/us/romer-hell-39-s-kitchen.html']]},
+  'Gerechnet ist das Hyatt Place Long Island City (3 Sterne, Booking.com 8,6) für 2.071 €, mit Frühstück und 37 m² für drei. In der neuen Suche vom 02.01.2027 war kein Haus mit ähnlich viel Platz und guter Bahnanbindung zu diesem Preis dabei. Alle Preise unten gelten für eure sechs Nächte und euch drei, mit Steuern.',
+  'Am meisten sparen: voco Astoria, 3 Sterne, Booking.com 8,7 (erst 259 Bewertungen), Zimmer mit Queensize-Bett und Etagenbett, 14 bis 19 m², 1.459 € ohne Frühstück, kostenlos stornierbar bis 26.04. Das sind 612 € weniger. Ihr wohnt deutlich enger und fahrt ab Astoria mit der Linie N oder W ohne Umsteigen nach Midtown (eigenes Wissen).',
+  'Mitten in Manhattan mit Küche und Frühstück: Residence Inn am World Trade Center, 4 Sterne, 8,7. Studio mit Kingsize-Bett und Schlafsofa 2.358 €, mit zwei Queensize-Betten 2.818 €.',
+  'Junior-Suite: M Social Downtown, Ecksuite mit 39 m², 2.368 bis 2.535 € ohne Frühstück. Kostet 300 bis 460 € mehr bei gleich viel Platz, lohnt also nur für die Lage.',
+  'Am besten bewertet am Times Square: LUMA Hotel, 4 Sterne, 9,1 (2.800 Bewertungen), 2.780 € (Stand 01.01.2027, Zimmer nicht einzeln geprüft).'],
+  src:[['Booking.com: Hyatt Place Long Island City','https://www.booking.com/hotel/us/hyatt-place-long-island-new-york-city.html'],['Booking.com: LUMA Hotel Times Square','https://www.booking.com/hotel/us/luma-times-square.html'],['Booking.com','https://www.booking.com/']]},
  {h:'Varianten',items:[
   'Sieben statt sechs Nächte: ein Tag mehr kostet im Hotel rund 345 €. Flugpreise für einen Rückflug am 4. Mai habe ich nicht gesucht; die Suche nannte den 27. April bis 3. Mai als günstigstes Paar.',
   'Über ein Wochenende hin und zurück, etwa Samstag, 1. Mai, bis Samstag, 8. Mai: liegt noch vor eurer Sperrzeit ab Mitte Mai und braucht weniger Urlaubstage. Preise dafür habe ich nicht einzeln gesucht.',
   'Mitten in Manhattan wohnen: Radio City Apartments in Midtown, Apartment mit Küche, 3.109 € statt 2.071 €. Dann geht vieles zu Fuß. An der Upper West Side, drei Straßen vom Central Park: Arthouse Hotel für 2.850 €, Booking.com 7,9, ohne Küche.',
-  'Günstigere Alternative, 3. bis 9. April: bringt kaum Ersparnis. Der Direktflug kostet im Grundtarif dasselbe (1.482 € ohne Aufgabegepäck), das Apartment in Midtown 3.091 € statt 3.109 €. Für Tarife mit Aufgabegepäck nennt die Suche dort 412 statt 769 € Aufpreis; ob das für denselben Flug gilt, zeigt sie nicht. Im besten Fall wären es also rund 375 € weniger, bei im Mittel 17 statt gut 20 Grad am Tag; Anfang April ist es eher noch kühler als dieses Monatsmittel.',
+  'Anfang April, 3. bis 9. April: brachte bei der Suche am 31.12.2026 kaum Ersparnis und ist kühler, im Mittel unter 17 Grad am Tag.',
   'Zu Ostern, 20. bis 28. März: bei gleicher Unterkunft rund 1.100 € teurer und kälter, siehe oben. In der zweiten Osterwoche (27. März bis 4. April) gab es keinen Direktflug; mit einem Umstieg und gut drei Stunden Aufenthalt kosten die Flüge dort 2.160 € ohne Aufgabegepäck.']}
 ]
 

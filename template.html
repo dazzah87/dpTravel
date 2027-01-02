@@ -40,6 +40,7 @@ a{color:inherit;text-underline-offset:3px}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:10px 24px}
+.head{position:relative}@container (min-width:801px){.head>div{flex:1 1 100%}.head>div h1{padding-right:180px}.head>button{position:absolute;right:0;top:2px}}
 .head h1{font-size:clamp(1.6rem,3.6vw,2.5rem);font-weight:700}
 .head p{margin:6px 0 0;color:var(--muted);font-size:1.125rem}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
@@ -263,6 +264,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
 .kwho{margin:-6px 0 0;font-size:1rem;color:var(--muted)}
 .ksum{margin:2px 0 0;padding-top:12px;border-top:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px}
 .ksum b{font-family:var(--display);font-size:clamp(1.7rem,3vw,2.3rem);font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.krahmen{margin:-4px 0 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;font-size:1rem}.krahmen b{font-variant-numeric:tabular-nums}.krahmen .sub{font-size:.875rem;color:var(--muted)}
 .ksum span{font-size:1.125rem;font-weight:700}
 .kpost{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
 .kpost li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:baseline;font-size:1rem}

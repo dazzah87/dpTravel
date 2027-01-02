@@ -53,7 +53,7 @@ const snap=xy=>{if(mRiv.near)return mRiv.near(xy);let best=0,bd=1e9;const scan=(
 for(const k in PL){const p=PL[k];p.xy=P(p.c[0],p.c[1]);if(p.river&&mainRiver){const s=snap(p.xy);p.xy=s.xy;p.l=s.l}
  const g=el('g',{class:'place'+(p.minor?' minor':''),transform:`translate(${p.xy[0]} ${p.xy[1]})`,style:'--side:'+p.side},$('places'));p.g=g;
  const s=el('g',{class:'sc'},g);el('circle',{r:5},s);
- el('text',{x:p.side*10,y:4.5,'text-anchor':p.side>0?'start':'end'},s).textContent=p.n;}
+ el('text',{x:p.side*10,y:4.5+(p.dy||0),'text-anchor':p.side>0?'start':'end'},s).textContent=p.n;}
 const pt=x=>typeof x==='string'?PL[x].xy:P(x[0],x[1]);
 const alongRiver=(a,b)=>{const out=[],n=Math.max(24,Math.ceil(Math.abs(PL[b].l-PL[a].l)));for(let i=0;i<=n;i++){const p=mRiv.at(PL[a].l+(PL[b].l-PL[a].l)*i/n);out.push([Math.round(p[0]*10)/10,Math.round(p[1]*10)/10])}return out};
 const arc=(a,b,s)=>`M${a[0]} ${a[1]} Q${(a[0]+b[0])/2+(b[1]-a[1])*.22*s} ${(a[1]+b[1])/2-(b[0]-a[0])*.22*s} ${b[0]} ${b[1]}`;

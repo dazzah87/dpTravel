@@ -133,8 +133,8 @@ const H=T.hotels||{};
 // Günstigster und schnellster Flug können derselbe sein; dann steht er auf der Seite nur einmal
 const FLSAME=!!FLT&&FLT.cheap.price===FLT.fast.price&&FLT.cheap.text.join()===FLT.fast.text.join();
 // Fußzeile: Google-Bewertungen nur nennen, wenn es welche gibt; sonst die Quelle der Sterne (starsSrc)
-const RATED=Object.values(H).some(h=>h.r)?'Hotelbewertungen: Google, Stand '+esc0(T.ratingsAsOf||T.stand)+'.':(T.starsSrc?'Hotelkategorie: '+esc0(T.starsSrc)+', Stand '+esc0(T.ratingsAsOf||T.stand)+'; ':'')+(Object.values(H).some(h=>h.b)?'Hotelbewertungen: Booking.com, Stand '+esc0(T.ratingsAsOf||T.stand)+'; bei Google noch nicht erfasst.':'Bewertungen bei Google sind noch nicht erfasst.');
-for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?M.glue('Bewertung '+String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google'):h&&h.b?M.glue('Bewertung '+String(h.b.toFixed(1)).replace('.',',')+' von 10 bei Booking.com'):''}
+const RATED=Object.values(H).some(h=>h.r)?'Hotelbewertungen: Google'+(Object.values(H).some(h=>!h.r&&h.b)?' oder, wo angegeben, Booking.com':'')+', Stand '+esc0(T.ratingsAsOf||T.stand)+'.':(T.starsSrc?'Hotelkategorie: '+esc0(T.starsSrc)+', Stand '+esc0(T.ratingsAsOf||T.stand)+'; ':'')+(Object.values(H).some(h=>h.b)?'Hotelbewertungen: Booking.com, Stand '+esc0(T.ratingsAsOf||T.stand)+'; bei Google noch nicht erfasst.':'Bewertungen bei Google sind noch nicht erfasst.');
+for(const s of T.stays){const h=H[s[3]];s[4]=h?M.hotelUrl(s[3],h):'';s[5]=h&&h.r?M.glue(String(h.r.toFixed(1)).replace('.',',')+' von 5 bei Google'):h&&h.b?M.glue(String(h.b.toFixed(1)).replace('.',',')+' von 10 bei Booking.com'):''}
 const stat=(big,small,cls)=>'<li'+(cls?' class="'+cls+'"':'')+'><b>'+big+'</b><span>'+small+'</span></li>';
 // Eckdaten: nur was zur Reise passt. Nächte im Zug sind keine Unterkunft; Tagesarten ohne Tag entfallen
 const INNS=T.stays.filter(x=>!/zug/i.test(x[3])),INN=new Set(INNS.map(x=>x[3])).size,plur=(n,a,b)=>n+' '+(n===1?a:b);
@@ -192,7 +192,7 @@ function yearNote(){const Y=M.year();if(!Y||!Y.items.some(x=>x.slug===T.slug))re
 function endBox(){const E=M.endpreis(T);if(!E)return '';
   const num=n=>n.toLocaleString('de-DE'),f=E.f,fx=f.extra,nk=E.nk,src=k=>link(M.NK.sources[k][1],M.NK.sources[k][0]);
   const row=(a,b,v,id,cls)=>'<tr'+(cls?' class="'+cls+'"':'')+'><td><div class="it"><span>'+a+'</span>'+(b?'<span class="sub">'+b+'</span>':'')+'</div></td><td'+(id?' id="'+id+'"':'')+'>'+num(v)+'</td></tr>';
-  return '    <p class="ownsum"><b id="endTotal">'+(E.est?'rund ':'')+M.eur(E.total)+'</b><span class="small"><span id="endWho">für '+esc(M.partyLabel)+'</span>, '+esc(f.dates)+', mit '+(FLSAME?'':'den günstigsten ')+'Flügen ab '+esc(M.F.from)+(nk?', Einreise und Visa':'')+'. Stand '+esc(M.F.asOf)+'</span></p>\n'+
+  return '    <p class="ownsum"><b id="endTotal">'+(E.est?'rund ':'')+M.eur(E.total)+'</b><span class="small"><span id="endWho">für '+esc(M.partyLabel)+'</span>, '+esc(f.dates)+', mit '+(FLSAME?'':'den günstigsten ')+'Flügen ab '+esc(M.F.from)+(nk?', Einreise und Visa':'')+'. Stand '+esc(f.asOf||M.F.asOf)+'</span></p>\n'+
    '    <div class="tablewrap"><table class="own"><thead><tr><th scope="col">Posten</th><th scope="col">Euro</th></tr></thead><tbody>'+
    (OWN?row('Reise, selbst gebucht','eigene Rechnung im Abschnitt darunter, teils geschätzt',E.trip):row('Reise beim Veranstalter','Reisezeit '+esc(f.season)+', ohne optionale Ausflüge',E.trip,'endTrip'))+
    row(FLSAME?'Flüge':'Flüge, günstigste',(FLSAME?'günstigster und zugleich schnellster Flug, ':'')+esc(f.cheap.out.route+' und '+f.cheap.back.route)+(fx?', dazu '+esc(fx.label):'')+', mit Aufgabegepäck',E.cheap,'endFl')+
@@ -228,14 +228,18 @@ function kurz(){const rows=[];
     if(OWN.total!==OWN.sub)rows.push({l:'Aufschlag für Unvorhergesehenes',v:OWN.total-OWN.sub,est:true,sub:Math.round(T.own.buffer*100)+'\u00a0% auf alles, gerundet'})}
   else rows.push({l:'Reise beim Veranstalter',v:END?END.trip:total0,id:'kTrip',list:T.included});
   if(END){rows.push({l:'Flüge ab '+M.F.from+', hin und zurück',v:END.cheap,id:'kFl',sub:END.f.cheap.out.route+' und '+END.f.cheap.back.route+(END.f.extra?', dazu '+END.f.extra.label:'')+', mit Aufgabegepäck'});if(END.extras)rows.push({l:'Einreise und Visa',v:END.extras,id:'kX',sub:END.nk.visa.what||'amtliche Gebühren'})}
+  // Flüge zuerst, wie in der Übersicht des Vergleichs
+  const fl=rows.findIndex(r=>r.id==='kFl');if(OWN&&fl>0)rows.unshift(...rows.splice(fl,1));
   const total=rows.reduce((a,r)=>a+r.v,0),want=OWNTOP?OWN.total:END?END.total:OWN?OWN.total:total0;
   if(total!==want)throw new Error('Kurzfassung: Die Posten ergeben '+total+' €, der Endpreis ist '+want+' €');
+  const BUD=(require('./jahr.js').budget||{})[T.slug];
   const max=Math.max(...rows.map(r=>r.v)),est=!!OWN||(END&&END.est),dates=OWN&&T.own.dates?T.own.dates:END?END.f.dates:'',asOf=OWN?T.own.asOf:END?M.F.asOf:T.stand;
   const who=OWN?OWN.party:M.partyLabel,hasEst=rows.some(r=>r.est),target=OWN?'rechnung':END?'endpreis':'rechner';
   return '<section class="kurz" aria-label="Preis und Leistungen">\n  <div class="kpreis">\n    <h2>Was ihr zahlt und was drin ist</h2>\n'+
    '    <p class="kwho"><span id="kWho">für '+esc(who)+'</span>'+(dates?', '+esc(dates):'')+(END||OWNTOP?'':', ohne Flüge')+'</p>\n'+
    '    <ul class="kpost">'+rows.map(r=>'<li'+(r.id?' id="'+r.id+'"':'')+' style="--w:'+(r.v/max).toFixed(3)+'"><span>'+esc(r.l)+(r.est?' <span class="badge">geschätzt</span>':'')+'</span><b>'+M.eur(r.v)+'</b><i></i>'+(r.sub?'<span class="sub">'+esc(r.sub)+'</span>':r.list?'<ul class="sub">'+li(r.list)+'</ul>':'')+'</li>').join('')+'</ul>\n'+
    '    <p class="ksum"><span>Zusammen</span><b id="kTotal">'+(est?'rund ':'')+M.eur(total)+'</b></p>\n'+
+   (BUD?'    <p class="krahmen"><span>Euer Rahmen</span><b>'+M.eur(BUD)+'</b><span class="sub">'+(total<=BUD?'Es bleiben rund '+M.eur(BUD-total)+'.':'Rund '+M.eur(total-BUD)+' darüber.')+'</span></p>\n':'')+
    '    <p class="small">Stand '+esc(asOf)+', gebucht ist nichts.'+(hasEst?' Geschätztes ist markiert.':'')+' <a href="#'+target+'">'+(OWN?'Alle Posten und Quellen':END?'Der Endpreis im Einzelnen':'Preisrechner')+'</a></p>\n  </div>\n'+
    '  <div class="kdrin">\n    <h2>Kommt noch dazu</h2>\n    <ul class="dazu">'+li(T.kommtDazu)+'</ul>\n    <ul class="kfacts" aria-label="Eckdaten">'+FACTS+'</ul>\n  </div>\n</section>'}
 // Alles Weitere steht eingeklappt unter der Karte: ein Abschnitt je Frage, die Überschrift ist der Schalter
