@@ -43,14 +43,14 @@ module.exports={
   // Preis: 1.482 € Grundtarif ohne Aufgabegepäck plus 513 € für zwei Koffer (Daryl, 31.12.2026: „2“ Koffer). Geschätzt: zwei Drittel der 769 €, die LetsFG als kleinsten Aufpreis für Tarife mit Aufgabegepäck für alle drei nennt. Günstigster und schnellster Flug sind hier derselbe.
   // Zuvor für die Osterferien gerechnet: 20.03.–27.03. Direktflug United BER–EWR 2.946 € ohne Gepäck (mit Gepäck ab 280 € mehr); 27.03.–03.04. kein Direktflug, mit einem Umstieg ab 2.121 € ohne Gepäck.
   // 02.01.2027 bei Expedia neu geprüft: 1.770,97 US-Dollar für alle drei (1 € = 1,0597 US-Dollar), Delta DL 315/316; dazu zwei Koffer zu 147,60 US-Dollar. Expedia nennt die Richtung nicht; Delta verlangt laut airfarebrain.com rund 70 € je Strecke, 147,60 sind also hin und zurück.
-  'new-york':{dates:'27.04.–04.05.2027',asOf:'02.01.2027',
-   note:'Direktflug in beide Richtungen auf einem Ticket, durchgeführt von Delta, am 02.01.2027 bei Expedia für genau diese Tage gefunden. Der Grundtarif kostet 1.671 € für euch drei mit Handgepäck. Gerechnet ist mit zwei Koffern, wie ihr es wollt: Expedia nennt 147,60 US-Dollar je Koffer, vermutlich für hin und zurück; zwei Koffer sind damit rund 279 € (geschätzt, den genauen Betrag zeigt die Buchung). Der Tarif ist nicht erstattbar. Mit einem Umstieg, ohne Koffer: über Dublin 1.254 €, über London 1.392 €. Abflug am Dienstag, 27.04., zurück in Berlin am Dienstag, 04.05., um 07:55.',
+  'new-york':{dates:'06.05.–13.05.2027',asOf:'02.01.2027',
+   note:'Direktflug in beide Richtungen auf einem Ticket, durchgeführt von Delta, am 02.01.2027 bei Expedia für genau diese Tage gefunden. Der Grundtarif kostet 1.671 € für euch drei mit Handgepäck. Gerechnet ist mit zwei Koffern, wie ihr es wollt: Expedia nennt 147,60 US-Dollar je Koffer, vermutlich für hin und zurück; zwei Koffer sind damit rund 279 € (geschätzt, den genauen Betrag zeigt die Buchung). Der Tarif ist nicht erstattbar. Abflug am Donnerstag, 06.05., zurück in Berlin am Donnerstag, 13.05., um 07:55. In der ersten Maiwoche (1. bis 8. Mai) kostet derselbe Flug 2.745 €.',
    cheap:{price:1950,src:'expedia',approx:true,
-    out:{date:'27.04.',route:'BER → JFK',airline:'Delta',dep:'09:50',arr:'12:55',via:[],dur:'9:05'},
-    back:{date:'03.05.',route:'JFK → BER',airline:'Delta',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}},
+    out:{date:'06.05.',route:'BER → JFK',airline:'Delta',dep:'09:50',arr:'12:39',via:[],dur:'8:49'},
+    back:{date:'12.05.',route:'JFK → BER',airline:'Delta',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}},
    fast:{price:1950,src:'expedia',approx:true,
-    out:{date:'27.04.',route:'BER → JFK',airline:'Delta',dep:'09:50',arr:'12:55',via:[],dur:'9:05'},
-    back:{date:'03.05.',route:'JFK → BER',airline:'Delta',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}}},
+    out:{date:'06.05.',route:'BER → JFK',airline:'Delta',dep:'09:50',arr:'12:39',via:[],dur:'8:49'},
+    back:{date:'12.05.',route:'JFK → BER',airline:'Delta',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}}},
   // Eigener Termin in den Herbstferien, deshalb kein same. Gesucht am 31.12.2026 bei LetsFG als Gabelflug mit höchstens einem Zwischenstopp, 70 Angebote; Expedia kann Gabelflüge über die Schnittstelle nicht suchen.
   // fast: 5.670 € Grundtarif ohne Aufgabegepäck plus 128 €, die LetsFG als Aufpreis für Tarife mit Aufgabegepäck nennt.
   'japan-entschleunigt-herbst':{dates:'09.10.–22.10.2027',
