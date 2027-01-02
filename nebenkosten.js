@@ -1,5 +1,5 @@
 // Feste Nebenkosten: Gebühren für Einreise und Visa, die sicher zum Endpreis (Reisepreis und Flüge) dazukommen. Hier ändern, dann `npm run seiten`.
-// Der Vergleich zeigt sie als eigene Zeile unter dem Endpreis; der Endpreis selbst bleibt Reisepreis plus Flüge.
+// Sie stehen als eigene Zeile in der Rechnung und zählen im Endpreis mit; „Reise und Flüge“ ist die Summe ohne sie.
 // Hier stehen nur amtlich feste Beträge (Daryl, 31.12.2026). Geschätztes wie Essen oder Trinkgeld gehört nicht hinein;
 // der Vergleich nennt es nur als nicht enthalten. Eine Auslandskrankenversicherung haben alle Reisenden schon, der Reiserücktritt ist freiwillig.
 // Je Reise: visa.eur = Euro je Person (auch je Kind), umgerechnet und gerundet; text und src (Schlüssel in sources) erscheinen im Vergleich und im Endpreis der Einzelseite.

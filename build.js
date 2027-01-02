@@ -38,6 +38,16 @@ const T=require('./trips/'+name+'.js'),SIGHTS=require('./sights.js');
    if(d.fly&&d.route&&d.route[0]!==d.fly[1])err.push(w+'route muss am Flugziel beginnen');
    if(d.legs&&(!d.route||d.legs.length!==d.route.length-1||d.legs.some(m=>!['road','rail','boat'].includes(m))))err.push(w+'legs braucht je Abschnitt der Route road, rail oder boat');
    if(d.riverTrip){if(!(T.riverNames||[]).some(r=>r.main))err.push(w+'riverTrip braucht einen Hauptfluss (riverNames mit main:true)');for(const k of d.riverTrip)if(!P[k]||!P[k].river)err.push(w+'riverTrip-Ort ohne river:1: '+k)}});
+  // Übersicht und Kennzahlen zählen Nächte über den Hotelnamen; ein Tippfehler ergäbe dort „0 Nächte“
+  T.stays.forEach((s,i,a)=>{if(!/zug/i.test(s[3])&&!(s[3] in (T.hotels||{})))err.push('stays: Unterkunft fehlt in hotels: '+s[3]);
+   if(i&&s[1]<=a[i-1][2])err.push('stays: '+s[3]+' überschneidet sich mit '+a[i-1][3]);
+   else if(i&&s[1]>a[i-1][2]+1)console.warn('Hinweis: stays: zwischen '+a[i-1][3]+' und '+s[3]+' fehlt eine Nacht.')});
+  for(const k of T.top||[])if(!(T.highlights||[])[k])err.push('top: highlights hat keinen Eintrag '+k);
+  // Die Nächte der eigenen Rechnung müssen im Flugtermin liegen
+  const F=require('./flights.js').trips[T.slug],span=s=>{const m=/^(\d\d)\.(\d\d)\.\D+(\d\d)\.(\d\d)\.(\d{4})$/.exec(s||'');return m&&[m[2]+m[1],m[4]+m[3],m[5]]};
+  if(T.own&&T.own.dates&&F&&F.dates){const o=span(T.own.dates),f=span(F.dates);
+   if(!o||!f)err.push('own.dates und dates in flights.js brauchen die Form TT.MM.–TT.MM.JJJJ');
+   else if(o[2]!==f[2]||o[0]<f[0]||o[1]>f[1])err.push('own.dates ('+T.own.dates+') liegt nicht im Flugtermin '+F.dates+' aus flights.js')}
   for(const s of T.stays)if(!(s.length===4&&s[1]>=1&&s[2]>=s[1]&&s[2]<=N))err.push('stays-Eintrag ungültig: '+JSON.stringify(s));
   for(const k of T.finStops||[])if(!(k in P))err.push('unbekannter Ort in finStops: '+k)}
  if(err.length){console.error('Fehler in trips/'+name+'.js:\n- '+err.join('\n- '));process.exit(1)}})();

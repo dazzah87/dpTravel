@@ -472,7 +472,7 @@ details summary{cursor:pointer;font-weight:600;font-size:1rem;padding:10px 0}
   <details class="fold">
     <summary>So würde ich buchen</summary>
     <div class="fbody">
-    <ol><li>Jetzt möglich: Flüge. Hin nach Tokio, zurück ab Osaka auf einem Ticket (Gabelflug), das spart die Rückfahrt nach Tokio. Die Flüge für Oktober 2027 sind schon im Verkauf; ob der Preis bis zum Sommer fällt oder steigt, lässt sich nicht sagen.</li><li>Gleich danach: die vier Unterkünfte, mit kostenloser Stornierung. So weit im Voraus ist die Auswahl groß; stornierbar gebucht könnt ihr später wechseln, auch falls ein Taifun den Plan verschiebt.</li><li>Vier Wochen vorher: Shinkansen Odawara nach Kyoto in der App „Smart EX“ (Verkauf ab einem Monat vor der Fahrt, Kreditkarte, Ticket als QR-Code). Große Koffer brauchen dort einen Platz mit Gepäckfach, der kostet nichts extra.</li><li>Für die Bahn nach Hakone müsst ihr nichts vorab buchen. Dem Ryokan bei der Buchung das Alter des Kindes, eure Ankunftszeit und Unverträglichkeiten nennen und nach einem Kindermenü fragen.</li><li>Am 10. September: Karten für das Ghibli-Museum im Oktober, falls gewünscht. teamLab und das Aquarium Kaiyukan mit Zeitfenster einige Wochen vorher online.</li><li>Vor dem Abflug: Suica-Karte in die Wallet des iPhones laden (geht ohne Japan-Konto), für das Kind bei der Ankunft eine „Welcome Suica“ für Kinder am Flughafen holen, damit der halbe Preis abgebucht wird. Um Mitternacht ist der Schalter womöglich zu; dann am nächsten Tag an einem großen Bahnhof.</li><li>In der Woche vor dem Abflug: die Taifunwarnungen des japanischen Wetterdienstes ansehen. Vor Ort: Gepäckversand am Vorabend an der Rezeption in Kyoto.</li></ol>
+    <ol><li>Jetzt möglich: Flüge. Hin nach Tokio, zurück ab Osaka auf einem Ticket (Gabelflug), das spart die Rückfahrt nach Tokio. Die Flüge für Oktober 2027 sind schon im Verkauf; ob der Preis bis zum Sommer fällt oder steigt, lässt sich nicht sagen.</li><li>Gleich danach: die vier Unterkünfte, mit kostenloser Stornierung. So weit im Voraus ist die Auswahl groß; stornierbar gebucht könnt ihr später wechseln, auch falls ein Taifun den Plan verschiebt.</li><li>Vier Wochen vorher: Shinkansen Odawara nach Kyoto in der App „Smart EX“ (Verkauf ab einem Monat vor der Fahrt, Kreditkarte, Ticket als QR-Code). Große Koffer brauchen dort einen Platz mit Gepäckfach, der kostet nichts extra.</li><li>Für die Bahn nach Hakone müsst ihr nichts vorab buchen. Dem Ryokan bei der Buchung das Alter des Kindes, eure Ankunftszeit und Unverträglichkeiten nennen und nach einem Kindermenü fragen.</li><li>Am 10. September: Karten für das Ghibli-Museum im Oktober, falls gewünscht. teamLab und das Aquarium Kaiyukan mit Zeitfenster einige Wochen vorher online.</li><li>Vor dem Abflug: Suica-Karte in die Wallet des iPhones laden (geht ohne Japan-Konto), für das Kind bei der Ankunft eine „Welcome Suica“ für Kinder am Flughafen holen, damit der halbe Preis abgebucht wird. Um Mitternacht ist der Schalter womöglich zu; dann am nächsten Tag an einem großen Bahnhof.</li><li>In der Woche vor dem Abflug: die Taifunwarnungen des japanischen Wetterdienstes ansehen. Vor Ort: die Koffer zweimal an der Rezeption aufgeben, am Mittwochabend in Tokio nach Kyoto und am Vorabend der Weiterfahrt in Kyoto nach Osaka.</li></ol>
     </div>
   </details>
   <details class="fold">
@@ -846,8 +846,9 @@ async function startShow(){try{await stage.requestFullscreen()}catch{if(stage.sh
  showing(true);playing=!reduce;go(0);if(reduce){e=dur(DAYS[0]);aim(DAYS[0].vb);frame(0,e)}run();label()}
 showBtn.onclick=()=>stage.classList.contains('show')?endShow():startShow();
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)endShow()});
-addEventListener('keydown',ev=>{if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
- if(ev.key==='Escape'){endShow();return}
+// Esc zuerst: beendet die Präsentation auch, wenn gerade ein Link den Fokus hat
+addEventListener('keydown',ev=>{if(ev.key==='Escape'){endShow();return}
+ if(ev.altKey||ev.ctrlKey||ev.metaKey||(ev.target.closest&&ev.target.closest('a,input,textarea,select')))return;
  if(ev.key==='p'||ev.key==='P'){showBtn.click();return}
  const onCtl=ev.target.closest&&ev.target.closest('button,summary,[role=switch]');
  if(ev.key==='ArrowRight'){go(cur+1,true);ev.preventDefault()}
@@ -904,8 +905,9 @@ if(calc&&T.calc){const F=T.calc.flight,P=T.calc.P,B=T.calc.bands,eur=Party.eur,c
  calc.addEventListener('input',upd);
  // Eingaben außerhalb von 0 bis 9 beim Verlassen des Feldes sichtbar berichtigen
  calc.addEventListener('change',ev=>{const m=/^calcN(\d+)$/.exec(ev.target.id);if(m)ev.target.value=cnt(+m[1])});upd()}
-// Drucken: Gesamtroute zeigen
-addEventListener('beforeprint',()=>{document.querySelectorAll('details').forEach(d=>{d.open=true});playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
+// Drucken: Gesamtroute zeigen und alles aufklappen; danach zurück zum Tag und zu den Abschnitten von vorher
+let printed=null;addEventListener('afterprint',()=>{if(!printed)return;const {day,shut}=printed;printed=null;shut.forEach(d=>{d.open=false});if(day!==FIN)go(day,true)});
+addEventListener('beforeprint',()=>{const shut=[...document.querySelectorAll('details:not([open])')];printed=printed||{day:cur,shut};shut.forEach(d=>{d.open=true});playing=false;cur=FIN;e=dur(DAYS[FIN]);aim(DAYS[FIN].vb);panel(FIN);frame(FIN,e);movePill(false);label()});
 if(self.ResizeObserver){new ResizeObserver(()=>movePill(false)).observe(line);const ro=new ResizeObserver(()=>{measure();setVB(vbNow)});ro.observe(svg);ro.observe(miniBox)}
 
 // Schalter der Tageskarte und Sprünge in eingeklappte Abschnitte: der Abschnitt klappt auf, bevor die Seite hinrollt
@@ -931,6 +933,7 @@ setVB(OVER);go(0,true);run();
  const show=()=>sw.setAttribute('aria-checked',dark());
  sw.addEventListener('click',()=>{const v=dark()?'light':'dark';meta.content=v;try{localStorage.setItem('color-scheme',v)}catch{}show()});
  mq.addEventListener('change',show);show()})();</script>
+<!-- Nur als Artefakt auf claude.ai wirksam: erhält Eingaben, wenn eine neue Fassung nachlädt. Sonst ohne Wirkung. -->
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

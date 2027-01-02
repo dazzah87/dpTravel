@@ -17,8 +17,9 @@ const HOTELS={
  home2:{kurz:'Home2 Suites',name:'Home2 Suites Long Island City/Manhattan View',ort:'Long Island City',c:[40.7531,-73.9338],b:8.5,bn:1161,preis:2434,frueh:true,lage:'zwei Minuten zur U-Bahn',zimmer:'Studio mit Queensize-Bett, Küche und 30 m²',
   text:'Studio mit Queensize-Bett, Schlafsofa und Küche, 30 m², stornierbar bis zum 1. Mai. Die Suite mit King-Size-Bett und 61 m² kostet ab 2.960 €',hin:'vom Terminal mit dem AirTrain nach Jamaica, dort in die U-Bahn-Linie E bis Queens Plaza, rund 10 Minuten zu Fuß (eigene Schätzung)',zurueck:'mit der U-Bahn-Linie E ab Queens Plaza nach Jamaica',midtown:20}};
 const HOTEL='hyatt',H=HOTELS[HOTEL],eur=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.')+' €';
-// Endpreis für den Text: Hotel, Flug (flights.js), Bahn, Eintritte, ESTA
-const ENDE=H.preis+1952+133+232+114;
+// Posten der Rechnung unten (own.groups) und Endpreis für den Text: dazu Hotel, Flug (flights.js) und ESTA (nebenkosten.js) für drei
+const MUSEUM=91,ESB=141,UBAHN=99,AIRTRAIN=34;
+const ENDE=H.preis+MUSEUM+ESB+UBAHN+AIRTRAIN+require('../flights.js').trips['new-york'].cheap.price+3*require('../nebenkosten.js').trips['new-york'].visa.eur;
 // Verpflegung ab dem ersten Morgen im Hotel
 const FRUEH=H.frueh?'Frühstück im Hotel, sonst nach eigener Wahl':'nach eigener Wahl';
 module.exports={
@@ -51,7 +52,7 @@ places:{
 },
 days:[
  {kind:'travel',h:1,tags:['Ankommen'],hl:'Ankommen mit einem halben Tag Zeit',scene:'city',t:'Ankommen in New York',w:'New York',land:'USA',at:'jfk',on:['jfk','lic'],icon:'🧳',mode:'Ankunft',sights:{lic:'skyline'},view:[40.69,-73.86,0.36],
-  route:['jfk','lic'],
+  route:['jfk','lic'],legs:['rail'],
   li:['Donnerstag, 6. Mai (Christi Himmelfahrt): Abflug in Berlin um 09:50, Landung am Flughafen JFK um 12:39 Ortszeit, ohne Umsteigen','Einreise und Koffer, dann mit der Bahn zum Hotel: '+H.hin+'. Rechnet mit drei Stunden ab der Landung (eigene Schätzung)','Koffer abstellen und in der Nähe des Hotels etwas essen','Für den Körper ist es sechs Stunden später; früh schlafen. Das Kind wird am ersten Morgen sehr früh wach sein'],mv:'AirTrain und U-Bahn ca. 1 Std. mit Umstieg, eigene Schätzung',meal:'nach eigener Wahl'},
  {kind:'free',h:0,tags:['Park', 'Museum', 'Dinosaurier'],hl:'Central Park und die Dinosaurier',scene:'city',t:'Central Park und Naturkundemuseum',w:'New York',land:'USA',at:'lic',on:['lic','cpark','amnh'],icon:'🦖',mode:'auf eigene Faust',sights:{amnh:'dino'},view:[40.765,-73.955,0.11],
   li:['Freitag, 7. Mai: früh in den Central Park mit Spielplätzen, Bethesda-Brunnen und Schloss Belvedere. Anfang Mai ist der Park grün','Am Westrand des Parks liegt das American Museum of Natural History mit den Dinosauriersälen im vierten Stock und dem Blauwal','Die Eintrittskarte mit Zeitfenster vorab auf der Seite des Museums kaufen','Bei Regen reicht das Museum für den ganzen Tag'],mv:'U-Bahn je Strecke rund '+(H.midtown+10)+' Min., eigene Schätzung',meal:FRUEH},
@@ -65,7 +66,7 @@ days:[
  {kind:'free',h:0,tags:['Brücke', 'Brooklyn'],hl:'Zu Fuß über die Brooklyn Bridge',scene:'bay',t:'Brooklyn Bridge und DUMBO',w:'New York',land:'USA',at:'lic',on:['lic','dumbo'],icon:'🌉',mode:'auf eigene Faust',sights:{dumbo:'bruecke'},view:[40.73,-73.97,0.14],
   li:['Dienstag, 11. Mai: zu Fuß über die Brücke, rund 2 km, gut 40 Minuten mit Kind','Im Viertel DUMBO: Spielplätze am Wasser im Brooklyn Bridge Park, Blick auf die Skyline, Pizza','Am Vormittag gehen: unter der Woche ist es auf der Brücke ruhiger als am Wochenende'],mv:'U-Bahn je Strecke ca. 25 bis 40 Min., eigene Schätzung',meal:FRUEH},
  {kind:'travel',h:1,tags:['Park', 'Heimflug'],hl:'Ein letzter Vormittag in der Stadt',scene:'city',t:'Letzter Vormittag und Heimflug',w:'New York',land:'USA',at:'lic',on:['lic','jfk'],icon:'✈️',mode:'Fahrt zum Flughafen',view:[40.69,-73.86,0.36],
-  route:['lic','jfk'],
+  route:['lic','jfk'],legs:['rail'],
   li:['Mittwoch, 12. Mai: Koffer an der Rezeption lassen, noch einmal zum Lieblingsort der Woche','Gegen 13:00 '+H.zurueck+' und weiter mit dem AirTrain zum Terminal; der Flug startet um 17:45','Nachtflug ohne Umsteigen, gut acht Stunden: Ihr landet am Donnerstag, 13. Mai, um 07:55 in Berlin','Plant den Donnerstag frei: Nach einer kurzen Nacht im Flugzeug ist niemand ausgeschlafen'],mv:'U-Bahn und AirTrain ca. 1 Std. mit Umstieg, eigene Schätzung',meal:FRUEH},
  {fin:1,t:'Sechs Nächte New York',w:'Die ganze Reise',land:'USA',on:[],icon:'',mode:'Ganze Route',sights:{mid:'skyline'},view:[40.73,-73.916,0.37],
   li:['New York, '+H.ort+': 6 Nächte'],stay:'6 Nächte in einer Unterkunft',mv:'U-Bahn, zu Fuß, Gratisfähre',meal:FRUEH}
@@ -97,12 +98,12 @@ own:{
   {label:'Unterkunft, 6 Nächte',art:'hotel',kurz:H.kurz+', 3 Sterne, '+H.zimmer+', '+(H.frueh?'mit':'ohne')+' Frühstück, '+H.lage,src:'booking',items:[
    ['New York, 6 Nächte','06.05. bis 12.05., '+H.name+', 3 Sterne, bei Booking.com '+String(H.b).replace('.',',')+' von 10 aus '+String(H.bn).replace(/(\d)(\d{3})$/,'$1.$2')+' Bewertungen; die Bewertung bei Google ließ sich nicht ablesen. '+H.text+'. '+(H.frueh?'Mit':'Ohne')+' Frühstück, alle Steuern sind im Preis',H.preis]]},
   {label:'Naturkundemuseum',art:'eintritt',jahr:'Naturkundemuseum',kurz:'Dinosaurier und Blauwal, allgemeiner Eintritt',list:true,items:[
-   ['American Museum of Natural History','allgemeiner Eintritt für Gäste von außerhalb: 37 US-Dollar je Erwachsenem, 22 für das Kind, zusammen 96 US-Dollar. Sonderschauen und Planetarium kosten extra',91,null,'amnh']]},
+   ['American Museum of Natural History','allgemeiner Eintritt für Gäste von außerhalb: 37 US-Dollar je Erwachsenem, 22 für das Kind, zusammen 96 US-Dollar. Sonderschauen und Planetarium kosten extra',MUSEUM,null,'amnh']]},
   {label:'Empire State Building',art:'eintritt',jahr:'Empire State Building, 86. Stock',kurz:'Aussicht im 86. Stock',est:true,items:[
-   ['Empire State Building','Aussicht im 86. Stock, für euch drei rund 149 US-Dollar. Der Preis hängt von Tag und Uhrzeit ab, deshalb geschätzt',141,null,'esb']]},
+   ['Empire State Building','Aussicht im 86. Stock, für euch drei rund 149 US-Dollar. Der Preis hängt von Tag und Uhrzeit ab, deshalb geschätzt',ESB,null,'esb']]},
   {label:'U-Bahn und AirTrain',art:'bahn',kurz:'alle Fahrten der Woche, auch vom und zum Flughafen',list:true,items:[
-   ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Ein Touristenpass, der die U-Bahn einschließt, war nicht zu finden. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',99,null,'mta'],
-   ['AirTrain vom und zum Flughafen JFK','Gruppenpreis je Fahrt: 8,75 US-Dollar für die erste Person, 4,50 für jede weitere, für euch drei 17,75 US-Dollar; mit der Bankkarte am Drehkreuz bezahlt. Die U-Bahn ab Jamaica steckt in der Obergrenze für die Woche.',34,null,'airtrain']]}],
+   ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Ein Touristenpass, der die U-Bahn einschließt, war nicht zu finden. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',UBAHN,null,'mta'],
+   ['AirTrain vom und zum Flughafen JFK','Gruppenpreis je Fahrt: 8,75 US-Dollar für die erste Person, 4,50 für jede weitere, für euch drei 17,75 US-Dollar; mit der Bankkarte am Drehkreuz bezahlt. Die U-Bahn ab Jamaica steckt in der Obergrenze für die Woche.',AIRTRAIN,null,'airtrain']]}],
  fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',
  notes:[
   'Preis der Unterkunft: Zimmerliste von Booking.com für genau diese Nächte und 2 Erwachsene mit einem Kind (6 Jahre), abgerufen am 02.01.2027. Er ändert sich täglich.',

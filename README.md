@@ -28,7 +28,7 @@ GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht 
 | `flights.js` | Flugpreise und Flugzeiten je Reise, Abflugort, Reisegruppe, Quelle und Stand; fließt in Einzelseite und Vergleich |
 | `diy.js` | Eigene Recherche „selbst gebucht“: was dieselbe Route einzeln gebucht kostet, mit Posten, Quellen, Annahmen und Stand; erscheint im Vergleich als Spalte neben einer Veranstalterreise. Zurzeit leer, `party` wird trotzdem gebraucht |
 | `jahr.js` | Die Reisen, die zusammen das Reisejahr 2027 bilden; der Vergleich zeigt sie zuerst und summiert ihre Endpreise |
-| `nebenkosten.js` | Feste Nebenkosten je Reise: Gebühren für Einreise und Visa je Person, mit Quellen und Stand; im Vergleich eigene Zeilen unter dem Endpreis |
+| `nebenkosten.js` | Feste Nebenkosten je Reise: Gebühren für Einreise und Visa je Person, mit Quellen und Stand; eigene Zeile in der Rechnung, im Endpreis enthalten |
 | `wetter.js` | Wetter im Reisemonat je Station (langjährige Mittelwerte) mit Quellen und Stand; im Vergleich ein eigener Abschnitt |
 | `fonts.js`, `fonts/` | Die beiden Schriften als Dateien und ihre feste Einbettung in jede Seite; die Seiten laden nichts von außen |
 | `party.js` | Preislogik für eine frei wählbare Reisegruppe (Erwachsene, Kinder, Alter je Kind); läuft beim Bauen und im Browser |
