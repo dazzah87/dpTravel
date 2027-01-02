@@ -281,7 +281,7 @@ Die Wettertabelle („Wetter im Reisemonat“; den Monat nennt jede Reise selbst
 „Endpreis für uns“ ist eine Karte über die volle Breite (`.box.cost`): die Summe als größte Zahl der Seite (Total, 1.7rem) mit der Erklärung daneben, darunter die Posten als Tabelle (Reise, günstigste Flüge, Einreise und Visa). Die Summenzeile trägt wie im Vergleich 2px Tannentinte darüber. Bei eigenen Entwürfen steht hier oder im Abschnitt „Was kostet es für uns?“ die ganze Rechnung: Gruppen mit fetter Überschrift, je Posten Name, Erläuterung in Moosgrau (höchstens 75ch) und Betrag rechts. Reisen aus dem Reisejahr nennen darunter in einem Absatz die Summe des Jahres. Der Abschnitt nutzt keine eigene Farbe; Geschätztes trägt das kursive „geschätzt“.
 
 ### Übersicht „Unsere Reisen 2027“
-Gilt, solange nur die Reisen aus `jahr.js` gezeigt werden (02.01.2027). Reihenfolge: Jahrestabelle mit „Zusammen“ rechts in der Überschrift (Zahl in Number, 1.5rem), dann je Reise eine Karte (`.plan .trip`), dann eine Karte „Zum Nachlesen“ (`.nach`) mit aufklappbaren Zeilen. In den Reisekarten stehen Termin, fünf Zeilen mit Bezeichnung links (Dauer, Anreise, Hotels, Zeit, Wetter), Höhepunkte und ein Textlink zur Reiseseite; `subgrid` hält die Zeilen über alle Karten auf gleicher Höhe. Keine beige Hervorhebung, keine Kürzel. Am Handy nennt die Jahrestabelle die Reisen mit kurzem Namen statt Kürzel.
+Gilt, solange nur die Reisen aus `jahr.js` gezeigt werden (02.01.2027). Reihenfolge: Jahrestabelle mit „Zusammen“ rechts in der Überschrift (Zahl in Total, 1.7rem, darunter die Summenroute: je Reise ein Bogen in Routenrot, so breit wie ihr Anteil, mit Station und Namen am Ende), dann je Reise eine Karte (`.plan .trip`), dann eine Karte „Zum Nachlesen“ (`.nach`) mit aufklappbaren Zeilen. In den Reisekarten stehen Termin, fünf Zeilen mit Bezeichnung links (Dauer, Anreise, Hotels, Zeit, Wetter), Höhepunkte und ein Textlink zur Reiseseite; `subgrid` hält die Zeilen über alle Karten auf gleicher Höhe. Keine beige Hervorhebung, keine Kürzel. Am Handy nennt die Jahrestabelle die Reisen mit kurzem Namen statt Kürzel.
 
 ### Reiseauswahl im Vergleich
 „Welche Reisen zeigen?“ ist eine Reihe von Chips mit Auswahlkästchen, eingefasst wie die Reisegruppe (Faltlinie, 10px Rundung, Überschrift in Bricolage Grotesque). Ein gewählter Chip hat Papiergrün als Grund, einen Rahmen in Moosgrau und Schrift in Tannentinte, 40px hoch; ein abgewählter ist durchsichtig mit Faltlinie und Moosgrau. Das Kästchen selbst ist in Tannentinte gefüllt, nicht in Routenrot. Abgewählte Reisen verschwinden aus allen Abschnitten, „im Vorteil“ und „Was die Zahlen sagen“ rechnen dann nur unter den gezeigten. Im Druck entfällt die Auswahl.
@@ -312,7 +312,7 @@ Die Karte hat als einzige eine längere, erzählende Bewegung, die Kamerafahrt (
 - Fährt die Reise nachts, wird der Kartengrund dunkel, oben links steht ein Mond. Namen und Route bleiben lesbar.
 - „Präsentieren“ zeigt Karte, Tageskarte und Zeitleiste im Vollbild, ohne weitere Gestaltungsmittel.
 
-Im Vergleich zählen die Beträge des Reisejahrs beim Öffnen einmal hoch (900ms), die Balken darunter wachsen mit.
+Im Vergleich zählen die Beträge des Reisejahrs beim Öffnen einmal hoch (900ms), die Balken darunter wachsen mit. Die Gesamtsumme oben rechts zählt entlang ihrer Route (1400ms); jede Station setzt sich einmal (450ms), wenn die Linie sie erreicht. Ohne Bewegung steht alles sofort fertig da.
 
 ## Do's and Don'ts
 
