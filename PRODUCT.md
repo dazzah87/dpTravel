@@ -26,7 +26,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 
 - Ablauf bei einem neuen Link: Seite des Anbieters auslesen, `trips/<reise>.js` anlegen, bauen, Flüge in `flights.js` eintragen, Vergleich neu bauen.
 - Jede Seite ist eine einzige HTML-Datei. Die fertigen Seiten liegen in `export/`.
-- Reisejahr 2027 (`jahr.js`), drei eigene Entwürfe ohne Veranstalter, alles ohne Essen gerechnet, gebucht ist nichts: E Paris im Nachtzug (17.03.–22.03.2027), D New York im Frühjahr (27.04.–04.05.2027) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Der Vergleich zeigt beim Öffnen diese drei und nennt ihre Summe.
+- Reisejahr 2027 (`jahr.js`), drei eigene Entwürfe ohne Veranstalter, alles ohne Essen gerechnet, gebucht ist nichts: E Paris im Nachtzug (17.03.–21.03.2027, zurück im Direktflug), D New York im Frühjahr (27.04.–04.05.2027) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Der Vergleich zeigt beim Öffnen diese drei und nennt ihre Summe.
 - Weiter im Vergleich einblendbar: zwei Reisen von familien-reisen.com, B Bali und C Japan (12 Tage, Osterferien 2027), jeweils mit der selbst gebuchten Fassung (B1, C1), dazu der eigene Entwurf B2 Bali entschleunigt. B2 und C3 stehen als Spalte neben ihrer Reise, D und E sind eigene Spalten.
 - Herausgenommen hat Daryl: die frühere Variante C (Vietnam for family Summer) am 30.12.2026, am 31.12.2026 A (Laos & Vietnam, mit A1), die 10-Tage-Japan-Reise und C2 (Japan entschleunigt zu Ostern). Die Buchstaben der übrigen Reisen bleiben.
 
@@ -34,7 +34,7 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 
 - Eine Reiseseite enthält Kennzahlen, Karte mit Tagesroute, Tageskarte, Zeitleiste, Tabelle aller Tage mit Hotels (Google-Maps-Link und Bewertung), den Abschnitt „Endpreis für uns“ (Reise, günstigste Flüge, Einreise und Visa), Preisrechner, Leistungen und eine Hell/Dunkel-Einstellung. Eigene Entwürfe zeigen statt des Preisrechners ihre Rechnung mit allen Posten.
 - Der Vergleich stellt alle Reisen aus `trips/` nebeneinander. Welche Reisen zu sehen sind, ist dort wählbar; der Browser merkt sich die Auswahl.
-- Flüge stehen in `flights.js`: je Reise ein günstigstes und ein schnellstes Angebot ab Berlin (BER), mit Quelle und Stand, beide mit Aufgabegepäck und je Strecke höchstens einem Zwischenstopp (Daryl, 31.12.2026). Sie fließen in Einzelseite und Vergleich. Paris hat keine Flüge, die Anreise im Nachtzug steckt in der Rechnung.
+- Flüge stehen in `flights.js`: je Reise ein günstigstes und ein schnellstes Angebot ab Berlin (BER), mit Quelle und Stand, beide mit Aufgabegepäck und je Strecke höchstens einem Zwischenstopp (Daryl, 31.12.2026). Sie fließen in Einzelseite und Vergleich. Paris hat dort keinen Eintrag: Nachtzug hin und Direktflug zurück stecken in der Rechnung.
 - Die Reisegruppe (Erwachsene, Kinder, Alter je Kind) ist im Vergleich und im Preisrechner einstellbar. `party.js` rechnet die Preise dafür und kennzeichnet Hochgerechnetes und Angenommenes als „geschätzt“.
 - Jede fertige Seite kommt ohne externe Abhängigkeiten aus: keine CDN-Links, Schriften oder Bilder von außen. Die beiden Schriften sind fest eingebettet (Daryl, 30.12.2026).
 - In die Summen kommen nur sichere Beträge: Reisepreis, Flüge, amtliche Gebühren für Einreise und Visa (`nebenkosten.js`). Für Essen wird bei selbst gebuchten Reisen und eigenen Entwürfen nichts gerechnet (Daryl, 31.12.2026).

@@ -108,7 +108,7 @@ const pCell=(c,key)=>{if(key==='dates')return c.fl?esc(c.fl.dates):c.solo&&c.t.o
  switch(key){
   case 'hotels':return d?fixed('darin '+dHotels(c.d)+swap(c)):hList(c.t);
   case 'trip':return fixed('rund '+M.eur(x.trip)+est(d?'geschätzt, ohne durchgehende Reiseleitung. <a href="#diy">So setzt sich der Preis zusammen</a>':'eigene Rechnung'+(c.O.est?', darin '+M.eur(c.O.est)+' geschätzt':'')+'. Alle Posten auf der Seite „'+esc(c.t.h1)+'“'));
-  case 'cheap':case 'fast':if(!c.fl)return 'keine Flüge'+legs(esc(c.t.own.travel)+', im Reisepreis enthalten');return fixed(M.eur(x[key])+legs(d?'dieselben Flüge wie '+bv(c):c.fl[key].text.map(esc).join('<br>')));
+  case 'cheap':case 'fast':if(!c.fl)return 'im Reisepreis enthalten'+legs(esc(c.t.own.travel));return fixed(M.eur(x[key])+legs(d?'dieselben Flüge wie '+bv(c):c.fl[key].text.map(esc).join('<br>')));
   case 'cheapTotal':return fixed('rund '+M.eur(x.cheapTotal)+(d?dSave(c.d,c.ti):'')+rough);
   case 'extras':{const v=c.solo?(c.nk||{}).visa:NK.trips[trips[c.ti].slug].visa,n=D.party.adults+D.party.ages.length;
    return fixed(M.eur(x.extras)+legs(!v?'Reise innerhalb der EU, keine Einreisegebühr':(v.eur?n+' × '+M.eur(v.eur)+(v.what?', ':''):'')+esc(v.what||'')))}
@@ -129,7 +129,7 @@ const rows=[
  Object.assign(R('Altersempfehlung',c=>esc(c.t.facts[2])),{same:true}),
  hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti,x=c.k==='o'&&wO[c.t.slug];return c.solo&&!x?'nicht recherchiert':x?x.days+' von '+x.len+(wOne?'':' im '+esc(x.mon))+', '+esc(x.w.season):wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)}),
  R('Zeitverschiebung',c=>c.t.tz?esc(c.t.tz[0])+', '+esc(c.t.tz[1]):'keine'),
- R('Flug ab Deutschland',c=>c.t.flight?esc(c.t.flight.out)+' '+esc(c.t.flight.back):c.t.arrival?'Kein Flug. '+esc(c.t.arrival.h)+legs(esc(c.t.arrival.text)):'keine Angabe'),
+ R('Flug ab Deutschland',c=>c.t.flight?esc(c.t.flight.out)+' '+esc(c.t.flight.back):c.t.arrival?esc(c.t.arrival.h)+legs(esc(c.t.arrival.text)):'keine Angabe'),
  R('Katalogpreis pro Erwachsenem',c=>c.k!=='a'?est('kein Katalogpreis'):c.K.adultMin===c.K.adultMax?M.eur(c.K.adultMin):M.eur(c.K.adultMin)+' bis '+M.eur(c.K.adultMax),c=>c.k==='a'?c.K.adultMin:null,true),
  Object.assign(R('Reisepreis zur günstigsten Reisezeit, '+pl,c=>c.k==='a'?V.rows.family[c.ti]:est('nur zum Termin gerechnet')),{key:'family'})
 ].filter(Boolean);
@@ -307,7 +307,7 @@ const cards=cols.map((c,i)=>{const t=c.t;return c.k==='d'?'':'<article class="tr
 // die Beträge gelten für die Startgruppe wie die Endpreise auf den Einzelseiten. Die Zeilen sind die Arten aus parts (metrics.js) und ergeben zusammen den Endpreis.
 const Y=only.length?null:M.year();
 const yearBox=!Y?'':(()=>{const I=Y.items,key=x=>(x.T.variant||x.name.slice(0,1)),sum=k=>I.reduce((a,x)=>a+x.parts[k],0),n1=v=>String(v.toFixed(1)).replace('.',',');
- const via=x=>x.travel?'Nachtzug, Schlafwagen':(v=>v.length?'Flug mit Umstieg in '+M.Party.list([...new Set(v)]):'Direktflug')([...x.f.cheap.out.via,...x.f.cheap.back.via])+', mit Koffern';
+ const via=x=>x.travel?(x.T.own.via||x.travel):(v=>v.length?'Flug mit Umstieg in '+M.Party.list([...new Set(v)]):'Direktflug')([...x.f.cheap.out.via,...x.f.cheap.back.via])+', mit Koffern';
  const hotels=x=>x.T.stays.filter(s=>x.T.hotels[s[3]]).map(s=>{const h=x.T.hotels[s[3]];return '<span class="yh">'+esc(s[0])+', <span class="nw">'+(h.s?h.s+' Sterne, ':'')+(h.r?n1(h.r)+' von 5':h.b?n1(h.b)+' von 10':'ohne Bewertung')+'</span></span>'}).join('');
  const was=k=>x=>x.T.own.groups.filter(g=>g.art===k).map(g=>'<span class="yh">'+esc(g.kurz||g.label)+'</span>').join('');
  const arts=[['anreise','Flug oder Nachtzug',x=>esc(via(x))],['hotel','Hotels',hotels],['bahn','Bahn und Nahverkehr',was('bahn')],['eintritt','Eintritte',was('eintritt')],['gebuehr','Einreise',x=>x.parts.gebuehr?'ESTA':'']];
