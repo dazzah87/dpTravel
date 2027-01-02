@@ -92,8 +92,9 @@ trips.forEach((t,ti)=>{const base=cols.length,fl=FL[ti],x=hasNk?dQ[ti].extras:0,
   cols.push({k:'o',ti,t:o,K:M.metrics(o),fl:f,base,df:same.cheap&&same.fast?base:-1,O,same,id:o.slug,v:esc(o.variant||short(o)),name:vo+esc(o.h1),short:vo+short(o),
    val:{trip:O.total,cheap:f.cheap.raw,cheapTotal:c,extras:x,withExtras:c+x,fast:f.fast.raw,fastTotal:O.total+f.fast.raw}})}});
 // data-cs: sichtbar, solange eine der genannten Spalten gezeigt wird (die Reise selbst oder ihre selbst gebuchte Fassung)
-// Stand der Flugsuche; Reisen mit eigenem asOf in flights.js werden dazu genannt
-const FLASOF=M.F.asOf+Object.entries(M.F.trips).filter(([k,f])=>f.asOf&&f.asOf!==M.F.asOf&&[...trips,...solos].some(t=>t.slug===k)).map(([k,f])=>', '+require('./trips/'+k+'.js').h1+' '+f.asOf).join('');
+// Stand der Flugsuche: einer, wenn er für alle gezeigten Reisen gleich ist, sonst der allgemeine und dazu jede Reise mit eigenem asOf in flights.js
+const FLTRIPS=[...trips,...solos].filter(t=>M.F.trips[t.slug]).map(t=>[t.h1,M.F.trips[t.slug].asOf||M.F.asOf]);
+const FLASOF=new Set(FLTRIPS.map(x=>x[1])).size===1?FLTRIPS[0][1]:M.F.asOf+FLTRIPS.filter(x=>x[1]!==M.F.asOf).map(x=>', '+x[0]+' '+x[1]).join('');
 // Spanne der Hotelbewertungen, getrennt nach Google (von 5) und Booking.com (von 10)
 const ratingRange=t=>{const H=t.stays.map(s=>(t.hotels||{})[s[3]]).filter(Boolean),n1=v=>v.toFixed(1).replace('.',','),span=(v,z)=>{if(!v.length)return '';const a=n1(Math.min(...v)),b=n1(Math.max(...v));return (a===b?a:a+' bis '+b)+z};
  return [span(H.filter(h=>h.r).map(h=>h.r),' von 5 (Google)'),span(H.filter(h=>!h.r&&h.b).map(h=>h.b),' von 10 (Booking.com)')].filter(Boolean).map(M.glue).join('<br>')||'keine Angabe'};
@@ -112,7 +113,7 @@ const pCell=(c,key)=>{if(key==='dates')return c.fl?esc(c.fl.dates):c.solo&&c.t.o
   case 'cheapTotal':return fixed('rund '+M.eur(x.cheapTotal)+(d?dSave(c.d,c.ti):'')+rough);
   case 'extras':{const v=c.solo?(c.nk||{}).visa:NK.trips[trips[c.ti].slug].visa,n=D.party.adults+D.party.ages.length;
    return fixed(M.eur(x.extras)+legs(!v?'Reise innerhalb der EU, keine Einreisegebühr':(v.eur?n+' × '+M.eur(v.eur)+(v.what?', ':''):'')+esc(v.what||'')))}
-  default:return x[key]==null?'entfällt, keine Flüge':fixed('rund '+M.eur(x[key])+rough)}};
+  default:return x[key]==null?'entfällt, An- und Abreise stehen schon im Reisepreis':fixed('rund '+M.eur(x[key])+rough)}};
 // Zeile der Tabelle: label, cell je Spalte, val = Zahl für „im Vorteil“ (ohne val kein Vorteil), low = weniger ist besser, key = Zeile, die mit der Reisegruppe rechnet
 const R=(label,cell,val,low)=>({label,cell,val,low});
 const rows=[
@@ -129,7 +130,7 @@ const rows=[
  Object.assign(R('Altersempfehlung',c=>esc(c.t.facts[2])),{same:true}),
  hasW&&R('Regentage '+wTitle+' je Station<span class="tag"><a href="#wetter">Wetter '+wTitle+'</a></span>',c=>{const i=c.ti,x=c.k==='o'&&wO[c.t.slug];return c.solo&&!x?'nicht recherchiert':x?x.days+' von '+x.len+(wOne?'':' im '+esc(x.mon))+', '+esc(x.w.season):wDays[i]+' von '+wLen[i]+(wOne?'':' im '+esc(wMon[i]))+', '+esc(W.trips[trips[i].slug].season)}),
  R('Zeitverschiebung',c=>c.t.tz?esc(c.t.tz[0])+', '+esc(c.t.tz[1]):'keine'),
- R('Flug ab Deutschland',c=>c.t.flight?esc(c.t.flight.out)+' '+esc(c.t.flight.back):c.t.arrival?esc(c.t.arrival.h)+legs(esc(c.t.arrival.text)):'keine Angabe'),
+ R('Anreise ab Deutschland',c=>c.t.flight?esc(c.t.flight.out)+' '+esc(c.t.flight.back):c.t.arrival?esc(c.t.arrival.h)+legs(esc(c.t.arrival.text)):'keine Angabe'),
  R('Katalogpreis pro Erwachsenem',c=>c.k!=='a'?est('kein Katalogpreis'):c.K.adultMin===c.K.adultMax?M.eur(c.K.adultMin):M.eur(c.K.adultMin)+' bis '+M.eur(c.K.adultMax),c=>c.k==='a'?c.K.adultMin:null,true),
  Object.assign(R('Reisepreis zur günstigsten Reisezeit, '+pl,c=>c.k==='a'?V.rows.family[c.ti]:est('nur zum Termin gerechnet')),{key:'family'})
 ].filter(Boolean);
@@ -142,9 +143,9 @@ const asOfs=[...new Set(trips.map(t=>t.ratingsAsOf).filter(Boolean))];
 const PR=(label,key)=>key==='dates'||key==='hotels'||V.rows[key]?{label,key,cell:c=>pCell(c,key)}:null;
 const priceRows=[
  PR('Termin','dates'),
- PR('Reisepreis<span class="tag">Preistabelle des Veranstalters oder eigene Rechnung</span>','trip'),
+ PR('Reisepreis<span class="tag">'+(trips.length?'Preistabelle des Veranstalters oder eigene Rechnung':'eigene Rechnung mit allen Posten')+'</span>','trip'),
  // Hotels stecken beim Veranstalter im Reisepreis (kein Einzelpreis genannt); bei Selbst gebucht steht der Betrag aus diy.js
- PR('darin Hotels<span class="tag">Sterne laut Booking.com, Bewertung von Google'+(asOfs.length?', Stand '+esc(asOfs.join(' und ')):'')+'</span>','hotels'),
+ PR('darin Hotels<span class="tag">Sterne laut Booking.com, Bewertung von Google oder Booking.com'+(asOfs.length?', Stand '+esc(asOfs.join(' und ')):'')+'</span>','hotels'),
  PR('Flüge, günstigste<span class="tag">Flugsuche vom '+esc(FLASOF)+'</span>','cheap'),
  // Summe steht unten: Reisepreis plus günstigste Flüge
  // Endpreis heißt nur die Summe mit Einreise und Visa; ohne Gebühren in nebenkosten.js ist die Summe aus Reise und Flügen der Endpreis
@@ -195,7 +196,7 @@ const nkBox=!hasNk?'':'<section class="box" id="neben"><h2>Einreise und Visa</h2
 // Wetter im Reisemonat: je Reise die Stationen mit langjährigen Mittelwerten
 const wLink=k=>'<a href="'+esc(W.sources[k][1])+'" target="_blank" rel="noopener">'+esc(W.sources[k][0])+'</a>';
 const wBox=!hasW?'':'<section class="box" id="wetter"><h2>Wetter '+wTitle+'</h2>'+
- '<p class="sub">Langjährige Mittelwerte je Station, keine Vorhersage. Ein Regentag heißt nicht Dauerregen; in den Tropen fällt Regen oft als kräftiger Schauer.</p><div class="dtrips">'+
+ '<p class="sub">Langjährige Mittelwerte je Station, keine Vorhersage. Ein Regentag heißt nicht Dauerregen'+(trips.length?'; in den Tropen fällt Regen oft als kräftiger Schauer':'')+'.</p><div class="dtrips">'+
  // je Spalte ein Kasten in der Reihenfolge der Spalten; ein eigener Entwurf ohne eigenen Eintrag in wetter.js zeigt das Wetter seiner Reise unter seinem Namen
  cols.map((c,ci)=>{if(c.k==='d')return null;const i=c.ti,o=c.k==='o'&&wO[c.t.slug];if(o)return {...o,at:'data-c="'+ci+'"',name:c.name};if(c.solo)return null;
   return {w:W.trips[trips[i].slug],at:c.k==='a'?csAt(ci):'data-c="'+ci+'"',name:c.name,mon:wMon[i],days:wDays[i],mm:wMm[i]}}).filter(Boolean).map(x=>{const w=x.w,ks=[...new Set(w.stations.map(s=>s.src))],est=w.stations.filter(s=>s.est);
@@ -220,7 +221,7 @@ if(cols.length>1){cmp('Weniger Zeit unterwegs in Fahrzeug, Bahn und Boot',c=>c.K
 const startOn=JAHR.length&&JAHR.every(s=>cols.some(c=>c.id===s))?JAHR:null;
 const colsHtml=cols.length<2?'':'<fieldset class="who cols" id="cols"><legend>Welche Reisen zeigen?</legend>'+cols.map((c,i)=>{if(c.k==='d')return '';const d=cols[i+1]&&cols[i+1].k==='d'?cols[i+1]:null;
   return '<label class="chip"><input type="checkbox" data-col="'+esc(c.id)+'" data-i="'+i+'"'+(!startOn||startOn.includes(c.id)?' checked':'')+'><span>'+(d?c.v+' und '+d.v+': '+short(c.t):c.short)+'</span></label>'}).join('')+
- '<span class="pick">'+(startOn?'<button type="button" data-pick="jahr">Nur '+esc(require('./jahr.js').label)+'</button>':'')+'<button type="button" data-pick="alle">Alle zeigen</button></span>'+
+ '<span class="pick">'+(startOn&&cols.some(c=>!startOn.includes(c.id))?'<button type="button" data-pick="jahr">Nur '+esc(require('./jahr.js').label)+'</button>':'')+'<button type="button" data-pick="alle">Alle zeigen</button></span>'+
  '<p class="small">Vorteile und Einordnung gelten für die gezeigten Spalten. Mindestens eine Reise bleibt gezeigt.'+(hasDiy?' Die selbst gebuchte Fassung ('+M.Party.list(cols.filter(c=>c.k==='d').map(c=>c.v))+') steht immer neben ihrer Reise.':'')+'</p></fieldset>';
 // Einstellung der Reisegruppe: Erwachsene, Kinder und Alter je Kind
 const ageSel=(n,a)=>'<label>Alter Kind '+n+'<select data-age>'+Array.from({length:16},(_,i)=>i+2).map(y=>'<option value="'+y+'"'+(y===a?' selected':'')+'>'+y+' Jahre</option>').join('')+'</select></label>';
@@ -276,6 +277,8 @@ const partyJs=`
  try{const off=JSON.parse(localStorage.getItem(CK));if(Array.isArray(off)&&cs.some(c=>!off.includes(c.dataset.col)))cs.forEach(c=>{c.checked=!off.includes(c.dataset.col)})}catch{}
  // Passt die Tabelle in den Kasten, bleiben die Spaltenköpfe beim Scrollen oben stehen (fit); läuft sie seitlich, geht das nicht
  const fit=()=>document.querySelectorAll('.tablewrap').forEach(w=>{w.classList.remove('fit');w.classList.toggle('fit',w.scrollWidth<=w.clientWidth+1)});addEventListener('resize',fit);
+ // Eingeklappte Preise: beim Öffnen die Tabelle neu messen; sind Reisen ausgeblendet, steht der Abschnitt offen, damit man die Schalter findet
+ const pf=document.getElementById('preise');if(pf){pf.addEventListener('toggle',fit);if([...document.querySelectorAll('#cols input')].some(c=>!c.checked&&!c.disabled))pf.open=true}
  cs.forEach(c=>c.addEventListener('change',draw));
  const JY=${JSON.stringify(startOn||[])};document.querySelectorAll('[data-pick]').forEach(b=>b.addEventListener('click',()=>{cs.forEach(c=>{c.disabled=false;c.checked=b.dataset.pick==='alle'||JY.includes(c.dataset.col)});draw()}));
  // Schmale Ansicht: Flugzeiten je Zeile auf- und zuklappen; breit sind sie immer zu sehen
@@ -309,7 +312,9 @@ const Y=only.length?null:M.year();
 const yearBox=!Y?'':(()=>{const I=Y.items,key=x=>(x.T.variant||x.name.slice(0,1)),sum=k=>I.reduce((a,x)=>a+x.parts[k],0),n1=v=>String(v.toFixed(1)).replace('.',',');
  const via=x=>x.travel?(x.T.own.via||x.travel):(v=>v.length?'Flug mit Umstieg in '+M.Party.list([...new Set(v)]):'Direktflug')([...x.f.cheap.out.via,...x.f.cheap.back.via])+', mit Koffern';
  const hotels=x=>x.T.stays.filter(s=>x.T.hotels[s[3]]).map(s=>{const h=x.T.hotels[s[3]];return '<span class="yh">'+esc(s[0])+', <span class="nw">'+(h.s?h.s+' Sterne, ':'')+(h.r?n1(h.r)+' von 5':h.b?n1(h.b)+' von 10':'ohne Bewertung')+'</span></span>'}).join('');
- const was=k=>x=>x.T.own.groups.filter(g=>g.art===k).map(g=>'<span class="yh">'+esc(g.kurz||g.label)+'</span>').join('');
+ const was=k=>x=>x.T.own.groups.filter(g=>g.art===k).map(g=>'<span class="yh">'+esc(g.jahr||g.kurz||g.label)+'</span>').join('');
+ // Stand der Preise: die Tage, an denen Rechnungen und Flüge der drei Reisen geprüft wurden
+ const day=s=>s.split('.').reverse().join(''),asof=[...new Set(I.flatMap(x=>[x.T.own&&x.T.own.asOf,x.f&&x.f.asOf]).filter(Boolean))].sort((a,b)=>day(a)<day(b)?-1:1);
  const arts=[['anreise','Flug oder Nachtzug',x=>esc(via(x))],['hotel','Hotels',hotels],['bahn','Bahn und Nahverkehr',was('bahn')],['eintritt','Eintritte',was('eintritt')],['gebuehr','Einreise',x=>x.parts.gebuehr?'ESTA':'']];
  const cell=(k,v,s,cls)=>'<td data-k="'+esc(k)+'"'+(cls?' class="'+cls+'"':'')+'><b>'+v+'</b>'+(s?'<span class="ys">'+s+'</span>':'')+'</td>';
  const bud=I.every(x=>x.budget)?I.reduce((a,x)=>a+x.budget,0):0,left=(t,b)=>t<=b?'bleiben '+M.eur(b-t):M.eur(t-b)+' darüber';
@@ -319,7 +324,7 @@ const yearBox=!Y?'':(()=>{const I=Y.items,key=x=>(x.T.variant||x.name.slice(0,1)
   '<tr class="end"><th scope="row">Endpreis</th>'+I.map(x=>cell(key(x),M.eur(x.total),'')).join('')+cell('Σ',M.eur(Y.total),'')+'</tr>'+
   (bud?'<tr class="bud"><th scope="row">Euer Rahmen</th>'+I.map(x=>cell(key(x),M.eur(x.budget),x.soft?'zur Orientierung':left(x.total,x.budget))).join('')+cell('Σ',M.eur(bud),left(Y.total,bud)+(Y.wish&&Y.total>Y.wish?'<br>'+M.eur(Y.total-Y.wish)+' über dem Wunsch von '+M.eur(Y.wish):''))+'</tr>':'')+
   '</tbody></table></div>'+(Y.open?'<p class="small">'+esc(Y.open)+'. Die Summe steigt dann entsprechend.</p>':'')+
-  '<p class="small">Hotels: „von 10“ ist die Bewertung bei Booking.com, „von 5“ die bei Google. Preise sind Angebote vom 24.12.2026 bis 02.01.2027 und ändern sich täglich; einzelne Posten sind geschätzt. Jeder Posten mit Quelle steht auf der Seite der Reise unter „Zum Nachlesen“.</p></section>'})();
+  '<p class="small">Hotels: „von 10“ ist die Bewertung bei Booking.com, „von 5“ die bei Google. Preise sind Angebote vom '+esc(asof.length>1?asof[0]+' bis '+asof[asof.length-1]:asof[0])+' und ändern sich täglich; einzelne Posten sind geschätzt. Jeder Posten mit Quelle steht auf der Seite der Reise unter „Zum Nachlesen“.</p></section>'})();
 const title='Reisevergleich';
 const html=`<!DOCTYPE html>
 <html lang="de">
@@ -337,7 +342,7 @@ ${settings}
 .box h2,.trip h2{font-size:1.3rem}.trip h3{font-size:1.125rem}
 .sub{margin:0;color:var(--muted)}
 .tablewrap{overflow-x:auto}
-.tablewrap.fit{overflow:visible}.tablewrap.fit thead th,.tablewrap.fit thead td.corner{position:sticky;top:0;z-index:2}.tablewrap.fit thead th:not(.diy),.tablewrap.fit thead td.corner{background:var(--card)}
+.tablewrap.fit{overflow:visible}.tablewrap.fit>table{table-layout:fixed}.tablewrap.fit>table:not(.year) td.corner{width:224px}.tablewrap.fit thead th,.tablewrap.fit thead td.corner{position:sticky;top:0;z-index:2}.tablewrap.fit thead th:not(.diy),.tablewrap.fit thead td.corner{background:var(--card)}
 a.pg{color:inherit;text-decoration-color:var(--muted);text-underline-offset:3px}
 .pick{display:flex;flex-wrap:wrap;gap:8px}.pick button{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font-family:var(--body);font-size:1rem;font-weight:600;cursor:pointer}
 table{border-collapse:collapse;width:100%;font-size:1rem;font-variant-numeric:tabular-nums}
@@ -383,7 +388,7 @@ td.diy{border-bottom-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
 .save{margin-top:6px;display:flex;width:max-content;font-family:var(--body);align-items:center;gap:6px;background:var(--gain);color:var(--card);border-radius:999px;padding:3px 13px 3px 10px;font-size:1rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
 .dl{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.dl b{white-space:nowrap}.diy .est{display:block;margin-top:3px}.diy a{color:inherit}
 .dsum{display:flex;flex-direction:column;gap:10px}.dsum p,.dsum dl,.dsum dd{margin:0}.dsum .dh{font-family:var(--display);font-weight:700;margin-top:6px}
-dl.dsum,.dsum dl{display:flex;flex-direction:column;gap:5px}dl.dsum{margin:0}.dbig{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.dless{font-size:.875rem;color:var(--muted)}.dmore{display:flex;flex-direction:column;gap:12px}.dmore summary{font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px}.dmore summary::before{content:"+";display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:1px solid var(--line);border-radius:6px;font-weight:700}.dmore[open] summary::before{content:"\\2212"}.dmore summary::-webkit-details-marker{display:none}.dmore .dgroup{margin-top:10px}.dmore .notes{margin:12px 0 0}
+dl.dsum,.dsum dl{display:flex;flex-direction:column;gap:5px}dl.dsum{margin:0}.dbig{font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}.dless{font-size:.875rem;color:var(--muted)}.pfold>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;margin:-10px 0;list-style:none;cursor:pointer}.pfold>summary::-webkit-details-marker{display:none}.pfold>summary h2{margin:0}.pfold>summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px 4px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);rotate:45deg;transition:rotate .2s}.pfold[open]>summary::after{rotate:225deg;margin-bottom:-4px}.pbody{display:flex;flex-direction:column;gap:16px;margin-top:22px}@media print{.pfold>summary::after{display:none}}.dmore{display:flex;flex-direction:column;gap:12px}.dmore summary{font-weight:600;min-height:40px;display:flex;align-items:center;gap:8px}.dmore summary::before{content:"+";display:inline-grid;place-items:center;width:1.4em;height:1.4em;border:1px solid var(--line);border-radius:6px;font-weight:700}.dmore[open] summary::before{content:"\\2212"}.dmore summary::-webkit-details-marker{display:none}.dmore .dgroup{margin-top:10px}.dmore .notes{margin:12px 0 0}
 dl.dsum div,.dsum dl div,.dgh,.ditems li{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
 .dsum dd,.pr{white-space:nowrap;font-variant-numeric:tabular-nums}.dsum dt .est{display:inline}
 .tot{font-weight:700;border-top:1px solid var(--muted);padding-top:5px}
@@ -407,13 +412,13 @@ tr.sum>th{color:var(--ink);font-weight:700;font-family:var(--display);font-size:
 <header class="head"><div><h1>Reisevergleich</h1><p>${Y?'Eure drei Reisen 2027 mit Preis, Hotels und Programm'+(trips.length+cols.filter(c=>c.solo).length>Y.items.length?'; weitere Reisen lassen sich unten einblenden':'')+'<span id="cnt" hidden></span>':`${(n=>n===2?'Zwei':n)(trips.length+cols.filter(c=>c.solo).length)} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}${cols.some(c=>c.k==='o')?(hasDiy?' und':', dazu')+' eigene Entwürfe':''}<span id="cnt"></span>`}</p></div>${M.themeHtml}</header>
 <main>
 ${yearBox}
-<section class="box"><h2>${Y?'Preise im Einzelnen vergleichen':'Was es kostet'}</h2>${colsHtml}${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb" '+csAt(cols.findIndex(c=>c.k==='a'&&c.ti===i))+'>'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>
+<section class="box">${Y?'<details class="pfold" id="preise"><summary><h2>Preise im Einzelnen vergleichen</h2></summary><div class="pbody">':'<h2>Was es kostet</h2>'}${colsHtml}${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb" '+csAt(cols.findIndex(c=>c.k==='a'&&c.ti===i))+'>'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>
 <p class="small">${notIn}</p>
 ${hasFl?'<details class="dmore"><summary>Anmerkungen zu den Flügen</summary><p class="small">Flüge: ab '+esc(M.F.from)+', Economy mit Aufgabegepäck, Hin- und Rückflug, gesucht für '+M.F.searched.adults+' Erwachsene + '+M.F.searched.children+' Kind (2 bis 11 Jahre) zusammen. Quellen: '+Object.values(M.F.sources).map(s=>'<a href="'+esc(s[1])+'" target="_blank" rel="noopener">'+esc(s[0])+'</a>').join(', ')+', je Flug der günstigere Preis, Stand '+esc(FLASOF)+'. Gerundete Preise können bei der Buchung in Euro leicht abweichen. Flugpreise sind Momentaufnahmen und ändern sich täglich. Der Termin ist vorläufig. '+esc(M.F.holidays.label)+': '+esc(M.F.holidays.dates)+'. „Günstigster Flug“ ist das günstigste Angebot, das zum Programm passt, „schnellster“ das mit der kürzesten Flugzeit; beides kann derselbe Flug sein. Was davon abweicht, steht in der Anmerkung zur Reise.</p><ul class="small notes">'+cols.map((c,i)=>c.k==='d'||!c.fl?'':'<li data-c="'+i+'"><b>'+c.name+':</b> '+esc(c.fl.note)+'</li>').join('')+'</ul></details>':''}
 <p class="small" id="whoNotes"${V.notes?'':' hidden'}>${V.notes}</p>
-</section>
+${Y?'</div></details>':''}</section>
 <section class="box"><h2>Die Reise im Vergleich</h2><div class="tablewrap">${table}</div>
-<p class="small">Transferzeit: Summe der Zeiten in Fahrzeug, Bahn und Boot von Ort zu Ort und bei Ausflügen, ohne Flüge und ohne Wege innerhalb einer Stadt. Wo der Anbieter keine Zeit nennt, ist sie geschätzt; das steht dann am Tag auf der Seite der Reise. Die günstigste Reisezeit kann eine andere sein als der Flugtermin. Hotelbewertungen von Google, wo sie fehlen von Booking.com, Stand ${esc(((t)=>t.ratingsAsOf||t.stand||'')(trips[0]||solos[0]||{}))}.</p>
+<p class="small">Transferzeit: Summe der Zeiten in Fahrzeug, Bahn und Boot von Ort zu Ort und bei Ausflügen, ohne Flüge und ohne Wege innerhalb einer Stadt. ${trips.length?'Wo der Anbieter keine Zeit nennt, ist sie geschätzt; das steht dann am Tag auf der Seite der Reise. Die günstigste Reisezeit kann eine andere sein als der Flugtermin.':'Was davon geschätzt ist, steht am Tag auf der Seite der Reise.'} Hotelbewertungen von Google, wo sie fehlen von Booking.com, Stand ${esc(((t)=>t.ratingsAsOf||t.stand||'')(trips[0]||solos[0]||{}))}.</p>
 </section>
 ${verdict.length?'<section class="box" id="verdict"><h2>Was die Zahlen sagen</h2><ul class="verdict">'+verdict.join('')+'</ul></section>':''}
 ${nkBox}

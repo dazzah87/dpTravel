@@ -167,7 +167,13 @@ function fitLabels(d){if(!boxW)measure();const v=d.vb,k=v[2]/boxW;
  for(const key in PL){const p=PL[key],ts=p.g.querySelectorAll('text');if(!ts.length)continue;let side=p.side;
   if(p.xy[0]>v[0]&&p.xy[0]<v[0]+v[2]&&p.xy[1]>v[1]&&p.xy[1]<v[1]+v[3]){let w=0;ts.forEach(t=>{w=Math.max(w,t.getComputedTextLength())});const need=(16+w)*k;
    const fitR=p.xy[0]+need<v[0]+v[2],fitL=p.xy[0]-need>v[0];if(side>0&&!fitR&&fitL)side=-1;else if(side<0&&!fitL&&fitR)side=1;else if(!fitL&&!fitR)side=p.xy[0]-v[0]>v[0]+v[2]-p.xy[0]?-1:1}
-  if(p.shown===side)continue;p.shown=side;ts.forEach(t=>{t.setAttribute('x',side*Math.abs(+t.getAttribute('x')));t.setAttribute('text-anchor',side>0?'start':'end')})}}
+  if(p.shown===side)continue;p.shown=side;ts.forEach(t=>{t.setAttribute('x',side*Math.abs(+t.getAttribute('x')));t.setAttribute('text-anchor',side>0?'start':'end')})}
+ // Überdecken sich zwei Namen, bleibt der wichtigere stehen: Orte des Tages, dann Unterkünfte, dann die übrigen. Der Punkt des anderen Orts bleibt sichtbar
+ const rank=p=>{const c=p.g.classList;return c.contains('now')?3:c.contains('hotel')?2:c.contains('minor')?0:1},zoom=v[2]<OVER[2]*.5,set=[];
+ Object.values(PL).sort((a,b)=>rank(b)-rank(a)).forEach(p=>{const t=p.g.querySelector('text');if(!t)return;const now=p.g.classList.contains('now');p.g.classList.remove('tight');
+  if(!zoom&&!now&&p.g.classList.contains('minor'))return;
+  const s=p.shown,w=p.n.length*(now?8.6:7),x=(p.xy[0]-v[0])/k+s*(now?24:10),y=(p.xy[1]-v[1])/k+(p.dy||0),b=[s>0?x:x-w,s>0?x+w:x,y];
+  if(set.some(q=>b[0]<q[1]&&b[1]>q[0]&&Math.abs(b[2]-q[2])<14))p.g.classList.add('tight');else set.push(b)})}
 function panel(i){const d=DAYS[i],n=i+1,st=d.fin?null:stayOf(n);
  setNumber(d.fin?N:n);$('dOf').textContent=d.fin?T.finOf:'von '+N+' Tagen';
  $('dTitle').textContent=d.t;$('dWhere').textContent=d.w;$('dLand').textContent=d.land;
