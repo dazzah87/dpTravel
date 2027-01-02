@@ -15,7 +15,7 @@ Hier liegt immer der aktuelle Stand, ohne etwas ausführen zu müssen. Anklicken
 - [E: Paris im Nachtzug, eigene Reise](https://github.com/dazzah87/dpTravel/releases/download/seiten/Paris-im-Nachtzug-Reiseverlauf.html)
 - [Alle Seiten als Zip](https://github.com/dazzah87/dpTravel/releases/download/seiten/dpTravel-Seiten.zip)
 
-Für 2027 geplant sind E, D und C3 (Paris im März, New York Ende April, Japan im Herbst); der Vergleich zeigt beim Öffnen diese drei, B, B2 und C lassen sich einblenden. A (Laos & Vietnam) und C2 gibt es nicht mehr.
+Für 2027 geplant sind E, D und C3 (Paris im März, New York Anfang Mai, Japan im Herbst); der Vergleich zeigt beim Öffnen diese drei, B, B2 und C lassen sich einblenden. A (Laos & Vietnam) und C2 gibt es nicht mehr.
 
 GitHub baut die Dateien bei jeder Änderung auf `main` neu. Wann zuletzt, steht unter [Aktuelle Seiten](https://github.com/dazzah87/dpTravel/releases/tag/seiten).
 

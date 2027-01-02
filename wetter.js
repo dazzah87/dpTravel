@@ -59,7 +59,7 @@ module.exports={
     {t:'Die Werte sind Mittel für den ganzen Oktober. Der Monat ist in Tokio regenreich; ein Teil davon kommt von Taifunen und ihren Ausläufern. Für Hakone (Tag 5 und 6) habe ich keine Messreihe; in den Bergen dort ist es einige Grad kühler als in Tokio (eigenes Wissen).'},
     {t:'Taifune: Im Mittel der Jahre 1991 bis 2020 nähern sich im Oktober 1,7 Taifune Japan, 0,9 davon den Hauptinseln, 0,3 ziehen an Land. Im September sind es 3,3, 1,9 und 1,0.',src:'jmaTc'},
     {t:'Das Herbstlaub färbt sich Mitte Oktober erst in den Bergen; Tokio und Kyoto sind in der zweiten Novemberhälfte so weit.',src:'koyo'}]},
-  // Eigenständiger Entwurf: Termin 27.04.–04.05., Werte für April; der Mai steht in der Anmerkung
+  // Eigenständiger Entwurf: New York 06.05.–13.05., Werte für Mai
   // Werte von der Paris-Seite (trips/paris.js, Kasten zum Termin) übernommen, dort auf ganze Grad gerundet
   paris:{
    month:'März',season:'Vorfrühling, kühl',
@@ -68,10 +68,10 @@ module.exports={
    notes:[
     {t:'Die Werte sind auf ganze Grad gerundet, wie auf der Seite der Reise. Im März scheint die Sonne in Paris rund 135 Stunden.'}]},
   'new-york':{
-   month:'April',season:'Frühling, mild',
+   month:'Mai',season:'Frühling, warm',
    stations:[
-    {n:'New York, Central Park',days:'Tag 1 bis 7',hi:16.6,lo:7.5,mm:104,rd:11,src:'nyc'}],
+    {n:'New York, Central Park',days:'Tag 1 bis 7',hi:21.9,lo:12.8,mm:101,rd:12,src:'nyc'}],
    notes:[
-    {t:'Die Werte sind Mittel für den ganzen April. Die Reise liegt am Monatsende und reicht bis zum 3. Mai, es dürfte also eher wärmer sein: Im Mai sind es im Mittel 22 Grad am Tag und 13 in der Nacht, bei 101 mm Regen an 12 Tagen.'}]}
+    {t:'Die Werte sind Mittel für den ganzen Mai. Die Reise liegt in der ersten Monatshälfte, es dürfte also eher etwas kühler sein: Im April sind es im Mittel 17 Grad am Tag und 8 in der Nacht.'}]}
  }
 };
