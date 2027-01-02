@@ -2,7 +2,7 @@
 const num=s=>parseInt(String(s).replace(/\./g,''),10);
 const fmtH=h=>{const r=Math.round(h*2)/2;return String(r).replace('.',',')+'\u00a0Std.'};
 // Zahl und Einheit bleiben in einer Zeile: geschütztes Leerzeichen in „3,5 Std.“, „ca. 20 Min.“, „4,6 von 5“, „2 Nächte“
-const glue=s=>String(s).replace(/(\d) (?=Std\.|Min\.|km\b|Uhr\b|%|Nächte|Nacht\b|Tag(?:en?)?\b|Jahr(?:en?)?\b|Stopps?\b|Sterne?\b)/g,'$1\u00a0').replace(/(Std\.|ca\.) (?=\d)/g,'$1\u00a0').replace(/(\d) von (?=\d)/g,'$1\u00a0von\u00a0').replace(/ → /g,'\u00a0→ ');
+const glue=s=>String(s).replace(/(\d) (?=Std\.|Min\.|km\b|Uhr\b|%|€|Nächte|Nacht\b|Tag(?:en?)?\b|Jahr(?:en?)?\b|Stopps?\b|Sterne?\b)/g,'$1\u00a0').replace(/(Std\.|ca\.) (?=\d)/g,'$1\u00a0').replace(/(\d) von (?=\d)/g,'$1\u00a0von\u00a0').replace(/ → /g,'\u00a0→ ');
 const eur=n=>n.toLocaleString('de-DE')+'\u00a0€';
 function metrics(T){
   const days=T.days.filter(d=>!d.fin),N=days.length,hs=days.map(d=>d.h||0);
@@ -71,7 +71,9 @@ function endpreis(T){const f=flights(T);if(!f)return null;
   const est=f.est||(T.own?true:Party.quote(priceData(T,''),F.party.adults,F.party.ages).est);
   return {f,nk,n,est,trip:f.trip,cheap:f.cheap.price,sum:f.cheap.total,extras:x,total:f.cheap.total+x,fastTotal:f.fast.total+x}}
 // Reisejahr aus jahr.js: Endpreise mit Einreise und Visa der genannten Reisen und ihre Summe, für die Startgruppe (bei own.travel die eigene Rechnung für ihre Gruppe). null, wenn dort keine Reise steht.
-function year(){const Y=require('./jahr.js');if(!Y||!(Y.trips||[]).length)return null;
+// only: nur diese Reisen (node compare.js paris); Wunschsumme und offene Posten gelten nur für das ganze Jahr
+function year(only){const J=require('./jahr.js');if(!J||!(J.trips||[]).length)return null;
+  const part=only&&only.length,Y=part?{...J,trips:J.trips.filter(s=>only.includes(s)),open:'',wish:null}:J;if(!Y.trips.length)return null;
   // parts: Endpreis nach Arten (art der Gruppen in own, Anreise aus flights.js, Gebühren aus nebenkosten.js) für die Übersicht oben im Vergleich
   const items=Y.trips.map(slug=>{let T;try{T=require('./trips/'+slug+'.js')}catch(e){throw new Error('jahr.js: Reise trips/'+slug+'.js gibt es nicht')}
     const name=(T.variant?T.variant+': ':'')+T.h1,note=(Y.notes||{})[slug]||'',budget=(Y.budget||{})[slug]||null,soft=(Y.soft||[]).includes(slug),O=T.own?own(T):null;

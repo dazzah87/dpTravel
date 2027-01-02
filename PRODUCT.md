@@ -32,7 +32,8 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 ## Capabilities and Constraints
 
 - Eine Reiseseite enthält Kennzahlen, Karte mit Tagesroute, Tageskarte, Zeitleiste, Tabelle aller Tage mit Hotels (Google-Maps-Link und Bewertung), den Abschnitt „Endpreis für uns“ (Reise, günstigste Flüge, Einreise und Visa), Preisrechner, Leistungen und eine Hell/Dunkel-Einstellung. Eigene Entwürfe zeigen statt des Preisrechners ihre Rechnung mit allen Posten.
-- Der Vergleich stellt alle Reisen aus `trips/` nebeneinander. Welche Reisen zu sehen sind, ist dort wählbar; der Browser merkt sich die Auswahl.
+- Stehen alle Reisen fest (nur eigene Entwürfe aus `jahr.js`), ist der Vergleich eine Übersicht „Unsere Reisen 2027“: Kosten, je Reise eine Karte, der Rest eingeklappt, ohne Auswahl und ohne einstellbare Reisegruppe (Daryl, 02.01.2027).
+- Sonst stellt der Vergleich alle Reisen aus `trips/` nebeneinander. Welche Reisen zu sehen sind, ist dort wählbar; der Browser merkt sich die Auswahl.
 - Flüge stehen in `flights.js`: je Reise ein günstigstes und ein schnellstes Angebot ab Berlin (BER), mit Quelle und Stand, beide mit Aufgabegepäck und je Strecke höchstens einem Zwischenstopp (Daryl, 31.12.2026). Sie fließen in Einzelseite und Vergleich. Paris hat dort keinen Eintrag: Nachtzug hin und Direktflug zurück stecken in der Rechnung.
 - Die Reisegruppe (Erwachsene, Kinder, Alter je Kind) ist im Vergleich und im Preisrechner einstellbar. `party.js` rechnet die Preise dafür und kennzeichnet Hochgerechnetes und Angenommenes als „geschätzt“.
 - Jede fertige Seite kommt ohne externe Abhängigkeiten aus: keine CDN-Links, Schriften oder Bilder von außen. Die beiden Schriften sind fest eingebettet (Daryl, 30.12.2026).

@@ -19,6 +19,6 @@ module.exports={
    visa:{eur:0,what:'Japan: kein Visum nötig, keine Gebühr',text:'Japan: bis 90 Tage ohne Visum, Gebühren für die Einreise nennt das Auswärtige Amt nicht.',src:['aaJapan']}},
   // ESTA: 40,62 US-Dollar seit 16.10.2026. Das Auswärtige Amt nennt nur die Gebührenpflicht; den Betrag nennt die Bekanntmachung im Federal Register (dort selbst nicht abrufbar, Betrag aus Berichten darüber).
   'new-york':{
-   visa:{eur:usd(40.62),what:'ESTA, die elektronische Einreisegenehmigung für die USA',fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',text:'USA: Einreise ohne Visum nur mit der elektronischen Genehmigung ESTA, 40,62 US-Dollar je Person, auch für das Kind. Sie gilt zwei Jahre und für mehrere Einreisen. Jeder braucht einen eigenen elektronischen Reisepass. Den Betrag konnte ich in der amtlichen Bekanntmachung nicht selbst nachlesen, er stammt aus Berichten darüber.',src:['aaUsa','estaFee']}}
+   visa:{eur:usd(40.62),what:'ESTA, die elektronische Einreisegenehmigung für die USA',fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',text:'USA: Einreise ohne Visum nur mit der elektronischen Genehmigung ESTA, 40,62 US-Dollar je Person, auch für das Kind. Sie gilt zwei Jahre und für mehrere Einreisen. Jeder braucht einen eigenen elektronischen Reisepass. Der Betrag stammt aus Berichten über die amtliche Bekanntmachung und ist dort nicht nachgelesen.',src:['aaUsa','estaFee']}}
  }
 };

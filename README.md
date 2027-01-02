@@ -78,7 +78,7 @@ Eine Reise ohne Veranstalter (alle drei Reisen aus 2027) trägt statt `prices` d
 
 Ein eigener Entwurf ohne Veranstalterreise daneben, wie alle drei zurzeit, hat `own`, aber weder `basis` noch `compare:false`. Er ist im Vergleich eine eigene Spalte und braucht eigene Einträge in `flights.js`, `wetter.js` und `nebenkosten.js`. Reist ihr ohne Flug an (Paris im Nachtzug), steckt die Anreise in der Rechnung: `own.travel` nennt sie, die Rechnung ist dann der Endpreis, und die Einträge in den drei Dateien sind freiwillig.
 
-Welche Reisen zusammen das Reisejahr bilden, steht in `jahr.js`. Der Vergleich zeigt beim ersten Öffnen nur diese, stellt sie nach vorn und nennt im Kasten „Reisejahr 2027“ ihre Summe; alle anderen lassen sich über „Welche Reisen zeigen?“ einblenden.
+Welche Reisen zusammen das Reisejahr bilden, steht in `jahr.js`. Gibt es nur diese Reisen, baut `compare.js` statt des Vergleichs die Übersicht „Unsere Reisen 2027“. Kommen andere dazu, zeigt der Vergleich beim ersten Öffnen nur diese, stellt sie nach vorn und nennt im Kasten „Reisejahr 2027“ ihre Summe; alle anderen lassen sich über „Welche Reisen zeigen?“ einblenden.
 
 ## Quellen
 

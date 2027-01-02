@@ -101,7 +101,7 @@ own:{
   {label:'Empire State Building',art:'eintritt',jahr:'Empire State Building, 86. Stock',kurz:'Aussicht im 86. Stock',est:true,items:[
    ['Empire State Building','Aussicht im 86. Stock, für euch drei rund 149 US-Dollar. Der Preis hängt von Tag und Uhrzeit ab, deshalb geschätzt',141,null,'esb']]},
   {label:'U-Bahn und AirTrain',art:'bahn',kurz:'alle Fahrten der Woche, auch vom und zum Flughafen',list:true,items:[
-   ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Einen Touristenpass, der die U-Bahn einschließt, habe ich nicht gefunden. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',99,null,'mta'],
+   ['U-Bahn und Bus für die Woche','3 US-Dollar je Fahrt, in sieben Tagen höchstens 35 US-Dollar je Karte; mit der eigenen Bankkarte am Drehkreuz bezahlt. Gerechnet ist die Obergrenze für alle drei. Ein Touristenpass, der die U-Bahn einschließt, war nicht zu finden. Kinder fahren nur unter 44 Zoll (112 cm) frei, das Kind ist deshalb voll gerechnet',99,null,'mta'],
    ['AirTrain vom und zum Flughafen JFK','Gruppenpreis je Fahrt: 8,75 US-Dollar für die erste Person, 4,50 für jede weitere, für euch drei 17,75 US-Dollar; mit der Bankkarte am Drehkreuz bezahlt. Die U-Bahn ab Jamaica steckt in der Obergrenze für die Woche.',34,null,'airtrain']]}],
  fx:'Umgerechnet mit 1 € = 1,0597 US-Dollar (EZB, 30.12.2026)',
  notes:[
