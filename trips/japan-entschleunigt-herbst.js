@@ -2,17 +2,17 @@
 // Flüge in flights.js, Wetter in wetter.js und Gebühren in nebenkosten.js unter dem eigenen Slug. boxes: weitere Abschnitte unter „Zum Nachlesen“ (h = Überschrift, items = Zeilen, ol:true = nummeriert, src = Quellen).
 // Unterkünfte in Tokio zur Wahl (Daryl, 02.01.2027: ein Zimmer für alle drei, keine verbundenen Zimmer, keine Etagenbetten, das Kind schläft mit im Bett, gern King-Size, gut angebunden). Gerechnet ist, was in TOKIO steht; Karte, Tage und Rechnung folgen daraus.
 // preis: Zimmerliste von Booking.com am 02.01.2027 für 10.–14.10.2027 (vier Nächte), 2 Erwachsene und 1 Kind (6), ohne Übernachtungssteuer
-// anfahrt: Weg vom Flughafen Narita nach der Landung um 19:10, [Anzeige am Tag, Posten der Rechnung, Text dazu, Preis, Quelle, Fahrzeit]. Taxis plant Daryl nirgends ein (02.01.2027: „nimm taxis immer raus“), und er will nicht am Flughafen übernachten (02.01.2027). Deshalb der Flug nach Narita statt der Landung um 23:55 in Haneda, nach der keine Bahn mehr sicher zu erreichen ist.
+// taxi: Ziel der einzigen Taxifahrt. Sonst plant Daryl nirgends Taxis ein (02.01.2027: „nimm taxis immer raus“), für die Landung um 23:55 in Haneda aber doch: „dann lieber die taxifahrt hierfür wieder einplanen. die flüge wurden bedacht ausgewählt“ (02.01.2027).
 const TOKIOS={
  oimachi:{kurz:'Metropolitan Oimachi',name:'Hotel Metropolitan Oimachi Tracks',c:[35.6082,139.734],s:4,b:9.2,bn:457,preis:746,lage:'eine Minute vom Bahnhof Oimachi',
   text:'ein Zimmer mit King-Size-Bett und 20 m², zugelassen für drei; Kinder bis 12 schlafen kostenlos mit im Bett. Kostenlos stornierbar bis 08.10., ohne Frühstück; mit Frühstück 885 €',
-  anfahrt:['Mit der Bahn „Access Express“ ohne Umsteigen nach Shinagawa, dort eine Station weiter nach Oimachi; das Hotel liegt am Bahnhof','Bahn vom Flughafen nach Oimachi','ab Narita mit dem Access Express nach Shinagawa, 1.520 Yen je Erwachsenem, 770 für das Kind, dazu eine Station nach Oimachi',24,'keisei','Bahn rund 1 Std. 30 Min.'],wach:'im Viertel',asakusa:'Bahn je Strecke rund 35 Min. mit Umstieg',skytree:'mit der U-Bahn wenige Minuten von Asakusa',shibuya:'Ab Shibuya fährt die Rinkai-Linie ohne Umsteigen zurück nach Oimachi',shibuyaMin:15,shinjuku:25,netz:'Guthaben auf der Suica-Karte; am Hotel fahren Züge von JR und der Rinkai-Linie, auf denen das Tokyo Subway Ticket nicht gilt'},
+  taxi:'Oimachi',wach:'im Viertel',asakusa:'Bahn je Strecke rund 35 Min. mit Umstieg',skytree:'mit der U-Bahn wenige Minuten von Asakusa',shibuya:'Ab Shibuya fährt die Rinkai-Linie ohne Umsteigen zurück nach Oimachi',shibuyaMin:15,shinjuku:25,netz:'Guthaben auf der Suica-Karte; am Hotel fahren Züge von JR und der Rinkai-Linie, auf denen das Tokyo Subway Ticket nicht gilt'},
  richmond:{kurz:'Richmond Premier Tokyo',name:'Richmond Hotel Premier Tokyo Schole',c:[35.7103,139.8136],s:4,b:9.1,bn:1466,preis:628,lage:'ein bis zwei Minuten vom Bahnhof Oshiage, neben dem Skytree',
   text:'ein Zimmer mit Doppelbett und 24 m², zugelassen für drei; das Bett ist 150 cm breit, für drei also eng. Kinder von 6 bis 12 schlafen kostenlos mit im Bett. Kostenlos stornierbar bis 10.10., ohne Frühstück',
-  anfahrt:['Mit der Bahn „Access Express“ ohne Umsteigen nach Oshiage, das Hotel liegt am Bahnhof','Bahn vom Flughafen nach Oshiage','ab Narita mit dem Access Express, 1.170 Yen je Erwachsenem, 590 für das Kind',17,'keisei','Bahn rund 1 Std.'],wach:'am Fuß des Skytree',asakusa:'U-Bahn eine Station oder rund 20 Min. zu Fuß',skytree:'direkt neben dem Hotel',shibuya:'Ab Shibuya fährt die U-Bahn-Linie Hanzomon ohne Umsteigen zurück zum Hotel',shibuyaMin:35,shinjuku:40,netz:'Tokyo Subway Ticket für 72 Stunden (2.000 Yen, Kind 1.000) und Guthaben auf der Suica-Karte'},
+  taxi:'Oshiage',wach:'am Fuß des Skytree',asakusa:'U-Bahn eine Station oder rund 20 Min. zu Fuß',skytree:'direkt neben dem Hotel',shibuya:'Ab Shibuya fährt die U-Bahn-Linie Hanzomon ohne Umsteigen zurück zum Hotel',shibuyaMin:35,shinjuku:40,netz:'Tokyo Subway Ticket für 72 Stunden (2.000 Yen, Kind 1.000) und Guthaben auf der Suica-Karte'},
  asakusa:{kurz:'Love Asakusa',name:'Love Asakusa Studio Apartment',c:[35.7155,139.7987],s:3,b:9.1,bn:689,preis:747,lage:'drei Minuten vom Tempel Sensō-ji',
   text:'Ferienwohnung mit 37 m², zwei Doppelbetten, Küche und Waschmaschine, Reinigung im Preis, kostenlos stornierbar bis 24.09. Die Zulassungsnummer nennt Booking.com nicht; vor dem Buchen beim Vermieter erfragen. Einchecken geht dort laut Booking.com nur bis 22:00',
-  anfahrt:['Mit der Bahn „Access Express“ ohne Umsteigen nach Asakusa. Einchecken geht dort nur bis 22:00, das wird knapp','Bahn vom Flughafen nach Asakusa','ab Narita mit dem Access Express, 1.290 Yen je Erwachsenem, 650 für das Kind',19,'keisei','Bahn rund 1 Std. 5 Min.'],wach:'am Fluss',asakusa:'zu Fuß',skytree:'eine Station mit der Bahn',shibuya:'Ab Shibuya fährt die U-Bahn-Linie Ginza ohne Umsteigen zurück nach Asakusa',shibuyaMin:35,shinjuku:40,netz:'Tokyo Subway Ticket für 72 Stunden (2.000 Yen, Kind 1.000) und Guthaben auf der Suica-Karte'}};
+  taxi:'Asakusa',wach:'am Fluss',asakusa:'zu Fuß',skytree:'eine Station mit der Bahn',shibuya:'Ab Shibuya fährt die U-Bahn-Linie Ginza ohne Umsteigen zurück nach Asakusa',shibuyaMin:35,shinjuku:40,netz:'Tokyo Subway Ticket für 72 Stunden (2.000 Yen, Kind 1.000) und Guthaben auf der Suica-Karte'}};
 const TOKIO='oimachi',T=TOKIOS[TOKIO],eur=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'.')+' €',komma=n=>String(n).replace('.',',');
 module.exports={
 variant:'J',
@@ -33,7 +33,7 @@ tz:['+7 Std.','nach der Zeitumstellung am 31.10. wieder +8'],
 top:[0,2,3,4,6,7],
 highlights:['Sensō-ji in Asakusa','Zoo in Ueno oder teamLab','Eine Nacht im Ryokan von 1890 in Hakone','Fahrt im Shinkansen','Bambushain und Goldener Pavillon','Torii-Tunnel von Fushimi Inari','Hirsche im Nara-Park','Aquarium und Dotonbori in Osaka'],
 places:{
- nrt:{n:'Flughafen Narita',c:[35.772,140.393],side:-1},
+ hnd:{n:'Flughafen Tokio-Haneda',c:[35.549,139.78],side:1},
  tokyo:{n:'Tokio',c:T.c,side:1},
  asakusa:{n:'Asakusa',c:[35.714,139.797],side:-1,dy:15,minor:1},
  ueno:{n:'Ueno',c:[35.716,139.773],side:-1,minor:1},
@@ -49,11 +49,11 @@ places:{
  kix:{n:'Flughafen Kansai',c:[34.435,135.243],side:-1}
 },
 days:[
- {kind:'travel',h:1.5,hRail:1.5,tags:['Ankommen'],hl:'Ankommen ohne Programm',scene:'city',t:'Ankommen in Tokio',w:'Tokio',land:'Japan',at:'nrt',on:['nrt','tokyo'],icon:'🧳',mode:'Bahn in die Stadt',sights:{tokyo:'turm'},night:[[0,1],[1,1]],view:[35.69,140.07,1.05],
-  route:['nrt','tokyo'],legs:['rail'],
-  li:['Kein Programm: Mit dem gewählten Flug landet ihr am Sonntag um 19:10 in Narita, gegen 20:30 seid ihr durch Passkontrolle und Gepäck (eigene Schätzung)',T.anfahrt[0],'Im Hotel einchecken und schlafen; zu Hause ist es dann erst Nachmittag, das Einschlafen kann dauern','Mit dem schnellsten Flug landet ihr schon um 07:00 in Haneda: Koffer im Hotel abgeben, '+T.wach+' wach bleiben, früh schlafen'],mv:T.anfahrt[5]+' (eigene Schätzung)',meal:'nach eigener Wahl'},
+ {kind:'travel',h:0.75,tags:['Ankommen'],hl:'Ankommen ohne Programm',scene:'city',t:'Ankommen in Tokio',w:'Tokio',land:'Japan',at:'hnd',on:['hnd','tokyo'],icon:'🧳',mode:'Ankunft',sights:{tokyo:'turm'},night:[[0,1],[1,1]],view:[35.62,139.74,0.75],
+  route:['hnd','tokyo'],
+  li:['Kein Programm: Ihr landet am Sonntag um 23:55 in Haneda','Die letzte Bahn in die Stadt fährt um 00:08, das ist nach Passkontrolle und Gepäck kaum zu schaffen. Deshalb hier ausnahmsweise mit dem Taxi zum Hotel in '+T.taxi+', die Rezeption ist rund um die Uhr besetzt','Mit dem schnellsten Flug landet ihr schon um 07:00: mit der Bahn ins Hotel, Koffer abgeben, '+T.wach+' wach bleiben, früh schlafen'],mv:'Taxi ca. 35 Min. (eigene Schätzung)',meal:'nach eigener Wahl'},
  {kind:'free',h:0,tags:['Tempel', 'ruhiger Tag'],hl:'Sensō-ji in Asakusa',scene:'temple',t:'Asakusa, sonst nichts',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','asakusa'],icon:'⛩️',mode:'auf eigene Faust',sights:{asakusa:'pagode'},view:[35.675,139.76,0.4],
-  li:['Ausschlafen, der Tag beginnt gegen Mittag','Nur Asakusa: Donnertor, Ladengasse Nakamise und der Tempel Sensō-ji, zusammen rund 1 km zu Fuß','Pause am Sumida-Fluss, danach zurück ins Hotel und früh schlafen','Der Montag, 11. Oktober, ist in Japan Feiertag (Tag des Sports): In Asakusa wird es voller als sonst','Optional: Aussicht vom Tokyo Skytree, '+T.skytree+', mit Aquarium im Haus'],mv:T.asakusa+' (eigene Schätzung)',meal:'nach eigener Wahl'},
+  li:['Ausschlafen: Ihr seid erst nach Mitternacht im Hotel, der Tag beginnt gegen Mittag','Nur Asakusa: Donnertor, Ladengasse Nakamise und der Tempel Sensō-ji, zusammen rund 1 km zu Fuß','Pause am Sumida-Fluss, danach zurück ins Hotel und früh schlafen','Der Montag, 11. Oktober, ist in Japan Feiertag (Tag des Sports): In Asakusa wird es voller als sonst','Optional: Aussicht vom Tokyo Skytree, '+T.skytree+', mit Aquarium im Haus'],mv:T.asakusa+' (eigene Schätzung)',meal:'nach eigener Wahl'},
  {kind:'free',h:0,tags:['Schrein', 'Stadt', 'Park'],hl:'Die Kreuzung von Shibuya',scene:'city',t:'Meiji-Schrein und Shibuya',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','shibuya'],icon:'🏙️',mode:'auf eigene Faust',sights:{shibuya:'torii'},view:[35.675,139.76,0.4],
   li:['Durch den Wald zum Meiji-Schrein, hin und zurück rund 1,5 km auf breiten Kieswegen','Pause mit Crêpe in der Takeshita-Straße in Harajuku','Eine Station mit der Bahn nach Shibuya statt 1,5 km zu Fuß: die große Kreuzung von oben ansehen, einmal hinübergehen',T.shibuya,'Nachmittags frei: im Yoyogi-Park gleich neben dem Schrein toben oder Ruhe im Zimmer. Der Garten Shinjuku Gyoen ist an diesem Dienstag zu, weil der Montag ein Feiertag war'],mv:'Bahn je Strecke rund '+T.shibuyaMin+' Min. (eigene Schätzung) und zu Fuß',meal:'nach eigener Wahl'},
  {kind:'free',h:0,tags:['Zoo', 'Museum', 'frei'],hl:'Ein Tag nach Wunsch des Kindes',scene:'city',t:'Zoo, teamLab oder Ghibli',w:'Tokio',land:'Japan',at:'tokyo',on:['tokyo','ueno','toyosu'],icon:'🎨',mode:'auf eigene Faust',view:[35.675,139.76,0.4],
@@ -79,7 +79,7 @@ days:[
  {kind:'travel',h:0.75,tags:['Burg', 'Heimflug'],hl:'Letzter Tag mit Zeit bis zum Abend',scene:'city',t:'Burg Osaka und Heimflug',w:'Osaka',land:'Japan',at:'osaka',on:['osaka','kix'],icon:'✈️',mode:'Bahn zum Flughafen',sights:{osaka:'burg'},view:[34.56,135.4,0.75],
   route:['osaka','kix'],legs:['rail'],
   li:['Koffer im Hotel lassen, Burg Osaka von außen und der Park; im Park fährt eine kleine Bahn, der Turm hat einen Aufzug','Mit dem günstigsten Flug (18:55) fahrt ihr gegen 15 Uhr zum Flughafen','Mit dem schnellsten Flug (22:15) bleibt Zeit bis zum frühen Abend','Der Zug zum Flughafen fährt am Hotel ab'],mv:'Nankai-Bahn ab Namba ca. 45 Min.',meal:'nach eigener Wahl'},
- {fin:1,t:'Von Tokio bis Osaka',w:'Die ganze Reise',land:'Japan',on:[],icon:'',mode:'Ganze Route',sights:{hakone:'berg',kyoto:'pagode'},view:[35.1,137.75,6.3],
+ {fin:1,t:'Von Tokio bis Osaka',w:'Die ganze Reise',land:'Japan',on:[],icon:'',mode:'Ganze Route',sights:{hakone:'berg',kyoto:'pagode'},view:[35.1,137.3,5.9],
   li:['Tokio: 4 Nächte','Hakone: 1 Nacht im Ryokan','Kyoto: 4 Nächte','Osaka: 2 Nächte'],stay:'11 Nächte in 4 Unterkünften',mv:'Shinkansen, Bahn und U-Bahn',meal:'im Ryokan Abendessen und Frühstück, sonst nach eigener Wahl; Küche in Kyoto und Osaka'}
 ],
 stays:[[T.kurz,1,4,T.name],['Fukuzumiro',5,5,'Fukuzumiro'],['MIMARU Kyoto',6,9,'MIMARU Kyoto Nijo Castle'],['Fraser Residence',10,11,'Fraser Residence Nankai Osaka']],
@@ -94,7 +94,7 @@ hotels:{
  'Fraser Residence Nankai Osaka':{s:4,r:4.5,n:1041}
 },
 lastNight:'Heimflug ab Osaka',finTonight:'11 Nächte in <b>4 Unterkünften</b>',finOf:'Tage, 4 Unterkünfte',
-included:['11 Übernachtungen in vier Unterkünften, zwei davon Apartments mit Küche; Hotels ohne Frühstück','Eine Nacht im traditionellen Ryokan in Hakone mit Abendessen und Frühstück und privat nutzbarem Thermalbad','Romancecar nach Hakone und Shinkansen nach Kyoto mit reservierten Plätzen','U-Bahn, Busse und Bahnen in den Städten, Bahn vom Flughafen in die Stadt, Schnellzug nach Osaka','Gepäckversand von Tokio nach Kyoto und von Kyoto nach Osaka','Eintritte für die genannten Ziele'],
+included:['11 Übernachtungen in vier Unterkünften, zwei davon Apartments mit Küche; Hotels ohne Frühstück','Eine Nacht im traditionellen Ryokan in Hakone mit Abendessen und Frühstück und privat nutzbarem Thermalbad','Romancecar nach Hakone und Shinkansen nach Kyoto mit reservierten Plätzen','U-Bahn, Busse und Bahnen in den Städten, Schnellzug nach Osaka','Taxi vom Flughafen Haneda ins Hotel, weil nach der Landung um 23:55 keine Bahn mehr passt','Gepäckversand von Tokio nach Kyoto und von Kyoto nach Osaka','Eintritte für die genannten Ziele'],
 // endNotIncluded: was im Endpreis der Seite sicher fehlt, aber keinen festen Betrag hat; steht dort vor der allgemeinen Liste
 endNotIncluded:'Übernachtungssteuern der Städte (wenige Euro je Nacht)',
 notIncluded:'An- und Abreise, alles Essen (auch Frühstück) außer Abendessen und Frühstück im Ryokan, Reiseleitung, Übernachtungssteuern der Städte (wenige Euro je Nacht), Versicherung. Es gibt keinen Ansprechpartner vor Ort und keine Absicherung als Pauschalreise.',
@@ -103,7 +103,6 @@ kommtDazu:['Alles Essen, auch das Frühstück; nur im Ryokan ist beides dabei','
 own:{
  asOf:'02.01.2027',party:{adults:2,ages:[6]},buffer:0,dates:'10.10.–21.10.2027',
  sources:{
-  keisei:['Keisei, Preise des Access Express ab Narita','https://www.keisei.co.jp/keisei/tetudou/skyliner/us/traffic/express_fares.php'],
   booking:['Booking.com, Suche für 2 Erwachsene und 1 Kind','https://www.booking.com/'],
   romance:['Ekitan, Romancecar nach Hakone: Fahrplan und Preise','https://ekitan.com/en/article/hakone-romancecar'],
   fares:['Hidden Japan Gems, Einzelpreise im Shinkansen 2026','https://hiddenjapan-gems.com/jr-pass-vs-individual-tickets-2026/'],
@@ -120,8 +119,8 @@ own:{
   {label:'Bahn mit festem Preis',art:'bahn',kurz:'Romancecar, Shinkansen',list:true,items:[
    ['Shinkansen Odawara nach Kyoto','Hikari, reservierte Plätze, rund 12.100 Yen je Erwachsenem (die Quelle nennt den Preis als Richtwert), Kind die Hälfte',176,null,'odawara'],
    ['Romancecar Shinjuku nach Hakone-Yumoto','2.470 Yen je Erwachsenem mit Platzkarte; Kind mit der Hälfte gerechnet, die Quelle nennt keinen Kinderpreis',36,null,'romance']]},
-  {label:'Nahverkehr und Gepäck',art:'bahn',kurz:'U-Bahn, Busse, Kofferversand',est:true,items:[
-   [T.anfahrt[1],T.anfahrt[2],T.anfahrt[3],null,T.anfahrt[4]],
+  {label:'Nahverkehr und Gepäck',art:'bahn',kurz:'U-Bahn, Busse, Kofferversand, ein Taxi nach der Landung',est:true,items:[
+   ['Taxi vom Flughafen Haneda','nach der Landung um 23:55 bis '+T.taxi+', mit Nachtzuschlag und Maut, eher hoch angesetzt; die einzige Taxifahrt der Reise',70],
    ['U-Bahn und Bahn in Tokio',T.netz,64],
    ['Bahn nach Nara und zurück','Linie JR Nara über Fushimi Inari, 720 Yen je Strecke',21],
    ['Busse und U-Bahn in Kyoto','zwei Tagespässe zu 1.100 Yen, sonst zu Fuß',32],
@@ -149,7 +148,7 @@ boxes:[
   'Feiertage in Japan: Montag, 11. Oktober 2027, ist der Tag des Sports, das Wochenende davor ist ein langes. Das trifft nur euren ersten vollen Tag in Tokio. Danach kommt bis zum 3. November kein Feiertag; die Golden Week (Ende April, Anfang Mai) und die Feiertage im September liegen weit weg.',
   'Feste in Kyoto: Der historische Umzug Jidai Matsuri und das Feuerfest von Kurama sind jedes Jahr am 22. Oktober, einen Tag nach eurem Rückflug. Wer sie sehen will: siehe „Varianten“. Saisonale Schließungen habe ich für die Ziele im Plan nicht gefunden. Es fehlen die Kirschblüte und die Abendbeleuchtungen der Tempel im Laub (2026 ab dem 24. Oktober).',
   'Die Tage sind kürzer als im Sommer: In Tokio geht die Sonne Mitte Oktober gegen 17 Uhr unter (eigenes Wissen). Früh losgehen lohnt sich, auch wegen des Jetlags.',
-  'Günstig ist es auch: Die Flüge kosten 3.546 €, die vier Unterkünfte 2.810 €. Beides sind Preise von heute für einen Termin in gut neun Monaten.'],
+  'Günstig ist es auch: Die Flüge kosten 3.183 €, die vier Unterkünfte 2.810 €. Beides sind Preise von heute für einen Termin in gut neun Monaten.'],
   src:[['Japan Meteorological Agency, Taifune je Monat, Mittel 1991–2020','https://www.data.jma.go.jp/cpd/longfcst/en/tourist_tc.html'],['Wikipedia, Klimatabelle Tokio (dort: Japan Meteorological Agency, Mittel 1991–2020)','https://en.wikipedia.org/wiki/Tokyo'],['Wikipedia, Klimatabelle Kyoto','https://en.wikipedia.org/wiki/Kyoto'],['Wikipedia, Klimatabelle Osaka','https://en.wikipedia.org/wiki/Osaka'],['Japan Guide, wann sich das Laub färbt','https://www.japan-guide.com/e/e2014_when.html'],['Office Holidays, Feiertage in Japan 2027','https://www.officeholidays.com/countries/japan/2027'],['Inside Kyoto, Veranstaltungen im Oktober','https://www.insidekyoto.com/kyoto-events-october'],['Kalenderpedia, Herbstferien 2027','https://www.kalenderpedia.de/ferien/herbstferien-2027.html']]},
  {h:'So würde ich buchen',ol:true,items:[
   'Jetzt möglich: Flüge. Hin nach Tokio, zurück ab Osaka auf einem Ticket (Gabelflug), das spart die Rückfahrt nach Tokio. Die Flüge für Oktober 2027 sind schon im Verkauf; ob der Preis bis zum Sommer fällt oder steigt, lässt sich nicht sagen.',
@@ -157,7 +156,7 @@ boxes:[
   'Vier Wochen vorher: Shinkansen Odawara nach Kyoto in der App „Smart EX“ (Verkauf ab einem Monat vor der Fahrt, Kreditkarte, Ticket als QR-Code). Große Koffer brauchen dort einen Platz mit Gepäckfach, der kostet nichts extra.',
   'Vier Wochen vorher: Plätze im Romancecar auf der Seite von Odakyu („e-Romancecar“, auf Englisch, mit Kreditkarte). Dem Ryokan bei der Buchung das Alter des Kindes, eure Ankunftszeit und Unverträglichkeiten nennen und nach einem Kindermenü fragen.',
   'Am 10. September: Karten für das Ghibli-Museum im Oktober, falls gewünscht. teamLab und das Aquarium Kaiyukan mit Zeitfenster einige Wochen vorher online.',
-  'Vor dem Abflug: Suica-Karte in die Wallet des iPhones laden (geht ohne Japan-Konto), für das Kind bei der Ankunft eine „Welcome Suica“ für Kinder am Flughafen holen, damit der halbe Preis abgebucht wird.',
+  'Vor dem Abflug: Suica-Karte in die Wallet des iPhones laden (geht ohne Japan-Konto), für das Kind bei der Ankunft eine „Welcome Suica“ für Kinder am Flughafen holen, damit der halbe Preis abgebucht wird. Um Mitternacht ist der Schalter womöglich zu; dann am nächsten Tag an einem großen Bahnhof.',
   'In der Woche vor dem Abflug: die Taifunwarnungen des japanischen Wetterdienstes ansehen. Vor Ort: Gepäckversand am Vorabend an der Rezeption in Kyoto.']},
  {h:'Pässe und Kombitickets: was sich lohnt',items:[
   'Die Preise sind die von heute. Für Oktober 2027 hat noch kein Anbieter Preise genannt; die Rechnung nimmt an, dass sie bleiben.',
@@ -191,7 +190,7 @@ boxes:[
   'Osaka: Citadines Namba, 9,1 (3.188), 342 € für zwei Nächte. Fraser Residence bleibt mit 9,2 und 314 € die beste Wahl.'],
   src:[['Booking.com: Fukuzumiro','https://www.booking.com/hotel/jp/fukuzumiro.html'],['Jalan: Fukuzumiro (japanisch)','https://www.jalan.net/yad331774'],['Oyster: Fukuzumiro','https://oyster.com/hakone/hotels/fukuzumiro-ryokan'],['Booking.com: Gyokutei','https://www.booking.com/hotel/jp/gyokutei-hakone.html'],['Booking.com: Kyoto Umekoji Kadensho','https://www.booking.com/hotel/jp/kyoto-umekoij-kadensho.html'],['Booking.com: Togetsutei','https://www.booking.com/hotel/jp/kyoto-arashiyama-onsen-ryokan-togetsutei-syuzakaku.html'],['Booking.com: Solaria Nishitetsu Hotel Kyoto Premier','https://www.booking.com/hotel/jp/solaria-nishitetsu-hotel-kyoto-premier.html'],['Booking.com: Umekoji Potel Kyoto','https://www.booking.com/hotel/jp/umekoji-potel-kyoto.html'],['Booking.com: KIORI Hotel Takakura','https://www.booking.com/hotel/jp/kiori-takakura.html'],['Booking.com: Citadines Namba Osaka','https://www.booking.com/hotel/jp/citadines-namba-osaka.html']]},
  {h:'Varianten',items:[
-  'Andere Ankunft in Tokio: Der günstigste Flug (3.183 €) landet um 23:55 in Haneda. Die letzte Bahn in die Stadt fährt um 00:08, das ist nach Passkontrolle und Gepäck kaum zu schaffen. Ohne Taxi bliebe der Nachtbus nach Shinjuku (01:00, 01:40 und 02:20 Uhr, für euch drei rund 41 €) und ein Hotel dort. Am bequemsten ist der Flug mit Landung um 12:55 in Narita, 20 Std. 15 Min. Reisezeit, für 3.711 €.',
+  'Andere Ankunft in Tokio: Ohne Taxi kommt ihr nach der Landung um 23:55 nur mit dem Nachtbus in die Stadt (01:00, 01:40 und 02:20 Uhr nach Shinjuku, für euch drei rund 41 €). Flüge mit Landung am Sonntag in Narita, rechtzeitig für die Bahn, kosten 3.546 € (19:10) oder 3.711 € (12:55) statt 3.183 €.',
   'Mit der Burg Himeji: an Tag 10 von Kyoto über Himeji nach Osaka, rund 60 € mehr (Kansai Area Pass und Eintritt). Im Turm geht es sechs Stockwerke über steile Holztreppen, einen Aufzug gibt es nicht; mit der Fahrt ist das ein voller Tag.',
   'Zwei Tage später: Abflug am Montag, 11. Oktober, Rückflug am Samstag, 23. Oktober, Ankunft am Sonntag vor Schulbeginn. Dann fällt der japanische Feiertag weg, und der Umzug Jidai Matsuri in Kyoto am 22. Oktober liegt an eurem freien Tag in Osaka, 30 Minuten mit der Bahn entfernt. Dafür bleibt nach der Rückkehr kein Tag gegen den Jetlag. Preise für diese Tage habe ich nicht gesucht.',
   'Mit Hiroshima und Miyajima: eine Nacht weniger in Tokio, dafür nach Kyoto zwei Nächte Hiroshima. Dann lohnt der Kansai-Hiroshima Area Pass: 5 Tage für 17.000 Yen je Erwachsenem, 8.500 für das Kind, mit Shinkansen zwischen Osaka und Hiroshima, Fähre nach Miyajima und Flughafenzug. Kyoto nach Hiroshima kostet einzeln schon 11.420 Yen je Strecke.',
