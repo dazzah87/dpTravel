@@ -18,14 +18,14 @@ module.exports={
  trips:{
   // New York: eigenständiger Entwurf ohne Reise aus basis. Gesucht am 31.12.2026 bei LetsFG; Expedia lieferte an dem Tag keine Antwort.
   // Daryl, 31.12.2026: „Direktflug bevorzugt, maximal ein zwischenstopp. kein knappes umsteigen.“ Gesucht: Direktflüge mit 6 bis 7 Nächten zwischen 25.04. und 09.05.; der Preiskalender nannte 27.04.–03.05. als günstigstes Paar.
-  // 02.01.2027: Daryl hat den Flug bei Delta gefunden (Bildschirmfoto) und den Tarif gewählt („ja und classic“): Main Classic 1.808 € für alle drei, Main Basic 1.358 € plus 140 € je Koffer.
+  // 02.01.2027: Daryl hat den Flug bei Delta gefunden (Bildschirmfoto) und den Tarif gewählt („ja und classic“): Main Classic für alle drei, 05.–12.05. 1.808 €. Später am selben Tag per Bildschirmfoto für den gewählten Termin 06.–12.05.: Main Classic 1.952 €, Main Basic 1.502 € plus 140 € je Koffer, erstattbar 2.627 €.
   // Dieselben Flüge bei Expedia im einfachsten Tarif 1.671 €, bei LetsFG 1.515 € (verkauft von Air France), jeweils ohne Koffer.
   'new-york':{dates:'06.05.–13.05.2027',asOf:'02.01.2027',
-   note:'Direktflug mit Delta in beide Richtungen auf einem Ticket, Tarif „Main Classic“ mit Sitzplatzwahl und einem Koffer pro Person. Die 1.808 € für euch drei standen bei Delta für den Abflug am 05.05.; für den 06.05. habe ich sie übernommen, weil beide Tage bei Expedia im einfachsten Tarif gleich viel kosten (1.671 € ohne Koffer). Vor dem Buchen bei Delta bestätigen. Ändern geht gegen Gebühr, erstattet wird nichts. Zurück in Berlin am Donnerstag, 13.05., um 07:55.',
-   cheap:{price:1808,src:'delta',
+   note:'Direktflug mit Delta in beide Richtungen auf einem Ticket, Tarif „Main Classic“ mit Sitzplatzwahl und einem Koffer pro Person. Die 1.952 € gelten für euch drei und genau diese Flüge. „Main Basic“ käme mit zwei Koffern auf rund 1.782 €, aber ohne Sitzplatzwahl. Ändern geht gegen Gebühr, erstattet wird nichts. Zurück in Berlin am Donnerstag, 13.05., um 07:55.',
+   cheap:{price:1952,src:'delta',
     out:{date:'06.05.',route:'BER → JFK',airline:'Delta',dep:'09:50',arr:'12:39',via:[],dur:'8:49'},
     back:{date:'12.05.',route:'JFK → BER',airline:'Delta',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}},
-   fast:{price:1808,src:'delta',
+   fast:{price:1952,src:'delta',
     out:{date:'06.05.',route:'BER → JFK',airline:'Delta',dep:'09:50',arr:'12:39',via:[],dur:'8:49'},
     back:{date:'12.05.',route:'JFK → BER',airline:'Delta',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}}},
   // Eigener Termin in den Herbstferien, deshalb kein same. Gesucht am 31.12.2026 bei LetsFG als Gabelflug mit höchstens einem Zwischenstopp, 70 Angebote; Expedia kann Gabelflüge über die Schnittstelle nicht suchen.
