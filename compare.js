@@ -307,7 +307,7 @@ const cards=cols.map((c,i)=>{const t=c.t;return c.k==='d'?'':'<article class="tr
 // die Beträge gelten für die Startgruppe wie die Endpreise auf den Einzelseiten. Die Zeilen sind die Arten aus parts (metrics.js) und ergeben zusammen den Endpreis.
 const Y=only.length?null:M.year();
 const yearBox=!Y?'':(()=>{const I=Y.items,key=x=>(x.T.variant||x.name.slice(0,1)),sum=k=>I.reduce((a,x)=>a+x.parts[k],0),n1=v=>String(v.toFixed(1)).replace('.',',');
- const via=x=>x.travel?'Nachtzug, eigenes Abteil':(v=>v.length?'Flug mit Umstieg in '+M.Party.list([...new Set(v)]):'Direktflug')([...x.f.cheap.out.via,...x.f.cheap.back.via])+', mit Koffern';
+ const via=x=>x.travel?'Nachtzug, Schlafwagen':(v=>v.length?'Flug mit Umstieg in '+M.Party.list([...new Set(v)]):'Direktflug')([...x.f.cheap.out.via,...x.f.cheap.back.via])+', mit Koffern';
  const hotels=x=>x.T.stays.filter(s=>x.T.hotels[s[3]]).map(s=>{const h=x.T.hotels[s[3]];return '<span class="yh">'+esc(s[0])+', <span class="nw">'+(h.s?h.s+' Sterne, ':'')+(h.r?n1(h.r)+' von 5':h.b?n1(h.b)+' von 10':'ohne Bewertung')+'</span></span>'}).join('');
  const was=k=>x=>x.T.own.groups.filter(g=>g.art===k).map(g=>'<span class="yh">'+esc(g.kurz||g.label)+'</span>').join('');
  const arts=[['anreise','Flug oder Nachtzug',x=>esc(via(x))],['hotel','Hotels',hotels],['bahn','Bahn und Nahverkehr',was('bahn')],['eintritt','Eintritte',was('eintritt')],['gebuehr','Einreise',x=>x.parts.gebuehr?'ESTA':'']];
