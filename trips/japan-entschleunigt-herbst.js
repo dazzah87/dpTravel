@@ -16,7 +16,7 @@ const TOKIO='oimachi',T=TOKIOS[TOKIO],eur=n=>String(n).replace(/\B(?=(\d{3})+$)/
 module.exports={
 variant:'J',
 slug:'japan-entschleunigt-herbst',url:'https://www.japan.travel/de/de/',stand:'02.01.2027',
-title:'Japan Trip',h1:'Japan entschleunigt im Herbst',sub:'Der entschleunigte Entwurf für die Herbstferien, 9. bis 22. Oktober 2027: vier Nächte Tokio, eine Nacht im traditionellen Ryokan in Hakone, vier Nächte Kyoto, zwei Nächte Osaka. Mild statt kühl, ohne Kirschblüte und noch vor dem Herbstlaub',
+title:'Japan Trip',h1:'Japan Trip',sub:'Entschleunigt durch die Herbstferien, 9. bis 22. Oktober 2027: vier Nächte Tokio, eine Nacht im traditionellen Ryokan in Hakone, vier Nächte Kyoto, zwei Nächte Osaka. Mild statt kühl, ohne Kirschblüte und noch vor dem Herbstlaub',
 facts:['12 Tage, Herbstferien','selbst gebucht','eigener Entwurf, kein Veranstalter','Tokio bis Osaka'],
 mapLabel:'Karte von Zentraljapan mit der Reiseroute von Tokio über Kyoto nach Osaka',
 search:'Animierte Präsentation eines eigenen, entschleunigten Entwurfs für 12 Tage Japan mit Kind. Eine Karte zeichnet die Route Tag für Tag von Tokio über Kyoto bis Osaka, mit einer Nacht im Ryokan in Hakone und Ausflügen nach Nara und Himeji; daneben stehen Ort, Programm, Unterkunft und Fahrzeit des Tages. Am Ende zeigt die Karte die ganze Route. Darunter die eigene Rechnung für den Oktober, was für und gegen die Reisezeit spricht, der Buchungsweg und die Pässe, die sich lohnen.',

@@ -5,7 +5,7 @@
 module.exports={
 variant:'P',
 slug:'paris',url:'https://www.europeansleeper.eu/de/night-train-berlin-paris',stand:'02.01.2027',
-title:'Paris Trip',h1:'Paris im Nachtzug',sub:'Ein verlängertes Wochenende, 17. bis 21. März 2027: Mittwochabend in Berlin in den Nachtzug, vier Tage und drei Nächte in Paris, Sonntagabend im Direktflug zurück',
+title:'Paris Trip',h1:'Paris Trip',sub:'Ein verlängertes Wochenende, 17. bis 21. März 2027: Mittwochabend in Berlin in den Nachtzug, vier Tage und drei Nächte in Paris, Sonntagabend im Direktflug zurück',
 facts:['4 Tage in Paris','hin im Nachtzug, zurück im Flugzeug','eigener Entwurf, kein Veranstalter','Berlin bis Paris'],
 mapLabel:'Karte von Berlin bis Paris mit der Strecke des Nachtzugs über Hamburg und Brüssel und dem Rückflug',
 search:'Animierte Präsentation eines eigenen Entwurfs für ein verlängertes Wochenende in Paris mit Kind, hin im Nachtzug ab Berlin, zurück im Direktflug. Eine Karte zeichnet die Reise Tag für Tag, von der Abfahrt in Berlin über Hamburg und Brüssel bis zu den Zielen in Paris; daneben stehen Ort, Programm, Unterkunft und Fahrzeit des Tages. Darunter der Endpreis mit Zug, Flug, Hotel und Eintritten, der Buchungsweg und wie der Termin zustande kommt.',
