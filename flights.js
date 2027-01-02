@@ -7,55 +7,32 @@
 // (Daryl, 31.12.2026: „immer maximal 1 zwischenstopp“); metrics.js meldet Strecken mit mehr Stopps beim Bauen.
 // extra: nötiger Flug innerhalb der Reise, der nicht im Reisepreis steckt (Preis für die Gruppe der Flugsuche, mit Aufgabegepäck).
 // Er zählt zu beiden Angeboten dazu und steht dort als eigene Zeile.
-// Gibt es eine Strecke nicht mit höchstens einem Stopp (früher Berlin – Luang Prabang, heute Berlin – Denpasar), wird sie geteilt: out endet am Umsteigeort, Weiterflug und Hotelnacht stehen in extra.
+// Gibt es eine Strecke nicht mit höchstens einem Stopp, wird sie geteilt: out endet am Umsteigeort, Weiterflug und Hotelnacht stehen in extra.
 // src: Schlüssel in sources, von dort stammt der Preis des Angebots. approx:true heißt: Preis aus einer anderen Währung umgerechnet und auf 10 € gerundet
 // (Expedia nannte US-Dollar, gerechnet mit dem EZB-Kurs vom 30.12.2026: 1 € = 1,0597 US-Dollar). Die Seiten zeigen nur Euro.
 module.exports={
- asOf:'31.12.2026',sources:{letsfg:['LetsFG','https://letsfg.co/de'],expedia:['Expedia','https://www.expedia.de/']},
+ asOf:'31.12.2026',sources:{letsfg:['LetsFG','https://letsfg.co/de'],delta:['Delta','https://de.delta.com/']},
  from:'Berlin (BER)',party:{adults:2,ages:[6]},searched:{adults:2,children:1},
  // Ferien am Wohnort (Ostern, Sommer, Herbst), für den Abgleich mit den Terminen
  holidays:{label:'Ferien in Berlin',dates:'Osterferien 22.03.–02.04.2027 (Brandenburg bis 03.04.), Sommerferien 01.07.–14.08.2027 (Sommer auch Brandenburg), Herbstferien 11.10.–23.10.2027 (auch Brandenburg)'},
  trips:{
-  'bali':{season:3,dates:'10.07.–24.07.2027',
-   note:'Hin- und Rückflug als zwei einzelne Tickets, je Richtung ein Zwischenstopp. Der günstigste Rückflug wartet 9:30 Std. in Doha. Derselbe Preis gilt für einen Abflug um 00:35 in der Nacht auf Tag 13; damit fiele die letzte Hotelnacht in Sanur weg, deshalb ist er nicht gewählt. Singapur – Denpasar gibt es ab 411 € (Scoot, 07:20 oder 14:00), dann aber ohne Koffer; mit Koffer ist Garuda Indonesia das günstigste Angebot.',
-   extra:{label:'Flug Singapur – Denpasar',price:621,src:'letsfg',text:'13.07. SIN → DPS, Garuda Indonesia, 09:40 bis 12:35, nonstop, inkl. Aufgabegepäck'},
-   cheap:{price:4080,src:'expedia',approx:true,
-    out:{date:'10.07.',route:'BER → SIN',airline:'Qatar Airways',dep:'09:40',arr:'08:50 (+1)',via:['Doha'],dur:'17:10'},
-    back:{date:'23.07.',route:'DPS → BER',airline:'Qatar Airways',dep:'19:20',arr:'14:00 (+1)',via:['Doha'],dur:'24:40'}},
-   fast:{price:6447,src:'letsfg',
-    out:{date:'10.07.',route:'BER → SIN',airline:'Lufthansa',dep:'19:50',arr:'16:35 (+1)',via:['München'],dur:'14:45'},
-    back:{date:'23.07.',route:'DPS → BER',airline:'Qatar Airways',dep:'09:55',arr:'20:35',via:['Doha'],dur:'16:40'}}},
-  // Japan: Hin- und Rückflug auf einem Ticket (Gabelflug), gesucht am 31.12.2026 bei LetsFG mit höchstens einem Zwischenstopp; Expedia lieferte an dem Tag keine Antwort.
-  // Günstigster und schnellster Flug sind hier derselbe. Preis: 7.272 € Grundtarif ohne Aufgabegepäck plus 192 €, die LetsFG als Aufpreis für den Tarif mit Aufgabegepäck nennt.
-  'japan-12-tage':{season:1,dates:'20.03.–01.04.2027',
-   note:'Termin in den Berliner Osterferien (22.03.–02.04.2027), Reisezeit 01.03.–31.05.2027 beim Veranstalter; Flüge und Hotels sind dann deutlich teurer als im Juli. Hin- und Rückflug auf einem Ticket, je ein Umstieg. Unter den Angeboten mit höchstens einem Umstieg passt nur dieser Flug ohne Abstriche zum Programm: Er landet um 06:50 an Tag 1 und ist deshalb zugleich der günstigste und der schnellste. Der Grundtarif kostet 7.272 € ohne Aufgabegepäck; den Tarif mit Aufgabegepäck nennt LetsFG ab 192 € mehr, das ist eingerechnet, der genaue Aufpreis steht erst bei der Buchung fest. Der Rückflug startet um 11:55, vom letzten Tag bleibt nur die Fahrt zum Flughafen. Günstiger, aber nicht gewählt: 5.493 € mit Gepäck (Japan Airlines) landet erst um 22:55 an Tag 1, Begrüßung durch die Reiseleitung, Asakusa und das Abendessen fielen weg. 6.594 € ohne Gepäck (Air France) hat auf dem Rückweg einen Aufenthalt über Nacht in Paris. 5.760 € mit Gepäck (Finnair und Japan Airlines) startet schon am Freitag, 19.03., vor Ferienbeginn und landet am 20.03. um 14:25; dazu käme eine Hotelnacht in Tokio. Der Veranstalter nennt für Ostern saisonale Zuschläge, ohne Betrag; die sind hier nicht eingerechnet.',
-   cheap:{price:7464,src:'letsfg',
-    out:{date:'20.03.',route:'BER → HND',airline:'Air France',dep:'06:50',arr:'06:50 (+1)',via:['Paris'],dur:'16:00'},
-    back:{date:'01.04.',route:'KIX → BER',airline:'KLM',dep:'11:55',arr:'22:15',via:['Amsterdam'],dur:'17:20'}},
-   fast:{price:7464,src:'letsfg',
-    out:{date:'20.03.',route:'BER → HND',airline:'Air France',dep:'06:50',arr:'06:50 (+1)',via:['Paris'],dur:'16:00'},
-    back:{date:'01.04.',route:'KIX → BER',airline:'KLM',dep:'11:55',arr:'22:15',via:['Amsterdam'],dur:'17:20'}}},
-  // same: dieselben Flüge wie die genannte Reise (eigener Entwurf zum selben Termin); eigene Angaben daneben (z. B. cheap) gehen vor
-  'bali-entschleunigt':{same:'bali',
-   note:'Dieselben Flüge wie bei B. Der schnellste Rückflug startet um 09:55; damit entfiele der letzte Vormittag am Strand.'},
   // New York: eigenständiger Entwurf ohne Reise aus basis. Gesucht am 31.12.2026 bei LetsFG; Expedia lieferte an dem Tag keine Antwort.
   // Daryl, 31.12.2026: „Direktflug bevorzugt, maximal ein zwischenstopp. kein knappes umsteigen.“ Gesucht: Direktflüge mit 6 bis 7 Nächten zwischen 25.04. und 09.05.; der Preiskalender nannte 27.04.–03.05. als günstigstes Paar.
-  // Preis: 1.482 € Grundtarif ohne Aufgabegepäck plus 513 € für zwei Koffer (Daryl, 31.12.2026: „2“ Koffer). Geschätzt: zwei Drittel der 769 €, die LetsFG als kleinsten Aufpreis für Tarife mit Aufgabegepäck für alle drei nennt. Günstigster und schnellster Flug sind hier derselbe.
-  // Zuvor für die Osterferien gerechnet: 20.03.–27.03. Direktflug United BER–EWR 2.946 € ohne Gepäck (mit Gepäck ab 280 € mehr); 27.03.–03.04. kein Direktflug, mit einem Umstieg ab 2.121 € ohne Gepäck.
-  // 02.01.2027 bei Expedia neu geprüft: 1.770,97 US-Dollar für alle drei (1 € = 1,0597 US-Dollar), Delta DL 315/316; dazu zwei Koffer zu 147,60 US-Dollar. Expedia nennt die Richtung nicht; Delta verlangt laut airfarebrain.com rund 70 € je Strecke, 147,60 sind also hin und zurück.
+  // 02.01.2027: Daryl hat den Flug bei Delta gefunden (Bildschirmfoto) und den Tarif gewählt („ja und classic“): Main Classic 1.808 € für alle drei, Main Basic 1.358 € plus 140 € je Koffer.
+  // Dieselben Flüge bei Expedia im einfachsten Tarif 1.671 €, bei LetsFG 1.515 € (verkauft von Air France), jeweils ohne Koffer.
   'new-york':{dates:'06.05.–13.05.2027',asOf:'02.01.2027',
-   note:'Direktflug in beide Richtungen auf einem Ticket, durchgeführt von Delta, am 02.01.2027 bei Expedia für genau diese Tage gefunden. Der Grundtarif kostet 1.671 € für euch drei mit Handgepäck. Gerechnet ist mit zwei Koffern, wie ihr es wollt: Expedia nennt 147,60 US-Dollar je Koffer, vermutlich für hin und zurück; zwei Koffer sind damit rund 279 € (geschätzt, den genauen Betrag zeigt die Buchung). Der Tarif ist nicht erstattbar. Abflug am Donnerstag, 06.05., zurück in Berlin am Donnerstag, 13.05., um 07:55. In der ersten Maiwoche (1. bis 8. Mai) kostet derselbe Flug 2.745 €.',
-   cheap:{price:1950,src:'expedia',approx:true,
+   note:'Direktflug mit Delta in beide Richtungen auf einem Ticket, Tarif „Main Classic“ mit Sitzplatzwahl und einem Koffer pro Person. Die 1.808 € für euch drei standen bei Delta für den Abflug am 05.05.; für den 06.05. habe ich sie übernommen, weil beide Tage bei Expedia im einfachsten Tarif gleich viel kosten (1.671 € ohne Koffer). Vor dem Buchen bei Delta bestätigen. Ändern geht gegen Gebühr, erstattet wird nichts. Zurück in Berlin am Donnerstag, 13.05., um 07:55.',
+   cheap:{price:1808,src:'delta',
     out:{date:'06.05.',route:'BER → JFK',airline:'Delta',dep:'09:50',arr:'12:39',via:[],dur:'8:49'},
     back:{date:'12.05.',route:'JFK → BER',airline:'Delta',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}},
-   fast:{price:1950,src:'expedia',approx:true,
+   fast:{price:1808,src:'delta',
     out:{date:'06.05.',route:'BER → JFK',airline:'Delta',dep:'09:50',arr:'12:39',via:[],dur:'8:49'},
     back:{date:'12.05.',route:'JFK → BER',airline:'Delta',dep:'17:45',arr:'07:55 (+1)',via:[],dur:'8:10'}}},
   // Eigener Termin in den Herbstferien, deshalb kein same. Gesucht am 31.12.2026 bei LetsFG als Gabelflug mit höchstens einem Zwischenstopp, 70 Angebote; Expedia kann Gabelflüge über die Schnittstelle nicht suchen.
   // fast: 5.670 € Grundtarif ohne Aufgabegepäck plus 128 €, die LetsFG als Aufpreis für Tarife mit Aufgabegepäck nennt.
-  'japan-entschleunigt-herbst':{dates:'09.10.–22.10.2027',
-   note:'Termin in den Herbstferien (11.10.–23.10.2027): Abflug am Samstag davor, zurück in Berlin am Freitag, 22.10. Die Flüge für Oktober 2027 sind schon im Verkauf, die Preise sind Angebote von heute. Einen Direktflug von Berlin nach Japan gibt es nicht; die Suche ohne Zwischenstopp fand kein Angebot. Hin- und Rückflug auf einem Ticket, je ein Umstieg in Doha. Die Umsteigezeit nennt die Suche nicht; aus Gesamtdauer und den heutigen Flugzeiten der vier Flüge ergeben sich rund 2 Std. 30 Min. auf dem Hinweg und rund 1 Std. 45 Min. auf dem Rückweg (eigene Rechnung, der Flugplan für Oktober 2027 kann abweichen). Das ist nicht knapp, und verpasst ihr den Anschluss, bucht die Airline euch um. Wer auf dem Rückweg mehr Luft will: derselbe Preis mit Ankunft um 14:00, dann aber gut acht Stunden Aufenthalt in Doha. Der günstigste passende Flug startet am Samstagabend und landet am Sonntag um 23:55; das geht, weil am ersten Tag nichts geplant ist. Aufgabegepäck ist im Preis. Noch 96 € günstiger (3.192 €) ist derselbe Flug mit Abflug um 09:40; dann wartet ihr über 13 Stunden in Doha, deshalb ist er nicht gewählt. Der schnellste Flug landet um 07:00 und kostet 5.670 € ohne Aufgabegepäck; Tarife mit Aufgabegepäck nennt LetsFG ab 128 € mehr, das ist eingerechnet, der genaue Aufpreis steht erst bei der Buchung fest. Zum Vergleich: Zu Ostern kostet der günstigste Flug 5.493 €. Am 01.01.2027 erneut gesucht: Dieselben Flüge sind weiter die mit den besten Zeiten bei einem Umstieg. Als zwei einzelne Tickets gekauft kosten sie 5.319 €, deshalb bleibt es beim Gabelflug auf einem Ticket; dessen Preis ist der vom 31.12.',
-   cheap:{price:3288,src:'letsfg',
+  'japan-entschleunigt-herbst':{dates:'09.10.–22.10.2027',asOf:'02.01.2027',
+   note:'Termin in den Herbstferien (11.10.–23.10.2027): Abflug am Samstag davor, zurück in Berlin am Freitag, 22.10. Die Flüge für Oktober 2027 sind schon im Verkauf, die Preise sind Angebote von heute. Einen Direktflug von Berlin nach Japan gibt es nicht; die Suche ohne Zwischenstopp fand kein Angebot. Hin- und Rückflug auf einem Ticket, je ein Umstieg in Doha. Die Umsteigezeit nennt die Suche nicht; aus Gesamtdauer und den heutigen Flugzeiten der vier Flüge ergeben sich rund 2 Std. 30 Min. auf dem Hinweg und rund 1 Std. 45 Min. auf dem Rückweg (eigene Rechnung, der Flugplan für Oktober 2027 kann abweichen). Das ist nicht knapp, und verpasst ihr den Anschluss, bucht die Airline euch um. Wer auf dem Rückweg mehr Luft will: derselbe Preis mit Ankunft um 14:00, dann aber gut acht Stunden Aufenthalt in Doha. Der günstigste passende Flug startet am Samstagabend und landet am Sonntag um 23:55; das geht, weil am ersten Tag nichts geplant ist. Aufgabegepäck ist im Preis. Der schnellste Flug landet um 07:00 und kostet 5.670 € ohne Aufgabegepäck; Tarife mit Aufgabegepäck nennt LetsFG ab 128 € mehr, das ist eingerechnet, der genaue Aufpreis steht erst bei der Buchung fest. Am 02.01.2027 neu abgefragt: Der günstigste passende Flug kostet jetzt 3.183 €, das sind 105 € weniger als am 31.12. Den schnellsten habe ich an dem Tag nicht neu geprüft.',
+   cheap:{price:3183,src:'letsfg',
     out:{date:'09.10.',route:'BER → HND',airline:'Qatar Airways',dep:'22:30',arr:'23:55 (+1)',via:['Doha'],dur:'18:25'},
     back:{date:'21.10.',route:'KIX → BER',airline:'Qatar Airways',dep:'18:55',arr:'07:25 (+1)',via:['Doha'],dur:'19:30'}},
    fast:{price:5798,src:'letsfg',

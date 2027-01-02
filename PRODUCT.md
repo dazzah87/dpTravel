@@ -26,9 +26,8 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 
 - Ablauf bei einem neuen Link: Seite des Anbieters auslesen, `trips/<reise>.js` anlegen, bauen, Flüge in `flights.js` eintragen, Vergleich neu bauen.
 - Jede Seite ist eine einzige HTML-Datei. Die fertigen Seiten liegen in `export/`.
-- Reisejahr 2027 (`jahr.js`), drei eigene Entwürfe ohne Veranstalter, alles ohne Essen gerechnet, gebucht ist nichts: E Paris im Nachtzug (17.03.–21.03.2027, zurück im Direktflug), D New York im Frühjahr (06.05.–13.05.2027) und C3 Japan entschleunigt im Herbst (Herbstferien, 09.10.–22.10.2027). Der Vergleich zeigt beim Öffnen diese drei und nennt ihre Summe.
-- Weiter im Vergleich einblendbar: zwei Reisen von familien-reisen.com, B Bali und C Japan (12 Tage, Osterferien 2027), jeweils mit der selbst gebuchten Fassung (B1, C1), dazu der eigene Entwurf B2 Bali entschleunigt. B2 und C3 stehen als Spalte neben ihrer Reise, D und E sind eigene Spalten.
-- Herausgenommen hat Daryl: die frühere Variante C (Vietnam for family Summer) am 30.12.2026, am 31.12.2026 A (Laos & Vietnam, mit A1), die 10-Tage-Japan-Reise und C2 (Japan entschleunigt zu Ostern). Die Buchstaben der übrigen Reisen bleiben.
+- Reisejahr 2027 (`jahr.js`), drei eigene Entwürfe ohne Veranstalter, alles ohne Essen gerechnet, gebucht ist nichts: Paris Trip (17.03.–21.03.2027, hin im Nachtzug, zurück im Direktflug), New York Trip (06.05.–13.05.2027) und Japan Trip (Herbstferien, 09.10.–22.10.2027). Der Vergleich nennt ihre Summe.
+- Herausgenommen hat Daryl alle übrigen Reisen, zuletzt am 02.01.2027 Bali, Bali entschleunigt und Japan 12 Tage. Sie liegen als Backup in den Projektdateien.
 
 ## Capabilities and Constraints
 
@@ -51,9 +50,9 @@ Den Ausschlag geben Preis, Unterkünfte und Programm, ohne Rangfolge untereinand
 
 ## Evidence on Hand
 
-- Reisedaten: `trips/bali.js`, `trips/japan-12-tage.js`, ausgelesen von den Seiten des Anbieters; die eigenen Entwürfe `trips/bali-entschleunigt.js`, `trips/japan-entschleunigt-herbst.js`, `trips/new-york.js` und `trips/paris.js` beruhen auf eigener Recherche.
+- Reisedaten: `trips/japan-entschleunigt-herbst.js`, `trips/new-york.js` und `trips/paris.js` beruhen auf eigener Recherche.
 - Fertige Seiten: `export/`.
-- Karte: OpenStreetMap (Küsten, Grenzen, Flüsse, Gleise und über OSRM der Straßenverlauf, abgelegt in `data/osm/`). Die Quellenangabe „© OpenStreetMap-Mitwirkende“ steht auf jeder Seite mit diesen Daten. Der Straßenverlauf ist die schnellste Strecke laut OSRM, also eine Annahme über die tatsächliche Fahrt. Ersatz ohne diese Daten: Natural Earth; das gilt derzeit für die beiden Japan-Reisen, New York und Paris.
+- Karte: OpenStreetMap (Küsten, Grenzen, Flüsse, Gleise und über OSRM der Straßenverlauf, abgelegt in `data/osm/`). Die Quellenangabe „© OpenStreetMap-Mitwirkende“ steht auf jeder Seite mit diesen Daten. Der Straßenverlauf ist die schnellste Strecke laut OSRM, also eine Annahme über die tatsächliche Fahrt. Ersatz ohne diese Daten: Natural Earth; das gilt derzeit für alle drei Reisen.
 - Hotelbewertungen: Google, Stand in `ratingsAsOf`. Die Sterne stammen von Booking.com. Wo eine Google-Bewertung fehlt, zeigen die Seiten die Bewertung von Booking.com.
 - Einreise und Visa: Auswärtiges Amt, Stand in `nebenkosten.js`. Wetter: Klimatabellen laut `wetter.js`, Stand dort.
 - Flüge: LetsFG und Expedia, je Angebot die Quelle (`src`), Stand in `flights.js` (`asOf`).

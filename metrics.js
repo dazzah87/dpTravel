@@ -74,14 +74,14 @@ function endpreis(T){const f=flights(T);if(!f)return null;
 function year(){const Y=require('./jahr.js');if(!Y||!(Y.trips||[]).length)return null;
   // parts: Endpreis nach Arten (art der Gruppen in own, Anreise aus flights.js, Gebühren aus nebenkosten.js) für die Übersicht oben im Vergleich
   const items=Y.trips.map(slug=>{let T;try{T=require('./trips/'+slug+'.js')}catch(e){throw new Error('jahr.js: Reise trips/'+slug+'.js gibt es nicht')}
-    const name=(T.variant?T.variant+': ':'')+T.h1,note=(Y.notes||{})[slug]||'',budget=(Y.budget||{})[slug]||null,O=T.own?own(T):null;
+    const name=(T.variant?T.variant+': ':'')+T.h1,note=(Y.notes||{})[slug]||'',budget=(Y.budget||{})[slug]||null,soft=(Y.soft||[]).includes(slug),O=T.own?own(T):null;
     const parts={anreise:0,hotel:0,bahn:0,eintritt:0,gebuehr:0};if(O)for(const g of O.groups){if(!(g.art in parts))throw new Error('jahr.js: '+slug+', Gruppe „'+g.label+'“ braucht art (anreise, hotel, bahn oder eintritt)');parts[g.art]+=g.sum}
     const done=x=>{const s=Object.values(x.parts).reduce((a,v)=>a+v,0);if(O&&s!==x.total)throw new Error('jahr.js: '+slug+', die Teile ergeben '+s+' €, der Endpreis ist '+x.total+' €');return x};
     // Reise mit Anreise in der eigenen Rechnung (own.travel, Paris im Nachtzug): Die Rechnung ist der Endpreis, Flüge gibt es nicht
-    if(T.own&&T.own.travel)return done({slug,T,name,note,budget,parts,dates:T.own.dates,total:O.total,est:true,travel:T.own.travel});
+    if(T.own&&T.own.travel)return done({slug,T,name,note,budget,soft,parts,dates:T.own.dates,total:O.total,est:true,travel:T.own.travel});
     const E=endpreis(T);if(!E)throw new Error('jahr.js: '+slug+' hat keine Flüge in flights.js');
     parts.anreise+=E.cheap;parts.gebuehr+=E.extras||0;
-    return done({slug,T,name,note,budget,parts,f:E.f,dates:E.f.dates,total:E.total,est:E.est})});
+    return done({slug,T,name,note,budget,soft,parts,f:E.f,dates:E.f.dates,total:E.total,est:E.est})});
   return {label:Y.label,open:Y.open||'',wish:Y.wish||null,items,total:items.reduce((a,x)=>a+x.total,0)}}
 const KIND={travel:'Reisetag',program:'Programm',free:'Frei'};
 const esc=s=>glue(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
