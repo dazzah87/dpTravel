@@ -21,8 +21,8 @@ const K=trips.map(M.metrics),esc=M.esc,FL=trips.map(M.flights),hasFl=FL.every(Bo
 
 
 const names=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.h1));
-// Kurzname für die schmale Ansicht, in der jede Zelle ihre Reise nennt: Variante und Seitentitel ohne "Reiseverlauf"
-const shorts=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.title.replace(/\s*Reiseverlauf$/,'')));
+// Kurzname für die schmale Ansicht, in der jede Zelle ihre Reise nennt: Variante und Seitentitel ohne "Trip"
+const shorts=trips.map(t=>(t.variant?esc(t.variant)+': ':'')+esc(t.title.replace(/\s*(Reiseverlauf|Trip)$/,'')));
 // Preise, die von der Reisegruppe abhängen, rechnet party.js: hier für die Startgruppe, im Browser für die gewählte
 // Nebenkosten (nebenkosten.js) und Wetter im Reisemonat (wetter.js): beides erscheint nur, wenn es für jede Reise Angaben gibt
 const NK=require('./nebenkosten.js'),W=require('./wetter.js'),hasNk=hasFl&&trips.every(t=>NK.trips[t.slug]),hasW=trips.every(t=>W.trips[t.slug]);
@@ -70,7 +70,7 @@ const dHotels=d=>{const g=d.groups.filter(g=>g.stay);return g.length?M.eur(g.red
 const dSave=(d,i)=>{const f=FL[i].cheap.raw,v=d?d.agency+f-r10(d.total+f):0;return v>0?'<span class="save"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg>'+M.eur(v)+' günstiger</span>':''};
 // Spalten: je Reise die Fassung des Veranstalters (A), dieselbe Route selbst gebucht aus diy.js (A1) und eigene Entwürfe, die auf ihr beruhen (A2 ...).
 // val: feste Beträge der eigenen Fassungen, sie gelten nur für die Gruppe aus diy.js. base: Spalte der Reise; df: Spalte mit denselben Flügen (-1 = eigene Flüge)
-const short=t=>esc(t.title.replace(/\s*Reiseverlauf$/,'')),cols=[];
+const short=t=>esc(t.title.replace(/\s*(Reiseverlauf|Trip)$/,'')),cols=[];
 // Fehlen einer Veranstalterreise die Flüge (hasFl), zeigt der Vergleich keine Flugpreise; Spalten, die an Flügen hängen, entfallen dann mit Hinweis. Eine Reise mit own.travel bleibt
 if(!hasFl)console.warn('Hinweis: In flights.js fehlen Flüge für '+trips.filter((t,i)=>!FL[i]).map(t=>t.slug).join(', ')+'. Der Vergleich zeigt deshalb keine Flugpreise'+((x=>x.length?' und lässt diese Spalten weg: '+x.join(', '):''))([...solos.filter(o=>!o.own.travel),...owns].map(o=>o.slug))+'.');
 for(const o of solos){const tr=o.own.travel,f=tr?null:M.flights(o),O=M.own(o);if(!tr&&!hasFl)continue;if(!f&&!tr){console.warn('Hinweis: '+o.slug+' hat keine Flüge in flights.js und fehlt deshalb im Vergleich.');continue}
@@ -317,7 +317,7 @@ const yearBox=!Y?'':(()=>{const I=Y.items,key=x=>(x.T.variant||x.name.slice(0,1)
   I.map(x=>'<th scope="col" data-k="'+esc(key(x))+'"><a class="pg" href="'+esc(pageOf(x.T))+'">'+esc(x.T.h1)+'</a><span class="tag">'+esc(x.dates)+'</span></th>').join('')+'<th scope="col" data-k="Σ">Zusammen</th></tr></thead><tbody>'+
   arts.map(([k,l,s])=>'<tr><th scope="row">'+l+'</th>'+I.map(x=>cell(key(x),x.parts[k]?M.eur(x.parts[k]):'–',x.parts[k]?s(x):'')).join('')+cell('Σ',M.eur(sum(k)),'')+'</tr>').join('')+
   '<tr class="end"><th scope="row">Endpreis</th>'+I.map(x=>cell(key(x),M.eur(x.total),'')).join('')+cell('Σ',M.eur(Y.total),'')+'</tr>'+
-  (bud?'<tr class="bud"><th scope="row">Euer Rahmen</th>'+I.map(x=>cell(key(x),M.eur(x.budget),left(x.total,x.budget))).join('')+cell('Σ',M.eur(bud),left(Y.total,bud)+(Y.wish&&Y.total>Y.wish?'<br>'+M.eur(Y.total-Y.wish)+' über dem Wunsch von '+M.eur(Y.wish):''))+'</tr>':'')+
+  (bud?'<tr class="bud"><th scope="row">Euer Rahmen</th>'+I.map(x=>cell(key(x),M.eur(x.budget),x.soft?'zur Orientierung':left(x.total,x.budget))).join('')+cell('Σ',M.eur(bud),left(Y.total,bud)+(Y.wish&&Y.total>Y.wish?'<br>'+M.eur(Y.total-Y.wish)+' über dem Wunsch von '+M.eur(Y.wish):''))+'</tr>':'')+
   '</tbody></table></div>'+(Y.open?'<p class="small">'+esc(Y.open)+'. Die Summe steigt dann entsprechend.</p>':'')+
   '<p class="small">Hotels: „von 10“ ist die Bewertung bei Booking.com, „von 5“ die bei Google. Preise sind Angebote vom 24.12.2026 bis 02.01.2027 und ändern sich täglich; einzelne Posten sind geschätzt. Jeder Posten mit Quelle steht auf der Seite der Reise unter „Zum Nachlesen“.</p></section>'})();
 const title='Reisevergleich';
@@ -404,7 +404,7 @@ tr.sum>th{color:var(--ink);font-weight:700;font-family:var(--display);font-size:
 </head>
 <body>
 <div class="wrap">
-<header class="head"><div><h1>Reisevergleich</h1><p>${Y?'Eure drei Reisen 2027 mit Preis, Hotels und Programm; weitere Reisen lassen sich unten einblenden<span id="cnt" hidden></span>':`${(n=>n===2?'Zwei':n)(trips.length+cols.filter(c=>c.solo).length)} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}${cols.some(c=>c.k==='o')?(hasDiy?' und':', dazu')+' eigene Entwürfe':''}<span id="cnt"></span>`}</p></div>${M.themeHtml}</header>
+<header class="head"><div><h1>Reisevergleich</h1><p>${Y?'Eure drei Reisen 2027 mit Preis, Hotels und Programm'+(trips.length+cols.filter(c=>c.solo).length>Y.items.length?'; weitere Reisen lassen sich unten einblenden':'')+'<span id="cnt" hidden></span>':`${(n=>n===2?'Zwei':n)(trips.length+cols.filter(c=>c.solo).length)} Reisen nebeneinander${hasDiy?', dazu dieselben Routen selbst gebucht':''}${cols.some(c=>c.k==='o')?(hasDiy?' und':', dazu')+' eigene Entwürfe':''}<span id="cnt"></span>`}</p></div>${M.themeHtml}</header>
 <main>
 ${yearBox}
 <section class="box"><h2>${Y?'Preise im Einzelnen vergleichen':'Was es kostet'}</h2>${colsHtml}${partyHtml}<p class="small src">${trips.map((t,i)=>'<span class="nb" '+csAt(cols.findIndex(c=>c.k==='a'&&c.ti===i))+'>'+shorts[i]+' '+tripLink(t)+'</span>').join('')}</p><div class="tablewrap">${priceTable}</div>

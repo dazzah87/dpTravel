@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       reisen:
-        description: 'Nur diese Reisen bauen, mit Leerzeichen getrennt (leer = alle), z. B. "bali japan-12-tage"'
+        description: 'Nur diese Reisen bauen, mit Leerzeichen getrennt (leer = alle), z. B. "paris new-york"'
         required: false
         default: ''
 

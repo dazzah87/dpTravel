@@ -232,14 +232,14 @@ function kurz(){const rows=[];
   const fl=rows.findIndex(r=>r.id==='kFl');if(OWN&&fl>0)rows.unshift(...rows.splice(fl,1));
   const total=rows.reduce((a,r)=>a+r.v,0),want=OWNTOP?OWN.total:END?END.total:OWN?OWN.total:total0;
   if(total!==want)throw new Error('Kurzfassung: Die Posten ergeben '+total+' €, der Endpreis ist '+want+' €');
-  const BUD=(require('./jahr.js').budget||{})[T.slug];
+  const BUD=(require('./jahr.js').budget||{})[T.slug],SOFT=(require('./jahr.js').soft||[]).includes(T.slug);
   const max=Math.max(...rows.map(r=>r.v)),est=!!OWN||(END&&END.est),dates=OWN&&T.own.dates?T.own.dates:END?END.f.dates:'',asOf=OWN?T.own.asOf:END?M.F.asOf:T.stand;
   const who=OWN?OWN.party:M.partyLabel,hasEst=rows.some(r=>r.est),target=OWN?'rechnung':END?'endpreis':'rechner';
   return '<section class="kurz" aria-label="Preis und Leistungen">\n  <div class="kpreis">\n    <h2>Was ihr zahlt und was drin ist</h2>\n'+
    '    <p class="kwho"><span id="kWho">für '+esc(who)+'</span>'+(dates?', '+esc(dates):'')+(END||OWNTOP?'':', ohne Flüge')+'</p>\n'+
    '    <ul class="kpost">'+rows.map(r=>'<li'+(r.id?' id="'+r.id+'"':'')+' style="--w:'+(r.v/max).toFixed(3)+'"><span>'+esc(r.l)+(r.est?' <span class="badge">geschätzt</span>':'')+'</span><b>'+M.eur(r.v)+'</b><i></i>'+(r.sub?'<span class="sub">'+esc(r.sub)+'</span>':r.list?'<ul class="sub">'+li(r.list)+'</ul>':'')+'</li>').join('')+'</ul>\n'+
    '    <p class="ksum"><span>Zusammen</span><b id="kTotal">'+(est?'rund ':'')+M.eur(total)+'</b></p>\n'+
-   (BUD?'    <p class="krahmen"><span>Euer Rahmen</span><b>'+M.eur(BUD)+'</b><span class="sub">'+(total<=BUD?'Es bleiben rund '+M.eur(BUD-total)+'.':'Rund '+M.eur(total-BUD)+' darüber.')+'</span></p>\n':'')+
+   (BUD?'    <p class="krahmen"><span>Euer Rahmen</span><b>'+M.eur(BUD)+'</b><span class="sub">'+(SOFT?'Zur Orientierung, keine Grenze.':total<=BUD?'Es bleiben rund '+M.eur(BUD-total)+'.':'Rund '+M.eur(total-BUD)+' darüber.')+'</span></p>\n':'')+
    '    <p class="small">Stand '+esc(asOf)+', gebucht ist nichts.'+(hasEst?' Geschätztes ist markiert.':'')+' <a href="#'+target+'">'+(OWN?'Alle Posten und Quellen':END?'Der Endpreis im Einzelnen':'Preisrechner')+'</a></p>\n  </div>\n'+
    '  <div class="kdrin">\n    <h2>Kommt noch dazu</h2>\n    <ul class="dazu">'+li(T.kommtDazu)+'</ul>\n    <ul class="kfacts" aria-label="Eckdaten">'+FACTS+'</ul>\n  </div>\n</section>'}
 // Alles Weitere steht eingeklappt unter der Karte: ein Abschnitt je Frage, die Überschrift ist der Schalter
